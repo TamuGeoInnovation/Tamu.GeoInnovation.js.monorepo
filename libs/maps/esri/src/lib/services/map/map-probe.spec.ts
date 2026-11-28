@@ -1,7 +1,7 @@
 import type { Mock } from 'vitest';
 import * as projectOperator from '@arcgis/core/geometry/operators/projectOperator.js';
 
-import { MAP_PROBE_GLOBAL, registerMapProbe } from './map-probe';
+import { MAP_PROBE_GLOBAL, MapProbeSnapshot, registerMapProbe } from './map-probe';
 
 // Esri's project operator, which the probe loads only for a view in a projected reference. Mocked, so the
 // test neither loads @arcgis/core's ES modules nor depends on the engine's WebAssembly.
@@ -376,6 +376,76 @@ describe('map probe', () => {
 
         nowSpy.mockReturnValue(14_000);
         expect(probe.ready).toBe(true);
+      } finally {
+        nowSpy.mockRestore();
+      }
+    });
+
+    /**
+     * A layer that fails to load is settled: the map is ready, and the snapshot names the failure (#1267). A failed layer
+     * that held `ready` back would turn every tolerated failure in `environments.json` into a timeout somewhere else,
+     * reported as a map that never loaded rather than as the layer that did not.
+     */
+    it('is ready with a layer that failed to load, and reports that layer', async () => {
+      const nowSpy = vi.spyOn(Date, 'now');
+
+      try {
+        const failed = {
+          id: 'missing',
+          title: 'Missing',
+          type: 'feature',
+          visible: true,
+          loaded: false,
+          loadStatus: 'failed',
+          loadError: new Error('Service not found')
+        };
+        const instance = {
+          map: { allLayers: { toArray: () => [...layersOf(1), failed] } },
+          view: { ready: true }
+        } as unknown as Parameters<typeof registerMapProbe>[0];
+
+        nowSpy.mockReturnValue(10_000);
+        registerMapProbe(instance, owner);
+
+        const probe = (window as unknown as Record<string, { ready: boolean; snapshot(): Promise<MapProbeSnapshot> }>)[
+          MAP_PROBE_GLOBAL
+        ];
+
+        expect(probe.ready).toBe(false);
+        nowSpy.mockReturnValue(12_000);
+        expect(probe.ready).toBe(true);
+
+        const snapshot = await probe.snapshot();
+
+        expect(snapshot.layers.find((layer) => layer.id === 'missing')?.error).toBe('Service not found');
+      } finally {
+        nowSpy.mockRestore();
+      }
+    });
+
+    /**
+     * A layer still loading is not settled, however long it takes: `ready` means every layer has loaded or failed, so
+     * a layer that never does either holds it back, and the snapshot of a map that never became ready says which.
+     */
+    it('is not ready while a layer is still loading', () => {
+      const nowSpy = vi.spyOn(Date, 'now');
+
+      try {
+        const loading = { id: 'slow', title: 'Slow', type: 'feature', visible: true, loaded: false, loadStatus: 'loading' };
+        const instance = {
+          map: { allLayers: { toArray: () => [...layersOf(1), loading] } },
+          view: { ready: true }
+        } as unknown as Parameters<typeof registerMapProbe>[0];
+
+        nowSpy.mockReturnValue(10_000);
+        registerMapProbe(instance, owner);
+
+        const probe = (window as unknown as Record<string, { ready: boolean }>)[MAP_PROBE_GLOBAL];
+
+        // The first read opens the settling window; fifty seconds later the layer is still loading.
+        expect(probe.ready).toBe(false);
+        nowSpy.mockReturnValue(60_000);
+        expect(probe.ready).toBe(false);
       } finally {
         nowSpy.mockRestore();
       }
