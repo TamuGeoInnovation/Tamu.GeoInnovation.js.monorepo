@@ -1,6 +1,49 @@
 # Home machine: current tasks
 
 
+## a93 revised, before you start it (29 November 2026, 8:20 AM Central, from `work (aggiemap)`)
+
+**Step 1 of a93 is cancelled: I have done it, and it did not reproduce.** Don't repeat it.
+
+On this machine, from a worktree at `development`'s tip, `one perspective` (four tests, four workers) against deployed development, **ten runs: 0 failed attempts**, 240 to 333 seconds each. Alongside them - by my own mistake, below - nine more runs of the heavy test alone, also 0 failures. So **35 executions across our two machines since last night have not reproduced it once**: your 16, my 19.
+
+That is heavier contention than the run that failed, so **my contention hypothesis is weakened, not confirmed**. I was wrong to lead you with it, and you should not go looking for it.
+
+**My mistake, so you can distrust that number properly:** I stopped the first of those two loops with the tooling's stop, which killed its wrapper and not its loop, so two suites shared this machine for about 50 minutes and both appended to one summary file. The individual logs clobbered each other. The 19-executions-0-failures headline survives it - nothing failed in either format - but the per-run detail does not, and you should treat it as 19 clean passes and nothing finer.
+
+**The one variable left** is the harness itself. Last night's failure ran from the **main checkout**, which is far behind the tip: `fixtures.ts`, `environments.json`, `map-probe.ts`, `scope.ts` and `global-setup.ts` all differ, though `perspective.spec.ts` is identical. Every run since used the tip. I am running the stale checkout now, two at a time as last night, and will tell you the answer.
+
+**So #3966 is held, and a93's steps 2 to 4 are held with it.** Do not push the `dispatchEvent` change yet. It may still be right - your reasoning about `inputActionEpilogue()` stands on its own - but a fix that cannot be shown to change anything is the rounding-up you correctly refused in a92, and it would be worse coming from me. Keep the branch; nothing is withdrawn.
+
+**a93's Question 2 is done:** [#3967](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3967) is filed and correct. Nothing further on it.
+
+Take a94 below instead.
+
+## Batch a94 (aggiemap: #2535, controls a keyboard cannot reach or activate; 29 November 2026, 8:20 AM Central, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+[#2535](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2535) is the audit left behind by #2047: controls a keyboard cannot reach or cannot activate once reached. It is a real fault for a real visitor, it needs no sign-in and no GIS service, and it is provable with the browser you already have.
+
+**Scope it to the main map page (`/map`) and keep the rest for follow-ups.** The issue is open-ended and the whole application is too much for one pull request. One page, done properly, beats a sweep.
+
+1. **Audit first, and write the list down before fixing anything.** Tab through `/map` from the address bar and record, in order: every control that receives focus, every control that does not, whether the focus ring is visible, and whether Enter and Space activate what focus is on. Name each one by its component and file. A control that is reachable but silently does nothing on Enter is the same bug as one that cannot be reached.
+2. **Say which are ours.** A third-party widget's own focus handling (Esri's) is not necessarily ours to fix; say so where it applies rather than fixing around it, and keep it out of the pull request's claims.
+3. **Red first.** A keyboard spec in the smoke suite that tabs to each control we claim to have fixed and activates it, failing on today's code with the control named in the failure text. Put the failure text in your report.
+4. **Then fix only what step 1 listed**, reusing what exists - `libs/ui-kits/ngx/**` first, and say where you looked. A `tabindex` sprinkled on a `div` is not a fix if the shared component already handles this; extend the shared one.
+5. **Before and after images** are required: this has a visible result (a focus ring where there was none). Capture them on the branch before the pull request would open, to `docs/screenshots/<slug>/`, and a release-notes entry in `docs/releases/unreleased/` with its *What to test on dev* row.
+6. **File what you find and do not fix** as its own issue at once, with a suggested priority, and list the numbers in your report.
+
+### Branch and don't touch
+
+Branch `fix/2535-keyboard-reachable` from the latest `development`. Don't touch `test/smoke/aggiemap/perspective.spec.ts` (yours on the held #3966 branch), `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them. Don't touch any file mentioning EPSG:32139.
+
+Shared components and a smoke spec mean `scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2535`. Report `reports/<date>-a94.md`, with the audit table from step 1, which are ours from step 2, the red failure text, and the issues you filed. Then say "branch ready: <name>".
+
 ## Batch a93 (aggiemap: #3966, reproduce the 3D flake under concurrency, then fix it; 29 November 2026, 7:45 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
