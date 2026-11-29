@@ -1,4 +1,4 @@
-import { ExecutionContext, INestApplication } from '@nestjs/common';
+import { ExecutionContext, INestApplication, NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 
 import { JwtGuard } from '@tamu-gisc/common/nest/auth';
@@ -65,6 +65,14 @@ describe('SpeakerRoleController', () => {
 
     expect((await send('DELETE', '/role-1')).status).toBe(200);
     expect(provider.deleteEntity).toHaveBeenCalledWith({ where: { guid: 'role-1' } });
+  });
+
+  // #3951: the route used to start the delete and answer 200 before it ran, so a failed delete looked successful.
+  it('answers the failed delete, not 200, when the role does not exist', async () => {
+    permissions = ['delete:speakers'];
+    provider.deleteEntity.mockRejectedValue(new NotFoundException());
+
+    expect((await send('DELETE', '/missing')).status).toBe(404);
   });
 
   it('refuses to add or delete speaker roles for an account that cannot change speakers', async () => {
