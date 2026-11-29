@@ -107,7 +107,11 @@ const routesOnly = flag('routes-only');
  * clean-up keeps such sets apart, and the poller neither compares them nor compares a release with them.
  */
 const recheck = flag('recheck');
-/** Comma-separated substrings; only routes containing one are captured. For asking a narrow question. */
+/**
+ * Comma-separated routes; only these are captured. For asking a narrow question. A part matches a route
+ * whole, or its file name exactly, or - ending in `*` - every route beginning with it: `--only /map`
+ * captures `/map` alone, `--only /parking/*` captures the parking maps (#3927).
+ */
 const only = (arg('only', '') || '')
   .split(',')
   .map((part) => part.trim())
@@ -560,6 +564,16 @@ async function settle(page) {
   const build = await buildIdentity(probePage);
   const routes = await routesToCapture(probePage);
 
+  // A part that matches nothing used to capture nothing quietly, and still wrote a manifest for the empty
+  // set. Say so and stop, before anything is recorded (#3927).
+  if (only.length > 0 && routes.length === 0) {
+    console.error('--only ' + only.join(', ') + ' matched no route of the ' + envName + ' set.');
+    console.error("A part matches a route whole, or its file name exactly, or ends with '*' for a prefix:");
+    console.error('  --only /map         captures /map and nothing else');
+    console.error('  --only /parking/*   captures every route under /parking/');
+    process.exit(2);
+  }
+
   await probePage.close();
 
   const release = resolveRelease(build);
@@ -622,6 +636,22 @@ async function settle(page) {
   console.log('build        ' + build);
   console.log('routes       ' + routes.length + ' x ' + Object.keys(VIEWPORTS).length + ' viewports');
   console.log('out          ' + outDir);
+
+  // A narrow run says which routes it picked before it starts, so `--only /map` quietly becoming all 734
+  // of them is seen in the first seconds rather than inferred from a progress line 20 minutes in (#3927).
+  if (only.length > 0) {
+    console.log('--only       ' + only.join(', '));
+
+    for (const route of routes) {
+      console.log('             ' + route);
+    }
+
+    const unmatched = only.filter((part) => !routes.some((route) => matchesOnly(route, [part])));
+
+    if (unmatched.length > 0) {
+      console.log('             matched nothing: ' + unmatched.join(', '));
+    }
+  }
 
   const jobs = [];
 

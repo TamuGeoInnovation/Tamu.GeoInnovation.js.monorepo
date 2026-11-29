@@ -13,8 +13,18 @@ export const slugFor = (route) =>
     .slice(0, 120) || 'root';
 
 /**
- * Whether `--only`'s parts pick this route: a part found anywhere in the route, or a part that is the
- * route's file name exactly. The file name is what a page's "pick" gives (#2841), because a builder
- * destination's route carries `?`, `&` and `=`, which start-capture.ps1's -Only does not accept.
+ * Whether `--only`'s parts pick this route. A part matches the route **whole**, or the route's file name
+ * exactly, or - when it ends with `*` - every route that begins with what comes before the `*`.
+ *
+ * It used to match a part found anywhere in the route, and that is how `--only /map` captured all 734
+ * pages instead of one: `/map` is inside every map's own address. Whole by default, `*` where a prefix is
+ * what you meant (#3927), the same fault as #3802's `tamu-js-2026` - a name that matches more than the
+ * person typing it meant.
+ *
+ * The file name is what a page's "pick" gives (#2841), because a builder destination's route carries `?`,
+ * `&` and `=`, which start-capture.ps1's -Only does not accept.
  */
-export const matchesOnly = (route, parts) => parts.some((part) => route.includes(part) || slugFor(route) === part);
+export const matchesOnly = (route, parts) =>
+  parts.some((part) =>
+    part.endsWith('*') ? route.startsWith(part.slice(0, -1)) : route === part || slugFor(route) === part
+  );
