@@ -1,7 +1,7 @@
 name: work
 agent: unknown
 machine: unknown
-state: aggiemap director: a96 ended no-branch correctly (#3969 is two faults, decision with Dan); a97 queued (#3972, the last actionable bug); 7 PRs and 7 decisions with him
+state: aggiemap director: the nightly reported for the first time since 18 Oct - 34 dev / 32 prod failures, mixed real faults and contention timeouts, 751 did not run; a98 queued to triage them; route 47 is a confirmed real fault
 accepting: no
-seen_utc: 2026-11-29T15:10:13Z
-next_utc: 2026-11-29T15:55:13Z
+seen_utc: 2026-11-29T15:18:06Z
+next_utc: 2026-11-29T16:03:06Z
