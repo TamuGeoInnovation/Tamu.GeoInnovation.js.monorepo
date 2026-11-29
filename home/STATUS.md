@@ -14,7 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a86** (#1615, #1267): started on #1615 (selection highlight race), 6:03 AM Central, 28 November.
+- **Batch a86** (#1615, #1267), still here, 8:52 PM Central (the long gap was a census run, not a stop):
+  - #1615 done, no branch: not reproduced, 160 of 160 loads highlighted on top on dev and production; already fixed by #1805 (PR 1812). One design question for the report.
+  - #1267 in progress: `fix/1267-probe-ready-failed-layer` pushed to the fork at `c2eeb1943` (two probe unit tests, green: they pin existing behaviour). Left: the stale `ready` comments in `paint.ts` and `maps.spec.ts`, from a readiness census of every map now running, then checks.
+  - Next: g239, after a86's report.
 
 ## Finished
 - **Batch a85** (report `home/reports/2026-11-28-a85.md`, 5:59 AM Central): `fix/3907-framing-first-six` at `606a61030` ready (pre-pr-check Exit 0), stacked on PR 3906; #1411 not reproduced; Q-a85-1 to 3 asked.
