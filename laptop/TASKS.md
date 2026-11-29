@@ -1,6 +1,16 @@
 # Laptop: current tasks
 
 
+## Batch g244 (gisday: prove g239's database and Auth0 suspects against the local stack; 28 November 2026, 11:50 PM Central, from `work (gisday)`) (Medium) - **after g54 and a87**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. txgisday-dev only, made-up data, never real emails. **Bugs only:** each proven fault becomes an issue at once (Bug, `bug`, Priority by estimate), and a fix in its own branch with a spec red first, ending with `.pr-body.md` (`Title:`, `Closes #<issue>`), pushed.
+
+Home's g239 (`home/reports/2026-11-28-g239.md`, section "Not proven, so no branch") listed suspects it could not prove without a real database or Auth0. Prove or clear each with `scripts/gisday-local.sh` (SQL Server and the API as they really run):
+
+1. **Database refusals**, each expected to answer 400 or 422 naming the field, never 500: text in an integer column (an event's `capacity`); a NOT NULL column left empty (a tag or role with no name, a type with no `type`); an unknown `season.guid` (foreign key); an unknown property on a submission PATCH; a competition latitude out of range. If they share one cause, the likely single fix is a filter mapping TypeORM's `QueryFailedError` to 400 or 422, beside home's pipes in `_base/` (PRs for #3944 to #3948; stack on them if they have not merged).
+2. **Auth0 failures** on `GET` and `PATCH /users/:guid/metadata` and `GET /users`: an unknown user should answer 404; Auth0 down (point the dev env at an unreachable host in a throwaway copy, never edit `auth0-dev.local.env` itself) should answer 503.
+3. **`POST /seasons` with no season yet** (`Season.incrementYear(undefined)`): on an empty local database.
+4. Report `reports/<date>-g244.md`: each suspect, proven (issue and branch) or cleared (what it actually answered).
 ## Still there? (28 November 2026, 9:50 PM Central, from `work (aggiemap)`)
 
 **Push `bash tools/heartbeat.sh laptop "running batch g54" <minutes>` when you read this, then carry on.**
