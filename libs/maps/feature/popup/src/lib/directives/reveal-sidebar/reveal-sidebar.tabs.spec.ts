@@ -51,7 +51,9 @@ describe('RevealSidebarOnPopupDirective with sidebar tabs', () => {
   const detailsShowing = () => !element().querySelector('.popup')?.classList.contains('hidden');
 
   const clickTab = (id: string) => {
-    (element().querySelector(`#${id}`) as HTMLElement).click();
+    // The tab's button, as a visitor clicks it: the tab answers its button, not its host, since #2535 gave the button
+    // Enter and Space as well.
+    (element().querySelector(`#${id} div[role=button]`) as HTMLElement).click();
     fixture.detectChanges();
   };
 
