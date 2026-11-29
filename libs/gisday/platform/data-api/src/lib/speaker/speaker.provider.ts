@@ -13,6 +13,7 @@ import { SeasonService } from '../season/season.service';
 import { SPEAKER_PHOTO_FIT } from './speaker-photo';
 import { onSchedule } from '../_base/hidden-sessions';
 import { rethrowHttp } from '../_base/rethrow-http';
+import { guidsOf } from '../_base/base-provider';
 import { SeasonScopedProvider, withoutIdentity } from '../_base/season-scoped-provider';
 
 @Injectable()
@@ -486,7 +487,7 @@ export class SpeakerProvider extends SeasonScopedProvider<Speaker> {
   }
 
   public override async deleteEntities(oneOrMoreEntityGuids: Array<string> | string): Promise<DeleteResult> {
-    const guids = typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : oneOrMoreEntityGuids;
+    const guids = guidsOf(oneOrMoreEntityGuids);
 
     let images: Array<Asset> = [];
 

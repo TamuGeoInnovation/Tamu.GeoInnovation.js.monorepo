@@ -1,7 +1,37 @@
-import { InternalServerErrorException, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import {
+  BadRequestException,
+  InternalServerErrorException,
+  NotFoundException,
+  UnprocessableEntityException
+} from '@nestjs/common';
 
 import { Repository, DeepPartial, FindOneOptions, FindManyOptions } from 'typeorm';
 import { rethrowHttp } from './rethrow-http';
+
+/**
+ * The guids a delete names: a comma-separated string or a list of them, trimmed, blanks dropped. 422 when that leaves
+ * none, and 400 when what was sent is not text (#3946). Shared by the base delete and every service that overrides it,
+ * which each split the string themselves and so lost both checks.
+ *
+ * Blank entries are dropped before the count is checked: `''.split(',')` yields `['']`, not an empty array, so a blank
+ * guid used to reach the delete; and an empty list used to resolve a success for a delete that never happened.
+ */
+export function guidsOf(oneOrMoreEntityGuids: unknown): Array<string> {
+  const list =
+    typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : (oneOrMoreEntityGuids ?? []);
+
+  if (!Array.isArray(list) || list.some((guid) => typeof guid !== 'string')) {
+    throw new BadRequestException('guid must be text or a list of text.');
+  }
+
+  const guids = (list as Array<string>).map((guid) => guid.trim()).filter((guid) => guid !== '');
+
+  if (guids.length === 0) {
+    throw new UnprocessableEntityException(null, 'No entity guids provided');
+  }
+
+  return guids;
+}
 
 export abstract class BaseProvider<T extends { guid: string }> {
   constructor(private readonly repo: Repository<T>) {}
@@ -84,17 +114,7 @@ export abstract class BaseProvider<T extends { guid: string }> {
    * If a string is passed in, it is assumed to be a comma-separated list of guids.
    */
   public async deleteEntities(oneOrMoreEntityGuids: Array<string> | string | undefined) {
-    // Blank entries are dropped before the count is checked. `''.split(',')` yields `['']`, not an
-    // empty array, so the guard below never fired for an empty string and a blank guid reached the
-    // delete. An empty array reached neither branch at all and the method resolved undefined --
-    // the caller saw a success for a delete that never happened.
-    const guids = (typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : (oneOrMoreEntityGuids ?? []))
-      .map((guid) => guid.trim())
-      .filter((guid) => guid !== '');
-
-    if (guids.length === 0) {
-      throw new UnprocessableEntityException(null, 'No entity guids provided');
-    }
+    const guids = guidsOf(oneOrMoreEntityGuids);
 
     try {
       // Awaited so the catch can see a failed delete; returned bare, the promise settled outside
