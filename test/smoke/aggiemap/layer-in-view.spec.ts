@@ -29,7 +29,19 @@ const CASES: Array<{ path: string; layer: string; on?: 'desktop' | 'phone' }> = 
   { path: '/parking/cross-country-parking', layer: 'cross-country-parking-lots' },
   { path: '/events/hs-graduation-2026', layer: 'hs-graduation-traffic-advisories', on: 'desktop' },
   // Centring on the advisories alone pushed the parking off a desktop's map; both are held.
-  { path: '/events/hs-graduation-2026', layer: 'hs-graduation-arrival-parking', on: 'desktop' }
+  { path: '/events/hs-graduation-2026', layer: 'hs-graduation-arrival-parking', on: 'desktop' },
+  // #3907, the second handful. Each layer below is wider or taller than a phone's map at the declared zoom where it
+  // holds on a desktop only; the guards are layers that were already in view and must stay.
+  { path: '/events/150th-kickoff', layer: '150th-kickoff-parking', on: 'desktop' },
+  { path: '/events/gis-day', layer: 'gis-day-garages', on: 'desktop' },
+  { path: '/events/gis-day', layer: 'gis-day-csg', on: 'desktop' },
+  { path: '/events/gis-day', layer: 'gis-day-msc-rudder', on: 'desktop' },
+  { path: '/events/kickoff-at-kyle', layer: 'kickoff-at-kyle-parking', on: 'desktop' },
+  { path: '/events/ms150', layer: 'ms150-parking-lots', on: 'desktop' },
+  { path: '/events/ms150', layer: 'ms150-avp-parking' },
+  { path: '/events/ms150', layer: 'ms150-route', on: 'desktop' },
+  { path: '/events/womens-basketball', layer: 'womens-basketball-parking-lots' },
+  { path: '/parking/indoor-track-parking', layer: 'indoor-track-parking-lots' }
 ];
 
 const VIEWPORTS = [

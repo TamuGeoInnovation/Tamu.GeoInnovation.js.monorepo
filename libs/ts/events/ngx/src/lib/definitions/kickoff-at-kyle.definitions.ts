@@ -59,7 +59,10 @@ export const KickoffAtKyleConfiguration: EventConfiguration = {
   // Centre derived from the service extent (WGS84): x -96.34988..-96.33725,
   // y 30.60111..30.61305 -- roughly 1.2km across. Zoom set one level tighter than that extent
   // would suggest, so the lots fill the view rather than sitting small in the middle.
-  mapCenter: [-96.34356, 30.60708],
+  // #3907: then moved east by half the side panel's width, so the lots sit in the middle of the part of a desktop's map
+  // the panel leaves clear; centred on the extent alone they ran under the panel. At 16 they are about 588 by 647
+  // pixels, larger than a phone's map. `layer-in-view.spec.ts` checks the desktop.
+  mapCenter: [-96.3397, 30.60708],
   zoom: 16,
   toast: {
     id: 'kickoff-at-kyle-notification',
