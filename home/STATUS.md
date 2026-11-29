@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g247** (gisday, #3938), from 11:43 AM Central, 29 November: reading it. AggieMap is paused after a99, per the director; GIS Day work only.
+- **Batch g247** (gisday, #3938), from 11:43 AM Central, 29 November: fix committed (`e34237014`); pre-pr-check (affected, no-visible-change) running since 11:44 AM. AggieMap is paused after a99, per the director; GIS Day work only.
 
 ## Finished
 - **Batch a99** (report `home/reports/2026-11-29-a99.md`, 11:42 AM Central): `fix/2007-symbol-from-service-class` at `e5de20f3e` ready (pre-pr-check Exit 0); both maps lot layers take their class symbol from the service, `lotFill` deleted; no colour moved; red 4 of 4, green 4 of 4; no questions. The last AggieMap batch.
