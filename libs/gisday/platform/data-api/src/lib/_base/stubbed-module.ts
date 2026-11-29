@@ -9,6 +9,10 @@ import { JwtGuard, PermissionsGuard } from '@tamu-gisc/common/nest/auth';
  * outside service stubbed, so a spec can send a request a route did not expect and see what it answers (#3944). The
  * stubs find nothing unless `row` is given, when every lookup finds a copy of it. Signed in as `u-1`, with every
  * permission. Not exported from the library: only specs import it, as `memory-table.ts`.
+ *
+ * A stub can answer a 500 of its own: a module whose controller needs a guard, interceptor or service the stubs cannot
+ * stand in for fails before the route runs (the speaker edits' photo did, in #3948). So prove a red against the error
+ * the route logs, not only its status, and build such a module by hand.
  */
 export async function serveModule(module: Type<unknown>, row?: Record<string, unknown>) {
   const controllers = Reflect.getMetadata('controllers', module) ?? [];
@@ -114,11 +118,15 @@ function queryBuilder(row?: Record<string, unknown>): unknown {
     getManyAndCount: [row ? [{ ...row }] : [], row ? 1 : 0],
     execute: {}
   };
-  const builder: unknown = new Proxy(function () {
-    return undefined;
-  }, {
-    get: (_target, name) => (name === 'then' ? undefined : name in results ? async () => results[name as string] : () => builder)
-  });
+  const builder: unknown = new Proxy(
+    function () {
+      return undefined;
+    },
+    {
+      get: (_target, name) =>
+        name === 'then' ? undefined : name in results ? async () => results[name as string] : () => builder
+    }
+  );
 
   return builder;
 }
