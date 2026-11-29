@@ -88,4 +88,38 @@ describe('MapViewfinderComponent', () => {
     expect(queryFeatures).toHaveBeenCalledWith(expect.objectContaining({ geometry: expect.any(Polygon) }));
     expect(fixture.nativeElement.textContent).toContain('Evans Library');
   });
+
+  /**
+   * #3986: a building whose name field is empty was listed as the template itself. 1,021 of the campus service's 1,987
+   * buildings have no `bldgname`; every one has a number.
+   */
+  describe("a feature's name (#3986)", () => {
+    const named = { attributes: { BldgName: 'Evans Library', number: '0468' } };
+    const unnamed = { attributes: { BldgName: null, number: '0277' } };
+    const nothing = { attributes: { BldgName: null, number: null } };
+
+    it('is its template, filled', async () => {
+      const component = (await create()).componentInstance;
+
+      expect(component.nameOf(named as never)).toBe('Evans Library');
+    });
+
+    it('is the fallback where the template reads an empty field', async () => {
+      const fixture = await create();
+
+      fixture.componentRef.setInput('fallbackTemplate', 'Building {attributes.number}');
+
+      expect(fixture.componentInstance.nameOf(unnamed as never)).toBe('Building 0277');
+    });
+
+    it('is never a template: "Unnamed" when neither can be filled, or there is no fallback', async () => {
+      const fixture = await create();
+
+      expect(fixture.componentInstance.nameOf(unnamed as never)).toBe('Unnamed');
+
+      fixture.componentRef.setInput('fallbackTemplate', 'Building {attributes.number}');
+
+      expect(fixture.componentInstance.nameOf(nothing as never)).toBe('Unnamed');
+    });
+  });
 });

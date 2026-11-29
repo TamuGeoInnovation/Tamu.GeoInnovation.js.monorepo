@@ -103,7 +103,9 @@ test.describe('the main map in 2D', () => {
 
     const names = page.locator('.accessible-viewfinder-features .feature-name');
 
-    await expect(names.first(), 'the viewfinder listed no buildings in the middle of campus').toBeVisible({ timeout: 30_000 });
+    await expect(names.first(), 'the viewfinder listed no buildings in the middle of campus').toBeVisible({
+      timeout: 30_000
+    });
 
     const listed = (await names.allInnerTexts()).map((name) => name.trim());
 
@@ -111,7 +113,10 @@ test.describe('the main map in 2D', () => {
       listed.filter((name) => /\{attributes\./.test(name)),
       `the viewfinder showed a template for some buildings: ${JSON.stringify(listed)}`
     ).toEqual([]);
-    expect(listed.filter((name) => name === ''), 'the viewfinder listed a building with no name at all').toEqual([]);
+    expect(
+      listed.filter((name) => name === ''),
+      'the viewfinder listed a building with no name at all'
+    ).toEqual([]);
   });
 
   test('a click on the map in directions sets a stop where it lands', async ({ page }) => {

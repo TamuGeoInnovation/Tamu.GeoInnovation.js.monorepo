@@ -43,7 +43,8 @@
 
 <!-- Mobile keyboard viewfinder/feature list -->
 @if (!isMobile()) {
-<tamu-gisc-map-viewfinder [layer]="'buildings-layer'" [template]="'{attributes.bldgname}'"></tamu-gisc-map-viewfinder>
+<!-- A building with no name in the campus service is listed by its number, as its popup is headed (#3986). -->
+<tamu-gisc-map-viewfinder [layer]="'buildings-layer'" [template]="'{attributes.bldgname}'" [fallbackTemplate]="'Building {attributes.number}'"></tamu-gisc-map-viewfinder>
 }
 
 <!-- Application Loader -->

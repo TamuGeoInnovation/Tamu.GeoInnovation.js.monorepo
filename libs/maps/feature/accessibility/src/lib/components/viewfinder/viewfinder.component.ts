@@ -39,6 +39,12 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
   public readonly template = input<string>(undefined);
 
   /**
+   * The template for a feature `template` cannot name, because a field it reads is empty on that feature (#3986). A
+   * feature neither can name is listed as "Unnamed", so a visitor never reads a template.
+   */
+  public readonly fallbackTemplate = input<string | undefined>(undefined);
+
+  /**
    * Determines the maximum number of features that will display in the
    * list of focused features.
    *
@@ -156,7 +162,7 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
                     this.viewFinderFeatures.set(
                       features.features.slice(0, this.listLimit()).map((f): IViewfinderResult => {
                         return {
-                          display: new TemplateRenderer({ template: this.template(), lookup: f }).render(),
+                          display: this.nameOf(f),
                           graphic: f
                         };
                       })
@@ -194,6 +200,30 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
   public ngOnDestroy() {
     this._$destroy.next(undefined);
     this._$destroy.complete();
+  }
+
+  /**
+   * A feature's name in the list: `template`, filled from the feature, or `fallbackTemplate` where a field `template`
+   * reads is empty, or "Unnamed". A template with an empty field used to be listed as it was written, braces and all
+   * (#3986): 1,021 of the campus service's 1,987 buildings have no `bldgname`.
+   */
+  public nameOf(feature: esri.Graphic): string {
+    // Stands in for an empty field, so a template that could not be filled is told apart from one that was.
+    const empty = '\u0000';
+
+    for (const template of [this.template(), this.fallbackTemplate()]) {
+      if (!template) {
+        continue;
+      }
+
+      const name = new TemplateRenderer({ template, lookup: feature, options: { nullishReplacement: empty } }).render();
+
+      if (name !== undefined && !name.includes(empty) && name.trim() !== '') {
+        return name;
+      }
+    }
+
+    return 'Unnamed';
   }
 }
 
