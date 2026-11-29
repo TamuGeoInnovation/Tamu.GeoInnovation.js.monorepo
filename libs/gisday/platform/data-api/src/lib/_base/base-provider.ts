@@ -17,8 +17,7 @@ import { rethrowHttp } from './rethrow-http';
  * guid used to reach the delete; and an empty list used to resolve a success for a delete that never happened.
  */
 export function guidsOf(oneOrMoreEntityGuids: unknown): Array<string> {
-  const list =
-    typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : (oneOrMoreEntityGuids ?? []);
+  const list = typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : (oneOrMoreEntityGuids ?? []);
 
   if (!Array.isArray(list) || list.some((guid) => typeof guid !== 'string')) {
     throw new BadRequestException('guid must be text or a list of text.');
