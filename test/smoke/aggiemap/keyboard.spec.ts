@@ -32,7 +32,8 @@ async function focused(page: Page): Promise<{ label: string; host: string | null
     }
 
     return {
-      label: (el?.getAttribute('aria-label') ?? el?.textContent ?? '').trim(),
+      // A text box names itself by its placeholder.
+      label: (el?.getAttribute('aria-label') ?? el?.getAttribute('placeholder') ?? el?.textContent ?? '').trim(),
       host: host?.tagName.toLowerCase() ?? null
     };
   });
@@ -66,6 +67,24 @@ const TABS = [
 test.describe('the main map by keyboard (#2535)', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
+  // The clear button was pressed with the mouse before #3968 made it a keyboard button too; it still must be.
+  test("the search box's clear button still empties it with the mouse", async ({ page }) => {
+    await open(page);
+
+    const box = page.locator('tamu-gisc-search input').first();
+
+    // Typed, not filled: the box searches on keyup.
+    await box.click();
+    await page.keyboard.type('Evans Library');
+    await page.locator('tamu-gisc-search .search-results-container .focusable').first().click({ timeout: 30_000 });
+    await expect(box, 'choosing a result left the box empty').not.toHaveValue('', { timeout: 10_000 });
+    // The result's popup opens over the search box, its clear button included, as it did before #3968; a visitor
+    // closes it first.
+    await page.locator('tamu-gisc-feature-popup [aria-label="Close"]').first().click();
+    await page.locator('tamu-gisc-search .action-icons.right.material-icons').first().click({ timeout: 10_000 });
+    await expect(box, 'the clear button did not empty the search box with the mouse').toHaveValue('', { timeout: 10_000 });
+  });
+
   for (const key of ['Enter', 'Space']) {
     for (const { name, label, route } of TABS) {
       test(`${name} opens with ${key}`, async ({ page }) => {
@@ -86,6 +105,25 @@ test.describe('the main map by keyboard (#2535)', () => {
       await tabTo(page, 'The 2D/3D switch', (at) => at.host === 'tamu-gisc-perspective-toggle');
       await page.keyboard.press(key);
       await expect(toggle, `the 2D/3D switch did not go to 3D with ${key}`).toHaveText('3D', { timeout: 60_000 });
+    });
+
+    // #3968: the search box's clear button, which shows once a result is chosen, was an icon only a mouse could press.
+    test(`the search box's clear button empties it with ${key}`, async ({ page }) => {
+      await open(page);
+
+      const box = page.locator('tamu-gisc-search input').first();
+
+      await tabTo(page, 'The search box', (at) => at.host === 'tamu-gisc-search' && /find building/i.test(at.label));
+      await page.keyboard.type('Evans Library');
+      await expect(page.locator('tamu-gisc-search .search-results-container .focusable').first()).toBeVisible({
+        timeout: 30_000
+      });
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await expect(box, 'choosing a result left the box empty').not.toHaveValue('', { timeout: 10_000 });
+      await tabTo(page, "The search box's clear button", (at) => at.host === 'tamu-gisc-search' && /clear/i.test(at.label));
+      await page.keyboard.press(key);
+      await expect(box, `the clear button did not empty the search box with ${key}`).toHaveValue('', { timeout: 10_000 });
     });
   }
 });
