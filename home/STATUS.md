@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 11:14 PM Central.
+- **Batch a88** (#3907, the remaining eighteen maps): started 11:24 PM Central, 28 November. Measuring every own layer at the declared and candidate centres on production.
 
 ## Finished
 - **Batch g239** (report `home/reports/2026-11-28-g239.md`, 11:14 PM Central): 259 routes checked; #3944-#3948 filed, branches ready (pre-pr-check Exit 0 each; 3945 and 3946 stacked on 3944); database and Auth0 suspects not proven, listed; Q-g239-1, 2 asked.
