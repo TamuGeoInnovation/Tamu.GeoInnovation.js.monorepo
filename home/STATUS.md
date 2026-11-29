@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: starting a89 next, 2:55 AM Central, 29 November.
+- **Batch a89** (#3907, the six measured no-loss maps): started 2:58 AM Central, 29 November. Posting the harness on #3907, then re-measuring on production.
 
 ## Finished
 - **Batch g245** (report `home/reports/2026-11-29-g245.md`, 2:55 AM Central): `fix/3952-gisday-get-404` at `2c5a8a440` ready (check and pre-pr-check Exit 0), stacked on 3946; 13 of 19 routes were the fault, one shared found(); no caller relies on the empty body; three dead-code rows on #1899; Q-g245-1 asked.
