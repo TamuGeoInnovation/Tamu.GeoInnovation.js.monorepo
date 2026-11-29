@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a94** (#2535, keyboard access on `/map`): starting, 7:09 AM Central, 29 November.
+- Nothing: listening for the next batch, 8:17 AM Central, 29 November.
 
 ## Finished
+- **Batch a94** (report `home/reports/2026-11-29-a94.md`, 8:17 AM Central): `fix/2535-keyboard-reachable` at `6a0719ef4` ready (check and pre-pr-check Exit 0); sidebar tabs and 2D/3D switch on `/map` work by keyboard through the shared ActivateDirective; red 8 of 8, green 8 of 8; #3968, #3969 filed; no questions.
 - **Batch a93** (report `home/reports/2026-11-29-a93.md`, 7:09 AM Central): stopped at step 1 by the director; #3967 filed; 11 runs of `one perspective` here, all first-time passes (13 of 15 run-local runs lost to ENOMEM, so 9 run from a volume clone); change uncommitted, nothing pushed.
 - **Batch a92** (report `home/reports/2026-11-29-a92.md`, 6:09 AM Central): #3966 filed; flake not reproduced here (16 of 16 heavy executions passed first time, alone and two at a time); cause 1 is Playwright auto-wait on a slow software-rendered scene, no navigation; 5 of 15 local runs lost to bind-mount ENOMEM at collection; no branch committed; Q-a92-1, 2 asked.
 - **Batch a91** (report `home/reports/2026-11-29-a91.md`, 4:47 AM Central): stopped at step 1, no branch. Dev's blamed basemap (VTBase3, EPSG:32139) was replaced on 23 November by VTBase4 in Web Mercator (PR 3282), so no switch changes reference; into 3D now the same on vector and raster, back to 2D about 1.25x, not 5x (headless, software rendering; the browser pane was hidden). Q-a91-1, 2 asked.
