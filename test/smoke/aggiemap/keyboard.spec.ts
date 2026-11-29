@@ -87,5 +87,24 @@ test.describe('the main map by keyboard (#2535)', () => {
       await page.keyboard.press(key);
       await expect(toggle, `the 2D/3D switch did not go to 3D with ${key}`).toHaveText('3D', { timeout: 60_000 });
     });
+
+    // #3968: the search box's clear button, which shows once a result is chosen, was an icon only a mouse could press.
+    test(`the search box's clear button empties it with ${key}`, async ({ page }) => {
+      await open(page);
+
+      const box = page.locator('tamu-gisc-search input').first();
+
+      await tabTo(page, 'The search box', (at) => at.host === 'tamu-gisc-search' && /find building/i.test(at.label));
+      await page.keyboard.type('Evans Library');
+      await expect(page.locator('tamu-gisc-search .search-results-container .focusable').first()).toBeVisible({
+        timeout: 30_000
+      });
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await expect(box, 'choosing a result left the box empty').not.toHaveValue('', { timeout: 10_000 });
+      await tabTo(page, "The search box's clear button", (at) => at.host === 'tamu-gisc-search' && /clear/i.test(at.label));
+      await page.keyboard.press(key);
+      await expect(box, `the clear button did not empty the search box with ${key}`).toHaveValue('', { timeout: 10_000 });
+    });
   }
 });
