@@ -45,6 +45,40 @@ export function routeStopFields(attributes: { [field: string]: unknown }): strin
     .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)));
 }
 
+/**
+ * The spellings of a route code that the Bus Stops layer's `route` list may use, longest first.
+ *
+ * The two layers of the one service disagree for the night routes. Layer 1 names them `NW0104`, `NW0305`
+ * and `NW4041`; layer 0 lists them as `0104`, `0305` and `4041`. Measured against production's view on
+ * 28 November 2026: the three prefixed codes return **0** stop rows, and the stripped ones return 20, 12
+ * and 20 - and the 12 for `NW0305` is exactly the 12 its panel lists. So those three routes drew their
+ * line and none of their stops (#1174).
+ *
+ * Both spellings are accepted rather than the stripped one alone, so this keeps working unchanged if the
+ * GIS team makes the two layers agree.
+ */
+export function stopRouteCodes(short_name: string): string[] {
+  const stripped = short_name.replace(/^[A-Za-z]+/, '');
+
+  return stripped !== '' && stripped !== short_name ? [short_name, stripped] : [short_name];
+}
+
+/**
+ * Whether a stop's `route` list names this route.
+ *
+ * By whole entry, never as a substring: the list is comma-separated (`05, 08, 35, 36, 40, 41, 4041`), and
+ * `04` is inside both `4041` and `0104`. Without this, route `04` would draw 39 stops where it serves 11.
+ */
+export function routeServesStop(routeList: unknown, short_name: string): boolean {
+  const codes = stopRouteCodes(short_name);
+
+  return (routeList ?? '')
+    .toString()
+    .split(',')
+    .map((token) => token.trim())
+    .some((token) => codes.indexOf(token) !== -1);
+}
+
 @Injectable({ providedIn: 'root' })
 export class BusService {
   private http = inject(HttpClient);
@@ -346,10 +380,16 @@ export class BusService {
    *
    * The `route` field is a comma-separated list (e.g. `05, 08, 35`), so the `LIKE` pre-filter is narrowed
    * with an exact token match to avoid false positives (e.g. `05` matching `NW0305`).
+   *
+   * The pre-filter asks for the **shortest** accepted spelling, because every other accepted spelling
+   * contains it: `NW0305` asks for `%0305%`, which is what layer 0 actually holds, and a numbered route
+   * asks exactly what it did before. `stopRouteCodes` says why the spellings differ (#1174).
    */
   private routeStops(short_name: string): Observable<MapStop[]> {
+    const codes = stopRouteCodes(short_name);
+
     return this.arcgisQuery(0, {
-      where: `route LIKE '%${escapeSqlString(short_name)}%'`,
+      where: `route LIKE '%${escapeSqlString(codes[codes.length - 1])}%'`,
       outFields: 'objectid,stopname,route,stoptype,stopclass',
       returnGeometry: 'true',
       outSR: '4326'
@@ -359,9 +399,8 @@ export class BusService {
 
         for (const feature of response.features || []) {
           const routes = (feature.attributes.route ?? '').toString().trim();
-          const routeTokens = routes.split(',').map((token) => token.trim());
 
-          if (routeTokens.indexOf(short_name) === -1) {
+          if (!routeServesStop(routes, short_name)) {
             continue;
           }
 

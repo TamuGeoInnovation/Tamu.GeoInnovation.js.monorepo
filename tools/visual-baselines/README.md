@@ -18,15 +18,15 @@ MSYS_NO_PATHCONV=1 docker run -d --name vb-<release> -m 8g \
   node tools/visual-baselines/capture.mjs --env production --out /out
 ```
 
-| Flag | What it does |
-| --- | --- |
-| `--env` | An entry in `test/smoke/aggiemap/environments.json`, so addresses and gating are the ones every other check reads |
-| `--release` | The release tag. Defaults to the newest `prod-*` or `dev-*` tag |
-| `--routes-only` | Skip the 363 builder destinations; about 60 pages instead of 421 |
-| `--only` | Comma-separated substrings, for asking a narrow question |
-| `--concurrency` | Pages at once (default 3) |
-| `--as production` | Open every page with `?as=production` (#1722): a development host then uses production's GIS services and hides its development-only features, so its set can be compared with production's. The "acting as production" control is hidden, since production has none. Kept apart, under `<environment>-as-production/` (#1885) |
-| `--force` | Overwrite a release whose bundle no longer matches - deliberate only |
+| Flag              | What it does                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--env`           | An entry in `test/smoke/aggiemap/environments.json`, so addresses and gating are the ones every other check reads                                                                                                                                                                                                                                             |
+| `--release`       | The release tag. Defaults to the newest `prod-*` or `dev-*` tag                                                                                                                                                                                                                                                                                               |
+| `--routes-only`   | Skip the 363 builder destinations; about 60 pages instead of 421                                                                                                                                                                                                                                                                                              |
+| `--only`          | Comma-separated routes, for asking a narrow question. A part matches a route **whole**, or its file name exactly, or - ending in `*` - every route beginning with it: `--only /map` captures `/map` alone, `--only /parking/*` captures the parking maps. The run lists what it picked before the first shot, and refuses a part that matched nothing (#3927) |
+| `--concurrency`   | Pages at once (default 3)                                                                                                                                                                                                                                                                                                                                     |
+| `--as production` | Open every page with `?as=production` (#1722): a development host then uses production's GIS services and hides its development-only features, so its set can be compared with production's. The "acting as production" control is hidden, since production has none. Kept apart, under `<environment>-as-production/` (#1885)                                |
+| `--force`         | Overwrite a release whose bundle no longer matches - deliberate only                                                                                                                                                                                                                                                                                          |
 
 A run **resumes**: a shot already on disk is skipped, so an interrupted crawl costs only what it had
 not reached. A full set is about 850 shots and takes a couple of hours.
@@ -133,7 +133,11 @@ service allowed to start cluster Jobs and a sign-in.
 (`dev-2026-11-10-recheck-20261110-1228`). The clean-up keeps three of them apart from the releases, and the
 poller neither compares a retake nor compares the next release with one. `--only` also matches a route's
 file name exactly, which is what a pick gives: a builder destination's route has `?`, `&` and `=`, which
-`start-capture.ps1 -Only` refuses. A comparison whose two sets were served different bundles says so at the
+`start-capture.ps1 -Only` refuses. It used to match a part found **anywhere** in a route, which is how
+`--only /parking/soccer-parking,/parking/timed-parking,/events/muster,/map` captured all 734 pages in 171
+minutes on 27 November 2026: `/map` is inside every map's own address. A part now matches whole, `*` takes
+a prefix, and the run prints its routes before starting (#3927). A comparison whose two sets were served
+different bundles says so at the
 top, since a retake after a new deploy photographs a different build.
 
 **The pages use the repository's shared styles**, not their own: `pages.scss` brings in `libs/sass` (the
@@ -163,11 +167,11 @@ names. A site's `main-*.js` can keep its name across builds whose changes are on
 
 **When it will not start**, so it never photographs an environment while a smoke run tests it:
 
-| Rule | Why |
-|---|---|
-| Not until 60 minutes after the tag (`--wait-minutes`) | the release tier runs on dev after its tag (step 3b of the release sequence) |
-| Not between 02:30 and 08:30 US Central (`--quiet`) | the nightly smoke run starts at 6:17 AM, and a capture on the cluster takes about 3.5 hours |
-| Not while any set is being captured, by anyone | two captures share the cluster's workers and slow each other until pages time out; a set unfinished and written to in the last 15 minutes is running |
+| Rule                                                  | Why                                                                                                                                                  |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not until 60 minutes after the tag (`--wait-minutes`) | the release tier runs on dev after its tag (step 3b of the release sequence)                                                                         |
+| Not between 02:30 and 08:30 US Central (`--quiet`)    | the nightly smoke run starts at 6:17 AM, and a capture on the cluster takes about 3.5 hours                                                          |
+| Not while any set is being captured, by anyone        | two captures share the cluster's workers and slow each other until pages time out; a set unfinished and written to in the last 15 minutes is running |
 
 **Every set gets its comparison, however it was captured** ([#2364][2364]). On each run, for each kind of set,
 the newest finished set is compared with the one before it if that comparison is missing, or was made
