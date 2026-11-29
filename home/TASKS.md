@@ -1,40 +1,46 @@
 # Home machine: current tasks
 
 
-## Batch a91 (aggiemap: #1889 and #1732, the dev vector basemap in 3D; 29 November 2026, 5:55 AM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a92 (aggiemap: the 3D heavy smoke test is flaky, two named causes; 29 November 2026, 7:10 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-**Your a90 answers: Question 1, A** - no branch, PR 3950 closes #1267, and nothing else is needed. **Question 2, A** - the paint check stays as it is, and your reasoning is the record: `ready` is true at 5 to 7 seconds while `/map` draws until 25 to 31, so a check that answers "has this drawn" must not wait on `ready`. I have put your whole measurement on [#1267](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1267#issuecomment-7254491290), including that the two tests cannot be proven red and why, so the closure is explained rather than silent.
+**Your a91 answers.** Your finding is confirmed and it was good work: I asked the service myself and `Hosted/VTBase4/VectorTileServer` reports `tileInfo.spatialReference { wkid: 102100, latestWkid: 3857 }`, 23 levels. The EPSG:32139 premise behind both issues ended on 24 November.
 
-**a90 should not have been queued, and that is mine, not yours.** PR 3950 - your own a86 branch - was already open and closing #1267 while I wrote the batch. I read the issue's Status as "fields are set" when In Progress meant "someone has it". `DIRECTOR.md` now carries the check that catches it: read what every open pull request closes before writing any batch. You lost a batch proving work already done; sorry.
+**Question 1: neither A nor C, and here is why.** I ran `perspective.spec.ts` alone on deployed dev myself (`dev-2026-11-26`, `one` tier): **1 flaky, 1 skipped, 2 passed, 12.9 min, Exit 0.** The heavy test did not pass first time - it failed twice and passed on the second retry - so the condition in your option A was not met and neither issue is being closed on it. Both now carry the full re-measurement ([#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889#issuecomment-7254855528), [#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732#issuecomment-7254859023)), and whether they close is the maintainer's call, with the evidence in front of him. **Option B was right to raise and right to decline**: don't ask him to unhide the browser pane for this. Your Docker comparison was the correct substitute and you were right that a hidden pane's timings are worthless - good instinct, and good that you closed the tab rather than measuring anyway.
 
-### The two issues, which are probably one cause
+**Question 2: don't do it, and it is bigger than one comment.** There are **29 mentions of EPSG:32139 in 19 files**, including the one you found. Two are release notes and must never change. That is mine, not yours: my own `gh issue create` was refused by this session's permission classifier, so it is with the maintainer, drafted. Don't file it and don't fix it - a sweep of 17 files from two directions at once is how we get a conflict.
 
-[#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889) (going **into** 3D) and [#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732) (coming **back** to 2D) are both only slow on development's vector tile basemap, and both plausibly for the same reason: that basemap is EPSG:32139 and the 3D scene is not, so `EsriMapService.setView()` detaches the outgoing view and rebuilds every layer view on the incoming one. Measured so far:
+### What this batch is
 
-| | Raster basemap | Dev's vector basemap |
-| --- | --- | --- |
-| Into 3D (`perspective.spec.ts:92`, alone, one worker) | 2.0 min | **5.5 min** |
-| Back to 2D (local server, smoke browser) | 0.6-0.8 s | **3.3-3.9 s** |
+Your run and mine both hit it: the heavy test `3D is a globe with its 3D buildings on every campus basemap offered here` is **flaky on deployed dev**, and a flaky test gets an issue and a fix the same day, proven by running it many times before and after (CLAUDE.md, #3506). Two causes, both from my run's output, neither of them the application:
 
-#1889 is also a standing cause of first-attempt failures in the release tier - three runs out of three, always the vector basemap - so it feeds [#1716](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1716) rather than being a separate flake. And it is a visitor's wait, not only a test's.
+1. **A click that lands and then blocks on a navigation that never settles.** `perspective.spec.ts:180` timed out at 30 s choosing "Aggieland raster, June 2026". Playwright's own call log shows `performing click action` then `click action done` then `waiting for scheduled navigations to finish` until the timeout. The basemap item is a `div role="button"` - there should be nothing to navigate. **Find what schedules a navigation when a basemap is chosen before deciding where the fix goes.** If the application pushes a route or a query change on basemap selection, that is worth knowing in its own right and may be the real bug; if it is only Playwright's auto-wait being pessimistic, the fix is in the test. Say which, with evidence, before changing either.
+2. **Playwright's artifact writing failed in the container** on the first retry: `ENOENT ... /work/test-results/.playwright-artifacts-4/traces/<name>-retry1-recording1.trace`, twice more for the trace and the zip. Four workers writing one artifacts directory is the obvious suspect. This one may belong to `run-local.sh` or the Playwright config rather than the spec.
 
-### What to do, in this order
+### Why it is High
 
-1. **Measure both on the deployed development site in a real browser, before touching anything** - this has never been done; both numbers above are a local server or the work machine. Record, for the main map on each basemap offered there: click to 3D drawn, and click back to 2D drawn, three times each. If the deployed numbers are nothing like the table, say so and stop for a decision rather than fixing the local one.
-2. **Find where the time goes**, with the browser's own measurements rather than by reading the code: the spatial-reference change, the rebuilt layer views, or the tile fetches. Name the three costs with numbers. The comments in `setView()` say why the views are detached (a hidden 2D view choked on the 3D-only buildings layer and blanked the canvas), so whatever you propose has to survive that.
-3. **Say whether one change fixes both** before writing it. If it does, one branch and one issue closing the other as a duplicate is wrong - close neither early; put the finding in your report and I will decide which closes which. If it is two causes, two branches.
-4. **Red first, with a limit.** A check on the time from the click to a drawn 2D map, and one for 3D, each failing on today's code with its measured number in the failure text. `perspective.spec.ts` is where 3D already lives.
-5. If the honest answer is "this is ArcGIS 5.0.19 reprojecting, and we cannot make it fast", **that is a result** - report it with the numbers and do not force a fix. A measured "not ours" is worth as much as a branch.
+A 30-second timeout per basemap, multiplied across a full tier and its retries, is a live candidate for the nightly run being **cancelled at the two-hour job limit 28 times since #1716 closed on 18 October - 42 scheduled runs, not one success**. This test's own comment already records the same shape of problem: waiting for that button took 45 minutes of a release run on dev, three timeouts of 15 (#2822). I am looking at the two-hour question separately; don't take it on. Fix the flake.
+
+### How it is proven
+
+- **Before:** run the heavy test alone on deployed dev **ten times** and report how many attempts failed and with which of the two errors. `test/smoke/aggiemap/run-local.sh development one "3D is a globe"`. That is the "before", and it cannot be taken after the fix.
+- **After:** the same ten runs, with the counts. A fix that takes it from 2-in-3 attempts failing to 0-in-10 is the claim; anything less, say so plainly rather than rounding it up.
+- Put both tables in the report. If cause 1 turns out to be the application scheduling a navigation, that needs its own red-first test too.
+
+### Its own issue
+
+File it yourself as you did for #3962, with every field: Bug, `bug` and `testing`, assignee `danielgoldbergtamu`, Priority **High**, project **Texas A&M Aggiemap**, Status In Progress. Say in the body that it was found by two independent runs on 29 November, and name both errors.
 
 ### Branch and don't touch
 
-Branch from the latest `development`. `libs/maps/esri` is a shared library, so run `scripts/pre-pr-check.sh` with `affected`, not a project list. Don't touch `test/smoke/aggiemap/layer-in-view.spec.ts`, the event definitions, `libs/maps/esri/src/lib/services/map/map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them.
+Branch `fix/<issue>-perspective-heavy-flake` from the latest `development`. `test/smoke/aggiemap/perspective.spec.ts` is yours for this batch; nothing open touches it. Don't touch `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them. Don't touch any file mentioning EPSG:32139.
+
+A smoke-suite change is not a bug-fix-scoped check: run `scripts/pre-pr-check.sh` with `affected`.
 
 ### When you are done
 
-`.pr-body.md` not committed; the body in your report with its `Title:` line and the right `Closes #`. Report `reports/<date>-a91.md`, with the deployed measurements from step 1, the three costs from step 2, and your answer to step 3. Then say "branch ready: <name>", or "no branch" with the result.
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #<issue>`. Report `reports/<date>-a92.md`, with the two ten-run tables and your answer on cause 1. Then say "branch ready: <name>".
 
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
