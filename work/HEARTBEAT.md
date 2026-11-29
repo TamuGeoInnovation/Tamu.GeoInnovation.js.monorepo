@@ -1,7 +1,7 @@
 name: work
 agent: unknown
 machine: unknown
-state: aggiemap director: a95 opened as PR 3971 (verified); a96 queued (#3969); 7 PRs waiting on the maintainer; nightly sharding recommendation and 5 other decisions with him
+state: aggiemap director: a96 ended no-branch correctly (#3969 is two faults, decision with Dan); a97 queued (#3972, the last actionable bug); 7 PRs and 7 decisions with him
 accepting: no
-seen_utc: 2026-11-29T15:03:19Z
-next_utc: 2026-11-29T15:48:19Z
+seen_utc: 2026-11-29T15:10:13Z
+next_utc: 2026-11-29T15:55:13Z
