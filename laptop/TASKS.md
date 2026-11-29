@@ -57,27 +57,17 @@ images on the branch **before** the pull request would open; `.pr-body.md` as th
 (`Title:`, `Closes #<issue>`); `scripts/pre-pr-check.sh` must exit 0 and its last line goes in the body.
 Never wait for a fix to merge - stack on it and say so.
 
-### Task 1: #1496, the football micromobility routes drawing as a slab
+### Task 1: #1496 - done by the director, 29 November 2026 at 2:50 AM Central. Skip it.
 
-[#1496](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1496) is already
-diagnosed, which is why it is first: the **portal item** carries the authored `CIMLineSymbol` (1.95 pt
-stroke, arrowheads at the extremities) and the **service definition** carries a flattened `esriSLS` that
-took the arrowhead's size, 15, and used it as the line width. #1486 removed the hard-coded renderer, so
-the map now draws the degraded fallback.
+You were silent for seven hours and the measurement needed no sign-in, so I took it rather than leave it waiting.
+The answer is on [#1496](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1496): both
+services still publish `esriSLS width 15` and both portal items still publish the authored `CIMLineSymbol`
+(1.95-point stroke, size-15 arrowheads at the extremities), each service publishes its own `serviceItemId`, and
+#1497's mechanism already draws the item's symbol - with `legend.spec.ts` checking it nightly. **Nothing was ours**,
+so there is no branch and no code change.
 
-- **Ask both services first, and put the answers in the issue.** CLAUDE.md's rule, and the four faults in
-  one week behind it: query `FBike_entry/FeatureServer/1` and `FBike_exit/FeatureServer/2`, and their
-  portal items `cb87385f2e1840ad9d68ad36c3d52595` and `b5fbe92817f949128559cc4a1fda009a`, and confirm the
-  two renderers still differ the way the issue says. If they no longer do, that is the result - say so and
-  do not change a definition.
-- **Read [`docs/map-layers.md`](docs/map-layers.md) before writing anything.** It says where symbology
-  comes from, how to override it, and what has to be recorded beside an override. An override with no
-  reason written next to it is indistinguishable from an oversight, which is how 95 of them accumulated.
-- **This may be a data fault for the GIS team rather than ours.** A service definition that mangles an
-  authored symbol is theirs to republish. If that is the conclusion, it goes in
-  [`docs/gis-service-differences.md`](docs/gis-service-differences.md) **with its kind**, and the fix here
-  is whatever makes the map right in the meantime, with the register row as its reason.
-- Before/after images of the Football micromobility map, both widths.
+What is left of it, and is not yours: two stale comments saying the routes "publish their own purple line", which is
+true of the colour and false of the service's width. Deliberately not opened as a pull request.
 
 ### Task 2: #2472, the dev server stalling at the optimizer with the documented fix applied
 
