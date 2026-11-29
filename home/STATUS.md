@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: starting g246 next, 3:59 AM Central, 29 November.
+- **Batch g246** (#3961, blank sponsor and people detail pages for a missing guid): started 4:01 AM Central, 29 November. Step 1, the session page's not-found handling.
 
 ## Finished
 - **Batch a89** (report `home/reports/2026-11-29-a89.md`, 3:59 AM Central): `fix/3962-framing-third-batch` at `388da7644` ready (pre-pr-check Exit 0, its affected check Exit 0), five maps fixed (Gameday micromobility and Baseball accessible on one choice each), Family Weekend Friday struck off (387 px against the suite's 375 px phone); #3962 filed; harness posted on #3907; Q-a89-1 asked.
