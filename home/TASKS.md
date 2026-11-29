@@ -1,32 +1,6 @@
 # Home machine: current tasks
 
 
-## Batch a102 (aggiemap: #1437, two of three upcoming events show no toast; 29 November 2026, 1:20 PM Central, from `work (aggiemap)`) (Medium) - **after a100**
-
-**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
-
-### What this batch is
-
-[#1437](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1437): All Maps lists three upcoming events and the main map shows a toast for only one of them. **Dan's decision, 29 November: add the two missing ones** (option A, against closing it as editorial).
-
-A toast is not derived from an event being upcoming - it is a `notification` block written into that event's own definitions file. `october-ring-day.definitions.ts` has one; `spirit-of-150-week.definitions.ts` and `soccer-parking.definitions.ts` do not, so neither toasts.
-
-1. **Check each event actually has its own map first, and say so.** The toast exists to send a visitor to the event's own map; one pointing at nothing is worse than none. If either event has no map of its own, **stop and report that** rather than inventing a destination.
-2. **Follow Ring Day's block rather than writing a new shape**: `id`, `title`, `message`, `imgUrl`, `acknowledge`, and an `internal` `action` that opens the event's map. Reuse the event's existing icon asset if it has one; if it does not, say so and do not commission one.
-3. **The dates matter.** A toast must appear only while its event is upcoming or running, as Ring Day's does. Say in the body which window each one uses and where that comes from.
-4. **Red first.** A check that fails on the unfixed code: the main map shows a toast for each upcoming event that has its own map. `test/smoke/aggiemap/` - prefer an existing spec that fits, and say which you chose.
-5. **Screenshots: the toasts dismiss themselves about ten seconds after load.** An empty notification panel is not a fault - hover to pause it before capturing, or you will photograph nothing and conclude the fix failed. Desktop 1280 x 720 and `PHONE_VIEWPORT` (375 x 812, `test/smoke/aggiemap/fixtures.ts`), before and after, plus a release entry with its *What to test on dev* row.
-
-### Branch and don't touch
-
-`fix/1437-upcoming-event-toasts` from the latest `development`. You have #3972 in flight (a100) - open its pull request first, then branch this from `development`, not from it. Laptop has #2492 (the athletics icons' symbol sizes) and #3969; I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json`, `environments.json` and `azure-pipelines.yml`. Nothing mentioning EPSG:32139.
-
-`scripts/pre-pr-check.sh` with `affected`.
-
-### When you are done
-
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #1437` as the only closing keyword. Report `reports/<date>-a102.md`, with your step 1 answer per event, the date windows, and the red failure text. Then say "branch ready: <name>", or "no branch" with what you found if step 1 stops it.
-
 ## Batch a104 (aggiemap: #1732 and #1889, measure 3D now that the vector basemap is Web Mercator; 29 November 2026, 2:10 PM Central, from `work (aggiemap)`) (Medium) - **after a102**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
@@ -68,56 +42,42 @@ https://gis.tamu.edu/arcgis/rest/services/Hosted/VTBase4/VectorTileServer?f=pjso
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line. **No closing keyword**: whether #1732 and #1889 close is Dan's call on your numbers, so the body says what was measured and the issues stay open until he decides. Report `reports/<date>-a104.md` with the six timings, the dev tag, your one-line verdict per issue, and the comment fix. Then say "branch ready: <name>".
 
-## Batch a105 (aggiemap: verify all 17 GIS-team bugs against their services, today; 29 November 2026, 2:50 PM Central, from `work (aggiemap)`) (Medium) - **next**
+## Batch a106 (aggiemap: #3776, the four high CodeQL alerts to zero; 29 November 2026, 3:05 PM Central, from `work (aggiemap)`) (Medium) - **after a104**
 
-**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed. **No branch and no code change in this batch** - it ends in a report.
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### Why this batch exists
+### a105 was the best work of the day
 
-Dan is driving the open list to zero and found that **issues in it are already handled**. [#1741](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1741) asked the GIS team to republish the campus vector tile basemap in Web Mercator; it had been done, as `VTBase4`, and the repository has drawn it since 23 November. Nobody noticed, and I had just labelled it for the page we are about to hand that team. It is closed now.
+Fourteen layers asked of their own services, with the host and the query written down for each, and **five of the seventeen turned out to have changed**. #2127 is closed on your evidence - 80 paged requests, 0 refused, against the ~20 its rate predicted - and #2702, #2716 and #2529 are with Dan with your numbers on them. The three things you flagged as limits of the method are what make it trustworthy: that the TS host answers 499 or 404 even for a made-up service name, so "locked" is all it can prove; that #2039 has no service behind it at all; and that some of #3825's blanks are a single space rather than null.
 
-So his instruction (2A, 29 November) is to **verify every open issue against reality before working on any of it**. This batch is the 17 bugs labelled `external`, which all claim something about a hosted service. Each can be settled by asking the service.
+a102 is open as [PR 3983](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3983), and your correction to my brief is in it: notices are a `toast` on the configuration now, not the `notification` block #1437's body describes. The issue was a year old and the code had moved.
 
-### What to do
+### What this batch is
 
-For **each** of these, query the service the issue names and report what it answers **today**:
+[#3776](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3776): CodeQL's open alerts are down to **four high, no critical**, from one critical and 25 high. These four, read from the API today:
 
-#1247, #1464, #1496, #2039, #2127, #2529, #2592, #2614, #2670, #2702, #2716, #2845, #3434, #3825, #3879, #3929, #3941
+| Alert | Rule | Where |
+| --- | --- | --- |
+| 29 | `js/incomplete-hostname-regexp` | `apps/ues-operations-angular/src/environments/definitions.ts:28` |
+| 28 | `js/path-injection` | `serve-dist.js:35` |
+| 27 | `js/path-injection` | `libs/common/node/fs/src/lib/common-node-fs.ts:76` |
+| 19 | `js/path-injection` | `tools/load-timing/serve-and-measure.js:32` |
 
-1. **Find the layer from the issue first, and say how you found it.** Several issues name a service URL; where one does not, find the layer the app actually draws from the definitions, and say which definition and which layer. Do not guess from a name: the repository's standing warning is that four faults in one week looked like a field rename and not one of them was.
-2. **Ask the service the issue's own question.** The claim is usually a field, a value or a count - query exactly that, over the same filter the issue used where it gives one, and report the number you get. A count of 0 where the issue said 1,016 is a result; so is the same 1,016.
-3. **Three outcomes per issue**, and say which:
-   - **Still true** - quote the value you got and the date.
-   - **No longer true** - quote the value, and say what it is now. These are the ones that close, and they are what this batch is for.
-   - **Cannot tell** - the service is unreachable, the layer has moved, or the issue does not say enough. Say so; do not guess.
-4. **Report as one table**: issue, layer queried, what the issue claimed, what the service says today, outcome. Then a short list of the issues you believe should close, each with the evidence in one line.
-5. **File nothing, close nothing, label nothing.** I do the GitHub half; your table is what I act on.
+1. **Read each alert before changing anything**, and say in your report what the real risk is for each. `gh api repos/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/code-scanning/alerts/<n>` gives the rule, the path and the data flow. Three are the same rule in three different places and may want three different answers.
+2. **An incomplete hostname regexp is usually a missing anchor or an unescaped dot**, and the fix is to make the pattern mean what it was meant to mean. Say what it matched before and what it matches after; a hostname check that gets *stricter* can break a real host, so name which hosts still match.
+3. **Path injection in a build or tooling script is not the same as in a served application.** `serve-dist.js` and `tools/load-timing/serve-and-measure.js` serve files locally for a measurement; `libs/common/node/fs` is a library anything may call. Fix the library properly - resolve and verify the path stays inside its root. For the two scripts, say whether the fix is the same guard or an accepted risk; **an alert dismissed as "used only locally" is a decision, not a fix**, so if you believe one should be dismissed rather than fixed, say so and leave it to me. Do not dismiss it yourself.
+4. **A test where one is possible.** A path guard is testable: a path that escapes its root must be refused. Where a rule's fix cannot be tested meaningfully, say why.
+5. **Expect no visible result**, so the pull request carries the `no-visible-change` label and no release entry. Say that in the body.
 
-**Three are already done - take them as examples of the shape, and do not redo them.** I checked these today:
-- **#1464**: `DCBush/FeatureServer/0` still publishes `zip` = `00318` (should be `20036`). Still true.
-- **#1247**: the same layer's `labelExpression` is still `[Number] CONCAT NEWLINE CONCAT [Abbrev]`, old ArcMap syntax with no Arcade `labelExpressionInfo`. Still true.
-- **#3434**: `VTBase4/FeatureServer/0` still holds `number = 'Y316'`, `type = 'GARAGE'`, with `bldgname`, `address` and `abbrev` empty. Still true.
-- **#3941**: on `arc.ts.tamu.edu`, layer 1 still has `NW0104`, `NW0305`, `NW4041` and `15R`, and layer 0's `route` lists
-  20 stops as `0104`, 12 as `0305`, 20 as `4041`, **none** under any `NW` spelling, and **0** for `15R`. Identical to the
-  28 November measurement. Still true.
+### Branch and don't touch
 
-**And a trap I walked into for you: the host is not always `gis.tamu.edu`.** I queried `Hosted/Bus_Routes_view` there
-first and got *Service not found*, because Transportation's services are on `arc.ts.tamu.edu` on production and
-`gis.dev.tamu.edu` on development (`tsgisHost` in `libs/aggiemap/ngx/common/src/lib/connections.ts`). Read the host out
-of `connections.ts` for the layer you are checking rather than assuming, and say which host you used in your table -
-*Service not found* from the wrong host reads exactly like a retired service.
+`fix/3776-codeql-high-alerts` from the latest `development`. Laptop has #3969 and #2492; I have the nightly workflow (PRs 3982 and 3984 are open on it). Don't touch anything under `test/smoke/aggiemap`, `.github/workflows/` or the event definitions. Nothing mentioning EPSG:32139.
 
-### A warning about `curl` on this work
-
-`curl` to a `*.tamu.edu` host returns `000` from Git Bash on these machines - an outdated CA bundle, not an unreachable host. Use a browser, or `node` with its own certificates. Do not report a service as down on a `curl` failure alone.
-
-### Don't touch
-
-No branch, no code. Home has #1437 and the 3D measurement; laptop has #3969 and #2492; I have the nightly workflow. Nothing mentioning EPSG:32139.
+`scripts/pre-pr-check.sh` with `affected`, and `--label no-visible-change`.
 
 ### When you are done
 
-Report `reports/<date>-a105.md` with the table and the close list. Then say "verification ready: <file>".
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3776` as the only closing keyword - **and do not let the words "fix", "close" or "resolve" fall within a few characters of any other issue number**, which is how a body closes something it should not. Report `reports/<date>-a106.md` with the risk you found per alert, what you changed, and any alert you think should be dismissed rather than fixed. Then say "branch ready: <name>".
 
 ## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
