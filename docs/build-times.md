@@ -827,11 +827,11 @@ longer one flat colour, read from frames sampled every 150 ms (a blank frame is 
 860 kB). Two passes, 2:02 and 2:46 PM Central; the first pass's 3D times were lost to a fault in the measuring script, so
 its 2D times are given beside the second's.
 
-| | Vector (`Hosted/VTBase4`) | Raster (`FCOR/TAMU_Basemap_20261008`) |
-| --- | --- | --- |
-| To 3D, drawn | 25.5, 18.3, 22.1 s | 50.9 (first, cold), 18.9, 17.0 s |
+|                  | Vector (`Hosted/VTBase4`)                  | Raster (`FCOR/TAMU_Basemap_20261008`)            |
+| ---------------- | ------------------------------------------ | ------------------------------------------------ |
+| To 3D, drawn     | 25.5, 18.3, 22.1 s                         | 50.9 (first, cold), 18.9, 17.0 s                 |
 | Blank back in 2D | 5.6, 4.4, 5.9 s (first pass 5.3, 3.0, 3.0) | 1.05, 0.74, 0.67 s (first pass 0.70, 0.68, 0.78) |
-| 2D drawn | 5.8, 4.6, 6.0 s | 1.7, 1.7, 1.4 s |
+| 2D drawn         | 5.8, 4.6, 6.0 s                            | 1.7, 1.7, 1.4 s                                  |
 
 **Before**, as the issues record them: to 3D **5.5 minutes** on the vector basemap against **2.0 minutes** on the raster
 (#1889, by stopwatch in a browser); blank in 2D **3.3 to 3.9 s** against **0.6 to 0.8 s** (#1732, 12 October 2026, the
