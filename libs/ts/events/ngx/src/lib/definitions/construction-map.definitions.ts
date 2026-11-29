@@ -185,7 +185,11 @@ export const ConstructionMapConfiguration: EventConfiguration = {
   shortApplicationName: 'Construction Map',
   introductionText: 'Current and planned campus construction projects.',
   eventDates: [],
-  mapCenter: [-96.33799, 30.60974],
+  // #3962: the centre of the planned construction area and its popup layer, as production answered them on
+  // 29 November 2026, then moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. Before, neither was wholly in view.
+  // The map's layers together reach well past campus (7296 by 3071 pixels at 16), so these two are the ones framed;
+  // the zoom is kept.
+  mapCenter: [-96.33793, 30.61346],
   zoom: 16
 };
 

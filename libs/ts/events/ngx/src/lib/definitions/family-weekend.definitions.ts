@@ -97,6 +97,15 @@ const FAMILY_WEEKEND_DATES = [
   }
 ] as const;
 
+/**
+ * A date whose lots the map's own centre cuts off opens on them instead (#3962). Friday's lots, centred on as
+ * production answered them on 29 November 2026, ran off a phone's map at the map's centre; at this one they are in
+ * view at both widths, at the same zoom. Saturday and Sunday keep the map's centre.
+ */
+const FAMILY_WEEKEND_VIEWS: Partial<Record<string, { center: [number, number]; zoom: number }>> = {
+  '2026-04-10T05:00:00.000Z': { center: [-96.34023, 30.61016], zoom: 16 }
+};
+
 export const FamilyWeekendConfiguration: EventConfiguration = {
   id: 'family-weekend-2026',
   name: 'Family Weekend',
@@ -116,7 +125,7 @@ export const FamilyWeekendOptions: SpecialEventOptions = [
       'To best provide you with the most accurate parking information, please select the day you plan to attend Family Weekend.',
     shortDescription: 'Event Day',
     label: 'Event Day',
-    choices: FAMILY_WEEKEND_DATES.map(({ value, label }) => ({ value, label })),
+    choices: FAMILY_WEEKEND_DATES.map(({ value, label }) => ({ value, label, mapView: FAMILY_WEEKEND_VIEWS[value] })),
     effects: {
       layers: FAMILY_WEEKEND_DATES.map(({ layerId, value }) => ({
         layerId,

@@ -170,7 +170,10 @@ export const SustainableTransportationConfiguration: EventConfiguration = {
   applicationName: 'Sustainable Transportation Map',
   shortApplicationName: 'Sustainable Transportation',
   introductionText: 'Explore bike amenities and EV charge stations across Main Campus and the RELLIS Campus in one map.',
-  mapCenter: [-96.34643, 30.61313],
+  // #3962: the centre of the bike fix stations, as production answered them on 29 November 2026. Before, they ran off
+  // a desktop's map; here they are in view there, and the bike dismount zones stay in view at both widths. The map's
+  // layers together take in the RELLIS Campus (4928 by 3019 pixels at 15), so the zoom is kept.
+  mapCenter: [-96.34607, 30.61746],
   eventDates: [],
   zoom: 15
 };

@@ -127,7 +127,15 @@ export const BaseballParkingOptions: SpecialEventOptions = [
       'The Event Map shows event parking lots, symbols, and road closures (no accessibility layers). The Accessibility Map shows accessible parking lots, the accessible shuttle route, and all symbols.',
     choices: [
       { value: BaseballMapMode.EVENT, label: 'Baseball Event Map' },
-      { value: BaseballMapMode.ACCESSIBLE, label: 'Accessible Baseball Map' }
+      {
+        value: BaseballMapMode.ACCESSIBLE,
+        label: 'Accessible Baseball Map',
+        // #3962: the centre of the accessible map's own layers, as production answered them on 29 November 2026,
+        // then moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. At the map's own centre the accessible shuttles
+        // and symbols ran under the side panel on a desktop; here they and the gate road closure are in view, at the same zoom. The
+        // layers together are about 893 by 753 pixels, larger than a phone's map. The event map keeps the map's centre.
+        mapView: { center: [-96.34274, 30.60466], zoom: 17 }
+      }
     ],
     effects: {
       layers: [
