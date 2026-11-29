@@ -56,11 +56,17 @@ interface SymbolJson {
 
 test.describe('a lot layer drawn with its service class', () => {
   for (const layer of LAYERS) {
-    test(`${layer.route}'s ${layer.layerId} draws the service's "${layer.serviceClass}" symbol`, async ({ page, request }) => {
+    test(`${layer.route}'s ${layer.layerId} draws the service's "${layer.serviceClass}" symbol`, async ({
+      page,
+      request
+    }) => {
       const response = await request.get(layer.url, { params: { f: 'json' } });
       const infos =
-        ((await response.json()) as { drawingInfo?: { renderer?: { uniqueValueInfos?: { label?: string; symbol?: SymbolJson }[] } } })
-          .drawingInfo?.renderer?.uniqueValueInfos ?? [];
+        (
+          (await response.json()) as {
+            drawingInfo?: { renderer?: { uniqueValueInfos?: { label?: string; symbol?: SymbolJson }[] } };
+          }
+        ).drawingInfo?.renderer?.uniqueValueInfos ?? [];
       const expected = infos.find((info) => info.label === layer.serviceClass)?.symbol;
 
       expect(expected, `the service at ${layer.url} has no class labelled "${layer.serviceClass}"`).toBeTruthy();
@@ -99,7 +105,11 @@ test.describe('a lot layer drawn with its service class', () => {
 
             return found !== null;
           },
-          { message: `${layer.route} never finished loading its ${layer.layerId} layer`, timeout: 90_000, intervals: [1_000] }
+          {
+            message: `${layer.route} never finished loading its ${layer.layerId} layer`,
+            timeout: 90_000,
+            intervals: [1_000]
+          }
         )
         .toBe(true);
 
