@@ -1,7 +1,7 @@
 name: work
 agent: unknown
 machine: unknown
-state: aggiemap director: a94 opened as PR 3970 (verified); a95 queued (#3968, stacked on 3970); #3966 measured at 1-in-53 and held; nightly sized at 1567 tests, sharding recommendation with Dan
+state: aggiemap director: a95 opened as PR 3971 (verified); a96 queued (#3969); 7 PRs waiting on the maintainer; nightly sharding recommendation and 5 other decisions with him
 accepting: no
-seen_utc: 2026-11-29T14:21:10Z
-next_utc: 2026-11-29T15:06:10Z
+seen_utc: 2026-11-29T15:03:19Z
+next_utc: 2026-11-29T15:48:19Z
