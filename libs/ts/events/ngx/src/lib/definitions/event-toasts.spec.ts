@@ -1,5 +1,7 @@
 import { EventDefinitions } from './all.definitions';
 import { GisDayConfiguration } from './gis-day-map.definitions';
+import { SoccerParkingConfiguration } from './soccer-parking.definitions';
+import { SpiritOf150WeekConfiguration } from './spirit-of-150-week.definitions';
 
 /**
  * The notices the main map raises for an event that is on now or within a week (#2678).
@@ -29,6 +31,18 @@ describe('event notices (#2678)', () => {
 
   it('GIS Day sends a visitor to its own event map', () => {
     expect(GisDayConfiguration.toast.action).toEqual({ type: 'internal', value: '/events/gis-day' });
+  });
+
+  /**
+   * #1437. All Maps listed three upcoming events and the main map raised a notice for one: 150 Cake & Ice Cream and Soccer
+   * had their own maps and their dates, and no `toast`. The maintainer decided they should have one (29 November 2026).
+   */
+  it.each([
+    ['150 Cake & Ice Cream', SpiritOf150WeekConfiguration],
+    ['Soccer', SoccerParkingConfiguration]
+  ])('%s raises one, sending a visitor to its own map', (_name, configuration) => {
+    expect(configuration.eventDates.length).toBeGreaterThan(0);
+    expect(configuration.toast?.action).toEqual({ type: 'internal', value: `/events/${configuration.id}` });
   });
 
   /**
