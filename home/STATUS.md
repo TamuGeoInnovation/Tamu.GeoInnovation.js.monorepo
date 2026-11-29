@@ -14,7 +14,9 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a102** (aggiemap, #1437, upcoming-event toasts), since about 1:25 PM Central: red 2 of 2, fixed, green 7 of 7 (commit `4b495c56c`); images next (clock-set captures), then pre-pr-check. a104 queued after.
+- **Batch a102** (aggiemap, #1437), since about 1:25 PM Central: red, fixed, green; images and release entry in; pre-pr-check running.
+- **Batch a104** (aggiemap, #1732 and #1889): branch made, three comments corrected; the 3D timings on dev wait for an idle machine.
+- **Batch a105** (aggiemap, 14 GIS-team bugs against their services): read-only queries running since 1:52 PM.
 
 ## Finished
 - **Batch a100** (report `home/reports/2026-11-29-a100.md`, 1:37 PM Central): `fix/3972-popup-covers-search` at `cb795eb08` ready (pre-pr-check Exit 0, 95 projects); the details open below the search box on the desktop through an opt-in AbovePopupDirective and one shared-style property; #1244 and #1806 kept; phone identical; red then green; no questions.
