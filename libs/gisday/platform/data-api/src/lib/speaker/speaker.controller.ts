@@ -8,6 +8,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 import { Speaker } from '../entities/all.entity';
 import { SpeakerProvider } from './speaker.provider';
 import { RequiredListPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('speakers')
 export class SpeakerController {
@@ -100,7 +101,7 @@ export class SpeakerController {
   @AllowAny()
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.getPresenter(guid);
+    return found(await this.provider.getPresenter(guid), guid);
   }
 
   @UseGuards(JwtGuard)

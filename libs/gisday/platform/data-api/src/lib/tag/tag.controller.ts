@@ -6,6 +6,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 import { Tag } from '../entities/all.entity';
 import { TagProvider } from './tag.provider';
 import { RequiredBodyPipe, RequiredListPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('tags')
 export class TagController {
@@ -34,11 +35,14 @@ export class TagController {
 
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        }
+      }),
+      guid
+    );
   }
 
   @Get()

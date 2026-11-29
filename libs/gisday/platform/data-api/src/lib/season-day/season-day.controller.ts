@@ -1,5 +1,6 @@
 import { Controller, Get, Param } from '@nestjs/common';
 import { SeasonDayService } from './season-day.service';
+import { found } from '../_base/base-provider';
 
 @Controller('season-days')
 export class SeasonDayController {
@@ -11,8 +12,8 @@ export class SeasonDayController {
   }
 
   @Get(':guid')
-  public findOne(@Param('guid') guid: string) {
-    return this.sd.findOne(guid);
+  public async findOne(@Param('guid') guid: string) {
+    return found(await this.sd.findOne(guid), guid);
   }
 
   @Get()

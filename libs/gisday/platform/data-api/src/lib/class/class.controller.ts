@@ -6,6 +6,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 import { ClassProvider } from './class.provider';
 import { Class } from '../entities/all.entity';
 import { RequiredBodyPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('classes')
 export class ClassController {
@@ -37,11 +38,14 @@ export class ClassController {
 
   @Get(':guid')
   public async getClass(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        }
+      }),
+      guid
+    );
   }
 
   @Get()

@@ -7,6 +7,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 import { Sponsor } from '../entities/all.entity';
 import { SponsorProvider } from './sponsor.provider';
 import { RequiredBodyPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('sponsors')
 export class SponsorController {
@@ -32,12 +33,15 @@ export class SponsorController {
   @AllowAny()
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      },
-      relations: { season: true, logos: true }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        },
+        relations: { season: true, logos: true }
+      }),
+      guid
+    );
   }
 
   @UseGuards(JwtGuard)
