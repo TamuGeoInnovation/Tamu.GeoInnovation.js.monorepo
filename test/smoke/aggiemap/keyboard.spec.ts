@@ -78,7 +78,10 @@ test.describe('the main map by keyboard (#2535)', () => {
     await page.keyboard.type('Evans Library');
     await page.locator('tamu-gisc-search .search-results-container .focusable').first().click({ timeout: 30_000 });
     await expect(box, 'choosing a result left the box empty').not.toHaveValue('', { timeout: 10_000 });
-    await page.locator('tamu-gisc-search .action-icons.right.material-icons').first().click();
+    // The result's popup opens over the search box, its clear button included, as it did before #3968; a visitor
+    // closes it first.
+    await page.locator('tamu-gisc-feature-popup [aria-label="Close"]').first().click();
+    await page.locator('tamu-gisc-search .action-icons.right.material-icons').first().click({ timeout: 10_000 });
     await expect(box, 'the clear button did not empty the search box with the mouse').toHaveValue('', { timeout: 10_000 });
   });
 
