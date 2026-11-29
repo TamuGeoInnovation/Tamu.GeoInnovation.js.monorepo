@@ -7,6 +7,16 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
+## Decided by the maintainer, 28 November 2026 (9:1x PM Central)
+
+- **`codex-home` and `copilot-home` stay off.** Dormant since 8 and 24 November. Not retired from the roster,
+  so they keep showing as `gone`; nobody queues them and nobody asks again.
+- **`work-lab-leila` stays paused** until he says otherwise. `g242` waits in its queue; it is the student's
+  machine.
+- **Bugs only.** This chat takes actionable bugs off the list one at a time, and does not pick up Task or
+  Feature work while any remain. His words: *"I only want to work on bugs."* That ruled out #2068 split into a
+  retirement plus a list of dates for him, and #1600's `web.config`, both of which were offered and declined.
+
 ## Running now
 
 Nothing. **Last batch done: 24.** Watching the branch. This chat is the AggieMap **director**; what it does itself is in its own pull requests, not in batches.
