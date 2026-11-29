@@ -151,14 +151,8 @@ export class EventViewComponent implements OnInit, OnDestroy {
       shareReplay(1)
     );
 
-    // Subscription needs to remain active for the lifetime of the component, otherwise
-    // the settings will not be written to localStorage when `updateSettings` is called.
-    //
-    // Great design...
-    //
+    // Mirrors the chosen filters into the page's query parameters, so a filtered list can be shared or bookmarked.
     settings.pipe(takeUntil(this._destroy$)).subscribe((settings) => {
-      console.log('Set new filters', settings);
-
       this.rt.navigate([], {
         relativeTo: this.at,
         queryParams: {

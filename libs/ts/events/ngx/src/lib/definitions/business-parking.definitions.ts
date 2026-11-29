@@ -7,7 +7,6 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 import { EventPopups } from '../modules/popups/popups';
-import { lotFill } from './common.definitions';
 
 export enum BUSINESS_PARKING_LAYERS {
   UB_2_HOUR_SPACES = 'University Business Spaces 2 Hour Time Limit',
@@ -16,13 +15,14 @@ export enum BUSINESS_PARKING_LAYERS {
 }
 const eventUrl = Connections.businessParkingUrl;
 
-// Why the two lot layers set their own renderer (#1981): the service's renderer keys on
+// Why each of the two lot layers draws one of its service's classes (#1981, #2007): the service's renderer keys on
 // `GIS.TS.Lot_Use.UB_Lot` and `GIS.TS.ParkingLots.LotType`, but the service does not publish `LotType`
 // (it is not in the layer's field list, and asking for it as an output field fails), so no lot reaches
 // the browser with a value the renderer has a symbol for, and the renderer has no default: the layers
 // loaded, held their lots, and drew none of them. Each layer's definition expression already selects one
-// of the renderer's two groups, so one fill per layer, in that group's colour, draws exactly what the
-// service's renderer meant to. Remove them once the service publishes `LotType`.
+// of the renderer's two groups, so drawing every lot with that group's own symbol, taken from the service
+// by its label (`symbolFromServiceClass`), draws exactly what the service's renderer meant to; each layer
+// is named after its class. Remove the overrides once the service publishes `LotType`.
 
 export const BusinessParkingDefinitions = {
   UB_2_HOUR_SPACES: {
@@ -72,6 +72,8 @@ export const BusinessParkingColdLayerSources: LayerSource[] = [
     title: BusinessParkingDefinitions.UB_AND_UB_PLUS.name,
     url: BusinessParkingDefinitions.UB_AND_UB_PLUS.url,
     visible: true,
+    // Overridden: the service's renderer keys on LotType, which it does not publish (#1981, above).
+    symbolFromServiceClass: BusinessParkingDefinitions.UB_AND_UB_PLUS.name,
     listMode: 'show',
     popupComponent: EventPopups.MarkdownWDirectionsPopupComponent,
     popupData: {
@@ -86,9 +88,7 @@ export const BusinessParkingColdLayerSources: LayerSource[] = [
     },
     native: {
       outFields: ['*'],
-      definitionExpression: `"GIS.TS.Lot_Use.UB_Lot" = 1 AND "GIS.TS.ParkingLots.LotType" IN ('Street', 'Surface', 'Surface Visitor')`,
-      // Overridden: the service's renderer keys on LotType, which it does not publish (#1981, above).
-      renderer: lotFill(BusinessParkingDefinitions.UB_AND_UB_PLUS.name, [90, 0, 0, 255])
+      definitionExpression: `"GIS.TS.Lot_Use.UB_Lot" = 1 AND "GIS.TS.ParkingLots.LotType" IN ('Street', 'Surface', 'Surface Visitor')`
     }
   },
   {
@@ -97,6 +97,8 @@ export const BusinessParkingColdLayerSources: LayerSource[] = [
     title: BusinessParkingDefinitions.UB_PLUS_ONLY.name,
     url: BusinessParkingDefinitions.UB_PLUS_ONLY.url,
     visible: true,
+    // Overridden: the service's renderer keys on LotType, which it does not publish (#1981, above).
+    symbolFromServiceClass: BusinessParkingDefinitions.UB_PLUS_ONLY.name,
     listMode: 'show',
     popupComponent: EventPopups.MarkdownWDirectionsPopupComponent,
     popupData: {
@@ -111,9 +113,7 @@ export const BusinessParkingColdLayerSources: LayerSource[] = [
     },
     native: {
       outFields: ['*'],
-      definitionExpression: `"GIS.TS.Lot_Use.UB_Lot" = 1 AND "GIS.TS.ParkingLots.LotType" IN ('Garage', 'Garage Visitor')`,
-      // Overridden: the service's renderer keys on LotType, which it does not publish (#1981, above).
-      renderer: lotFill(BusinessParkingDefinitions.UB_PLUS_ONLY.name, [232, 190, 255, 255])
+      definitionExpression: `"GIS.TS.Lot_Use.UB_Lot" = 1 AND "GIS.TS.ParkingLots.LotType" IN ('Garage', 'Garage Visitor')`
     }
   }
 ];
