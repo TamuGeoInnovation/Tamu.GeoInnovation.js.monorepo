@@ -1,40 +1,6 @@
 # Home machine: current tasks
 
 
-## Batch a100 (aggiemap: #3972, a result's popup covers the search box; 29 November 2026, 12:45 PM Central, from `work (aggiemap)`) (Low) - **next**
-
-**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
-
-### a99 is merged
-
-[PR 3975](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3975) merged and #2007 is closed. It needed one thing from me: `development` had moved again, so I merged it in and re-ran the check, and the body now names both runs. Your step 1 - asking the service and both portal items before touching a line, and proving a class's own symbol *is* the layer's one symbol - is why this went in without a question.
-
-**AggieMap is back on, every machine.** Dan has done what he can on GIS Day without being at his work computer, so GIS Day is paused and all machines are on AggieMap. **Bugs first, to zero**: 38 are open, of which 17 are the GIS team's data and about a dozen are ours to fix. You, laptop and I are taking one each.
-
-### What this batch is
-
-[#3972](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3972): a chosen search result's popup opens over the search box and hides its clear button. **The decision changed since a97: it is to be fixed, not closed.** Dan's call, against my recommendation to close it as the documented design, and it is recorded on the issue.
-
-So this is a layout change, deliberately, with the design it has to respect:
-
-1. **Read `reveal-sidebar.directive.ts` first and keep what it exists for.** Every map with a sidebar renders the popup *inside* it, over the panel's routed view, and [#1244](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1244) (a popup opens the sidebar) and [#1806](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1806) (a tab closes the popup) are the two behaviours it keeps in step. Both must still hold afterwards.
-2. **The target: the search box and its clear button stay reachable while a result's popup is open**, on the desktop sidebar. Your own a97 measurement says the phone is already fine - a bottom sheet, search uncovered, a different component - so do not touch the phone path, and say in the body that you checked it did not change.
-3. **Reuse before building.** The sidebar's own layout and spacing come from `libs/sass/` and the sidebar component; do not write purpose-built CSS for one panel. If a shared piece nearly fits, extend it and say what you added.
-4. **Red first.** A smoke case that fails on the unfixed code: with a result chosen, the search box's clear button is visible and clickable. In `test/smoke/aggiemap/` - prefer an existing spec that fits over a new file, and say which you chose and why.
-5. **Keep it small.** If the honest fix is a redesign of the popup or the panel, stop and report with the options. A big layout change is not what a Low bug buys, and I will take it back to Dan.
-6. **Before and after images**, desktop 1280 x 720 and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, `test/smoke/aggiemap/fixtures.ts`), plus a release entry with its *What to test on dev* row.
-
-### Branch and don't touch
-
-`fix/3972-popup-covers-search` from the latest `development`. Laptop has #3969 (`libs/maps/feature/coordinates`, and the keyboard spec) - leave both alone. I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json` and `environments.json` are mine this batch. Nothing mentioning EPSG:32139.
-
-`scripts/pre-pr-check.sh` with `affected`.
-
-### When you are done
-
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3972` as the only closing keyword. Report `reports/<date>-a100.md`, with the two viewports, what step 1 made you keep, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
-
-
 ## Batch a102 (aggiemap: #1437, two of three upcoming events show no toast; 29 November 2026, 1:20 PM Central, from `work (aggiemap)`) (Medium) - **after a100**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
@@ -101,6 +67,48 @@ https://gis.tamu.edu/arcgis/rest/services/Hosted/VTBase4/VectorTileServer?f=pjso
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line. **No closing keyword**: whether #1732 and #1889 close is Dan's call on your numbers, so the body says what was measured and the issues stay open until he decides. Report `reports/<date>-a104.md` with the six timings, the dev tag, your one-line verdict per issue, and the comment fix. Then say "branch ready: <name>".
+
+## Batch a105 (aggiemap: verify all 17 GIS-team bugs against their services, today; 29 November 2026, 2:50 PM Central, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed. **No branch and no code change in this batch** - it ends in a report.
+
+### Why this batch exists
+
+Dan is driving the open list to zero and found that **issues in it are already handled**. [#1741](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1741) asked the GIS team to republish the campus vector tile basemap in Web Mercator; it had been done, as `VTBase4`, and the repository has drawn it since 23 November. Nobody noticed, and I had just labelled it for the page we are about to hand that team. It is closed now.
+
+So his instruction (2A, 29 November) is to **verify every open issue against reality before working on any of it**. This batch is the 17 bugs labelled `external`, which all claim something about a hosted service. Each can be settled by asking the service.
+
+### What to do
+
+For **each** of these, query the service the issue names and report what it answers **today**:
+
+#1247, #1464, #1496, #2039, #2127, #2529, #2592, #2614, #2670, #2702, #2716, #2845, #3434, #3825, #3879, #3929, #3941
+
+1. **Find the layer from the issue first, and say how you found it.** Several issues name a service URL; where one does not, find the layer the app actually draws from the definitions, and say which definition and which layer. Do not guess from a name: the repository's standing warning is that four faults in one week looked like a field rename and not one of them was.
+2. **Ask the service the issue's own question.** The claim is usually a field, a value or a count - query exactly that, over the same filter the issue used where it gives one, and report the number you get. A count of 0 where the issue said 1,016 is a result; so is the same 1,016.
+3. **Three outcomes per issue**, and say which:
+   - **Still true** - quote the value you got and the date.
+   - **No longer true** - quote the value, and say what it is now. These are the ones that close, and they are what this batch is for.
+   - **Cannot tell** - the service is unreachable, the layer has moved, or the issue does not say enough. Say so; do not guess.
+4. **Report as one table**: issue, layer queried, what the issue claimed, what the service says today, outcome. Then a short list of the issues you believe should close, each with the evidence in one line.
+5. **File nothing, close nothing, label nothing.** I do the GitHub half; your table is what I act on.
+
+**Three are already done - take them as examples of the shape, and do not redo them.** I checked these today:
+- **#1464**: `DCBush/FeatureServer/0` still publishes `zip` = `00318` (should be `20036`). Still true.
+- **#1247**: the same layer's `labelExpression` is still `[Number] CONCAT NEWLINE CONCAT [Abbrev]`, old ArcMap syntax with no Arcade `labelExpressionInfo`. Still true.
+- **#3434**: `VTBase4/FeatureServer/0` still holds `number = 'Y316'`, `type = 'GARAGE'`, with `bldgname`, `address` and `abbrev` empty. Still true.
+
+### A warning about `curl` on this work
+
+`curl` to a `*.tamu.edu` host returns `000` from Git Bash on these machines - an outdated CA bundle, not an unreachable host. Use a browser, or `node` with its own certificates. Do not report a service as down on a `curl` failure alone.
+
+### Don't touch
+
+No branch, no code. Home has #1437 and the 3D measurement; laptop has #3969 and #2492; I have the nightly workflow. Nothing mentioning EPSG:32139.
+
+### When you are done
+
+Report `reports/<date>-a105.md` with the table and the close list. Then say "verification ready: <file>".
 
 ## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
