@@ -1,6 +1,34 @@
 # Home machine: current tasks
 
 
+## Batch g250 (gisday: #541, separate in-person and Zoom headcounts; 29 November 2026, from `work (gisday)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). Made-up data only. Your own throwaway database, as in g249.
+
+**Decided (the maintainer, 29 November): build it.** He reviews it at work later; nothing reaches production until he does.
+
+[#541](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/541): the session headcount entry keeps one total for in-person and Zoom together. Make it two numbers.
+
+1. Find where the headcount is entered (admin) and stored (entity, API, any report or CSV export that shows it). Report the list first.
+2. Two fields, in-person and online, with a migration that **keeps every existing count**: the old total goes into in-person, and online starts empty, not zero, so "not recorded" stays distinct from "nobody". Where a total is still shown, it is the sum.
+3. Specs red first through the API and the form; the migration proven up, down, up on your throwaway database with made-up rows.
+4. Before/after screenshots of the entry form (and any page showing the count), desktop and phone, under `docs/screenshots/541-gisday-headcount-split/`, and a release-notes entry (`app: gisday`) that says a production migration comes with it.
+5. A production script as g249's (copied from `migrate-prod-3269.ps1`), written into the report.
+6. Branch `feat/541-gisday-headcount-split`, `.pr-body.md` not committed (body in the report with `Title:`, `Closes #541`). Report `reports/<date>-g250.md`.
+
+## Batch g251 (gisday: #464, pre- and post-surveys for the data collection competition; 29 November 2026, from `work (gisday)`) (Medium) - **after g250**
+
+**The rules:** as g250.
+
+**Decided (the maintainer, 29 November): build it.** He reviews it at work later.
+
+[#464](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/464): competition participants answer survey questions before and after the data collection competition.
+
+1. **Start from what is parked**: `parked/initial-survey` (#3713) holds a half-built survey page, its API, the question-type API and the tables. Read it and the issue first, and reuse what fits rather than writing a second survey system. Say in the report what you reused and what you changed.
+2. An admin defines a season's questions for each of the two surveys (pre and post); a signed-in competitor answers each once, and can see their answers; an admin can export the answers as CSV. Answers are saved (the parked code never saved them).
+3. The questions themselves are content the maintainer adds later in the admin pages: use made-up questions only.
+4. Specs red first; migrations proven up, down, up on your throwaway database; screenshots of the admin and competitor pages, desktop and phone, under `docs/screenshots/464-gisday-competition-surveys/`; a release-notes entry naming the production migration; the production script in the report. Bring the parked register (`docs/parked-code.md`) up to date for whatever comes back from the tag.
+5. Branch `feat/464-gisday-competition-surveys`, body in the report with `Title:` and `Closes #464`. Report `reports/<date>-g251.md`. If it is too large for one pull request, say how you would split it and build the first part.
 ## Batch g248 (gisday: #3890, remove the high school section; 29 November 2026, from `work (gisday)`) (Medium) - **after g247**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). No sign-in needed.
