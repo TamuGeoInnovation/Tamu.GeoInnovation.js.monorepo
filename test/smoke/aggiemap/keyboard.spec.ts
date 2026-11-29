@@ -67,6 +67,21 @@ const TABS = [
 test.describe('the main map by keyboard (#2535)', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
+  // The clear button was pressed with the mouse before #3968 made it a keyboard button too; it still must be.
+  test("the search box's clear button still empties it with the mouse", async ({ page }) => {
+    await open(page);
+
+    const box = page.locator('tamu-gisc-search input').first();
+
+    // Typed, not filled: the box searches on keyup.
+    await box.click();
+    await page.keyboard.type('Evans Library');
+    await page.locator('tamu-gisc-search .search-results-container .focusable').first().click({ timeout: 30_000 });
+    await expect(box, 'choosing a result left the box empty').not.toHaveValue('', { timeout: 10_000 });
+    await page.locator('tamu-gisc-search .action-icons.right.material-icons').first().click();
+    await expect(box, 'the clear button did not empty the search box with the mouse').toHaveValue('', { timeout: 10_000 });
+  });
+
   for (const key of ['Enter', 'Space']) {
     for (const { name, label, route } of TABS) {
       test(`${name} opens with ${key}`, async ({ page }) => {

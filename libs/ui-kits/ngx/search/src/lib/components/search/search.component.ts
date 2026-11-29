@@ -19,7 +19,7 @@ import { Angulartics2 } from 'angulartics2';
 
 import { EnvironmentService } from '@tamu-gisc/common/ngx/environment';
 import { NotificationService } from '@tamu-gisc/common/ngx/ui/notification';
-import { KeyboardNavigationDirective } from '@tamu-gisc/ui-kits/ngx/interactions/keyboard';
+import { ActivateDirective, KeyboardNavigationDirective } from '@tamu-gisc/ui-kits/ngx/interactions/keyboard';
 import { getGeolocation, parseLatLon } from '@tamu-gisc/common/utils/geometry';
 import { TemplateRenderer } from '@tamu-gisc/common/utils/string';
 
@@ -34,7 +34,7 @@ import { NgClass, AsyncPipe, TitleCasePipe } from '@angular/common';
   styleUrls: ['./search.component.scss'],
   providers: [SearchService],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, AsyncPipe, TitleCasePipe, KeyboardNavigationDirective]
+  imports: [NgClass, AsyncPipe, TitleCasePipe, KeyboardNavigationDirective, ActivateDirective]
 })
 export class SearchComponent implements OnInit, OnDestroy {
   private static nextListId = 0;

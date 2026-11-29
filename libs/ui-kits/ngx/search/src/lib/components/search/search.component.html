@@ -1,9 +1,8 @@
 <div>
   <div class="input-action-container">
     @if (leftActionIcon()) {
-    <i class="action-icons material-icons left" (mousedown)="setFocus(); emitLeftActionEvent()">{{ leftActionIcon() }}</i>
-    } @if (rightActionIcon() && value() && (searchStatus | async) === false) {
-    <i class="action-icons material-icons right" (mousedown)="setFocus(); emitRightActionEvent()">{{ rightActionIcon() }}</i>
+    <!-- A picture of what the box is for: no caller listens to it, so it is not offered to the keyboard or announced (#3968). -->
+    <i class="action-icons material-icons left" aria-hidden="true" (mousedown)="setFocus(); emitLeftActionEvent()">{{ leftActionIcon() }}</i>
     } @if ((searchStatus | async)) {
     <div class="action-icons right lds-ring">
       <div></div>
@@ -14,6 +13,11 @@
     }
 
     <input #search type="text" (keyup)="change($event)" (keydown.escape)="loseFocus()" (focus)="setFocus()" (blur)="loseFocus()" [value]="value()" [placeholder]="placeholder()" [attr.aria-controls]="listId" aria-autocomplete="both" aria-autocomplete="list" role="textbox" [ngClass]="{ 'margin-left': leftActionIcon(), 'margin-right': rightActionIcon() }" />
+    <!-- After the box, so Tab goes from it to this; a button for the keyboard as well as the mouse (#3968). It was a mousedown
+         only, for no reason the code shows: nothing hides it when the box loses focus, so a click reaches it as well. -->
+    @if (rightActionIcon() && value() && (searchStatus | async) === false) {
+    <i class="action-icons material-icons right" [attr.aria-label]="rightActionIcon() === 'close' ? 'Clear search' : rightActionIcon()" (tamuGiscActivate)="emitRightActionEvent()">{{ rightActionIcon() }}</i>
+    }
   </div>
 
   <!-- The arrow keys, from the box and in the list, are the shared keyboard navigation's (#3471); the box names this list with
