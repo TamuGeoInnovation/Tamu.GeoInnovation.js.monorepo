@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 2:25 AM Central, 29 November.
+- **Batch g245** (#3952, GET by guid answers 200 for a missing record): started 2:27 AM Central, 29 November. Step 1, listing the callers.
 
 ## Finished
 - **Batch a88** (report `home/reports/2026-11-29-a88.md`, 2:25 AM Central): `fix/3907-framing-second-batch` at `8c9541bdc` ready (check and pre-pr-check Exit 0), six maps fixed, closes new #3959; six measured fixes left for the next batch, four for map owners, two struck, Fish Camp left; Q-a88-1 to 5 asked.
