@@ -88,7 +88,11 @@ export const MS150Configuration: EventConfiguration = {
   shortApplicationName: 'Bike MS 150 Map',
   eventDates: ['2026-04-26'],
   zoom: 16,
-  mapCenter: [-96.3434, 30.61017]
+  // #3907: the centre of the map's own layers (parking, accessible parking and the route), as production answered them
+  // on 28 November 2026, moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. Before, the lots ran under the panel on a desktop
+  // and the accessible parking off a phone's map. At 16 the layers together are about 779 by 565 pixels: all in a
+  // desktop's clear map, and the accessible parking in a phone's. `layer-in-view.spec.ts` checks both.
+  mapCenter: [-96.34065, 30.61054]
 };
 
 export const MS150Options: SpecialEventOptions = [];
