@@ -1,9 +1,9 @@
 ---
-issue: 3907
+issue: 3959
 app: aggiemap
 title: Six more maps open with their layers in view
 testOnDev: |
-  | Six more maps' framing ([#3907](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3907)) | [150th Kickoff](https://dev.aggiemap.tamu.edu/events/150th-kickoff), [GIS Day](https://dev.aggiemap.tamu.edu/events/gis-day), [Kickoff at Kyle](https://dev.aggiemap.tamu.edu/events/kickoff-at-kyle), [MS150](https://dev.aggiemap.tamu.edu/events/ms150), [Women's Basketball](https://dev.aggiemap.tamu.edu/events/womens-basketball) and [Indoor Track Parking](https://dev.aggiemap.tamu.edu/parking/indoor-track-parking), on a phone and a desktop | On a desktop, the parking of 150th Kickoff, Kickoff at Kyle and MS150 opens clear of the side panel, and GIS Day's garages wholly in view; on a phone, MS150's accessible parking, and the lots of Women's Basketball and Indoor Track, open in view. Until this release reaches production and the framing baseline is refreshed from it, the framing smoke check reports these maps at their new centres, which is expected (#1501) |
+  | Six more maps' framing ([#3959](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3959)) | [150th Kickoff](https://dev.aggiemap.tamu.edu/events/150th-kickoff), [GIS Day](https://dev.aggiemap.tamu.edu/events/gis-day), [Kickoff at Kyle](https://dev.aggiemap.tamu.edu/events/kickoff-at-kyle), [MS150](https://dev.aggiemap.tamu.edu/events/ms150), [Women's Basketball](https://dev.aggiemap.tamu.edu/events/womens-basketball) and [Indoor Track Parking](https://dev.aggiemap.tamu.edu/parking/indoor-track-parking), on a phone and a desktop | On a desktop, the parking of 150th Kickoff, Kickoff at Kyle and MS150 opens clear of the side panel, and GIS Day's garages wholly in view; on a phone, MS150's accessible parking, and the lots of Women's Basketball and Indoor Track, open in view. Until this release reaches production and the framing baseline is refreshed from it, the framing smoke check reports these maps at their new centres, which is expected (#1501) |
 ---
 
 ### Six more maps open with their layers in view
@@ -12,7 +12,7 @@ Six maps opened at a centre that cut off one of their own layers, though the zoo
 desktop, the parking of 150th Kickoff, Kickoff at Kyle and MS150 ran under the side panel, and GIS Day's garages off the top. On a
 phone, MS150's accessible parking and Indoor Track's lots ran off the right edge, and Women's Basketball's lots off the left. Each now opens
 centred on what it shows, at the same zoom. The second of several such handfuls; the rest are listed in the issue.
-([#3907](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3907))
+([#3959](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3959), part of [#3907](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3907))
 
 | | Before | After |
 | --- | --- | --- |
