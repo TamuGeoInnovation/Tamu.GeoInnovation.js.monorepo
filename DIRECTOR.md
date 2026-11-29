@@ -296,6 +296,23 @@ maintainer anything - questions go in your report, with options and a recommenda
 pushing; a session that cannot push cannot be given work, and silently failing to push looks exactly like
 having nothing to say.
 
+## When the maintainer says the lab is unavailable, nothing relies on it (29 November 2026, the maintainer)
+
+His words: *"How about we stop relying on the lab when I tell you that it is unavailable because a student is using it, such as now."*
+
+`work-lab-leila` is a shared machine. When he says it is unavailable, **both** of the things that depend on it stop, not just the obvious one:
+
+1. **No batches go to it.** Its `TASKS.md` gets nothing new, and whatever it is running is left to finish or abandoned on his word. This part was already being done.
+2. **No build routes to its agents.** The heavy Azure jobs run on pool `Linux-Build`, which on the lab is three scheduled tasks started at *his* logon, holding a DPAPI-protected token that only his interactive logon can decrypt. A student logged in as themselves means no agent, and a build sent there **queues forever at zero seconds elapsed, with nothing failing and nothing warning** - that is [#2901](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2901), and it cost over an hour on 13 November.
+
+`useLab` in `azure-pipelines.yml` is the one line that decides the second, and it has been `false` since [#2902](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2902) (PR 2904, 13 November 2026), so **nothing currently relies on the lab for builds.** The cost is real and already being paid: the lab runs that work in 3 to 5 minutes and a hosted agent takes 15 to 25.
+
+**The remedy is not the lab coming back - it is the pool having agents that need nobody logged in.** The maintainer, the same day: *"There are at least 3 other dedicated build machines in our VMWare cluster that could be used instead."* The tooling for exactly those machines already exists and is documented: `sudo tools/build-agent/linux/install.sh <name>` installs `tamu-build-agent.service`, which starts at boot after `docker.service` and keeps its token in `/etc/tamu-build-agent/token` (root:root, mode 600) rather than in anyone's logon session. `tools/build-agent/README.md` calls them "the VMware build machines" and already uses `vm-1` as the example name.
+
+**So the rule is: `useLab` stays `false` until `Linux-Build` has at least one agent that does not depend on a person being logged into a machine.** When the VMware agents are registered and online, `useLab: true` is both safe and worth it. It never goes back to `true` merely because builds feel slow, and the lab is never the reason it goes back.
+
+**For a director:** do not propose the lab for a batch, a tier or a build while he has said it is unavailable, and do not treat a quiet pool as a reason to flip `useLab`. If a build is wanted faster, the answer is the VMware agents, not the lab.
+
 ## `work-lab-leila` is unreliable from 9 November 2026 (the maintainer, about 3:00 PM Central)
 
 **Again from 23 November 2026, about 4:50 PM Central: paused, no new batches until the maintainer says so.** A student is
