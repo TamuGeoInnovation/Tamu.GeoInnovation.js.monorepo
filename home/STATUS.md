@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a104** (aggiemap, #1732 and #1889), timing 3D on dev (dev-2026-11-26) since 2:02 PM Central, alone on the machine: vector and raster, three runs each. Comments corrected on the branch.
+- **Batch a104** (aggiemap, #1732 and #1889), timing on dev (dev-2026-11-26): first pass done 2:46 PM (back to 2D measured; two 3D runs lost to a measuring fault), second pass running since 2:46 PM, alone on the machine. a106 queued after.
 
 ## Finished
 - **Batch a102** (report `home/reports/2026-11-29-a102.md`, 2:02 PM Central): `fix/1437-upcoming-event-toasts` at `546928bd8` ready (pre-pr-check Exit 0); 150 Cake & Ice Cream and Soccer raise a notice to their own maps; red 2 of 2, green 7 of 7; images with the clock set inside each window; no questions.
