@@ -1,3 +1,9 @@
+<!--
+  Nothing is drawn until the session is known, and then one of two things (#3919). Before, a signed-out visitor got
+  the menu and an empty page, with nothing saying why. The menu is hidden too, because every item on it reads the
+  legacy API with the session and so has nothing to show without one.
+-->
+@if (state | async; as session) { @if (session.loggedIn) {
 <tamu-gisc-drawer layout="relative" width="20rem">
   <div class="content">
     <div class="sidebar-menu">
@@ -37,3 +43,16 @@
 <div id="root">
   <router-outlet></router-outlet>
 </div>
+} @else {
+<div class="container12" id="internal-signed-out">
+  <div class="column12">
+    <h3>Sign in to see your account</h3>
+    <p>
+      These pages show your Geoservices account - your API keys, credits and databases - and they need you to be signed in. Sign in at
+      <a [href]="legacyHost">{{ legacyHost }}</a>
+      and then come back to this page.
+    </p>
+    <p>If you were signed in a moment ago, your session has ended. Signing in again will bring these pages back as they were.</p>
+  </div>
+</div>
+} }

@@ -98,8 +98,10 @@ export const BLANK_ABOVE = 0.65;
  * 1 October it failed four maps that had drawn - `/map` among them, reported blank while its canvas
  * measured 0.484 against a 0.65 threshold. See #1285.
  *
- * Deliberately not keyed to the probe's `ready`, which was observed never to become true within 80
- * seconds on most maps, on both environments. See #1259 and #1267.
+ * Deliberately not keyed to the probe's `ready`: `ready` says every layer has loaded or failed and the
+ * framing is readable, not that the canvas has painted (docs/testing-maps.md). It was once observed
+ * never to become true within 80 seconds on most maps; that no longer holds. On 28 November 2026 every
+ * map with a page reported `ready` within 9 seconds on both environments, median 6 (#1267).
  */
 export const PAINT_TIMEOUT_MS = 90_000;
 
@@ -151,11 +153,11 @@ export async function waitForPaint(page: Page, timeoutMs = PAINT_TIMEOUT_MS): Pr
     if ((await target.count()) > 0) {
       try {
         last = dominance(await target.screenshot({ type: 'png' }));
-          readings += 1;
+        readings += 1;
         consecutive = last.share < BLANK_ABOVE ? consecutive + 1 : 0;
 
         if (consecutive >= STABLE_READINGS) {
-            return { ...last, paintedAfterMs: Date.now() - startedAt, steadyReadings: consecutive, readings };
+          return { ...last, paintedAfterMs: Date.now() - startedAt, steadyReadings: consecutive, readings };
         }
       } catch {
         // The canvas can be detached mid-screenshot while the view rebuilds; try again.

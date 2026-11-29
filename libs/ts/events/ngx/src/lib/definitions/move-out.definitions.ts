@@ -108,7 +108,10 @@ export const MoveOutConfiguration: EventConfiguration = {
   name: 'Move Out',
   applicationName: 'Move Out Transportation Map',
   shortApplicationName: 'Move Out Map',
-  mapCenter: [-96.34046, 30.60798],
+  // #3962: the centre of the allowed street parking, as production answered it on 29 November 2026, then moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear.
+  // Before, it ran off a desktop's map. Move-Out's layers together are about 1228 by 1316 pixels at 16, larger than
+  // either map, so the street parking is the one framed; the zoom is kept.
+  mapCenter: [-96.33443, 30.61441],
   eventDates: [],
   zoom: 16
 };

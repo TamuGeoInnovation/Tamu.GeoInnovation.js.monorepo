@@ -1,9 +1,10 @@
-import { Component, HostBinding, HostListener, OnInit, inject, input, signal } from '@angular/core';
+import { Component, HostBinding, OnInit, inject, input, signal } from '@angular/core';
 import { firstValueFrom, map, take } from 'rxjs';
 
 import { LayerSource } from '@tamu-gisc/common/types';
 import { EsriMapService, EsriModuleProviderService } from '@tamu-gisc/maps/esri';
 import { BasemapGalleryService } from '@tamu-gisc/maps/feature/basemap';
+import { ActivateDirective } from '@tamu-gisc/ui-kits/ngx/interactions/keyboard';
 import { NgClass } from '@angular/common';
 
 import esri = __esri;
@@ -12,7 +13,13 @@ import esri = __esri;
   selector: 'tamu-gisc-perspective-toggle',
   templateUrl: './perspective-toggle.component.html',
   styleUrls: ['./perspective-toggle.component.scss'],
-  imports: [NgClass]
+  imports: [NgClass],
+  // Reachable and pressed from the keyboard as well as the mouse (#2535): the switch could not be reached by Tab at all.
+  hostDirectives: [{ directive: ActivateDirective, outputs: ['tamuGiscActivate'] }],
+  host: {
+    '(tamuGiscActivate)': 'hostClick()',
+    '[attr.aria-label]': '`Switch the map to ${oppositeMode()}`'
+  }
 })
 export class PerspectiveToggleComponent implements OnInit {
   private ms = inject(EsriMapService);
@@ -44,7 +51,6 @@ export class PerspectiveToggleComponent implements OnInit {
   /** The scale the 2D view was at when the map last went to 3D, and what the scene called it once tilted. */
   private flat: { scale: number; sceneScale: number | undefined } | undefined;
 
-  @HostListener('click')
   public async hostClick() {
     const nextViewType = this.oppositeViewType();
     const leaving = await firstValueFrom(this.ms.store);
@@ -72,7 +78,12 @@ export class PerspectiveToggleComponent implements OnInit {
 
     // The place, in the reference of the view about to show it. A scene and a 2D view on the campus
     // vector basemap are in different references, and a point handed across as it is lands nowhere.
-    const place = here && (await this.projected(here, nextViewType === '3D' ? SCENE_REFERENCE : (returning?.reference ?? view.spatialReference)));
+    const place =
+      here &&
+      (await this.projected(
+        here,
+        nextViewType === '3D' ? SCENE_REFERENCE : (returning?.reference ?? view.spatialReference)
+      ));
 
     if (place && nextViewType === '3D') {
       this.flat = { scale: here.scale, sceneScale: undefined };
@@ -105,7 +116,12 @@ export class PerspectiveToggleComponent implements OnInit {
       view.when(() => {
         view
           .goTo(
-            { target: place.targetGeometry, scale: place.scale, heading: (360 - place.rotation) % 360, tilt: DEFAULT_3D_TILT },
+            {
+              target: place.targetGeometry,
+              scale: place.scale,
+              heading: (360 - place.rotation) % 360,
+              tilt: DEFAULT_3D_TILT
+            },
             { animate: false }
           )
           .catch(() => {
@@ -120,7 +136,6 @@ export class PerspectiveToggleComponent implements OnInit {
           });
       });
     }
-
   }
 
   /**
@@ -131,7 +146,10 @@ export class PerspectiveToggleComponent implements OnInit {
    * ladder of scales, so the same number is the same zoom level in each; corrected, the map came
    * back from 3D between two levels and snapped a whole level out.
    */
-  private async projected(place: Place, reference: esri.SpatialReference | esri.SpatialReferenceProperties | undefined): Promise<Place> {
+  private async projected(
+    place: Place,
+    reference: esri.SpatialReference | esri.SpatialReferenceProperties | undefined
+  ): Promise<Place> {
     const from = place.targetGeometry.spatialReference;
     const [projectOperator, SpatialReference] = (await this.mp.require(['projectOperator', 'SpatialReference'])) as [
       esri.projectOperator,
@@ -163,6 +181,11 @@ export class PerspectiveToggleComponent implements OnInit {
         // A map always opens in 2D.
         this.perspectives.twoD = view as esri.MapView;
       });
+  }
+
+  /** The mode the switch changes to, which is what pressing it does. */
+  public oppositeMode(): PerspectiveType {
+    return this.oppositeViewType();
   }
 
   private oppositeViewType(): PerspectiveType {

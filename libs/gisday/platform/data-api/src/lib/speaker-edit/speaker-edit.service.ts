@@ -501,12 +501,12 @@ export class SpeakerEditService {
       throw new NotFoundException('No photo was proposed.');
     }
 
-    return readFile(join(appData(), edit.photoPath));
+    return heldPhoto(edit.photoPath);
   }
 
   public async approve(editGuid: string, adminGuid: string | undefined) {
     const edit = await this.pendingEdit(editGuid);
-    const buffer = edit.photoPath ? await readFile(join(appData(), edit.photoPath)) : null;
+    const buffer = edit.photoPath ? await heldPhoto(edit.photoPath) : null;
     // The speaker provider prefixes the speaker's guid, and its upload check names the file for its content (#2937).
     // Named for this edit, so a new photo never takes the old one's address (#3091): uploads are served as immutable.
     const photo = buffer ? { buffer, originalname: `photo-${edit.guid}` } : undefined;
@@ -800,6 +800,19 @@ export function looksLikeEmail(value: unknown): value is string {
 /** Whether a speaker has an address to email, as `looksLikeEmail` checks it, typed on the speaker. */
 export function hasEmail<S extends { email: string | null }>(s: S): s is S & { email: string } {
   return looksLikeEmail(s.email);
+}
+
+/** A proposed photo held for review; 404 when its file is no longer on disk, which was a bare 500 (#3948). */
+async function heldPhoto(path: string): Promise<Buffer> {
+  try {
+    return await readFile(join(appData(), path));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      throw new NotFoundException('The proposed photo is no longer on file.');
+    }
+
+    throw err;
+  }
 }
 
 function appData(): string {
