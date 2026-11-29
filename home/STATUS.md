@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: a92 stopped for a decision; listening, 6:09 AM Central, 29 November.
+- **Batch a93** (#3966, the 3D flake under concurrency): started 6:15 AM Central, 29 November. Filing the bind-mount issue, then ten before runs of `one perspective`.
 
 ## Finished
 - **Batch a92** (report `home/reports/2026-11-29-a92.md`, 6:09 AM Central): #3966 filed; flake not reproduced here (16 of 16 heavy executions passed first time, alone and two at a time); cause 1 is Playwright auto-wait on a slow software-rendered scene, no navigation; 5 of 15 local runs lost to bind-mount ENOMEM at collection; no branch committed; Q-a92-1, 2 asked.
