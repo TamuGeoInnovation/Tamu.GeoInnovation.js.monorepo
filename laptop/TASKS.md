@@ -33,6 +33,37 @@ Your Docker is reinstalling `tamu-js-dev-nm`; this batch needs the dev server fo
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3969` as the only closing keyword. Report `reports/<date>-a101.md`, with your answer to step 1, where the test went, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
 
+
+## Batch a103 (aggiemap: #2492, every athletics icon is stretched; 29 November 2026, 1:20 PM Central, from `work (aggiemap)`) (Medium) - **after a101**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is
+
+[#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492): every athletics icon on the map is squashed. The issue already proves why, from each service's own `drawingInfo`: the picture markers declare a **square** size for images that are 58 x 73 or 60 x 73, so the renderer squashes them to fit. **It is the service's published symbology, not our code.**
+
+**Dan's decision, 29 November (option A): override the declared size in our definitions with the reason written beside it, and report the symbology fault to the GIS team.** Not an override alone, and not a report alone - a visitor sees squashed icons today, and a request to republish could sit for months.
+
+This is the one case where overriding symbology is right, so do it the way [`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md) says an override must be done:
+
+1. **Re-read the sizes yourself from each service, do not trust the issue's table.** It was read on 27 October and a service can be republished. Decode each symbol's `imageData` for the real pixel size, list what you found, and say plainly if anything has changed since.
+2. **Override the size only, keeping the image's own ratio**, and choose the on-screen height deliberately - near the declared size, so icons do not suddenly grow. Say in the body what rule you used (for example: keep the declared height, set the width from the PNG's ratio).
+3. **A comment beside every override**, naming #2492 and saying it goes when the services declare the right size. An override with no reason is indistinguishable from an oversight, which is how 95 of them accumulated.
+4. **Reuse:** if more than one definition needs the same arithmetic, put it in one shared helper rather than repeating the numbers - a behaviour copied between definition files is a one-off too (#2581). Say where you put it.
+5. **Red first.** A check that fails on the unfixed code: an athletics icon's rendered width-to-height ratio matches its image's. `test/smoke/aggiemap/` - say which spec and why.
+6. **Before and after images** of each affected map, desktop 1280 x 720 and `PHONE_VIEWPORT` (375 x 812, `test/smoke/aggiemap/fixtures.ts`), plus a release entry with its *What to test on dev* row. This is as visible as a change gets, so the images are the proof.
+7. **For the GIS team, write the facts into your report** - service, layer, declared size, real pixel size, ratio - as a table I can hand over. Do not open anything outside this repository; I will do the reporting half.
+
+### Branch and don't touch
+
+`fix/2492-athletics-icon-ratio` from the latest `development`. You have #3969 in flight (a101) - open its pull request first, then branch this from `development`, not from it. Home has #3972 and #1437, so leave `libs/maps/feature/popup`, the sidebar, `libs/sass/` and the event `notification` blocks alone. I have the nightly and `azure-pipelines.yml`. Nothing mentioning EPSG:32139.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2492` as the only closing keyword. Report `reports/<date>-a103.md`, with the sizes you read yourself, the rule you used, where any shared helper went, the red failure text, and the table for the GIS team. Then say "branch ready: <name>".
+
 ## Batch g54 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
 ## Batch g244 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)

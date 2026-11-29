@@ -34,6 +34,33 @@ So this is a layout change, deliberately, with the design it has to respect:
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3972` as the only closing keyword. Report `reports/<date>-a100.md`, with the two viewports, what step 1 made you keep, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
 
+
+## Batch a102 (aggiemap: #1437, two of three upcoming events show no toast; 29 November 2026, 1:20 PM Central, from `work (aggiemap)`) (Medium) - **after a100**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is
+
+[#1437](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1437): All Maps lists three upcoming events and the main map shows a toast for only one of them. **Dan's decision, 29 November: add the two missing ones** (option A, against closing it as editorial).
+
+A toast is not derived from an event being upcoming - it is a `notification` block written into that event's own definitions file. `october-ring-day.definitions.ts` has one; `spirit-of-150-week.definitions.ts` and `soccer-parking.definitions.ts` do not, so neither toasts.
+
+1. **Check each event actually has its own map first, and say so.** The toast exists to send a visitor to the event's own map; one pointing at nothing is worse than none. If either event has no map of its own, **stop and report that** rather than inventing a destination.
+2. **Follow Ring Day's block rather than writing a new shape**: `id`, `title`, `message`, `imgUrl`, `acknowledge`, and an `internal` `action` that opens the event's map. Reuse the event's existing icon asset if it has one; if it does not, say so and do not commission one.
+3. **The dates matter.** A toast must appear only while its event is upcoming or running, as Ring Day's does. Say in the body which window each one uses and where that comes from.
+4. **Red first.** A check that fails on the unfixed code: the main map shows a toast for each upcoming event that has its own map. `test/smoke/aggiemap/` - prefer an existing spec that fits, and say which you chose.
+5. **Screenshots: the toasts dismiss themselves about ten seconds after load.** An empty notification panel is not a fault - hover to pause it before capturing, or you will photograph nothing and conclude the fix failed. Desktop 1280 x 720 and `PHONE_VIEWPORT` (375 x 812, `test/smoke/aggiemap/fixtures.ts`), before and after, plus a release entry with its *What to test on dev* row.
+
+### Branch and don't touch
+
+`fix/1437-upcoming-event-toasts` from the latest `development`. You have #3972 in flight (a100) - open its pull request first, then branch this from `development`, not from it. Laptop has #2492 (the athletics icons' symbol sizes) and #3969; I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json`, `environments.json` and `azure-pipelines.yml`. Nothing mentioning EPSG:32139.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #1437` as the only closing keyword. Report `reports/<date>-a102.md`, with your step 1 answer per event, the date windows, and the red failure text. Then say "branch ready: <name>", or "no branch" with what you found if step 1 stops it.
+
 ## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
 ## Batch g251 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
