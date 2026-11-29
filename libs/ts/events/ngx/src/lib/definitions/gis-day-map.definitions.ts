@@ -77,7 +77,7 @@ export const GisDayConfiguration: EventConfiguration = {
   introductionText: 'Building and parking locations for GIS Day.',
   eventDates: ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'],
   // #3907: the centre of the map's own layers (garages, the CSG and the MSC and Rudder), as production answered them on
-  // 28 November 2026, moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. The garages ran under the panel before.
+  // 28 November 2026, moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. The garages ran off the top of a desktop's map before.
   // At 16 the three together are about 603 by 679 pixels, wider than a phone's map, which no centre at this zoom fits;
   // the zoom is kept. `layer-in-view.spec.ts` checks all three on a desktop.
   mapCenter: [-96.3351, 30.61356],

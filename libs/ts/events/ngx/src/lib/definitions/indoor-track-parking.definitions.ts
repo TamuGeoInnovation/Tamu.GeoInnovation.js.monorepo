@@ -123,7 +123,7 @@ export const IndoorTrackParkingConfiguration: EventConfiguration = {
   scheduleUrl: 'https://12thman.com/sports/track-and-field/schedule',
   zoom: 16,
   // #3907: the centre of the map's own layers (the lots, the building and accessible parking), as production answered
-  // them on 28 November 2026. The softball centre it shared ran the lots off the top of a phone's map. At 16 the layers
+  // them on 28 November 2026. The softball centre it shared ran the lots off the right of a phone's map. At 16 the layers
   // are about 301 by 501 pixels, so they fit a phone's map and a desktop's. `layer-in-view.spec.ts` checks both.
   mapCenter: [-96.34305, 30.6047]
 };
