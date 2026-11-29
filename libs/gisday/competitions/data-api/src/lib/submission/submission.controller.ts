@@ -23,7 +23,7 @@ import { Duplex } from 'stream';
 import { isUUID } from 'class-validator';
 
 import { isOwnerOrPermitted, JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/auth';
-import { refuseUnsafeImage } from '@tamu-gisc/gisday/platform/data-api';
+import { parseJsonField, refuseUnsafeImage } from '@tamu-gisc/gisday/platform/data-api';
 
 import { CompetitionSubmission, SubmissionMedia } from '../entities/all.entities';
 
@@ -209,9 +209,9 @@ export class SubmissionController {
 
     const sub: DeepPartial<CompetitionSubmission> = {
       guid: body.guid,
-      value: JSON.parse(body.value),
+      value: parseJsonField(body.value, 'value'),
       userGuid: req.user.sub,
-      location: JSON.parse(body.location),
+      location: parseJsonField(body.location, 'location'),
       season: season
     };
 
