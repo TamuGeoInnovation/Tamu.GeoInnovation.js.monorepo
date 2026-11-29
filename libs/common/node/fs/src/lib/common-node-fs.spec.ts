@@ -63,6 +63,13 @@ describe('writeFileToDisk', () => {
     }
   );
 
+  it("refuses a caller's prefix that would climb out of the folder", async () => {
+    await expect(
+      writeFileToDisk(dir, { originalname: 'photo.png', buffer: Buffer.from('x') } as Express.Multer.File, { prefix: '../' })
+    ).rejects.toThrow();
+    expect(existsSync(join(dir, '..', 'photo.png'))).toBe(false);
+  });
+
   it('refuses a name that is only a climb', async () => {
     await expect(
       writeFileToDisk(dir, { originalname: '..', buffer: Buffer.from('x') } as Express.Multer.File)
