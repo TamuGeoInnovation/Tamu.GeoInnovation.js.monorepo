@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import * as projectOperator from '@arcgis/core/geometry/operators/projectOperator.js';
 
-import { EsriMapService } from '@tamu-gisc/maps/esri';
+import { EsriMapService, EsriModuleProviderService } from '@tamu-gisc/maps/esri';
 
 import { ClickCoordinatesComponent } from './click-coordinates.component';
 
@@ -17,21 +17,34 @@ vi.mock('@arcgis/core/geometry/SpatialReference.js', () => ({ __esModule: true, 
  * The latitude and longitude of the last click on the map, shown bottom left on the main map.
  */
 describe('ClickCoordinatesComponent', () => {
-  /** Stands in for a view: `on('immediate-click')` hands back the handler, so a test can click. */
-  let click: (mapPoint: object) => void;
+  /**
+   * Stands in for a view: `on(name)` keeps each handler by its event, so a test can click, or press a key on the map. Its
+   * centre is where a key leaves the map, and it is always stationary, so a key's pan has finished.
+   */
+  const handlers: Record<string, (event: object) => void> = {};
+  const click = (mapPoint: object) => handlers['immediate-click']({ mapPoint });
+  const press = (key: string) => handlers['key-up']({ key });
 
   const view = {
-    on: vi.fn((_name: string, handler: (event: object) => void) => {
-      click = (mapPoint) => handler({ mapPoint });
+    center: { x: -10724900.1, y: 3584200.7, longitude: -96.345, latitude: 30.6135 },
+    stationary: true,
+    on: vi.fn((name: string, handler: (event: object) => void) => {
+      handlers[name] = handler;
 
       return { remove: vi.fn() };
     })
   };
 
+  // ArcGIS's reactiveUtils, as the module provider hands it over: the view is always stationary here.
+  const moduleProvider = { require: vi.fn(async () => [{ whenOnce: vi.fn(async () => true) }]) };
+
   async function create() {
     TestBed.configureTestingModule({
       imports: [ClickCoordinatesComponent],
-      providers: [{ provide: EsriMapService, useValue: { store: of({ map: {}, view }) } }]
+      providers: [
+        { provide: EsriMapService, useValue: { store: of({ map: {}, view }) } },
+        { provide: EsriModuleProviderService, useValue: moduleProvider }
+      ]
     });
 
     const fixture = TestBed.createComponent(ClickCoordinatesComponent);
@@ -72,5 +85,52 @@ describe('ClickCoordinatesComponent', () => {
     expect(projectOperator.execute).toHaveBeenCalledWith(mapPoint, mockWGS84);
     expect(fixture.nativeElement.textContent).toContain('Latitude: 30.61306');
     expect(fixture.nativeElement.textContent).toContain('Longitude: -96.34467');
+  });
+
+  /**
+   * #3969. Without a mouse the box never appeared: it answered only a click. A key that moves the map, the viewfinder's
+   * own, now shows the map's centre, and the box is a button the keyboard reaches.
+   */
+  describe('by keyboard (#3969)', () => {
+    it("shows the map centre's latitude and longitude after a key moves the map", async () => {
+      const fixture = await create();
+
+      press('ArrowUp');
+      await settle(fixture);
+      await settle(fixture);
+
+      expect(fixture.nativeElement.textContent).toContain('Latitude: 30.61350');
+      expect(fixture.nativeElement.textContent).toContain('Longitude: -96.34500');
+    });
+
+    it('shows nothing for a key that does not move the map', async () => {
+      const fixture = await create();
+
+      press('a');
+      await settle(fixture);
+      await settle(fixture);
+
+      expect(fixture.nativeElement.querySelector('.point-coords')).toBeNull();
+    });
+
+    it('is a button the keyboard reaches, which Enter and Space click, as a click copies', async () => {
+      const fixture = await create();
+
+      press('ArrowUp');
+      await settle(fixture);
+      await settle(fixture);
+
+      const box: HTMLElement = fixture.nativeElement.querySelector('.point-coords');
+      const clicked = vi.spyOn(box, 'click');
+
+      expect(box.getAttribute('tabindex')).toBe('0');
+      expect(box.getAttribute('role')).toBe('button');
+      expect(box.getAttribute('aria-label')).toBe('Copy the coordinates 30.61350, -96.34500');
+
+      box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      box.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+
+      expect(clicked).toHaveBeenCalledTimes(2);
+    });
   });
 });

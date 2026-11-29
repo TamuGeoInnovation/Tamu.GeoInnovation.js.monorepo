@@ -50,3 +50,19 @@ export function viewEventFromStore<T>(store: Observable<MapServiceInstance>, nam
     switchMap((view) => viewEvent<T>(view, name))
   );
 }
+
+/**
+ * The keys that move or zoom a focused map view: ArcGIS pans with the arrows and zooms with `-` and `+` (`=` is `+`
+ * unshifted). A visitor with no mouse looks around the map with these, so what the map does for that visitor hangs off
+ * them: the viewfinder lists the buildings in the middle of the view, and the coordinates box shows the middle's
+ * latitude and longitude (#3969).
+ */
+export const MAP_KEYBOARD_NAVIGATION_KEYS: ReadonlyArray<string> = Object.freeze([
+  'ArrowUp',
+  'ArrowRight',
+  'ArrowDown',
+  'ArrowLeft',
+  '-',
+  '=',
+  '+'
+]);

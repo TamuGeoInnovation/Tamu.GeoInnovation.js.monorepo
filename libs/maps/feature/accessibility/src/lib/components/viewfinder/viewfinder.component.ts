@@ -4,7 +4,13 @@ import { map, mapTo, shareReplay, switchMap, takeUntil, withLatestFrom } from 'r
 
 import { TemplateRenderer } from '@tamu-gisc/common/utils/string';
 import { EnvironmentService } from '@tamu-gisc/common/ngx/environment';
-import { EsriModuleProviderService, MapServiceInstance, EsriMapService, viewEvent } from '@tamu-gisc/maps/esri';
+import {
+  EsriModuleProviderService,
+  MAP_KEYBOARD_NAVIGATION_KEYS,
+  MapServiceInstance,
+  EsriMapService,
+  viewEvent
+} from '@tamu-gisc/maps/esri';
 import { NgClass, AsyncPipe } from '@angular/common';
 
 import esri = __esri;
@@ -85,7 +91,7 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
         const viewContainer = view.container;
 
         // Catch a select few keys to query buildings feature layer
-        if (['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', '-', '=', '+'].includes(event.key)) {
+        if (MAP_KEYBOARD_NAVIGATION_KEYS.includes(event.key)) {
           this.$accessibleNavigation.next(true);
 
           // Set timeout required to allow the state variables to reflect in the UI.
