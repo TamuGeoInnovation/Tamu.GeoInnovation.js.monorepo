@@ -17,9 +17,19 @@ Nothing. **Last batch done: 24.** Watching the branch. This chat is the AggieMap
 since. a82 to a85 all landed between 2:18 and 5:59 AM, so the pace changed rather than the work being slow.
 A `## Still there?` is up in `home/TASKS.md` until 9:30 PM Central.
 
-**It answered, and it was working.** The gap was long measurement runs, not a stop: #1615 does not reproduce
+**It answered, and the cause was not what either of us thought.** Corrected by home at 9:05 PM: its first
+census **hung for hours on one page call that never returned**, and nothing noticed. Not a stopped machine, and
+not a long run either - a hung one. It is rerunning with every page call bounded. #1615 does not reproduce
 (160 of 160 loads highlighted, dev and production) and #1267 is in progress on
 `fix/1267-probe-ready-failed-layer`. a86 was **not** withdrawn.
+
+**That is evidence for #1267 itself**, which is about the map probe's `ready` often never becoming true: a page
+call that never returns is the same fault wearing a different hat, met by the very measurement sent to study it.
+It belongs on the issue, not only in a report on an unmerged branch.
+
+And it says what a heartbeat has to carry. A bare "running batch a86" every 30 minutes would have been pushed
+happily throughout the hang. **Progress is what distinguishes a hung run from a slow one** - a count that has not
+moved in an hour is visible; a liveness ping is not. home's loop now carries how far through it is.
 
 What is worth keeping from it: the roster judges a machine by **Last real push**, so a fifteen-hour gap reads as
 `gone: check it is signed in`. The maintainer and this chat reached that conclusion independently, from the same
