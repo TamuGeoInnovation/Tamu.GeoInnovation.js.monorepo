@@ -5,6 +5,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { University } from '../entities/all.entity';
 import { UniversityProvider } from './university.provider';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('universities')
 export class UniversityController {
@@ -51,14 +52,14 @@ export class UniversityController {
   @Permissions(['create:universities'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post()
-  public async insertEntity(@Body() body: DeepPartial<University>) {
+  public async insertEntity(@Body(RequiredBodyPipe) body: DeepPartial<University>) {
     return this.provider.create(body);
   }
 
   @Permissions(['update:universities'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Patch(':guid')
-  public async updateEntity(@Param('guid') guid: string, @Body() body: DeepPartial<University>) {
+  public async updateEntity(@Param('guid') guid: string, @Body(RequiredBodyPipe) body: DeepPartial<University>) {
     return this.provider.update(guid, body);
   }
 

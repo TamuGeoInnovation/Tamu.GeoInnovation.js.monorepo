@@ -6,6 +6,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 
 import { Sponsor } from '../entities/all.entity';
 import { SponsorProvider } from './sponsor.provider';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('sponsors')
 export class SponsorController {
@@ -62,7 +63,7 @@ export class SponsorController {
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post()
   @UseInterceptors(FileInterceptor('file', { limits: { ...DEFAULT_UPLOAD_LIMITS } }))
-  public create(@Body() creteOrgDto: Partial<Sponsor>, @UploadedFile() file?: Express.Multer.File) {
+  public create(@Body(RequiredBodyPipe) creteOrgDto: Partial<Sponsor>, @UploadedFile() file?: Express.Multer.File) {
     return this.provider.createSponsor(creteOrgDto, file);
   }
 
@@ -72,7 +73,7 @@ export class SponsorController {
   @UseInterceptors(FileInterceptor('file', { limits: { ...DEFAULT_UPLOAD_LIMITS } }))
   public update(
     @Param('guid') guid: string,
-    @Body() updateOrgDto: Partial<Sponsor>,
+    @Body(RequiredBodyPipe) updateOrgDto: Partial<Sponsor>,
     @UploadedFile() file: Express.Multer.File
   ) {
     return this.provider.updateSponsor(guid, updateOrgDto, file);

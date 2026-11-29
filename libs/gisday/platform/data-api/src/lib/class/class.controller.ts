@@ -5,6 +5,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { ClassProvider } from './class.provider';
 import { Class } from '../entities/all.entity';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('classes')
 export class ClassController {
@@ -61,14 +62,14 @@ export class ClassController {
   // Not validated, on purpose: Class is the entity and declares no class-validator rules, so the global pipe's
   // forbidUnknownValues would refuse every body and whitelist would strip every field (#2113). DeepPartial reaches
   // the pipe as Object, which it passes through, as the PATCH below has always done.
-  public async insertClass(@Body() body: DeepPartial<Class>) {
+  public async insertClass(@Body(RequiredBodyPipe) body: DeepPartial<Class>) {
     return this.provider.createClass(body);
   }
 
   @UseGuards(JwtGuard, PermissionsGuard)
   @Permissions(['update:classes'])
   @Patch(':guid')
-  public async updateEntity(@Param('guid') guid, @Body() body: DeepPartial<Class>) {
+  public async updateEntity(@Param('guid') guid, @Body(RequiredBodyPipe) body: DeepPartial<Class>) {
     return this.provider.update(guid, body);
   }
 
@@ -76,13 +77,14 @@ export class ClassController {
   @Permissions(['delete:classes'])
   @Delete(':guid')
   public deleteEntity(@Param('guid') guid: string) {
-    this.provider.deleteEntities(guid);
+    // Returned, so a failed delete answers its error instead of 200 (#3951).
+    return this.provider.deleteEntities(guid);
   }
 
   @UseGuards(JwtGuard, PermissionsGuard)
   @Permissions(['delete:classes'])
   @Delete()
   public deleteMany(@Body('guid') guid: string) {
-    this.provider.deleteEntities(guid);
+    return this.provider.deleteEntities(guid);
   }
 }

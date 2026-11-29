@@ -66,7 +66,10 @@ export const WomensBasketball_Configuration: EventConfiguration = {
   ],
   scheduleUrl: 'https://12thman.com/sports/womens-basketball/schedule',
   zoom: 16,
-  mapCenter: [-96.34467, 30.60585],
+  // #3907: the centre of the map's own layers, the parking lots among them, as production answered them on
+  // 28 November 2026. The men's basketball centre it shared ran the lots off the left of a phone's map. At 16 the layers
+  // are about 269 by 272 pixels, so they fit a phone's map and a desktop's. `layer-in-view.spec.ts` checks both.
+  mapCenter: [-96.3465, 30.60562],
   // Off because Megan, who looks after this map's service and asked for the men's refresh (#2558), asked on 30 October
   // 2026 that the Women's Basketball map not refresh (#2581). Her reason was not passed on with the request: ask her
   // before switching it on. The layers are listed so that switching it on is the whole change.
