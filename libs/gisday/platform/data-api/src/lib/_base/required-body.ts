@@ -17,6 +17,15 @@ export function requireList<T = unknown>(value: unknown, name: string): Array<T>
   return value;
 }
 
+/** A field sent as JSON text, as form data sends lists, parsed; otherwise a 400 naming the field (#3945). */
+export function parseJsonField<T = unknown>(text: string, name: string): T {
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new BadRequestException(`${name} is not valid JSON.`);
+  }
+}
+
 /** `@Body(RequiredBodyPipe)`: the body, when it is an object. */
 export class RequiredBodyPipe implements PipeTransform {
   public transform(value: unknown) {

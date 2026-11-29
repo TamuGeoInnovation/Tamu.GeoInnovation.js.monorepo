@@ -41,6 +41,7 @@ export * from './lib/contact/contact.module';
 
 // Providers
 export * from './lib/_base/base-provider';
+export * from './lib/_base/required-body';
 // For specs that check the queries typeorm builds, here and in the competitions library (#2424)
 export * from './lib/_base/query-checking-data-source';
 export * from './lib/_base/deadlock-retry';
