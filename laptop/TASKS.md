@@ -1,6 +1,10 @@
 # Laptop: current tasks
 
 
+## Batch g239 moved to home (28 November 2026, 8:55 PM Central, from `work (gisday)`)
+
+Home is free, so **g239 is home's now**: skip it. Your order is g54, then a87.
+
 ## Batch g54 back on (28 November 2026, 7:35 PM Central, from `work (gisday)`)
 
 Welcome back. The maintainer has brought the laptop back, so **batch g54, further down (this replaces the "g54 moved" note above it), is yours again, now**, in full, signed in: it is the only machine that can. #3788 has merged, so the rule about leaving its files alone no longer applies. Then **g239**, moved here from the lab, which is paused for a student. Before starting: merge the latest `development` (many GIS Day merges today, including [#3896](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3896): the 501 routes are gone and parked, so don't report them) and rerun `scripts/gisday-local.sh` so its database is migrated.
