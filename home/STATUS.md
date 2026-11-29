@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g248** (gisday, #3890, remove the high school section), since 11:56 AM Central, 29 November: step 1, finding what to remove.
+- **Batch g248** (gisday, #3890, remove the high school section), since 11:56 AM Central, 29 November: red 2 of 2, green; images and release entry in; pre-pr-check (affected) running since 12:04 PM.
 
 ## Finished
 - **Batch g247** (report `home/reports/2026-11-29-g247.md`, 11:55 AM Central): `fix/3938-gisday-event-view-comment` at `e34237014` ready (pre-pr-check Exit 0, no-visible-change); the comment now says the subscription mirrors filters into the query parameters; the debug log is removed; 10 other gisday console.log calls are listed, not changed; no questions.
