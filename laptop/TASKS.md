@@ -1,6 +1,13 @@
 # Laptop: current tasks
 
 
+## Batch g54 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
+
+## Batch g244 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
+
+## Batch g252 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
+
+**The maintainer, 29 November 2026:** all GIS Day work pauses on every machine until he is at work; every machine moves to AggieMap. Stop rebuilding the GIS Day stack and take no more GIS Day batches. Your next work comes from the AggieMap director.
 ## Batch g252 (gisday: #3346, preview a submission's PowerPoint files as PDF; 29 November 2026, from `work (gisday)`) (Medium) - **after g244**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). Made-up files only.
