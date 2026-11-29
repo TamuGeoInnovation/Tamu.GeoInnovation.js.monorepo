@@ -41,6 +41,28 @@ describe('wrapperRoutes, an unknown address', () => {
 });
 
 /**
+ * #3890. Houston-area GIS Day is no longer hosted, so the High School Portal and the high school essay contest are gone.
+ * Their old addresses, bookmarked or linked from elsewhere, say the page was not found rather than drawing a page that is
+ * no longer kept up.
+ */
+describe('wrapperRoutes, the high school pages', () => {
+  for (const url of ['/highschool', '/competitions/highschool']) {
+    it(`sends ${url} to the not-found page, on a site that has every feature`, async () => {
+      TestBed.configureTestingModule({
+        providers: [provideRouter(wrapperRoutes[0].children ?? []), { provide: GISDAY_SITE, useValue: gisdaySite('tamu') }]
+      });
+
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(url);
+      const element = harness.routeNativeElement as HTMLElement;
+
+      expect(element.textContent).toContain("We couldn't find that page.");
+      expect(TestBed.inject(Router).url).toBe(url);
+    });
+  }
+});
+
+/**
  * #3154. A visitor already signed in who follows a "create an account" or "log in" link is told so, with a way on to the
  * site and a way to log out, rather than seeing the page they were on come back as if nothing happened.
  */
