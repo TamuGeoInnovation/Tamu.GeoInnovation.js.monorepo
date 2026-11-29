@@ -8,10 +8,6 @@ export const competitionsRoutes: Routes = [
     component: CompetitionsComponent,
     children: [
       {
-        path: 'highschool',
-        loadChildren: () => import('./highschool/highschool.routes').then((m) => m.highschoolRoutes)
-      },
-      {
         path: 'feedback',
         loadChildren: () => import('./feedback/feedback.routes').then((m) => m.feedbackRoutes)
       },

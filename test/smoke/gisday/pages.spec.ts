@@ -235,16 +235,6 @@ test.describe('the current season', () => {
     noErrors();
   });
 
-  test('the high school portal shows its heading', async ({ page, baseURL }) => {
-    // Texas A&M's (`tamu`). A site without it still opens the page by its address, which #3643 is to stop.
-    test.skip(!siteHas(site(baseURL), 'tamu'), "The High School Portal is Texas A&M's (`tamu` is off; #3643)");
-
-    const { root, noErrors } = await open(page, '/highschool');
-
-    await expect(root.getByRole('heading', { name: 'High School Portal', level: 1 })).toBeVisible();
-    noErrors();
-  });
-
   test.describe('sponsors', () => {
     test.beforeEach(({ baseURL }) => {
       test.skip(!siteHas(site(baseURL), 'sponsors'), 'This site has no sponsor pages (`sponsors` is off)');
@@ -301,15 +291,14 @@ test.describe('the current season', () => {
       const { root, noErrors } = await open(page, '/competitions');
 
       await expect(root.getByRole('heading', { name: 'Competitions', level: 1 })).toBeVisible();
-      // It lists VGI, and the poster and presentation competitions in a season that runs them. The essay contest and the
-      // feedback lottery are commented out of it, though their own pages remain.
+      // It lists VGI, and the poster and presentation competitions in a season that runs them. The feedback lottery is
+      // commented out of it, though its own page remains; the high school essay contest is gone (#3890).
       await expect(root.getByRole('heading', { name: 'VGI Competitions' })).toBeVisible();
       noErrors();
     });
 
     /** Each competition's own page, by the heading a visitor sees. Static text; the pages with maps are checked as text. */
     const COMPETITIONS: Array<[path: string, heading: string]> = [
-      ['highschool', 'High School Essay Contest'],
       ['feedback', 'Session Feedback Lottery'],
       ['papers', 'Presentation Competition'],
       ['presentation', 'Presentation Competition'],
