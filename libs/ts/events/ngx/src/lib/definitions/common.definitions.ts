@@ -87,8 +87,8 @@ export const commonSymbols = {
  * no size, in `EsriMapService`), so nothing is hard-coded and an icon does not grow.
  *
  * **It goes when the services declare the right size**: then the width each already has is the one this would give, and
- * `picture-marker-ratio.spec.ts` passes without it. Baseball is the one athletics map without it: it is drawn from its
- * portal item, whose CIM markers already keep each image's ratio.
+ * `picture-marker-ratio.spec.ts` passes without it. Baseball, Indoor Track and Men's Basketball do not need it: their
+ * icons are drawn from their portal items, whose CIM markers already keep each image's ratio.
  */
 export const ATHLETICS_ICONS_IN_THEIR_SHAPE: LayerLegendOverride = { preserveAspectRatio: true };
 

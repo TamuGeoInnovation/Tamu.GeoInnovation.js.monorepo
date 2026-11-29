@@ -52,9 +52,7 @@ export const MensBasketball_ColdLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: MensBasketball_Definitions.SYMBOLS.id,
     url: MensBasketball_Definitions.SYMBOLS.url,
-    popupData: { name: '{attributes.type}', description: '{attributes.event}' },
-    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
-    icons: true
+    popupData: { name: '{attributes.type}', description: '{attributes.event}' }
   }),
 
   athleticsDevelopmentSource({

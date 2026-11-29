@@ -109,9 +109,7 @@ export const IndoorTrackParking_DevelopmentLayerSources: LayerSource[] = IndoorT
 ).map((source) =>
   athleticsDevelopmentSource({
     id: (source as { id: string }).id,
-    url: `${eventUrl}/${indoorTrackParkingDevelopmentIndex[(source as { id: string }).id]}`,
-    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
-    icons: (source as { id: string }).id === IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id
+    url: `${eventUrl}/${indoorTrackParkingDevelopmentIndex[(source as { id: string }).id]}`
   })
 );
 

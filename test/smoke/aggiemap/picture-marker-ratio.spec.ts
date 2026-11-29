@@ -16,17 +16,16 @@ import { waitForMapReady } from './map-probe';
  * as it is, so this outlives the override.
  */
 
-// Baseball is not here: its service declares the same square sizes, but the map draws it from its portal item, whose
-// CIM picture markers give a height with scaleX 1, so each image keeps its ratio (read on 29 November 2026).
+// Baseball, Indoor Track and Men's Basketball are not here: their services declare the same square sizes, but each map
+// draws those icons from its portal item, whose CIM picture markers give a height with scaleX 1, so each image keeps its
+// ratio (read on 29 November 2026). Only these six draw the services' own picture markers.
 const ICON_LAYERS: Array<{ route: string; layerId: string }> = [
-  { route: '/parking/indoor-track-parking', layerId: 'indoor-track-parking-accessible-parking' },
   { route: '/parking/outdoor-track-parking', layerId: 'outdoor-track-parking-accessible-parking' },
   { route: '/parking/soccer-parking', layerId: 'soccer-parking-accessible-parking' },
   { route: '/parking/softball-parking', layerId: 'softball-parking-accessible-parking' },
   { route: '/parking/swimming-parking', layerId: 'swimming-parking-accessible-parking' },
   { route: '/parking/volleyball-parking', layerId: 'volleyball-parking-accessible-parking' },
-  { route: '/events/womens-basketball', layerId: 'womens-basketball-accessible-parking' },
-  { route: '/events/mens-basketball', layerId: 'mens-basketball-symbols' }
+  { route: '/events/womens-basketball', layerId: 'womens-basketball-accessible-parking' }
 ];
 
 /** How far a drawn ratio may be from its image's: a width rounded to a tenth of a point is well within this. */
