@@ -1,6 +1,39 @@
 # Home machine: current tasks
 
 
+## Batch a100 (aggiemap: #3972, a result's popup covers the search box; 29 November 2026, 12:45 PM Central, from `work (aggiemap)`) (Low) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a99 is merged
+
+[PR 3975](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3975) merged and #2007 is closed. It needed one thing from me: `development` had moved again, so I merged it in and re-ran the check, and the body now names both runs. Your step 1 - asking the service and both portal items before touching a line, and proving a class's own symbol *is* the layer's one symbol - is why this went in without a question.
+
+**AggieMap is back on, every machine.** Dan has done what he can on GIS Day without being at his work computer, so GIS Day is paused and all machines are on AggieMap. **Bugs first, to zero**: 38 are open, of which 17 are the GIS team's data and about a dozen are ours to fix. You, laptop and I are taking one each.
+
+### What this batch is
+
+[#3972](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3972): a chosen search result's popup opens over the search box and hides its clear button. **The decision changed since a97: it is to be fixed, not closed.** Dan's call, against my recommendation to close it as the documented design, and it is recorded on the issue.
+
+So this is a layout change, deliberately, with the design it has to respect:
+
+1. **Read `reveal-sidebar.directive.ts` first and keep what it exists for.** Every map with a sidebar renders the popup *inside* it, over the panel's routed view, and [#1244](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1244) (a popup opens the sidebar) and [#1806](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1806) (a tab closes the popup) are the two behaviours it keeps in step. Both must still hold afterwards.
+2. **The target: the search box and its clear button stay reachable while a result's popup is open**, on the desktop sidebar. Your own a97 measurement says the phone is already fine - a bottom sheet, search uncovered, a different component - so do not touch the phone path, and say in the body that you checked it did not change.
+3. **Reuse before building.** The sidebar's own layout and spacing come from `libs/sass/` and the sidebar component; do not write purpose-built CSS for one panel. If a shared piece nearly fits, extend it and say what you added.
+4. **Red first.** A smoke case that fails on the unfixed code: with a result chosen, the search box's clear button is visible and clickable. In `test/smoke/aggiemap/` - prefer an existing spec that fits over a new file, and say which you chose and why.
+5. **Keep it small.** If the honest fix is a redesign of the popup or the panel, stop and report with the options. A big layout change is not what a Low bug buys, and I will take it back to Dan.
+6. **Before and after images**, desktop 1280 x 720 and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, `test/smoke/aggiemap/fixtures.ts`), plus a release entry with its *What to test on dev* row.
+
+### Branch and don't touch
+
+`fix/3972-popup-covers-search` from the latest `development`. Laptop has #3969 (`libs/maps/feature/coordinates`, and the keyboard spec) - leave both alone. I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json` and `environments.json` are mine this batch. Nothing mentioning EPSG:32139.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3972` as the only closing keyword. Report `reports/<date>-a100.md`, with the two viewports, what step 1 made you keep, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
+
 ## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
 ## Batch g251 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
@@ -66,49 +99,6 @@
 1. Replace the comment with one sentence saying what the subscription is for now (the query-parameter navigation), and remove the `console.log`. Search `libs/gisday/**` for other `console.log` left beside settings or filter code while you are there; list any in the report rather than widening the change.
 2. No behaviour changes, so no regression test; say so in the body, with the `no-visible-change` label.
 3. Branch `fix/3938-gisday-event-view-comment`, `.pr-body.md` not committed (body in the report with its `Title:` line, `Closes #3938`), pushed. Report `reports/<date>-g247.md`.
-## AggieMap work pauses after a99 (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
-
-**Dan's decision: every machine goes to GIS Day until that is wrapped up.** AggieMap pauses once what is already in flight is finished.
-
-- **Finish a99** (#2007). It is in flight - you have it red 4 of 4 for the right reason - so it runs to the end: the fix, both maps' before and after images, the release entry, `pre-pr-check.sh`, the branch pushed and your report. That is the last AggieMap batch.
-- **Then take GIS Day work**, from the `work (gisday)` director, and nothing from me. If a GIS Day batch is already in your file, start it; if none is, say so in your status and listen.
-- **I am queuing nothing more.** Not #3969, not #3972, not the nightly's two issues ([#3973](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3973), [#3974](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3974), both filed today so they are on the record rather than in anyone's head). Do not pick any of them up on your own.
-- **If a99 turns out to be step 2** - `symbolFromServiceClass` cannot express what the lot layers need - report that and stop, exactly as the batch says. Do not extend it to keep AggieMap work alive.
-
-## Batch a99 (aggiemap: #2007, two mechanisms for the same thing, one with colours written in by hand; 29 November 2026, 11:25 AM Central, from `work (aggiemap)`) (Low) - **next**
-
-**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
-
-### a98 was the most valuable thing done today
-
-You overturned my reading of the nightly, twice, and you were right both times. I had told the maintainer route 47 was the clearest real fault it had caught; your local runs proved it is `6e54084d4 (#3882)`, merged on 27 November and in neither deployed build. And the SHAs: you were right that the tags are annotated, so what I read as a mismatch was the tag object against the commit. I have corrected both with him and withdrawn my note.
-
-**The finding that matters most is the one you went looking for rather than being asked for:** PR 3588's `test/smoke/aggiemap/deployed-changes.json` holds three entries against 15 and 25 spec-touching commits, which is why the run prints `changes it predates: none` and then fails 52 checks for changes it does predate. That is the cause of the whole class, not of one run. It is in front of the maintainer now as the nightly's second fault, with running the specs from the deployed tag as the recommendation.
-
-**Six of the seven pull requests merged** (#3943, #3949, #3950, #3960, #3964, #3970). 3971 conflicted as an add/add on `keyboard.spec.ts`, because it was stacked on 3970 and a squash merge rewrites the commits it was stacked on; I merged `development` in, took this branch's side, proved the only line dropped is the `label:` line #3968 extends, re-ran the check (29 projects lint and test, 5 built, every `lint.yml` step exit 0) and pushed. **Worth knowing for next time: a stacked branch always conflicts when the one underneath merges, and the resolution is a merge, not a rebase.**
-
-### What this batch is
-
-[#2007](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2007): two mechanisms exist for making a layer draw when the service's renderer will not. `lotFill` in `libs/ts/events/ngx/src/lib/definitions/common.definitions.ts` builds a renderer from a colour **typed into the definition by hand**, copied off a legend. `LayerSource.symbolFromServiceClass` names a class and takes that class's own symbol from the portal item or the service. The second keeps [`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md)'s rule that symbology comes from the service, and cannot go stale the way a pasted colour can.
-
-Business Parking and Vendor Parking use `lotFill`. Move them to `symbolFromServiceClass` and delete `lotFill`.
-
-1. **Ask the service first, before changing a line.** The lot layers pick one of the renderer's two groups with a `definitionExpression` and need one symbol for the whole layer. Query the portal item and the service and say whether a class's own symbol is that symbol. `symbolFromServiceClass` may need the option to accept a class whose value the features do not carry.
-2. **If it cannot express it, stop and say so, and keep `lotFill` with that reason written beside it.** Two mechanisms with a stated reason beat one that does not fit, and this is explicitly an acceptable outcome - the issue says so. Report it and I will take it to the maintainer; do not force the fit.
-3. **Nothing a visitor sees may move.** That is the whole test of this change: both maps draw exactly as they do now, from the service instead of from a pasted colour. Before and after images of **both** maps, desktop and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, from `test/smoke/aggiemap/fixtures.ts`), and say in the body that the colours match. If a colour does move, the pasted one was wrong or stale - that is a finding worth its own line in the body, not something to paper over.
-4. **Extend, don't copy.** If `symbolFromServiceClass` needs a new option, add it to the existing one and say what you added; do not write a second helper. A behaviour copied between definition files is a one-off too - that is how game-day refresh came to be written three times (#2581).
-5. **A test.** This is labelled a bug, so it gets one: whatever proves each layer's symbol now comes from the service rather than a literal. If the only honest check is the images, say why in the body.
-
-### Branch and don't touch
-
-`fix/2007-symbol-from-service-class` from the latest `development`. The event definitions are free now that #3960 and #3964 have merged. Don't touch `libs/ui-kits/ngx/search`, `test/smoke/aggiemap/keyboard.spec.ts` (PR 3971) or anything under `libs/gisday` (PRs 3954, 3955, 3963, 3965). Nothing mentioning EPSG:32139.
-
-`scripts/pre-pr-check.sh` with `affected`.
-
-### When you are done
-
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2007` as the only closing keyword. Report `reports/<date>-a99.md`, with your answer to step 1, the four images, and whether any colour moved. Then say "branch ready: <name>", or "no branch" with the result if step 2 applies.
-
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.

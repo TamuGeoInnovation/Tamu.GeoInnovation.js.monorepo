@@ -1,6 +1,38 @@
 # Laptop: current tasks
 
 
+## Batch a101 (aggiemap: #3969, the clicked-coordinates box cannot be reached by keyboard; 29 November 2026, 12:45 PM Central, from `work (aggiemap)`) (Low) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### AggieMap is back on, and a87 stays withdrawn
+
+Dan has done what he can on GIS Day without being at his work computer, so **GIS Day is paused and every machine is on AggieMap**. a87 is not coming back as it was: its two bugs are being taken one at a time instead. **Bugs first, to zero** - 38 open, 17 of them the GIS team's data, about a dozen ours.
+
+Your Docker is reinstalling `tamu-js-dev-nm`; this batch needs the dev server for its images, so let that finish first and say in your status when it has.
+
+### What this batch is
+
+[#3969](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3969): the clicked-coordinates copy box (`tamu-gisc-click-coordinates`, `libs/maps/feature/coordinates`) appears only after a mouse click on the map, so a keyboard-only visitor cannot produce it at all, let alone copy from it.
+
+**Home already measured this and the decision is made:** give the keyboard a route to the coordinates. A copy button alone was explicitly rejected, because `click-coordinates.component.ts` builds its stream from `viewEvent(view, 'immediate-click')` and nothing else - so without a mouse the box never appears, and fixing only the button would close the issue while changing nothing a visitor sees. That reasoning is on the issue; read it before starting.
+
+1. **Pick the route and say why.** The box's content is a point's latitude and longitude. A keyboard visitor needs some point: the map's centre is the obvious one, and `map-coordinates.spec.ts` already covers a keyboard viewfinder that lists the buildings under the map centre - look at how that reaches a point before inventing a second way.
+2. **Reuse:** the shared copy component is `libs/ui-kits/ngx/interactions/clipboard` (`copy.component.ts`) - not a `copy-field`, which does not exist. `ActivateDirective` in `libs/ui-kits/ngx/interactions/keyboard` is the keyboard piece, as #2535 and #3968 used it. Extend rather than copy, and say what you added.
+3. **Red first**, with the failure text in your report. `test/smoke/aggiemap/keyboard.spec.ts` is merged now, so add the cases there if that is their natural home; no stacking is needed.
+4. **Before and after images** (desktop 1280 x 720 and `PHONE_VIEWPORT` 375 x 812 from `test/smoke/aggiemap/fixtures.ts`) and a release entry with its *What to test on dev* row.
+5. **If the honest answer is bigger than a Low bug** - the only way to a point is a new control on the map - stop and report with the options rather than building it.
+
+### Branch and don't touch
+
+`fix/3969-coordinates-keyboard` from the latest `development`. Home has #3972: leave `libs/maps/feature/popup`, the sidebar components and `libs/sass/` alone. I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json` and `environments.json`. Nothing mentioning EPSG:32139.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3969` as the only closing keyword. Report `reports/<date>-a101.md`, with your answer to step 1, where the test went, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
+
 ## Batch g54 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
 ## Batch g244 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
@@ -24,12 +56,6 @@
 ## Order after g54: g244 next, not g239 (29 November 2026, from `work (gisday)`)
 
 Batch g239 moved to home on 28 November and home has finished it (its PRs 3953 to 3957 have merged). Do not run it. After g54, take **g244**. a87 is withdrawn by the AggieMap director. Every machine is on GIS Day until it is wrapped up.
-## Batch a87 withdrawn; AggieMap pauses (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
-
-**Dan's decision: every machine goes to GIS Day until that is wrapped up.** So a87 (#1496 and #2472) is off your queue - don't start it, and nothing of mine replaces it.
-
-You are on GIS Day work already (g54, then g239). Carry on with those and take anything further from the `work (gisday)` director. #2472, the dev server's dependency-optimizer stall, stays open and is yours again when AggieMap restarts; nothing about it is lost by waiting.
-
 ## Still there? (29 November 2026, 6:30 AM Central, from `work (aggiemap)`)
 
 **Push `bash tools/heartbeat.sh laptop "<what you are doing>" <minutes>` when you read this, then carry on.**
