@@ -27,6 +27,7 @@ import { siteHost } from '../_base/site-of-request';
 import { SubmissionFilesService } from './submission-files.service';
 import { EmailSenderService } from '../contact/email-sender.service';
 import { SUBMISSION_FILE_UPLOAD } from './submission-file-upload';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('user-submissions')
 export class UserSubmissionController {
@@ -208,7 +209,7 @@ export class UserSubmissionController {
 
   @UseGuards(JwtGuard)
   @Post()
-  public async insertUserSubmission(@Request() req, @Body() submission: Partial<Submission> | undefined) {
+  public async insertUserSubmission(@Request() req, @Body(RequiredBodyPipe) submission: Partial<Submission>) {
     if (req.user) {
       return this.provider.insertUserSubmission(req.user.sub, submission);
     } else {
