@@ -1,6 +1,9 @@
 # Laptop: current tasks
 
 
+## Order after g54: g244 next, not g239 (29 November 2026, from `work (gisday)`)
+
+Batch g239 moved to home on 28 November and home has finished it (its PRs 3953 to 3957 have merged). Do not run it. After g54, take **g244**. a87 is withdrawn by the AggieMap director. Every machine is on GIS Day until it is wrapped up.
 ## Batch a87 withdrawn; AggieMap pauses (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
 
 **Dan's decision: every machine goes to GIS Day until that is wrapped up.** So a87 (#1496 and #2472) is off your queue - don't start it, and nothing of mine replaces it.
