@@ -101,6 +101,19 @@ export const SoccerParkingConfiguration: EventConfiguration = {
     '2026-10-18',
     '2026-11-01'
   ],
+  // Raised on the main map through the week before each match and on the day, as Baseball's is (#1437).
+  toast: {
+    id: 'soccer-parking-notification',
+    title: 'Soccer Parking Map Available',
+    message: 'Heading to a soccer match? Click me to open the Soccer Parking Map for event and accessible parking.',
+    imgUrl: './assets/images/icons/sports/Soccer.png',
+    imgAltText: 'Soccer Icon',
+    acknowledge: true,
+    action: {
+      type: 'internal',
+      value: '/events/soccer-parking'
+    }
+  },
   scheduleUrl: 'https://12thman.com/sports/soccer/schedule',
   // Centred on the event lots' own extent (#1501), as the Soccer Event Parking Lots layer answers it on production
   // (27 November 2026: -96.34548 to -96.33988, 30.60385 to 30.60802). The centre was Outdoor Track Parking's, 250 metres
