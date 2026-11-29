@@ -1,6 +1,11 @@
 # Home machine: current tasks
 
 
+## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
+
+## Batch g251 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
+
+**The maintainer, 29 November 2026:** all GIS Day work pauses on every machine until he is at work; every machine moves to AggieMap. Stop g250 where it is (push whatever branch you have, marked work in progress in your report, if you have started) and take no more GIS Day batches. Your next work comes from the AggieMap director.
 ## Batch g250 (gisday: #541, separate in-person and Zoom headcounts; 29 November 2026, from `work (gisday)`) (Medium) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). Made-up data only. Your own throwaway database, as in g249.
