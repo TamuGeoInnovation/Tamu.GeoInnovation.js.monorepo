@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a99** (#2007, lotFill to symbolFromServiceClass, the last AggieMap batch), since 11:20 AM Central, 29 November: green 4 of 4, no colour moved, release entry in; pre-pr-check (affected) running since .
+- **Batch g247** (gisday, #3938), from 11:43 AM Central, 29 November: reading it. AggieMap is paused after a99, per the director; GIS Day work only.
 
 ## Finished
+- **Batch a99** (report `home/reports/2026-11-29-a99.md`, 11:42 AM Central): `fix/2007-symbol-from-service-class` at `e5de20f3e` ready (pre-pr-check Exit 0); both maps lot layers take their class symbol from the service, `lotFill` deleted; no colour moved; red 4 of 4, green 4 of 4; no questions. The last AggieMap batch.
 - **Batch a98** (report `home/reports/2026-11-29-a98.md`, 9:26 AM Central): the nightly's 66 failures are 0 real faults on `development`, 52 checks for fixes not yet deployed (route 47 included, proved), 14 timeouts, 0 tolerated; nothing filed; no branch.
 - **Batch a97** (report `home/reports/2026-11-29-a97.md`, 9:14 AM Central): no branch, intended. On a desktop a result's details replace the sidebar panel by design (reveal-sidebar.directive.ts, #1244, #1806); on the phone the search stays uncovered. Finding posted on #3972.
 - **Batch a96** (report `home/reports/2026-11-29-a96.md`, 9:07 AM Central): no branch; the coordinates box is produced only by a pointer click (Enter, Space, arrows on the focused map do nothing), so #3969 needs a decision; #3972 filed (popup over the search box); Q-a96-1 asked.
