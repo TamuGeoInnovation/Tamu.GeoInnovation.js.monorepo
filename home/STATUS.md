@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for AggieMap work, 12:53 PM Central, 29 November. GIS Day is paused (the maintainer, 29 November); g250 and g251 are withdrawn.
+- **Batch a100** (aggiemap, #3972, the popup over the search box), since 12:58 PM Central, 29 November: step 1, reading the sidebar and reveal-sidebar.
 
 ## Finished
 - **Batch g250** (report `home/reports/2026-11-29-g250.md`, 12:53 PM Central): withdrawn at step 1 when GIS Day was paused; no code written, no branch pushed; step 1's map of where the headcount lives and the planned design are in the report.
