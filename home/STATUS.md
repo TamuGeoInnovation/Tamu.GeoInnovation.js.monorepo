@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g249** (gisday, #3300 and #2097), since about 12:08 PM Central: both migrations written and proven up, down, up on home's own throwaway SQL Server (home-g249-db; gisday-db untouched); production scripts written; pre-pr-checks next (12:20 PM).
+- **Batch g249** (gisday, #3300 and #2097), since about 12:08 PM Central: both migrations proven up, down, up on home's own throwaway SQL Server; production scripts written. pre-pr-check running for fix/3300-gisday-drop-backfill since 12:30 PM (its checks passed, now in check-in-volume), then fix/2097-gisday-drop-organization-links. Heartbeat 12:33 PM.
 
 ## Finished
 - **Batch g248** (report `home/reports/2026-11-29-g248.md`, 12:31 PM Central): `fix/3890-gisday-no-high-school` at `8cb30fca6` ready (pre-pr-check Exit 0, after a format fix); portal, essay contest, routes, phone menu link and their checks removed; old addresses go to not-found (red 2 of 2, green); data values left and listed; one question.
