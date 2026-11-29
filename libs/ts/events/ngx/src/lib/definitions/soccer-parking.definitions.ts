@@ -75,7 +75,9 @@ export const SoccerParkingColdLayerSources: LayerSource[] = [
 export const SoccerParking_DevelopmentLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: SoccerParkingDefinitions.ACCESSIBLE_PARKING.id,
-    url: `${eventUrl}/0`
+    url: `${eventUrl}/0`,
+    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
+    icons: true
   }),
   athleticsDevelopmentSource({
     id: SoccerParkingDefinitions.PARKING.id,

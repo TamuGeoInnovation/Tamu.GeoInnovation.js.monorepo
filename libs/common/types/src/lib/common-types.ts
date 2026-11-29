@@ -125,7 +125,10 @@ type SimpleRendererNativeOptions = Omit<esri.SimpleRendererProperties, 'symbol'>
  * Auto-castable unique value interface inheriting most of the Esri Unique Value Renderer properties except some which are overwritten
  * where they support auto-casting.
  */
-type UniqueValueRendererNativeOptions = Omit<esri.UniqueValueRendererProperties, 'backgroundFillSymbol' | 'uniqueValueInfos'> & {
+type UniqueValueRendererNativeOptions = Omit<
+  esri.UniqueValueRendererProperties,
+  'backgroundFillSymbol' | 'uniqueValueInfos'
+> & {
   type: 'unique-value';
   backgroundFillSymbol?: SimpleFillSymbol | PictureFillSymbol | Polygon3DSymbol;
   // ArcGIS 4.31's typings give a unique value's symbol as the abstract `SymbolProperties`, which has no `type`,
@@ -501,7 +504,9 @@ export interface LayerLegendOverride {
   src?: string;
 
   /**
-   * Preserve the icon's aspect ratio when scaling. Convenience flag equivalent to `fit: 'contain'`.
+   * Preserve the icon's aspect ratio when scaling. Convenience flag equivalent to `fit: 'contain'`. With no `width` or
+   * `height`, the layer's picture markers on the map also keep their declared height and take their width from their
+   * own image, so a marker declared square for a taller image is not squashed (#2492).
    */
   preserveAspectRatio?: boolean;
 

@@ -79,6 +79,19 @@ export const commonSymbols = {
  * `event`. There is no `native` override because no layer needs one yet, and no `refreshInterval`, because
  * game-day refresh is the event's `gameDayRefresh` switch (#2581).
  */
+/**
+ * A symbology override, and why (#2492). The athletics services' picture markers declare a square size - 25 x 25,
+ * 23 x 23, 28 x 28, 20 x 20 - for images that are taller than wide (58 x 73, 60 x 73, 32 x 40), so ArcGIS squashed every
+ * icon by about a fifth. Read from each service's `drawingInfo` on 29 November 2026, on both GIS servers, and reported to
+ * the GIS team. Each marker keeps its declared height and takes its width from its own image (`preserveAspectRatio` with
+ * no size, in `EsriMapService`), so nothing is hard-coded and an icon does not grow.
+ *
+ * **It goes when the services declare the right size**: then the width each already has is the one this would give, and
+ * `picture-marker-ratio.spec.ts` passes without it. Baseball is the one athletics map without it: it is drawn from its
+ * portal item, whose CIM markers already keep each image's ratio.
+ */
+export const ATHLETICS_ICONS_IN_THEIR_SHAPE: LayerLegendOverride = { preserveAspectRatio: true };
+
 export function athleticsDevelopmentSource(source: {
   id: string;
   url: string;
@@ -87,12 +100,15 @@ export function athleticsDevelopmentSource(source: {
   onlyType?: string;
   /** Popup entries that differ from the feed's `name` and `description`, merged over them. */
   popupData?: LayerSource['popupData'];
+  /** A layer of picture-marker icons, which the service declares square: drawn in each image's shape (#2492). */
+  icons?: boolean;
 }): LayerSource {
   return {
     type: 'feature',
     id: source.id,
     url: source.url,
     ...(source.title === undefined ? {} : { title: source.title }),
+    ...(source.icons ? { legend: ATHLETICS_ICONS_IN_THEIR_SHAPE } : {}),
     popupComponent: EventPopups.MarkdownPopupComponent,
     popupData: {
       name: 'attributes.name',
