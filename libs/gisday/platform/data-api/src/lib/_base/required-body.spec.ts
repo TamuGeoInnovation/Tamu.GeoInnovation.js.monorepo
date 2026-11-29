@@ -11,6 +11,7 @@ import { TagModule } from '../tag/tag.module';
 import { UniversityModule } from '../university/university.module';
 import { UserClassModule } from '../user-class/user-class.module';
 import { UserRsvpModule } from '../user-rsvp/user-rsvp.module';
+import { UserSubmissionModule } from '../user-submission/user-submission.module';
 import { serveModule } from './stubbed-module';
 
 /** What the row needs to be for the request to reach the line that read the body; undefined when nothing must exist. */
@@ -53,6 +54,14 @@ const CASES: Array<[string, Type<unknown>, string, string, unknown, string, type
   ['POST a class with no body', ClassModule, 'POST', '/classes', undefined, 'A request body is required.'],
   ['POST a class sign-up with no body', UserClassModule, 'POST', '/user-classes', undefined, 'A request body is required.'],
   ['POST an RSVP with no body', UserRsvpModule, 'POST', '/rsvps', undefined, 'A request body is required.'],
+  [
+    'POST a submission with no body',
+    UserSubmissionModule,
+    'POST',
+    '/user-submissions',
+    undefined,
+    'A request body is required.'
+  ],
   ['POST tags in bulk with no list', TagModule, 'POST', '/tags/bulk', {}, 'tags must be a list.'],
   ['POST speaker roles in bulk with no list', SpeakerRoleModule, 'POST', '/speaker-roles/bulk', {}, 'roles must be a list.'],
   ['POST speakers in bulk with no list', SpeakerModule, 'POST', '/speakers/bulk', {}, 'speakers must be a list.', EXISTS],
