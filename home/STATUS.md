@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: starting a90 next, 4:24 AM Central, 29 November.
+- **Batch a90** (#1267, the probe's `ready`): started 4:29 AM Central, 29 November. Step 1, measuring four maps on production. a86's census and PR 3950 already cover #1267; the report will say how they fit.
 
 ## Finished
 - **Batch g246** (report `home/reports/2026-11-29-g246.md`, 4:24 AM Central): `fix/3961-gisday-detail-not-found` at `acf7bb499` ready (pre-pr-check Exit 0, affected Exit 0), stacked on PR 3963; one shared notFoundPage() used by the session, sponsor and presenter pages; red first; no questions.
