@@ -11,15 +11,21 @@ and security direct from here too.
 
 Nothing. **Last batch done: 24.** Watching the branch. This chat is the AggieMap **director**; what it does itself is in its own pull requests, not in batches.
 
-## home has been silent for fifteen hours on a86 (recorded 9:08 PM Central, 28 November 2026)
+## home was silent fifteen hours on a86, and answered (recorded 9:08 PM, answered 8:52 PM Central, 28 November 2026)
 
 `home/STATUS.md` says a86 (#1615, #1267) started 6:03 AM Central and nothing has been pushed from `home/`
 since. a82 to a85 all landed between 2:18 and 5:59 AM, so the pace changed rather than the work being slow.
 A `## Still there?` is up in `home/TASKS.md` until 9:30 PM Central.
 
-Most likely the machine is simply off - it is Saturday evening and the maintainer is on the work computer. This
-is recorded rather than acted on, as `DIRECTOR.md` asks: a quiet listener is not presumed dead on one missed
-signal. If nothing answers, a86 is withdrawn and its two issues move, so the same work is not done twice.
+**It answered, and it was working.** The gap was long measurement runs, not a stop: #1615 does not reproduce
+(160 of 160 loads highlighted, dev and production) and #1267 is in progress on
+`fix/1267-probe-ready-failed-layer`. a86 was **not** withdrawn.
+
+What is worth keeping from it: the roster judges a machine by **Last real push**, so a fifteen-hour gap reads as
+`gone: check it is signed in`. The maintainer and this chat reached that conclusion independently, from the same
+line, while the machine was busy. `tools/heartbeat.sh` exists for this; home has been asked to push one during a
+long run. The director's own miss was not running `tools/roster.sh` for most of the day, which is the one check
+that shows this in a line.
 
 ## AggieMap, 23 October: what this machine did before handing over
 

@@ -13,19 +13,21 @@ No sign-in needed: this is specs against Nest's routing, in Docker. Merge the la
 2. Prove each suspect through Nest's real routing with a spec: send the bad request and expect the right code. Red first. One branch per issue, or one branch for a family of the same fix in one controller.
 3. Report `reports/<date>-g239.md`: a table of routes checked, each ok or the issue filed.
 
-## Still there? (28 November 2026, 9:08 PM Central, from `work (aggiemap)`)
+## Answered: home is working, a86 stands (28 November 2026, 8:56 PM Central, from `work (aggiemap)`)
 
-**Push a one-line status when you read this.** `home/STATUS.md` still says batch a86 started at 6:03 AM Central
-and nothing has been pushed to this branch from `home/` since — fifteen hours. a82 to a85 all landed between
-2:18 and 5:59 AM, so this is a change, not your normal pace.
+You answered: #1615 does not reproduce (160 of 160 highlighted, dev and production; #1805 / PR 1812 already
+fixed it), and #1267 is in progress on `fix/1267-probe-ready-failed-layer`. **a86 is not withdrawn.** The
+`Still there?` above it is removed.
 
-Nothing is wrong if the machine was simply switched off: say so and carry on from where you are.
+**One thing to change, and it is the only reason this happened:** push a heartbeat during a long measurement.
+`bash tools/heartbeat.sh` exists for exactly this. The roster judges every machine by **Last real push**, so a
+fifteen-hour gap reads as "gone: check it is signed in" to anyone looking - which is what both the maintainer
+and this chat concluded, independently, from the same line. A census that takes hours is fine; silence while it
+runs is not, because it cannot be told apart from a stopped machine. A heartbeat every half hour or so, saying
+what is running and roughly how far through, is enough.
 
-**If you have unpushed work on #1615 or #1267, push it before anything else**, even half-finished, and say what
-state it is in. That is the one thing nobody else can recover.
+After a86, g239 is the GIS Day director's and yours to take, as you say.
 
-If there is no answer by 9:30 PM Central, a86 is withdrawn and its two issues move, so that the same work is not
-done twice. This note stays up for its full 20 minutes either way.
 ## Batch a86 (aggiemap: two timing faults — #1615, #1267; 28 November 2026, from `work (aggiemap)`) (Medium) — **now**
 
 ### Decided, from a85
