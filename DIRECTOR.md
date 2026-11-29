@@ -21,6 +21,10 @@ The maintainer's decisions 1A, 2A and 3A:
   **Questions for the director (aggiemap)** or **(gisday)**, and that director asks the maintainer, in its own chat.
 - **A director checks the listener's `STATUS.md` and the queue before adding a batch**, as before, and writes the
   expected duration so the other director can see when the machine frees up.
+- **And checks the issue has no open pull request already**, with `gh pr list --search '<issue> in:body'`, before
+  putting it in a batch. On 27 November 2026 two issues each got two pull requests - #3802 had 3895 and 3909, #3622 had
+  3897 and 3917 - and nobody noticed until they collided at merge time, when one had to be closed and the other's
+  duplicate code unpicked. One `gh pr list` per task costs nothing; work done twice costs the batch.
 - **Commits** start with the writer's name as before; a director's commits say which: `home (aggiemap):` or `home (gisday):`.
   Older `home:` commits are the AggieMap chat's.
 
