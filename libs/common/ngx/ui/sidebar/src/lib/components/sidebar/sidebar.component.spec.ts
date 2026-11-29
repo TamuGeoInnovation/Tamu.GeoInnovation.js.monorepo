@@ -18,7 +18,7 @@ describe('SidebarComponent', () => {
 
     const tabFixture = TestBed.createComponent(SidebarTabComponent);
     const sidebarTab = tabFixture.componentInstance;
-    const mouseEvent: MouseEvent = {} as unknown as MouseEvent;
+    const press = () => (tabFixture.nativeElement as HTMLElement).querySelector<HTMLElement>('div[role=button]').click();
     tabFixture.componentRef.setInput('route', 'test');
 
     expect(sidebarComponent).toBeTruthy();
@@ -26,11 +26,11 @@ describe('SidebarComponent', () => {
     Object.defineProperty(sidebarComponent, 'tabs', { value: () => [sidebarTab] });
     expect(sidebarComponent.ngAfterContentInit()).toBeUndefined();
 
-    (sidebarTab as unknown as { clicked: (MouseEvent) => unknown }).clicked(mouseEvent);
+    press();
     expect(sidebarComponent.currentView).toEqual(sidebarTab.route());
     expect(sidebarComponent.visible()).toBeTruthy();
 
-    (sidebarTab as unknown as { clicked: (MouseEvent) => unknown }).clicked(mouseEvent);
+    press();
     expect(sidebarComponent.currentView).toEqual(sidebarTab.route());
     expect(sidebarComponent.visible()).toBeFalsy();
 

@@ -858,7 +858,12 @@ export const FootballParkingOptions: SpecialEventOptions = [
       },
       {
         value: TransportType.MICROMOBILITY,
-        label: 'Micromobility'
+        label: 'Micromobility',
+        // #3962: centred on the micromobility parking and the bike dismount zones together, as production answered
+        // them on 29 November 2026. At the map's own centre the parking ran off both widths' maps; here both layers
+        // are in view on a desktop and a phone, for entry and exit alike, at the same zoom. The other modes keep the
+        // map's centre; `layer-in-view.spec.ts` checks the pedestrian one.
+        mapView: { center: [-96.34166, 30.61489], zoom: 16 }
       },
       {
         value: TransportType.PEDESTRIAN,

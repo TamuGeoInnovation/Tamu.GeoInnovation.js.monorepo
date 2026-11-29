@@ -1,4 +1,10 @@
-import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
@@ -78,7 +84,8 @@ export class FormService extends BaseService<CompetitionForm> {
         throw new InternalServerErrorException('Failed to create competition season .');
       }
     } else {
-      throw new InternalServerErrorException('Competition season already exists.');
+      // The caller's conflict, not the server's failure (#3947).
+      throw new ConflictException('Competition season already exists.');
     }
   }
 
