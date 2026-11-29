@@ -32,7 +32,8 @@ async function focused(page: Page): Promise<{ label: string; host: string | null
     }
 
     return {
-      label: (el?.getAttribute('aria-label') ?? el?.textContent ?? '').trim(),
+      // A text box names itself by its placeholder.
+      label: (el?.getAttribute('aria-label') ?? el?.getAttribute('placeholder') ?? el?.textContent ?? '').trim(),
       host: host?.tagName.toLowerCase() ?? null
     };
   });
