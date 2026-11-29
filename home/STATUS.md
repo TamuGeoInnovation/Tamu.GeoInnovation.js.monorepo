@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a99** (#2007, lotFill to symbolFromServiceClass), since 11:20 AM Central, 29 November: red 4 of 4 for the right reason (11:24 AM); before images, then the fixed build, green and after images.
+- **Batch a99** (#2007, lotFill to symbolFromServiceClass, the last AggieMap batch), since 11:20 AM Central, 29 November: green 4 of 4, no colour moved, release entry in; pre-pr-check (affected) running since .
 
 ## Finished
 - **Batch a98** (report `home/reports/2026-11-29-a98.md`, 9:26 AM Central): the nightly's 66 failures are 0 real faults on `development`, 52 checks for fixes not yet deployed (route 47 included, proved), 14 timeouts, 0 tolerated; nothing filed; no branch.
