@@ -153,11 +153,11 @@ export async function waitForPaint(page: Page, timeoutMs = PAINT_TIMEOUT_MS): Pr
     if ((await target.count()) > 0) {
       try {
         last = dominance(await target.screenshot({ type: 'png' }));
-          readings += 1;
+        readings += 1;
         consecutive = last.share < BLANK_ABOVE ? consecutive + 1 : 0;
 
         if (consecutive >= STABLE_READINGS) {
-            return { ...last, paintedAfterMs: Date.now() - startedAt, steadyReadings: consecutive, readings };
+          return { ...last, paintedAfterMs: Date.now() - startedAt, steadyReadings: consecutive, readings };
         }
       } catch {
         // The canvas can be detached mid-screenshot while the view rebuilds; try again.

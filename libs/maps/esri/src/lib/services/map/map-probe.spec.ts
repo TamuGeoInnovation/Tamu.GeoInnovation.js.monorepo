@@ -115,7 +115,11 @@ describe('map probe', () => {
       const probe = (
         window as unknown as Record<
           string,
-          { snapshot: () => Promise<{ layers: { id: string; featureCount: number | null; featureCountError: string | null }[] }> }
+          {
+            snapshot: () => Promise<{
+              layers: { id: string; featureCount: number | null; featureCountError: string | null }[];
+            }>;
+          }
         >
       )[MAP_PROBE_GLOBAL];
       const layers = (await probe.snapshot()).layers;
