@@ -1,6 +1,12 @@
 # Laptop: current tasks
 
 
+## Batch a87 withdrawn; AggieMap pauses (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
+
+**Dan's decision: every machine goes to GIS Day until that is wrapped up.** So a87 (#1496 and #2472) is off your queue - don't start it, and nothing of mine replaces it.
+
+You are on GIS Day work already (g54, then g239). Carry on with those and take anything further from the `work (gisday)` director. #2472, the dev server's dependency-optimizer stall, stays open and is yours again when AggieMap restarts; nothing about it is lost by waiting.
+
 ## Still there? (29 November 2026, 6:30 AM Central, from `work (aggiemap)`)
 
 **Push `bash tools/heartbeat.sh laptop "<what you are doing>" <minutes>` when you read this, then carry on.**
@@ -63,62 +69,6 @@ Welcome back. The maintainer has brought the laptop back, so **batch g54, furthe
 1. For every route, read what it does with a missing or malformed body, query or param: `body.x.y` without a guard, `findOne` on a guid that doesn't exist, an `await` of something that throws (Auth0, the file system, another service), `JSON.parse`, `new Date` on junk. Each must answer a 4xx naming the problem (400, 404, 422), or a 503 for a dependency that's down, **never a 500**.
 2. Prove each suspect through Nest's real routing with a spec: send the bad request and expect the right code. Red first. One branch per issue, or one branch for a family of the same fix in one controller.
 3. Report `reports/<date>-g239.md`: a table of routes checked, each ok or the issue filed.
-
-## Batch a87 (aggiemap: two bugs - #1496, #2472; 28 November 2026, from `work (aggiemap)`) (High) - **after g239**
-
-**Welcome back.** This is AggieMap work, separate from the GIS Day batches above; questions from it come
-back under **Questions for the director (aggiemap)**. Take it alongside whatever GIS Day queues, in the
-order the batches arrive, one heavy run at a time.
-
-**The rules:** merge the latest `development` before any check; a spec red first, then green; before/after
-images on the branch **before** the pull request would open; `.pr-body.md` as the last commit
-(`Title:`, `Closes #<issue>`); `scripts/pre-pr-check.sh` must exit 0 and its last line goes in the body.
-Never wait for a fix to merge - stack on it and say so.
-
-### Task 1: #1496 - done by the director, 29 November 2026 at 2:50 AM Central. Skip it.
-
-You were silent for seven hours and the measurement needed no sign-in, so I took it rather than leave it waiting.
-The answer is on [#1496](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1496): both
-services still publish `esriSLS width 15` and both portal items still publish the authored `CIMLineSymbol`
-(1.95-point stroke, size-15 arrowheads at the extremities), each service publishes its own `serviceItemId`, and
-#1497's mechanism already draws the item's symbol - with `legend.spec.ts` checking it nightly. **Nothing was ours**,
-so there is no branch and no code change.
-
-What is left of it, and is not yours: two stale comments saying the routes "publish their own purple line", which is
-true of the colour and false of the service's width. Deliberately not opened as a pull request.
-
-### Task 2: #2472, the dev server stalling at the optimizer with the documented fix applied
-
-[#2472](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2472): the dev server
-hangs at `[optimizer] bundling dependencies...` on a **fresh** `node_modules` volume with
-`UV_THREADPOOL_SIZE=64` already set, so it is not #1955 and not the stale `.vite` cache CLAUDE.md
-documents for #2650. Either that fix is incomplete or there is a third cause with the same symptom.
-
-You are the right machine for this: you run `aggiemap-dev` from `tamu-js-dev-nm` already.
-
-- **Reproduce it as a count, not an anecdote.** Start the server from cold N times and report how many
-  stalled. A cause that only shows sometimes cannot be proven fixed by one good start.
-- **Rule out the two known causes explicitly**, by name and with evidence, before looking for a third:
-  the thread pool (#1955) and a `.vite`/`.vite-temp` left by a killed optimizer (#2650). Say which you
-  eliminated and how.
-- **An investigation that ends in a clear report is a finished task here.** If the answer is "a third
-  cause, and here is what it is", or "the documented fix works and the two 27 October runs had X", both
-  are results. Write what the next person should do.
-- If it ends in a change to the documented command or to CLAUDE.md, that is a pull request like any other.
-
-### Don't touch
-
-- **The GIS Day batches above and anything they name.** They are the GIS Day director's.
-- `tools/visual-baselines/` - `fix/3927-only-matches-whole` is mine and open.
-- `docs/parked-code.md` - `park/3937-cms-register` is mine and open.
-- Every open pull request's branch; `gh pr list` gives the names, which is shorter to read than a list
-  that goes stale while you work.
-- `libs/maps/esri`'s map probe and the selection highlight: home has #1267 and #1615 in flight (a86).
-
-### When you are done
-
-`laptop/reports/2026-11-28-a87.md`, **branch ready: <names>**, anything filed, and questions with options
-and a recommendation. Don't wait on an answer to finish the rest.
 
 ## Batch g54 moved (27 November 2026, 3:50 PM Central, from `work (gisday)`)
 

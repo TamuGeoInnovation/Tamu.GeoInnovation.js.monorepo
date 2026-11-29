@@ -1,6 +1,15 @@
 # Home machine: current tasks
 
 
+## AggieMap work pauses after a99 (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
+
+**Dan's decision: every machine goes to GIS Day until that is wrapped up.** AggieMap pauses once what is already in flight is finished.
+
+- **Finish a99** (#2007). It is in flight - you have it red 4 of 4 for the right reason - so it runs to the end: the fix, both maps' before and after images, the release entry, `pre-pr-check.sh`, the branch pushed and your report. That is the last AggieMap batch.
+- **Then take GIS Day work**, from the `work (gisday)` director, and nothing from me. If a GIS Day batch is already in your file, start it; if none is, say so in your status and listen.
+- **I am queuing nothing more.** Not #3969, not #3972, not the nightly's two issues ([#3973](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3973), [#3974](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3974), both filed today so they are on the record rather than in anyone's head). Do not pick any of them up on your own.
+- **If a99 turns out to be step 2** - `symbolFromServiceClass` cannot express what the lot layers need - report that and stop, exactly as the batch says. Do not extend it to keep AggieMap work alive.
+
 ## Batch a99 (aggiemap: #2007, two mechanisms for the same thing, one with colours written in by hand; 29 November 2026, 11:25 AM Central, from `work (aggiemap)`) (Low) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
