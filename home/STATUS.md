@@ -14,10 +14,11 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a104** (#1732, #1889): timings done (#1889 gone: 3D in 17 to 26 s on both basemaps; #1732 unchanged: vector blank 3 to 6 s against raster under 1 s), recorded in build-times.md; pre-pr-check queued after a106's.
-- **Batch a106** (#3776, four high CodeQL alerts): guards reshaped, behaviour identical 13 of 13; pre-pr-check running since 2:53 PM.
+- Nothing: listening for AggieMap work, 3:18 PM Central, 29 November.
 
 ## Finished
+- **Batch a104** (report `home/reports/2026-11-29-a104.md`, 3:18 PM Central): `docs/1732-1889-3d-after-vtbase4` at `29dab376c` pushed; #1889 gone (3D in 17 to 26 s on both basemaps), #1732 unchanged (vector blank 3 to 6 s against raster under 1 s), recorded in build-times.md, three comments corrected; pre-pr-check fails only "Has a linked issue" (no closing keyword, as asked): Question 1.
+- **Batch a106** (report `home/reports/2026-11-29-a106.md`, 3:18 PM Central): `fix/3776-codeql-high-alerts` at `71ce9b05b` ready (pre-pr-check Exit 0); the three path guards reshaped to the form CodeQL reads (behaviour identical, 13 of 13), the UES spec compares its URL as text; nothing dismissed; no questions.
 - **Batch a102** (report `home/reports/2026-11-29-a102.md`, 2:02 PM Central): `fix/1437-upcoming-event-toasts` at `546928bd8` ready (pre-pr-check Exit 0); 150 Cake & Ice Cream and Soccer raise a notice to their own maps; red 2 of 2, green 7 of 7; images with the clock set inside each window; no questions.
 - **Batch a105** (report `home/reports/2026-11-29-a105.md`, 2:00 PM Central): the 14 GIS-team bugs asked of their services: 12 still true (with the director's 3), #2127 no longer reproduces, #2702 and #2716 mostly resolved, #2529 one of three rows resolved; no branch.
 - **Batch a100** (report `home/reports/2026-11-29-a100.md`, 1:37 PM Central): `fix/3972-popup-covers-search` at `cb795eb08` ready (pre-pr-check Exit 0, 95 projects); the details open below the search box on the desktop through an opt-in AbovePopupDirective and one shared-style property; #1244 and #1806 kept; phone identical; red then green; no questions.
