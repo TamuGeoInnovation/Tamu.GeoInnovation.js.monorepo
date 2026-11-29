@@ -15,7 +15,7 @@ export const PUBLIC_ROUTES = [
   { path: '/about', name: 'about' },
   { path: '/faq', name: 'faq' },
   { path: '/contact', name: 'contact' },
-  { path: '/wayback', name: 'wayback' },
+  { path: '/wayback', name: 'wayback' }
 ] as const;
 
 /** Routes that require authentication. Unauthenticated visitors are redirected. */
