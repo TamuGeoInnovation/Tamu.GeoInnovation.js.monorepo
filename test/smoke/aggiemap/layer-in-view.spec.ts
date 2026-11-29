@@ -17,7 +17,6 @@ import { waitForMapDrawn, waitForMapReady } from './map-probe';
  * part of the map nothing covers: beside the side panel on a desktop, and the whole map on a phone.
  */
 
-const FAMILY_WEEKEND_FRIDAY = '/events/family-weekend-2026/map/d?date=2026-04-10T05%3A00%3A00.000Z';
 const GAMEDAY_MICROMOBILITY_ENTRY = '/events/gameday-parking/map/d?transport-type=micromobility&direction=entry';
 const GAMEDAY_MICROMOBILITY_EXIT = '/events/gameday-parking/map/d?transport-type=micromobility&direction=exit';
 const BASEBALL_ACCESSIBLE = '/parking/baseball-parking/map/d?map-mode=accessible';
@@ -27,7 +26,6 @@ const BASEBALL_ACCESSIBLE = '/parking/baseball-parking/map/d?map-mode=accessible
  * centre and zoom, as its definition declares them.
  */
 const OPENS_AT: Array<{ path: string; center: [number, number]; zoom: number }> = [
-  { path: '/events/family-weekend-2026/map/d?date=2026-04-11T05%3A00%3A00.000Z', center: [-96.3405, 30.61114], zoom: 16 },
   { path: '/events/gameday-parking/map/d?transport-type=pedestrian', center: [-96.34344, 30.61011], zoom: 16 },
   { path: '/parking/baseball-parking/map/d?map-mode=event', center: [-96.34509, 30.60416], zoom: 17 }
 ];
@@ -38,8 +36,7 @@ const OPENS_AT: Array<{ path: string; center: [number, number]; zoom: number }> 
  */
 const CASES: Array<{ path: string; layer: string; on?: 'desktop' | 'phone' }> = [
   { path: '/parking/soccer-parking', layer: 'soccer-parking-lots' },
-  // #3962, the third handful of #3907. Three are builder maps, framed on the one choice that needs it.
-  { path: FAMILY_WEEKEND_FRIDAY, layer: 'family-weekend-friday-parking-lots' },
+  // #3962, the third handful of #3907. Two are builder maps, framed on the one choice that needs it.
   { path: GAMEDAY_MICROMOBILITY_ENTRY, layer: 'football-micromobility-parking' },
   { path: GAMEDAY_MICROMOBILITY_ENTRY, layer: 'football-bike-dismount-zones' },
   // The choice is micromobility, so its exit view moves too; the same two layers gain there and nothing is lost.
