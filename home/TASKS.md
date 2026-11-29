@@ -1,33 +1,41 @@
 # Home machine: current tasks
 
 
-## Batch a90 (aggiemap: #1267, the map probe's `ready` is often never true; 29 November 2026, 5:15 AM Central, from `work (aggiemap)`) (Medium) - **after g246**
+## Batch a91 (aggiemap: #1889 and #1732, the dev vector basemap in 3D; 29 November 2026, 5:55 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-**Your a89 answers:** Question 1, **A** - and done for you, so do not repeat it. The [harness comment on #3907](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3907#issuecomment-7253434486) now builds its phone from `{ width: 375, height: 812 }`, the suite's own `PHONE_VIEWPORT` from `test/smoke/aggiemap/fixtures.ts`, with three lines above it saying why and naming the Family Weekend case. Your branch is [PR 3964](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3964), open with every field set.
+**Your a90 answers: Question 1, A** - no branch, PR 3950 closes #1267, and nothing else is needed. **Question 2, A** - the paint check stays as it is, and your reasoning is the record: `ready` is true at 5 to 7 seconds while `/map` draws until 25 to 31, so a check that answers "has this drawn" must not wait on `ready`. I have put your whole measurement on [#1267](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1267#issuecomment-7254491290), including that the two tests cannot be proven red and why, so the closure is explained rather than silent.
 
-**#3907 is now waiting on four owner answers, not on measurement**, so nothing more is queued against it. The four and their numbers are recorded on it.
+**a90 should not have been queued, and that is mine, not yours.** PR 3950 - your own a86 branch - was already open and closing #1267 while I wrote the batch. I read the issue's Status as "fields are set" when In Progress meant "someone has it". `DIRECTOR.md` now carries the check that catches it: read what every open pull request closes before writing any batch. You lost a batch proving work already done; sorry.
 
-[#1267](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1267): `window.__tamuGiscMapProbe.ready` was observed never becoming true within 80 seconds on most maps, on **both** environments, while the maps themselves painted in 6 to 13 seconds. It is the signal the smoke suite waits on, and a wait built on it has already produced two wrong conclusions. The paint check from #1259 avoids it deliberately, which is a workaround.
+### The two issues, which are probably one cause
 
-### What to establish, in this order
+[#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889) (going **into** 3D) and [#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732) (coming **back** to 2D) are both only slow on development's vector tile basemap, and both plausibly for the same reason: that basemap is EPSG:32139 and the 3D scene is not, so `EsriMapService.setView()` detaches the outgoing view and rebuilds every layer view on the incoming one. Measured so far:
 
-1. **Measure it first, on production, before changing anything.** For `/map`, `/campus/galveston`, `/campus/mcallen` and `/campus/dc-bush-school`, poll the probe every second for 90 seconds and record, per map: when `ready` turns true (or that it never does), when the view first painted, and **the state of every layer at the end** - which layers are still not settled, and whether each is one of `environments.json`'s tolerated failures. The issue's three hypotheses are in its body; answer each with the numbers rather than by reading the code alone.
-2. **Then read `libs/maps/esri`'s probe** and say which condition is unmet, naming the file and line.
-3. **Decide what `ready` should mean** and put the recommendation in your report with its cost: the issue asks whether it should mean "the view has drawn" rather than "every layer settled". If the answer changes what callers get, list every caller first, as you did for g245's 19 routes - `git grep -n '__tamuGiscMapProbe' -- test tools libs` - and say what each would see.
-4. **Red first:** add to `map-probe.spec.ts` a case for a map with a failing layer and one for a map whose layers arrive in several batches, both of which must reach `ready`. Prove them red against the current implementation, with the failure text in your report, before the fix.
-5. **Do not change the paint check** (#1259) in this batch, and do not remove its comment: if the fix makes it unnecessary, say so in the report and file it rather than doing it here.
+| | Raster basemap | Dev's vector basemap |
+| --- | --- | --- |
+| Into 3D (`perspective.spec.ts:92`, alone, one worker) | 2.0 min | **5.5 min** |
+| Back to 2D (local server, smoke browser) | 0.6-0.8 s | **3.3-3.9 s** |
+
+#1889 is also a standing cause of first-attempt failures in the release tier - three runs out of three, always the vector basemap - so it feeds [#1716](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1716) rather than being a separate flake. And it is a visitor's wait, not only a test's.
+
+### What to do, in this order
+
+1. **Measure both on the deployed development site in a real browser, before touching anything** - this has never been done; both numbers above are a local server or the work machine. Record, for the main map on each basemap offered there: click to 3D drawn, and click back to 2D drawn, three times each. If the deployed numbers are nothing like the table, say so and stop for a decision rather than fixing the local one.
+2. **Find where the time goes**, with the browser's own measurements rather than by reading the code: the spatial-reference change, the rebuilt layer views, or the tile fetches. Name the three costs with numbers. The comments in `setView()` say why the views are detached (a hidden 2D view choked on the 3D-only buildings layer and blanked the canvas), so whatever you propose has to survive that.
+3. **Say whether one change fixes both** before writing it. If it does, one branch and one issue closing the other as a duplicate is wrong - close neither early; put the finding in your report and I will decide which closes which. If it is two causes, two branches.
+4. **Red first, with a limit.** A check on the time from the click to a drawn 2D map, and one for 3D, each failing on today's code with its measured number in the failure text. `perspective.spec.ts` is where 3D already lives.
+5. If the honest answer is "this is ArcGIS 5.0.19 reprojecting, and we cannot make it fast", **that is a result** - report it with the numbers and do not force a fix. A measured "not ours" is worth as much as a branch.
 
 ### Branch and don't touch
 
-Branch `fix/1267-probe-ready` from the latest `development`. Don't touch `test/smoke/aggiemap/layer-in-view.spec.ts` or the event definitions (PRs 3960 and 3964 are open on them), or `docs/parked-code.md` (PR 3943).
-
-A probe change is a shared-library change, so this one is **not** a bug-fix-scoped check: run `scripts/pre-pr-check.sh` with `affected`, not a project list.
+Branch from the latest `development`. `libs/maps/esri` is a shared library, so run `scripts/pre-pr-check.sh` with `affected`, not a project list. Don't touch `test/smoke/aggiemap/layer-in-view.spec.ts`, the event definitions, `libs/maps/esri/src/lib/services/map/map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them.
 
 ### When you are done
 
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #1267`. Report `reports/<date>-a90.md`, with the measurement table from step 1, the caller list if step 3 needs one, and the red failure text. Then say "branch ready: <name>".
+`.pr-body.md` not committed; the body in your report with its `Title:` line and the right `Closes #`. Report `reports/<date>-a91.md`, with the deployed measurements from step 1, the three costs from step 2, and your answer to step 3. Then say "branch ready: <name>", or "no branch" with the result.
+
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.

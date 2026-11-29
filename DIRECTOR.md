@@ -548,6 +548,21 @@ directors picking the same batch number; nothing stopped them picking the same *
    branch is pushed. It is the same call directors already make, moved earlier.
 3. **A batch for another director's application says so in its heading**, as a14 did ("written by `work (gisday)` under the
    AggieMap director's letter, at its request"), and is only written after asking that director. Its questions go to the owner.
+4. **Read what every open pull request closes before writing any batch, not only the issue's Status.** One command answers it
+   for the whole repository:
+
+   ```bash
+   for n in $(gh pr list -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo --state open --limit 50 --json number --jq '.[].number'); do
+     printf '%s -> %s\n' "$n" "$(gh pr view $n -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo --json closingIssuesReferences --jq '[.closingIssuesReferences[].number]|join(",")')"
+   done
+   ```
+
+   On 29 November 2026 the AggieMap director queued #1267 to `home` as batch a90 while **PR 3950 was already open and
+   closing it** - a pull request that same director was tracking and handing over merge commands for the same hour. Step 1
+   was followed and did not catch it: the issue's Status read In Progress, which is what an issue with an open pull request
+   looks like, and "someone has it" was read as "its fields are set". The machine measured the whole thing again and found
+   nothing to fix, which is a batch spent proving work already done. Status says whether an issue is taken; only the closing
+   references say whether it is **finished and waiting to merge**, and that is the question a batch depends on.
 
 ## No pull request opens until `scripts/pre-pr-check.sh` exits 0 (25 November 2026, the maintainer's 1A, [#3508](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3508))
 
