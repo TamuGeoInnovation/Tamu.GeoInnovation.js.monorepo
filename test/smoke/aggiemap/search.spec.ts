@@ -153,6 +153,40 @@ test.describe('search', () => {
     });
   }
 
+  /**
+   * #3972. On a desktop the chosen result's details open inside the side panel, and they covered the whole of it, the
+   * search box and its clear button included, so the next search began with closing the details. The search box stays in
+   * use beside them: its clear button empties it, and a new search's results can be chosen over the details.
+   */
+  test("/map/d: with a chosen result's details open, the search box still clears and searches again", async ({ page }) => {
+    test.setTimeout(240_000);
+    await openMap(page, '/map/d');
+
+    const input = page.getByPlaceholder('Find Building or Parking');
+    const results = page.locator('.search-results-container');
+    const option = (result: string) => results.getByRole('option', { name: new RegExp(`^${escapeRegExp(result)}$`, 'i') });
+    const popup = page.locator('tamu-gisc-feature-popup .popup');
+
+    await input.click();
+    await input.pressSequentially('Wehner', { delay: 80 });
+    await option('Wehner Building (1510)').click({ timeout: 20_000 });
+    await expect(popup, 'choosing "Wehner Building (1510)" did not open its details').toContainText(/Wehner/, {
+      timeout: 15_000
+    });
+
+    // A click that lands on the details instead fails here, saying which element would have received it.
+    await page.getByRole('button', { name: 'Clear search' }).click({ timeout: 10_000 });
+    await expect(input, 'the clear button did not empty the search box').toHaveValue('');
+
+    await input.click({ timeout: 10_000 });
+    await input.pressSequentially('Bonfire', { delay: 80 });
+    await option('Bonfire Memorial (9797)').click({ timeout: 20_000 });
+    await expect(popup, 'choosing "Bonfire Memorial (9797)" over the open details did not show its details').toContainText(
+      /Bonfire Memorial/,
+      { timeout: 15_000 }
+    );
+  });
+
   for (const { mapPath, term } of NO_MATCH_CASES) {
     test(`${mapPath}: "${term}" matches nothing and lists no results`, async ({ page }) => {
       await openMap(page, mapPath);

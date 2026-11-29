@@ -44,6 +44,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.pick.outputs.matrix }}
+      environments: ${{ steps.pick.outputs.environments }}
     steps:
       # Each environment's settings live in test/smoke/aggiemap/environments.json, shared with
       # run-local.sh, so a run from a workstation checks exactly what the scheduled run checks.
@@ -61,36 +62,57 @@ jobs:
             *)           selected='["production","development"]' ;;
           esac
 
-          matrix=$(jq -c --argjson selected "$selected" '
+          # Each environment runs as SHARDS shards (#3974). One runner at four workers got through 860 of
+          # 1,611 tests on development and 1,168 of 1,580 on production in 1.8 hours, so a whole run needed
+          # about 3.5 and 2.5 hours in a job that is cut off well before either, and the nightly produced a
+          # result once between 18 October and 29 November. Four shards put each job near 400 tests.
+          shards=4
+
+          matrix=$(jq -c --argjson selected "$selected" --argjson count "$shards" '
             . as $envs
             | { include: [ $selected[] as $name
+                | range(1; $count + 1) as $shard
                 | $envs[$name]
                 | { name: $name,
+                    shard: $shard,
+                    shard_count: $count,
                     base_url: .baseUrl,
                     gtag: .gtag,
                     label: .healthLabel,
                     allowed_layer_failures: (.allowedLayerFailures | join(",")) } ] }
           ' test/smoke/aggiemap/environments.json)
 
+          # One entry per environment, for the health job: the issue is opened and closed once per
+          # environment, never once per shard.
+          environments=$(jq -c --argjson selected "$selected" '
+            . as $envs
+            | { include: [ $selected[] as $name
+                | $envs[$name]
+                | { name: $name, base_url: .baseUrl, label: .healthLabel } ] }
+          ' test/smoke/aggiemap/environments.json)
+
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "environments=$environments" >> "$GITHUB_OUTPUT"
 
   smoke:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.name }} ${{ matrix.shard }}/${{ matrix.shard_count }}
     needs: setup
     runs-on: ubuntu-24.04
     # Generous on purpose. A job that exceeds this is *cancelled*, not failed, and `if: failure()`
     # steps do not run on cancellation - so a slow failure would produce a red job and no issue,
     # which is the one outcome this workflow must not have.
     #
-    # 120 since #1445. Runs took 25-43 minutes before the production framing baseline
-    # (framing.spec.ts, 412 routes) joined the suite; that spec alone takes 40-47 minutes, and on
-    # 5 October a production run was still going when 75 cancelled it. Expected now: 80-90 minutes.
-    # This is headroom, not a fix: shortening the suite is #1426.
+    # 120 since #1445, and 45 per shard since #3974. Runs took 25-43 minutes before the production
+    # framing baseline (framing.spec.ts, 412 routes) joined the suite; that spec alone takes 40-47
+    # minutes, and on 5 October a production run was still going when 75 cancelled it. One unsharded
+    # job needed about 3.5 hours on development. A quarter of the suite is about 400 tests, roughly 27
+    # minutes at the rate measured on 29 November, so 45 is headroom rather than a target.
+    # This is capacity, not brevity: shortening the suite is #1426.
     #
     # The suite stops itself first (`--global-timeout` below), so running out of time fails the run
     # and opens or updates the health issue like any other failure (#1748). From 3 to 27 November every
     # night ran into this limit instead, ended `cancelled`, and said nothing.
-    timeout-minutes: 120
+    timeout-minutes: 45
 
     strategy:
       # One unhealthy environment must not cancel the check on the other - knowing whether a failure
@@ -192,6 +214,39 @@ jobs:
         if: steps.probe.outputs.present == 'true'
         run: bash scripts/smoke-deployed.sh "${{ matrix.name }}" >> "$GITHUB_ENV"
 
+      # The suite is run as it was when this build was cut (#3973).
+      #
+      # Without this, the specs come from `development`'s tip and the application comes from a build behind it, so a
+      # check merged in the same commit as its fix runs against a build that can contain neither and fails by design.
+      # On 29 November the deployed builds were 100 and 256 commits behind, with 15 and 25 spec-touching commits in
+      # between, and 52 of the run's 66 failures were checks for fixes that had merged and were not yet deployed.
+      #
+      # The tag is the build's commit (scripts/tag-build.sh, #1145) and the step above has just resolved it. The
+      # directory is REMOVED before the checkout: `git checkout <tag> -- <dir>` overwrites and adds, but never deletes,
+      # so a spec file added after the build would otherwise survive and run against a build that predates it - which
+      # is the very failure this step exists to stop.
+      #
+      # `environments.json` is deliberately kept from the tip. It is not a check: it is where each environment's
+      # address, expected analytics id and tolerated service failures are recorded, and those are current decisions
+      # about the environment rather than part of the build under test. The smoke README says to change expectations
+      # there, so they must be the ones in force today.
+      #
+      # When there is no tag to compare with, AGGIEMAP_SMOKE_DEPLOYED_TAG is empty and this is skipped: the suite then
+      # runs from the tip exactly as it did before, because a run that cannot tell must still run.
+      - name: Check the suite out at the deployed build's commit
+        if: steps.probe.outputs.present == 'true' && env.AGGIEMAP_SMOKE_DEPLOYED_TAG != ''
+        shell: bash
+        run: |
+          echo "Running the suite as it was at $AGGIEMAP_SMOKE_DEPLOYED_TAG, the build ${{ matrix.name }} is serving."
+
+          rm -rf test/smoke/aggiemap
+          git checkout "$AGGIEMAP_SMOKE_DEPLOYED_TAG" -- test/smoke/aggiemap playwright.aggiemap-smoke.config.ts
+          git checkout HEAD -- test/smoke/aggiemap/environments.json
+
+          # Said in the log, because a reader of a red run needs to know which specs ran.
+          echo "Spec files: $(find test/smoke/aggiemap -name '*.spec.ts' | wc -l), from $AGGIEMAP_SMOKE_DEPLOYED_TAG"
+          echo "environments.json: kept from this branch"
+
       - name: Setup Node
         if: steps.probe.outputs.present == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -221,16 +276,21 @@ jobs:
         if: steps.probe.outputs.present == 'true'
         run: npx playwright install --with-deps chromium
 
-      # Stopped by Playwright at 105 minutes, inside the job's 120, so a run that has not finished ends
+      # Stopped by Playwright at 40 minutes, inside the job's 45, so a shard that has not finished ends
       # as a failure with its report written (the tests it had not reached are listed as not run), rather
       # than being killed by the job limit with nothing written and no health issue (#1748). The output
       # is kept so the report step can say the run did not finish.
+      #
+      # --shard splits by spec FILE, not by test, so the 43 spec files divide unevenly by design: a shard
+      # holding framing.spec.ts carries more than its quarter. That is why the limit is 45 rather than 30.
       - name: Run smoke tests
         if: steps.probe.outputs.present == 'true'
         shell: bash
         run: |
           set -o pipefail
-          npx playwright test --config=playwright.aggiemap-smoke.config.ts --global-timeout=6300000 2>&1 | tee smoke-output.txt
+          npx playwright test --config=playwright.aggiemap-smoke.config.ts \
+            --shard=${{ matrix.shard }}/${{ matrix.shard_count }} \
+            --global-timeout=2400000 2>&1 | tee smoke-output.txt
 
       # Only on failure, or a run stopped before it finished. A healthy run should leave nothing behind
       # but a green check. The report holds each test's duration, which is how a slow night is measured.
@@ -238,48 +298,134 @@ jobs:
         if: failure() || cancelled()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: aggiemap-smoke-${{ matrix.name }}-${{ github.run_id }}
+          name: aggiemap-smoke-${{ matrix.name }}-${{ matrix.shard }}-${{ github.run_id }}
           path: playwright-report/
           retention-days: 14
 
-      # Opens one issue per environment and keeps it updated, rather than filing a new one each day.
-      # A layer that breaks on a Friday and is fixed the next Wednesday would otherwise produce five
-      # identical issues, which is how a label stops being read.
-      #
-      # Also when the job was cancelled: by its time limit or by hand, the run checked nothing to the end,
-      # which must be at least as loud as a failure (#1748). A cancelled job still runs `cancelled()` steps.
-      - name: Report failure
-        if: failure() || cancelled()
+      # Each shard records how it ended, for the health job below. Written on every outcome, including a
+      # cancellation, because a shard that was cut off checked nothing to the end and must not let the
+      # environment's issue be closed (#1748).
+      - name: Record this shard's result
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+          PROBE: ${{ steps.probe.outputs.present }}
+        run: |
+          mkdir -p shard-status
+
+          # What kind of red this is, kept from the per-job reporter it replaces: a suite that ran out of
+          # time has checked only part of the maps, which is a different thing from maps that failed.
+          detail=''
+          if grep -Eq 'Timed out waiting [0-9]+s for the' smoke-output.txt 2>/dev/null; then
+            detail='ran-out-of-time'
+          fi
+
+          printf '%s %s %s\n' "$JOB_STATUS" "${PROBE:-false}" "$detail" \
+            > "shard-status/${{ matrix.name }}-${{ matrix.shard }}.txt"
+
+      - name: Upload this shard's result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-status-${{ matrix.name }}-${{ matrix.shard }}-${{ github.run_id }}
+          path: shard-status/
+          retention-days: 7
+
+  # One health issue per environment, decided from every shard of that environment together (#3974).
+  #
+  # This is a job rather than a step in `smoke` because the suite is sharded: four shards reporting for
+  # themselves would comment four times on one bad night, and - worse - a green shard would close an issue
+  # that a red shard had just opened, because each shard only knows its own quarter.
+  health:
+    name: ${{ matrix.name }} health
+    needs: [setup, smoke]
+    # Always, so a failing or cancelled shard is still reported. The decision below reads the shards'
+    # recorded results rather than this job's own status.
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup.outputs.environments) }}
+
+    steps:
+      - name: Collect this environment's shard results
+        id: shards
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        continue-on-error: true
+        with:
+          pattern: smoke-status-${{ matrix.name }}-*-${{ github.run_id }}
+          merge-multiple: true
+          path: shard-status
+
+      - name: Open, update or close the health issue
         env:
           GH_TOKEN: ${{ github.token }}
-          # job.status, not cancelled(): that function is only allowed in an `if`, and actionlint fails the
-          # workflow for using it anywhere else. job.status reads "cancelled" in a step running under
-          # `if: cancelled()`, which is the same answer.
-          JOB_STATUS: ${{ job.status }}
         shell: bash
         run: |
           run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
 
-          # What kind of red this is, said in the comment: a suite that ran out of time has checked only
-          # part of the maps, which is a different thing from maps that failed (#1748).
-          if [ "$JOB_STATUS" = 'cancelled' ]; then
-            what="did not finish: the job was cancelled, by its time limit or by hand, so nothing was checked to the end"
-          elif grep -Eq 'Timed out waiting [0-9]+s for the' smoke-output.txt 2>/dev/null; then
-            what="did not finish: it ran out of its 105 minutes, so the tests it had not reached are listed as not run in the report"
+          shopt -s nullglob
+          files=(shard-status/${{ matrix.name }}-*.txt)
+
+          # No results at all means the shards never reached the point of recording one - setup failed, or
+          # the matrix was empty. Nothing was checked, so nothing is said and nothing is closed.
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No shard results for ${{ matrix.name }}; leaving its health issue alone."
+            exit 0
+          fi
+
+          bad=''
+          out_of_time=false
+          cancelled=false
+          probed=false
+
+          for f in "${files[@]}"; do
+            read -r status probe detail < "$f" || true
+            shard=$(basename "$f" .txt)
+            [ "$probe" = 'true' ] && probed=true
+            [ "$detail" = 'ran-out-of-time' ] && out_of_time=true
+            case "$status" in
+              success) ;;
+              cancelled) cancelled=true; bad="$bad $shard" ;;
+              *) bad="$bad $shard" ;;
+            esac
+          done
+
+          # A build without the map probe was skipped, not checked, so it must not close an issue (#1435).
+          if [ "$probed" != true ]; then
+            echo "The build on ${{ matrix.name }} has no map probe; nothing was checked, so its health issue is left as it is."
+            exit 0
+          fi
+
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label '${{ matrix.label }}' --state open --limit 1 --json number --jq '.[0].number // empty')
+
+          if [ -z "$bad" ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "Passing again on ${{ matrix.name }}, every shard. [Run]($run_url)"
+            fi
+            exit 0
+          fi
+
+          if [ "$cancelled" = true ]; then
+            what="did not finish: a shard was cancelled, by its time limit or by hand, so nothing was checked to the end"
+          elif [ "$out_of_time" = true ]; then
+            what="did not finish: a shard ran out of its 40 minutes, so the tests it had not reached are listed as not run in the report"
           else
             what="is failing"
           fi
-          # `--repo` explicitly: this step runs on failure, and when the failure happened before
-          # `Checkout repo` there is no repository for gh to infer from. Without it the reporter dies
-          # with "fatal: not a git repository" and hides the real failure entirely (#1435).
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label '${{ matrix.label }}' --state open --limit 1 --json number --jq '.[0].number // empty')
+
+          failed_shards=$(printf '%s' "$bad" | sed 's/^ //; s/ /, /g')
 
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "The run on ${{ matrix.name }} (\`${{ matrix.base_url }}\`) $what. [Run]($run_url)"
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" \
+              --body "The run on ${{ matrix.name }} (\`${{ matrix.base_url }}\`) $what. Shards: $failed_shards. [Run]($run_url)"
           else
             # `gh issue create` fails outright on a label that does not exist, which would break this
-            # handler on the very first real failure. Created here so the workflow needs no manual
-            # setup; harmless once it exists.
+            # handler on the very first real failure. Created here so the workflow needs no manual setup.
             gh label create --repo "$GITHUB_REPOSITORY" '${{ matrix.label }}' \
               --description 'A scheduled AggieMap smoke run is failing against this environment' \
               --color 'B60205' 2>/dev/null || true
@@ -287,7 +433,7 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" \
               --title "AggieMap smoke failing on ${{ matrix.name }}" \
               --label '${{ matrix.label }}' \
-              --body "The scheduled smoke run against \`${{ matrix.base_url }}\` $what.
+              --body "The scheduled smoke run against \`${{ matrix.base_url }}\` $what. Shards: $failed_shards.
 
           The report artifact on the run lists which maps failed and why. Layer failures generally mean a
           hosted service changed, rather than anything in this repository - see #1034 for what the suite
@@ -296,20 +442,4 @@ jobs:
           This issue is updated on each failing run and closed automatically when the run next passes.
 
           [Run]($run_url)"
-          fi
-
-      # Closes the issue once the environment recovers, so the open health issues describe the present
-      # rather than accumulating as a history of resolved alarms. Only after the suite actually ran: a
-      # skipped run (build without the probe) has checked nothing, so it must not close an issue.
-      - name: Clear failure
-        if: success() && steps.probe.outputs.present == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label '${{ matrix.label }}' --state open --limit 1 --json number --jq '.[0].number // empty')
-
-          if [ -n "$existing" ]; then
-            gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "Passing again on ${{ matrix.name }}. [Run]($run_url)"
           fi

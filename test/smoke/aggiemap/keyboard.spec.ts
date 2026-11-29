@@ -2,6 +2,7 @@ import { Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
+import { waitForMapReady } from './map-probe';
 
 /**
  * The main map's controls work from the keyboard (#2535).
@@ -124,6 +125,34 @@ test.describe('the main map by keyboard (#2535)', () => {
       await tabTo(page, "The search box's clear button", (at) => at.host === 'tamu-gisc-search' && /clear/i.test(at.label));
       await page.keyboard.press(key);
       await expect(box, `the clear button did not empty the search box with ${key}`).toHaveValue('', { timeout: 10_000 });
+    });
+
+    /**
+     * #3969: the clicked-coordinates box showed only after a mouse click on the map, so without a mouse it never appeared.
+     * Moving the map with the keyboard, as the viewfinder is used, now shows the latitude and longitude of the map's
+     * centre, the point the viewfinder lists buildings around; and the box is reached by Tab and copies with the key.
+     */
+    test(`moving the map with the keyboard shows the centre's coordinates, which copy with ${key}`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await open(page);
+      await waitForMapReady(page, `the map on ${MAP} never finished loading`);
+
+      const coordinates = page.locator('tamu-gisc-click-coordinates .point-coords');
+
+      // Focused rather than clicked, as in map-coordinates.spec.ts: a click would show the clicked point instead.
+      await page.locator('.esri-view-surface').first().focus();
+      await page.keyboard.press('ArrowUp');
+
+      // The map opens on the middle of campus, at about 30.613, -96.345.
+      await expect(coordinates, 'moving the map with the keyboard showed no coordinates').toContainText(
+        /Latitude: 30\.6\d{3}/,
+        { timeout: 30_000 }
+      );
+      await expect(coordinates).toContainText(/Longitude: -96\.3\d{4}/);
+
+      await tabTo(page, 'The coordinates box', (at) => at.host === 'tamu-gisc-click-coordinates');
+      await page.keyboard.press(key);
+      await expect(coordinates, `the coordinates did not copy with ${key}`).toHaveClass(/active/, { timeout: 5_000 });
     });
   }
 });

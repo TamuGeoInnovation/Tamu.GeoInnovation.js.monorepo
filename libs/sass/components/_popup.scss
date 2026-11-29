@@ -6,9 +6,10 @@
   display: block;
   position: absolute;
   font-size: 0.9rem;
-  top: 0;
+  // Below anything in its panel marked to stay usable, such as the desktop search box (AbovePopupDirective, #3972).
+  top: var(--tamu-gisc-popup-top, 0px);
   right: 0;
-  height: 100%;
+  height: calc(100% - var(--tamu-gisc-popup-top, 0px));
   width: 22.5rem;
   background: #ffffff;
   overflow: hidden;

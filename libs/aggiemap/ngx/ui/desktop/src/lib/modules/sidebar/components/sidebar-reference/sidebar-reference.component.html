@@ -1,4 +1,6 @@
-<tamu-gisc-search [placeholder]="'Find Building or Parking'" [leftActionIcon]="'search'" [rightActionIcon]="'close'" (result)="onSearchResult($event)"></tamu-gisc-search>
+<!-- tamuGiscAbovePopup: a chosen result's details open below the search box, not over it, so it can be cleared and used
+again (#3972). -->
+<tamu-gisc-search tamuGiscAbovePopup [placeholder]="'Find Building or Parking'" [leftActionIcon]="'search'" [rightActionIcon]="'close'" (result)="onSearchResult($event)"></tamu-gisc-search>
 
 <tamu-gisc-layer-list></tamu-gisc-layer-list>
 

@@ -8,3 +8,4 @@ export * from './lib/services/popup.service';
 export * from './lib/resolve-popup-data';
 
 export * from './lib/directives/reveal-sidebar/reveal-sidebar.directive';
+export * from './lib/directives/above-popup/above-popup.directive';
