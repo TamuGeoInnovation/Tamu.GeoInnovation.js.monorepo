@@ -36,7 +36,7 @@ export class UserClassController {
 
   @UseGuards(JwtGuard)
   @Post()
-  public async insertUserClass(@Request() req, @Body(RequiredBodyPipe) body: { guid?: string }) {
+  public async insertUserClass(@Request() req, @Body(RequiredBodyPipe) body: { guid: string }) {
     const chosenClass: string = body.guid;
     const accountGuid = req.user.sub;
 

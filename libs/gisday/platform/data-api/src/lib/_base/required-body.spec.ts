@@ -19,12 +19,33 @@ const EXISTS = { guid: 'g-1', name: 'x', active: true, days: [] };
 // A request with no body, or with a list field that is not a list, each answered 500 "Internal server error" (#3944).
 const CASES: Array<[string, Type<unknown>, string, string, unknown, string, typeof EXISTS?]> = [
   ['PATCH a tag with no body', TagModule, 'PATCH', '/tags/g-1', undefined, 'A request body is required.'],
-  ['PATCH a submission type with no body', SubmissionTypeModule, 'PATCH', '/submission-types/g-1', undefined, 'A request body is required.'],
+  [
+    'PATCH a submission type with no body',
+    SubmissionTypeModule,
+    'PATCH',
+    '/submission-types/g-1',
+    undefined,
+    'A request body is required.'
+  ],
   ['PATCH an RSVP type with no body', RsvpTypeModule, 'PATCH', '/rsvp-types/g-1', undefined, 'A request body is required.'],
-  ['PATCH a university with no body', UniversityModule, 'PATCH', '/universities/g-1', undefined, 'A request body is required.'],
+  [
+    'PATCH a university with no body',
+    UniversityModule,
+    'PATCH',
+    '/universities/g-1',
+    undefined,
+    'A request body is required.'
+  ],
   ['PATCH a class with no body', ClassModule, 'PATCH', '/classes/g-1', undefined, 'A request body is required.'],
   ['PATCH a sponsor with no body', SponsorModule, 'PATCH', '/sponsors/g-1', undefined, 'A request body is required.'],
-  ['POST a submission type with no body', SubmissionTypeModule, 'POST', '/submission-types', undefined, 'A request body is required.'],
+  [
+    'POST a submission type with no body',
+    SubmissionTypeModule,
+    'POST',
+    '/submission-types',
+    undefined,
+    'A request body is required.'
+  ],
   ['POST an RSVP type with no body', RsvpTypeModule, 'POST', '/rsvp-types', undefined, 'A request body is required.'],
   ['POST a university with no body', UniversityModule, 'POST', '/universities', undefined, 'A request body is required.'],
   ['POST a sponsor with no body', SponsorModule, 'POST', '/sponsors', undefined, 'A request body is required.'],
@@ -35,7 +56,15 @@ const CASES: Array<[string, Type<unknown>, string, string, unknown, string, type
   ['POST tags in bulk with no list', TagModule, 'POST', '/tags/bulk', {}, 'tags must be a list.'],
   ['POST speaker roles in bulk with no list', SpeakerRoleModule, 'POST', '/speaker-roles/bulk', {}, 'roles must be a list.'],
   ['POST speakers in bulk with no list', SpeakerModule, 'POST', '/speakers/bulk', {}, 'speakers must be a list.', EXISTS],
-  ['PATCH a season with days that are not a list', SeasonModule, 'PATCH', '/seasons/g-1', { days: 'x' }, 'days must be a list.', EXISTS]
+  [
+    'PATCH a season with days that are not a list',
+    SeasonModule,
+    'PATCH',
+    '/seasons/g-1',
+    { days: 'x' },
+    'days must be a list.',
+    EXISTS
+  ]
 ];
 
 describe('a request the API cannot read (#3944)', () => {
