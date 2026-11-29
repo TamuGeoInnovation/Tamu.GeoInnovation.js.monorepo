@@ -5,6 +5,7 @@ import { SearchSelection } from '@tamu-gisc/ui-kits/ngx/search';
 import { SearchComponent } from '@tamu-gisc/ui-kits/ngx/search';
 import { LayerListComponent } from '@tamu-gisc/maps/feature/layer-list';
 import { LegendComponent } from '@tamu-gisc/maps/feature/legend';
+import { AbovePopupDirective } from '@tamu-gisc/maps/feature/popup';
 
 import esri = __esri;
 
@@ -12,7 +13,7 @@ import esri = __esri;
   selector: 'tamu-gisc-sidebar-reference',
   templateUrl: './sidebar-reference.component.html',
   styleUrls: ['./sidebar-reference.component.scss'],
-  imports: [SearchComponent, LayerListComponent, LegendComponent]
+  imports: [SearchComponent, LayerListComponent, LegendComponent, AbovePopupDirective]
 })
 export class SidebarReferenceComponent<T extends esri.Graphic> {
   private searchSelection = inject(SearchResultSelectionService);
