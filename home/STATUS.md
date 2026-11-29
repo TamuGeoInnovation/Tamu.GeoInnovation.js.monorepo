@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 8:59 AM Central, 29 November.
+- **Batch a96** (#3969, the clicked-coordinates box by keyboard): started 9:04 AM Central, 29 November. Filing the popup-over-search issue, then whether a keyboard can summon the box at all.
 
 ## Finished
 - **Batch a95** (report `home/reports/2026-11-29-a95.md`, 8:59 AM Central): `fix/3968-search-icons-keyboard` at `cef44df6c` ready (pre-pr-check Exit 0), stacked on PR 3970; the search box's ✕ is a keyboard button through ActivateDirective, the magnifier hidden; red 2 of 2, green 11 of 11 with a mouse case; no questions.
