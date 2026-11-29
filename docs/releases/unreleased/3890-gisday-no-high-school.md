@@ -14,12 +14,12 @@ contest's page are deleted. Anyone following an old link to either is told the p
 desktop menu and the Competitions page already left them out, and look as they did.
 ([#3890](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3890))
 
-| | Before | After |
-| --- | --- | --- |
-| Phone menu, About | ![The phone menu's About, listing the High School Portal last](../screenshots/3890-gisday-no-high-school/before-header-phone.png) | ![The phone menu's About, with About, Sponsors and Volunteer](../screenshots/3890-gisday-no-high-school/after-header-phone.png) |
-| Desktop menu, About | ![The desktop About menu](../screenshots/3890-gisday-no-high-school/before-header-desktop.png) | ![The desktop About menu, unchanged](../screenshots/3890-gisday-no-high-school/after-header-desktop.png) |
-| Desktop menu, Competitions | ![The desktop Competitions menu](../screenshots/3890-gisday-no-high-school/before-header-competitions-desktop.png) | ![The desktop Competitions menu, unchanged](../screenshots/3890-gisday-no-high-school/after-header-competitions-desktop.png) |
-| Competitions page | ![The Competitions page](../screenshots/3890-gisday-no-high-school/before-competitions-desktop.png) | ![The Competitions page, unchanged](../screenshots/3890-gisday-no-high-school/after-competitions-desktop.png) |
-| Competitions page, phone | ![The Competitions page on a phone](../screenshots/3890-gisday-no-high-school/before-competitions-phone.png) | ![The Competitions page on a phone, unchanged](../screenshots/3890-gisday-no-high-school/after-competitions-phone.png) |
+|                            | Before                                                                                                                            | After                                                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Phone menu, About          | ![The phone menu's About, listing the High School Portal last](../screenshots/3890-gisday-no-high-school/before-header-phone.png) | ![The phone menu's About, with About, Sponsors and Volunteer](../screenshots/3890-gisday-no-high-school/after-header-phone.png) |
+| Desktop menu, About        | ![The desktop About menu](../screenshots/3890-gisday-no-high-school/before-header-desktop.png)                                    | ![The desktop About menu, unchanged](../screenshots/3890-gisday-no-high-school/after-header-desktop.png)                        |
+| Desktop menu, Competitions | ![The desktop Competitions menu](../screenshots/3890-gisday-no-high-school/before-header-competitions-desktop.png)                | ![The desktop Competitions menu, unchanged](../screenshots/3890-gisday-no-high-school/after-header-competitions-desktop.png)    |
+| Competitions page          | ![The Competitions page](../screenshots/3890-gisday-no-high-school/before-competitions-desktop.png)                               | ![The Competitions page, unchanged](../screenshots/3890-gisday-no-high-school/after-competitions-desktop.png)                   |
+| Competitions page, phone   | ![The Competitions page on a phone](../screenshots/3890-gisday-no-high-school/before-competitions-phone.png)                      | ![The Competitions page on a phone, unchanged](../screenshots/3890-gisday-no-high-school/after-competitions-phone.png)          |
 
 The images are of a development build with the API stubbed.
