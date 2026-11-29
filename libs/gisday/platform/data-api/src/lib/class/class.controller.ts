@@ -76,13 +76,14 @@ export class ClassController {
   @Permissions(['delete:classes'])
   @Delete(':guid')
   public deleteEntity(@Param('guid') guid: string) {
-    this.provider.deleteEntities(guid);
+    // Returned, so a failed delete answers its error instead of 200 (#3951).
+    return this.provider.deleteEntities(guid);
   }
 
   @UseGuards(JwtGuard, PermissionsGuard)
   @Permissions(['delete:classes'])
   @Delete()
   public deleteMany(@Body('guid') guid: string) {
-    this.provider.deleteEntities(guid);
+    return this.provider.deleteEntities(guid);
   }
 }

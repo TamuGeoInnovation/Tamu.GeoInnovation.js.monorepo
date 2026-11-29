@@ -32,7 +32,8 @@ export class SpeakerRoleController {
   @UseGuards(JwtGuard, PermissionsGuard)
   @Delete(':guid')
   public deleteEntity(@Param('guid') guid: string) {
-    this.provider.deleteEntity({
+    // Returned, so a failed delete answers its error instead of 200 (#3951).
+    return this.provider.deleteEntity({
       where: {
         guid: guid
       }
