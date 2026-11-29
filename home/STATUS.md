@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a97** (#3972, a result's popup covers the search box): started 9:12 AM Central, 29 November. Measuring at 1280 x 720 and 375 x 812.
+- Nothing: listening; the AggieMap queue is empty until a decision or a merge frees work, 9:14 AM Central, 29 November.
 
 ## Finished
+- **Batch a97** (report `home/reports/2026-11-29-a97.md`, 9:14 AM Central): no branch, intended. On a desktop a result's details replace the sidebar panel by design (reveal-sidebar.directive.ts, #1244, #1806); on the phone the search stays uncovered. Finding posted on #3972.
 - **Batch a96** (report `home/reports/2026-11-29-a96.md`, 9:07 AM Central): no branch; the coordinates box is produced only by a pointer click (Enter, Space, arrows on the focused map do nothing), so #3969 needs a decision; #3972 filed (popup over the search box); Q-a96-1 asked.
 - **Batch a95** (report `home/reports/2026-11-29-a95.md`, 8:59 AM Central): `fix/3968-search-icons-keyboard` at `cef44df6c` ready (pre-pr-check Exit 0), stacked on PR 3970; the search box's ✕ is a keyboard button through ActivateDirective, the magnifier hidden; red 2 of 2, green 11 of 11 with a mouse case; no questions.
 - **Batch a94** (report `home/reports/2026-11-29-a94.md`, 8:17 AM Central): `fix/2535-keyboard-reachable` at `6a0719ef4` ready (check and pre-pr-check Exit 0); sidebar tabs and 2D/3D switch on `/map` work by keyboard through the shared ActivateDirective; red 8 of 8, green 8 of 8; #3968, #3969 filed; no questions.
