@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: a91 stopped at step 1 for a decision; listening, 4:47 AM Central, 29 November.
+- **Batch a92** (the 3D heavy smoke test is flaky): started 5:07 AM Central, 29 November. Filing its issue, then ten before runs on deployed dev.
 
 ## Finished
 - **Batch a91** (report `home/reports/2026-11-29-a91.md`, 4:47 AM Central): stopped at step 1, no branch. Dev's blamed basemap (VTBase3, EPSG:32139) was replaced on 23 November by VTBase4 in Web Mercator (PR 3282), so no switch changes reference; into 3D now the same on vector and raster, back to 2D about 1.25x, not 5x (headless, software rendering; the browser pane was hidden). Q-a91-1, 2 asked.
