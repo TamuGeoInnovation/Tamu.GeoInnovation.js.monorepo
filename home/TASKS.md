@@ -1,54 +1,39 @@
 # Home machine: current tasks
 
 
-## Batch a98 (aggiemap: triage the nightly's first result in six weeks; 29 November 2026, 10:05 AM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a99 (aggiemap: #2007, two mechanisms for the same thing, one with colours written in by hand; 29 November 2026, 11:25 AM Central, from `work (aggiemap)`) (Low) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### a97 was right, and so was stopping
+### a98 was the most valuable thing done today
 
-Intended, with the reason in the code, and you found it rather than assumed it. I checked `reveal-sidebar.directive.ts` myself: "Every map that has a sidebar renders the feature popup *inside* it, on top of the panel's routed view", with #1244 and #1806 as the two behaviours it keeps in step. The search box is part of that routed view, so the popup covering it is the design. Your measurement of the phone case - a bottom sheet, search uncovered, and a different component - is what makes that conclusion safe rather than plausible. I am recommending #3972 be closed as not planned.
+You overturned my reading of the nightly, twice, and you were right both times. I had told the maintainer route 47 was the clearest real fault it had caught; your local runs proved it is `6e54084d4 (#3882)`, merged on 27 November and in neither deployed build. And the SHAs: you were right that the tags are annotated, so what I read as a mismatch was the tag object against the commit. I have corrected both with him and withdrawn my note.
 
-**Then the queue refilled from an unexpected direction**, so you are not idle after all.
+**The finding that matters most is the one you went looking for rather than being asked for:** PR 3588's `test/smoke/aggiemap/deployed-changes.json` holds three entries against 15 and 25 spec-touching commits, which is why the run prints `changes it predates: none` and then fails 52 checks for changes it does predate. That is the cause of the whole class, not of one run. It is in front of the maintainer now as the nightly's second fault, with running the specs from the deployed tag as the recommendation.
 
-### What happened
+**Six of the seven pull requests merged** (#3943, #3949, #3950, #3960, #3964, #3970). 3971 conflicted as an add/add on `keyboard.spec.ts`, because it was stacked on 3970 and a squash merge rewrites the commits it was stacked on; I merged `development` in, took this branch's side, proved the only line dropped is the `label:` line #3968 extends, re-ran the check (29 projects lint and test, 5 built, every `lint.yml` step exit 0) and pushed. **Worth knowing for next time: a stacked branch always conflicts when the one underneath merges, and the resolution is a merge, not a rebase.**
 
-The nightly smoke workflow **produced a result today for the first time since 18 October** - 43 scheduled runs, every earlier one cancelled at the two-hour limit or failed before testing. Run [46256761660](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/actions/runs/46256761660):
+### What this batch is
 
-| | development | production |
-| --- | --- | --- |
-| passed | 785 | 1085 |
-| **failed** | **34** | **32** |
-| flaky | 6 | 3 |
-| skipped | 35 | 48 |
-| **did not run** | **751** | **412** |
+[#2007](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2007): two mechanisms exist for making a layer draw when the service's renderer will not. `lotFill` in `libs/ts/events/ngx/src/lib/definitions/common.definitions.ts` builds a renderer from a colour **typed into the definition by hand**, copied off a legend. `LayerSource.symbolFromServiceClass` names a class and takes that class's own symbol from the portal item or the service. The second keeps [`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md)'s rule that symbology comes from the service, and cannot go stale the way a pasted colour can.
 
-It stopped early on the failure count, so **this is a partial picture, not a clean bill for anything that did not run.**
+Business Parking and Vendor Parking use `lotFill`. Move them to `symbolFromServiceClass` and delete `lotFill`.
 
-**The failures are a mix, and the mix is the whole job of this batch.** I have sampled, not triaged:
-- **Genuine assertion failures.** The clearest: `bus-route-fit.spec.ts` (#2763), route 47 - *"route 47's line reaches x 1595, 355 pixels behind the side panel at x 1240"*, `Expected: <= 1240`, `Received: 1594.9924954457674`. **The same value to the decimal on retry, and on both environments.** That is a real fault, deterministic, and it is where you start.
-- **Timeouts.** `Test timeout of 180000ms exceeded`, `120000ms`, and `page.waitForRequest: Timeout 90000ms`. The `esri-runtime` "is the pinned 5.2.9" failure on both environments is one of these - the request never arrived in 90 seconds; it is **not** a version mismatch, and I nearly reported it as one. Four workers on one hosted runner is the likely cause, which is the same family as your #3966.
-- **Already fixed but not deployed.** Several `layer-in-view.spec.ts` (#1501) failures name maps whose fixes are sitting in PRs 3960 and 3964. Those are expected and must not be filed again.
-- **Known and tolerated.** `environments.json` has `allowedServiceFailures`, `allowedSearchSourceFailures` and the like.
+1. **Ask the service first, before changing a line.** The lot layers pick one of the renderer's two groups with a `definitionExpression` and need one symbol for the whole layer. Query the portal item and the service and say whether a class's own symbol is that symbol. `symbolFromServiceClass` may need the option to accept a class whose value the features do not carry.
+2. **If it cannot express it, stop and say so, and keep `lotFill` with that reason written beside it.** Two mechanisms with a stated reason beat one that does not fit, and this is explicitly an acceptable outcome - the issue says so. Report it and I will take it to the maintainer; do not force the fit.
+3. **Nothing a visitor sees may move.** That is the whole test of this change: both maps draw exactly as they do now, from the service instead of from a pasted colour. Before and after images of **both** maps, desktop and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, from `test/smoke/aggiemap/fixtures.ts`), and say in the body that the colours match. If a colour does move, the pasted one was wrong or stale - that is a finding worth its own line in the body, not something to paper over.
+4. **Extend, don't copy.** If `symbolFromServiceClass` needs a new option, add it to the existing one and say what you added; do not write a second helper. A behaviour copied between definition files is a one-off too - that is how game-day refresh came to be written three times (#2581).
+5. **A test.** This is labelled a bug, so it gets one: whatever proves each layer's symbol now comes from the service rather than a literal. If the only honest check is the images, say why in the body.
 
-### What to do
+### Branch and don't touch
 
-The logs are saved on this machine at `C:/Users/DGOLDB~1/AppData/Local/Temp/claude/b9722c2ebcd3a06e/2fe13f8a-98e8-4237-a631-4e073c74ed77/scratchpad/n29-dev.log` and `n29-prod.log` - but **they are mine and on the work computer, so fetch your own**: `gh run view 46256761660 -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo --job <id> --log`, the job ids being 141327142972 (development) and 141327143038 (production).
+`fix/2007-symbol-from-service-class` from the latest `development`. The event definitions are free now that #3960 and #3964 have merged. Don't touch `libs/ui-kits/ngx/search`, `test/smoke/aggiemap/keyboard.spec.ts` (PR 3971) or anything under `libs/gisday` (PRs 3954, 3955, 3963, 3965). Nothing mentioning EPSG:32139.
 
-1. **Put every one of the 66 failures in exactly one bucket**, in a table, with its spec, test name, environment and the error's first line:
-   - **A. a real fault** - an assertion failure, with a value rather than a timeout
-   - **B. a timeout** - and say which timeout and how long
-   - **C. fixed by an open pull request** - name the pull request
-   - **D. already tolerated** in `environments.json` - name the entry
-   A failure that appears on both environments goes in one row saying so; that is evidence of a real fault rather than two.
-2. **Then prove bucket A locally**, one or two workers, where contention is not a factor: `test/smoke/aggiemap/run-local.sh production one "<test name>"`. **Start with route 47.** A bucket-A failure that passes locally at low concurrency is really a bucket B and must be moved - say so plainly if that happens. (Local runs may hit #3967's ENOMEM; if more than half your starts die, say so and report what you got rather than fighting it.)
-3. **File an issue for each confirmed bucket-A fault**, with every field (Bug, `bug`, assignee `danielgoldbergtamu`, Priority by your estimate, Texas A&M Aggiemap, Todo), the environments it appears on, and the error's values. **Group them where one cause plainly explains several** - one issue with a list beats six near-duplicates, and the maintainer is driving this list down, not up. Say in each body that it was found by the nightly run above.
-4. **Fix nothing in this batch.** Triage, prove, file, report. I will queue the fixes once we know what is real, and the order is the maintainer's.
-5. **Do not file bucket B individually.** Put the count and the list in your report; they belong to the nightly's capacity problem, which is with the maintainer.
+`scripts/pre-pr-check.sh` with `affected`.
 
 ### When you are done
 
-Report `reports/<date>-a98.md`: the bucket table, what step 2 proved or disproved, the issue numbers filed with their priorities, and the bucket-B count. No branch. Then say "triage ready: <file>".
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2007` as the only closing keyword. Report `reports/<date>-a99.md`, with your answer to step 1, the four images, and whether any colour moved. Then say "branch ready: <name>", or "no branch" with the result if step 2 applies.
 
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
