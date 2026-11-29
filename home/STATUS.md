@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a91** (#1889, #1732: dev vector basemap in 3D): started 4:34 AM Central, 29 November. No open PR closes either. Step 1, measuring on the deployed dev site in a real browser.
+- Nothing: a91 stopped at step 1 for a decision; listening, 4:47 AM Central, 29 November.
 
 ## Finished
+- **Batch a91** (report `home/reports/2026-11-29-a91.md`, 4:47 AM Central): stopped at step 1, no branch. Dev's blamed basemap (VTBase3, EPSG:32139) was replaced on 23 November by VTBase4 in Web Mercator (PR 3282), so no switch changes reference; into 3D now the same on vector and raster, back to 2D about 1.25x, not 5x (headless, software rendering; the browser pane was hidden). Q-a91-1, 2 asked.
 - **Batch a90** (report `home/reports/2026-11-29-a90.md`, 4:29 AM Central): no branch; `ready` true at 5-7 s on all four maps on both environments, nothing unsettled or failed; PR 3950 already closes #1267 with the asked-for tests, which pass on today's code, so nothing could be red; Q-a90-1, 2 asked.
 - **Batch g246** (report `home/reports/2026-11-29-g246.md`, 4:24 AM Central): `fix/3961-gisday-detail-not-found` at `acf7bb499` ready (pre-pr-check Exit 0, affected Exit 0), stacked on PR 3963; one shared notFoundPage() used by the session, sponsor and presenter pages; red first; no questions.
 - **Batch a89** (report `home/reports/2026-11-29-a89.md`, 3:59 AM Central): `fix/3962-framing-third-batch` at `388da7644` ready (pre-pr-check Exit 0, its affected check Exit 0), five maps fixed (Gameday micromobility and Baseball accessible on one choice each), Family Weekend Friday struck off (387 px against the suite's 375 px phone); #3962 filed; harness posted on #3907; Q-a89-1 asked.
