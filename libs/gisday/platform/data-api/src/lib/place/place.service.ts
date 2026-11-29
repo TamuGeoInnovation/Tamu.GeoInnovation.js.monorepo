@@ -8,6 +8,7 @@ import { refuseUnsafeImage } from '../assets/image-upload';
 import { SeasonService } from '../season/season.service';
 import { rethrowHttp } from '../_base/rethrow-http';
 import { parseJsonField, requireList } from '../_base/required-body';
+import { guidsOf } from '../_base/base-provider';
 import { SeasonScopedProvider, withoutIdentity } from '../_base/season-scoped-provider';
 
 @Injectable()
@@ -236,7 +237,7 @@ export class PlaceService extends SeasonScopedProvider<Place> {
   }
 
   public override async deleteEntities(oneOrMoreEntityGuids: Array<string> | string): Promise<DeleteResult> {
-    const guids = typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : oneOrMoreEntityGuids;
+    const guids = guidsOf(oneOrMoreEntityGuids);
     let logos: Array<Asset> = [];
 
     try {

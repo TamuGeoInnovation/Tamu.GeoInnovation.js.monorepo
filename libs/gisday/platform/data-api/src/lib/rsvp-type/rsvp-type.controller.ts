@@ -6,6 +6,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 import { RsvpType } from '../entities/all.entity';
 import { RsvpTypeProvider } from './rsvp-type.provider';
 import { RequiredBodyPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('rsvp-types')
 export class RsvpTypeController {
@@ -13,11 +14,14 @@ export class RsvpTypeController {
 
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        }
+      }),
+      guid
+    );
   }
 
   @Get()

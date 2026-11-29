@@ -6,6 +6,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 import { SubmissionType } from '../entities/all.entity';
 import { SubmissionTypeProvider } from './submission-type.provider';
 import { RequiredBodyPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('submission-types')
 export class SubmissionTypeController {
@@ -13,11 +14,14 @@ export class SubmissionTypeController {
 
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        }
+      }),
+      guid
+    );
   }
 
   @Get()

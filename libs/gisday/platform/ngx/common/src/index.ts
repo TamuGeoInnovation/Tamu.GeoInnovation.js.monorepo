@@ -22,6 +22,7 @@ export * from './lib/utils/search-text';
 export * from './lib/utils/upload-image-picker';
 export * from './lib/utils/submission-deadline-notice';
 export * from './lib/utils/server-message';
+export * from './lib/utils/not-found-page';
 export * from './lib/utils/season-picker';
 
 // Enums

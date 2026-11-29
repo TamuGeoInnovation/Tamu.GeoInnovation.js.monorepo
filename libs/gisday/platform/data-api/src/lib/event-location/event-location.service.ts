@@ -5,6 +5,7 @@ import { DeleteResult, In, Repository, SelectQueryBuilder, DeepPartial } from 't
 import { EventLocation, Season } from '../entities/all.entity';
 import { SeasonService } from '../season/season.service';
 import { rethrowHttp } from '../_base/rethrow-http';
+import { guidsOf } from '../_base/base-provider';
 import { SeasonScopedProvider } from '../_base/season-scoped-provider';
 
 @Injectable()
@@ -86,7 +87,7 @@ export class EventLocationService extends SeasonScopedProvider<EventLocation> {
   }
 
   public override deleteEntities(oneOrMoreEntityGuids: Array<string> | string): Promise<DeleteResult> {
-    const guids = typeof oneOrMoreEntityGuids === 'string' ? oneOrMoreEntityGuids.split(',') : oneOrMoreEntityGuids;
+    const guids = guidsOf(oneOrMoreEntityGuids);
 
     try {
       return this.esRepo.manager.transaction(async (transactionalEntityManager) => {

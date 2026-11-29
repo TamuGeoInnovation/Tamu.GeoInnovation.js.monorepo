@@ -5,6 +5,7 @@ import { isLatLonPolygon } from '@tamu-gisc/common/utils/geometry';
 
 import { EventLocation } from '../entities/all.entity';
 import { EventLocationService } from './event-location.service';
+import { found } from '../_base/base-provider';
 
 @Controller('event-locations')
 export class EventLocationController {
@@ -22,12 +23,15 @@ export class EventLocationController {
 
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.ebs.findOne({
-      where: {
-        guid: guid
-      },
-      relations: { place: true }
-    });
+    return found(
+      await this.ebs.findOne({
+        where: {
+          guid: guid
+        },
+        relations: { place: true }
+      }),
+      guid
+    );
   }
 
   @Get()

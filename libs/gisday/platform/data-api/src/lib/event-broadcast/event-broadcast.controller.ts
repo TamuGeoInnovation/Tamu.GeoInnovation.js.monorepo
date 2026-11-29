@@ -4,6 +4,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { EventBroadcast } from '../entities/all.entity';
 import { EventBroadcastService } from './event-broadcast.service';
+import { found } from '../_base/base-provider';
 
 @Controller('event-broadcasts')
 export class EventBroadcastController {
@@ -43,12 +44,15 @@ export class EventBroadcastController {
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
     // With its place (#3048), which its admin page shows and saves.
-    return this.ebs.findOne({
-      where: {
-        guid: guid
-      },
-      relations: { place: true }
-    });
+    return found(
+      await this.ebs.findOne({
+        where: {
+          guid: guid
+        },
+        relations: { place: true }
+      }),
+      guid
+    );
   }
 
   @Permissions(['update:event-broadcasts'])
