@@ -9,7 +9,6 @@ export * from './lib/pages/account/account.routes';
 
 export * from './lib/pages/admin/admin.routes';
 export * from './lib/pages/contact/contact.routes';
-export * from './lib/pages/highschool/highschool.routes';
 export * from './lib/pages/wayback/wayback.routes';
 export * from './lib/pages/not-authed/not-authed.routes';
 

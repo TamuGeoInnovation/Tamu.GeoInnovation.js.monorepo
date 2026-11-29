@@ -9,7 +9,7 @@
  * - `checkIns`: event check-in, the profile's Check-ins, and the check-in endpoints.
  * - `pastYears`: the footer's Past Years, and past years' pages (`/seasons/<year>`, `/wayback`).
  * - `tamu`: what only Texas A&M's site has: the Organizing Committee, Student Opportunities and Resume
- *   Bank on the About page, the High School Portal, the homepage's mentoring and TX GIS Hero links, and
+ *   Bank on the About page, the homepage's mentoring and TX GIS Hero links, and
  *   the Texas A&M wording on the homepage, About page and footer.
  * - `homeLinks`: the links under Explore Events on the homepage: the how-to video and, where `tamu` is on, the
  *   mentoring sign-up and the TX GIS Hero form. gisday.tamu.edu leaves them out (#2431); txgisday.org keeps them.
