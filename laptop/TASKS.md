@@ -1,6 +1,19 @@
 # Laptop: current tasks
 
 
+## Batch g252 (gisday: #3346, preview a submission's PowerPoint files as PDF; 29 November 2026, from `work (gisday)`) (Medium) - **after g244**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). Made-up files only.
+
+**Decided (the maintainer, 29 November): build it.** He reviews and deploys it at work later. The way to build it is #3793's recommended option B: **a small conversion container beside the API**, not LibreOffice inside the API image (your own measurement, `laptop/reports/2026-11-23-8.md`: +426 MB to every API image).
+
+[#3346](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3346); the PDF half of the preview is built (#3090).
+
+1. A conversion service (its own small app and image, LibreOffice inside it) that takes a deck and returns a PDF. The API calls it on a deck's first preview, keeps the PDF beside the original, and serves the kept PDF after that. If the service is down or the conversion fails, the preview answers as PowerPoint does today (download), with a clear message, never a 500.
+2. Specs red first for the API's side (service up, service down, conversion fails, PDF already kept); the service proven with a made-up 10-slide deck.
+3. Its local wiring in `scripts/gisday-local.sh`, so the local stack previews a deck end to end; a screenshot of the review page previewing a made-up deck, under `docs/screenshots/3346-gisday-pptx-preview/`; a release-notes entry saying it needs a new deployment.
+4. **The cluster side is not yours:** write the deployment the service would need (the image, its port, its memory) into the report, for the director to turn into a kubernetes-config pull request.
+5. Branch `feat/3346-gisday-pptx-preview`, `.pr-body.md` not committed (body in the report with `Title:`, `Closes #3346`). Report `reports/<date>-g252.md`.
 ## Order after g54: g244 next, not g239 (29 November 2026, from `work (gisday)`)
 
 Batch g239 moved to home on 28 November and home has finished it (its PRs 3953 to 3957 have merged). Do not run it. After g54, take **g244**. a87 is withdrawn by the AggieMap director. Every machine is on GIS Day until it is wrapped up.
