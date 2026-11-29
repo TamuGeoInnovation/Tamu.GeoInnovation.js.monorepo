@@ -1,12 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
 import { SeasonService, SpeakerService } from '@tamu-gisc/gisday/platform/ngx/data-access';
 import { Speaker } from '@tamu-gisc/gisday/platform/data-api';
-import { SpeakerAvatarComponent, SpeakerClassBannerComponent } from '@tamu-gisc/gisday/platform/ngx/common';
+import { notFoundPage, SpeakerAvatarComponent, SpeakerClassBannerComponent } from '@tamu-gisc/gisday/platform/ngx/common';
 import { AsyncPipe } from '@angular/common';
 import { ParseDateTimeStringsPipe } from '@tamu-gisc/gisday/platform/ngx/common';
 import { MarkdownParsePipe } from '@tamu-gisc/common/ngx/pipes';
@@ -52,6 +52,7 @@ export function otherMatches(
 export class PeopleDetailsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private speakerService = inject(SpeakerService);
+  private readonly router = inject(Router);
   private seasonService = inject(SeasonService);
 
   /** The Presenters page's search, here to get from one presenter to another (#2919). */
@@ -66,7 +67,8 @@ export class PeopleDetailsComponent implements OnInit {
   public ngOnInit(): void {
     this.$speaker = this.route.params.pipe(
       map((params) => params['guid']),
-      switchMap((speakerGuid) => this.speakerService.getPresenter(speakerGuid))
+      // A guid nothing has shows the site's not-found page, not a blank presenter block (#3961).
+      switchMap((speakerGuid) => this.speakerService.getPresenter(speakerGuid).pipe(notFoundPage(this.router)))
     );
 
     const people$ = presentersForRoute(this.route.snapshot, this.seasonService, this.speakerService);
