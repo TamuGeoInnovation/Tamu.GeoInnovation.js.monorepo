@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a100** (aggiemap, #3972), since 12:58 PM Central: red, fixed, green; images and release entry in; pre-pr-check (affected) running since 1:13 PM. a102 is next.
+- **Batch a102** (aggiemap, #1437, upcoming-event toasts), since about 1:25 PM Central: red 2 of 2, fixed, green 7 of 7 (commit `4b495c56c`); images next (clock-set captures), then pre-pr-check. a104 queued after.
 
 ## Finished
+- **Batch a100** (report `home/reports/2026-11-29-a100.md`, 1:37 PM Central): `fix/3972-popup-covers-search` at `cb795eb08` ready (pre-pr-check Exit 0, 95 projects); the details open below the search box on the desktop through an opt-in AbovePopupDirective and one shared-style property; #1244 and #1806 kept; phone identical; red then green; no questions.
 - **Batch g250** (report `home/reports/2026-11-29-g250.md`, 12:53 PM Central): withdrawn at step 1 when GIS Day was paused; no code written, no branch pushed; step 1's map of where the headcount lives and the planned design are in the report.
 - **Batch g249** (report `home/reports/2026-11-29-g249.md`, 12:47 PM Central): `fix/3300-gisday-drop-backfill` at `cbc801506` and `fix/2097-gisday-drop-organization-links` at `63e8f5885` ready (pre-pr-check Exit 0 on both); each migration proven up, down, up on home's own throwaway SQL Server (2097 also on a production-like copy); both production scripts in the report for the director's kubernetes-config PR; no questions.
 - **Batch g248** (report `home/reports/2026-11-29-g248.md`, 12:31 PM Central): `fix/3890-gisday-no-high-school` at `8cb30fca6` ready (pre-pr-check Exit 0, after a format fix); portal, essay contest, routes, phone menu link and their checks removed; old addresses go to not-found (red 2 of 2, green); data values left and listed; one question.
