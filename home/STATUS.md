@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g250** (gisday, #541, split in-person and online headcounts), since 12:51 PM Central, 29 November: step 1, finding where the headcount lives.
+- Nothing: listening for AggieMap work, 12:53 PM Central, 29 November. GIS Day is paused (the maintainer, 29 November); g250 and g251 are withdrawn.
 
 ## Finished
+- **Batch g250** (report `home/reports/2026-11-29-g250.md`, 12:53 PM Central): withdrawn at step 1 when GIS Day was paused; no code written, no branch pushed; step 1's map of where the headcount lives and the planned design are in the report.
 - **Batch g249** (report `home/reports/2026-11-29-g249.md`, 12:47 PM Central): `fix/3300-gisday-drop-backfill` at `cbc801506` and `fix/2097-gisday-drop-organization-links` at `63e8f5885` ready (pre-pr-check Exit 0 on both); each migration proven up, down, up on home's own throwaway SQL Server (2097 also on a production-like copy); both production scripts in the report for the director's kubernetes-config PR; no questions.
 - **Batch g248** (report `home/reports/2026-11-29-g248.md`, 12:31 PM Central): `fix/3890-gisday-no-high-school` at `8cb30fca6` ready (pre-pr-check Exit 0, after a format fix); portal, essay contest, routes, phone menu link and their checks removed; old addresses go to not-found (red 2 of 2, green); data values left and listed; one question.
 - **Batch g247** (report `home/reports/2026-11-29-g247.md`, 11:55 AM Central): `fix/3938-gisday-event-view-comment` at `e34237014` ready (pre-pr-check Exit 0, no-visible-change); the comment now says the subscription mirrors filters into the query parameters; the debug log is removed; 10 other gisday console.log calls are listed, not changed; no questions.
