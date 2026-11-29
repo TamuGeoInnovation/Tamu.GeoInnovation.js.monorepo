@@ -77,7 +77,8 @@ INSERT @kept VALUES
 -- the other three exist only in production and are not used by the code. `session_details_sends` (#3098) was
 -- dropped by DropSessionDetailsSends (#3269); it stays listed for a copy of production taken before that ran.
 -- `sessions_filter_backfill` is what #1836's migration ticked, for its down(): organizations' ids and settings, no
--- people, and the API never reads it. The list stays on one line: scrub-coverage.spec.ts reads it.
+-- people, and the API never reads it. It was dropped by DropSessionsFilterBackfill (#3300); it stays listed for a copy
+-- of production taken before that ran. The list stays on one line: scrub-coverage.spec.ts reads it.
 DECLARE @skipped TABLE (tbl sysname);
 INSERT @skipped VALUES (N'typeorm_migrations'), (N'organization_links'), (N'speaker_images'), (N'sysdiagrams'), (N'session_details_sends'), (N'sessions_filter_backfill');
 
