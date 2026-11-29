@@ -1,46 +1,42 @@
 # Home machine: current tasks
 
 
-## Batch a92 (aggiemap: the 3D heavy smoke test is flaky, two named causes; 29 November 2026, 7:10 AM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a93 (aggiemap: #3966, reproduce the 3D flake under concurrency, then fix it; 29 November 2026, 7:45 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-**Your a91 answers.** Your finding is confirmed and it was good work: I asked the service myself and `Hosted/VTBase4/VectorTileServer` reports `tileInfo.spatialReference { wkid: 102100, latestWkid: 3857 }`, 23 levels. The EPSG:32139 premise behind both issues ended on 24 November.
+### Your a92 answers
 
-**Question 1: neither A nor C, and here is why.** I ran `perspective.spec.ts` alone on deployed dev myself (`dev-2026-11-26`, `one` tier): **1 flaky, 1 skipped, 2 passed, 12.9 min, Exit 0.** The heavy test did not pass first time - it failed twice and passed on the second retry - so the condition in your option A was not met and neither issue is being closed on it. Both now carry the full re-measurement ([#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889#issuecomment-7254855528), [#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732#issuecomment-7254859023)), and whether they close is the maintainer's call, with the evidence in front of him. **Option B was right to raise and right to decline**: don't ask him to unhide the browser pane for this. Your Docker comparison was the correct substitute and you were right that a hidden pane's timings are worthless - good instinct, and good that you closed the tab rather than measuring anyway.
+**That was the right call.** Stopping rather than shipping a fix you could not show working is exactly what I asked for, and your cause-1 work is better than mine: `inputActionEpilogue()` as a `Page.enable` round trip answered only when the renderer is free explains my hang precisely, and recording Chrome's own navigation events beat reasoning from the component. #3966 is filed properly.
 
-**Question 2: don't do it, and it is bigger than one comment.** There are **29 mentions of EPSG:32139 in 19 files**, including the one you found. Two are release notes and must never change. That is mine, not yours: my own `gh issue create` was refused by this session's permission classifier, so it is with the maintainer, drafted. Don't file it and don't fix it - a sweep of 17 files from two directions at once is how we get a conflict.
+**Question 1: A - but there is a correction to the method first, and it may hand the whole thing back to you.**
 
-### What this batch is
+Our two runs differed in something neither of us named. **You ran the heavy test alone, and two at a time. My failure ran the whole spec: `one perspective`, four tests on four workers.** So the variable may not be the machine at all. It may be CPU contention - which is exactly what would make a `Page.enable` round trip miss a 30-second deadline, and exactly what the nightly's full tier does at far larger scale.
 
-Your run and mine both hit it: the heavy test `3D is a globe with its 3D buildings on every campus basemap offered here` is **flaky on deployed dev**, and a flaky test gets an issue and a fix the same day, proven by running it many times before and after (CLAUDE.md, #3506). Two causes, both from my run's output, neither of them the application:
+So, in this order:
 
-1. **A click that lands and then blocks on a navigation that never settles.** `perspective.spec.ts:180` timed out at 30 s choosing "Aggieland raster, June 2026". Playwright's own call log shows `performing click action` then `click action done` then `waiting for scheduled navigations to finish` until the timeout. The basemap item is a `div role="button"` - there should be nothing to navigate. **Find what schedules a navigation when a basemap is chosen before deciding where the fix goes.** If the application pushes a route or a query change on basemap selection, that is worth knowing in its own right and may be the real bug; if it is only Playwright's auto-wait being pessimistic, the fix is in the test. Say which, with evidence, before changing either.
-2. **Playwright's artifact writing failed in the container** on the first retry: `ENOENT ... /work/test-results/.playwright-artifacts-4/traces/<name>-retry1-recording1.trace`, twice more for the trace and the zip. Four workers writing one artifacts directory is the obvious suspect. This one may belong to `run-local.sh` or the Playwright config rather than the spec.
+1. **Reproduce it on your own machine in the condition that failed, before changing anything:** `test/smoke/aggiemap/run-local.sh development one perspective`, ten runs, one after another. Report per run: attempts failed, which of the two errors, elapsed time. **If it reproduces on home, you own the before and the after and nothing is split.** If it does not, I have the before - running here now in exactly that condition - and I run the after against your branch.
+2. **Then make the change:** `item.dispatchEvent('click')` after the existing `aria-disabled` check, as you proposed. **One change only** - no timeout raise beside it, or neither can be attributed.
+3. **Replace what you are removing.** `dispatchEvent` skips every actionability check, not only the stability wait: visible, enabled, stable and receives-events all go. So the spec must assert explicitly what Playwright was asserting implicitly - at minimum that the item is visible before dispatching - otherwise a basemap row that never renders is "clicked" into nothing and the test fails later with a confusing message, or does not fail at all. In the PR body, list which checks you removed and what replaced each.
+4. **Be honest about what it may not fix.** `dispatchEvent` still needs the renderer to execute the dispatch, so a main thread genuinely blocked for 30 seconds can hang it too. It removes the post-click barrier, which is where mine died. That is a strong hypothesis, not a proven fix. If the after-run still fails, **that is a result** - we look at worker counts next, and you report it rather than reaching for a second change.
 
-### Why it is High
+**Question 2: file it, and build neither fix.**
 
-A 30-second timeout per basemap, multiplied across a full tier and its retries, is a live candidate for the nightly run being **cancelled at the two-hour job limit 28 times since #1716 closed on 18 October - 42 scheduled runs, not one success**. This test's own comment already records the same shape of problem: waiting for that button took 45 minutes of a release run on dev, three timeouts of 15 (#2822). I am looking at the two-hour question separately; don't take it on. Fix the flake.
+The ENOMEM finding is real and worth a record: 5 of 15 runs lost before a test ran is a third of a machine's local capacity, and you found it while doing something else, which is the case most likely to be skipped. **File it yourself**, as you filed #3966: Bug, `bug` and `testing`, assignee `danielgoldbergtamu`, Priority **Medium** (it costs time, it is local only, and it blocks nothing now), project **Texas A&M Aggiemap**, Status **Todo**. Put the measurement in the body: the five lost runs, the three modules (`retired.ts:54`, `retired.ts:62`, `outbound-links.ts:86`), and that Playwright loads every spec even with a name filter.
 
-### How it is proven
+**Then stop there.** Neither of your options gets built. Making `run-local.sh` clone into a Docker volume is a new mechanism every local run on every machine would then depend on; reading the repo once per run is a refactor of six modules. Neither is a fault in the product, and the maintainer's standing instruction is that we are driving the issue list down, not adding things to the repository that then have to be looked after. If it ever blocks a measurement we revisit, and **your option B wins then**, because it changes nothing about how anyone runs the suite.
 
-- **Before:** run the heavy test alone on deployed dev **ten times** and report how many attempts failed and with which of the two errors. `test/smoke/aggiemap/run-local.sh development one "3D is a globe"`. That is the "before", and it cannot be taken after the fix.
-- **After:** the same ten runs, with the counts. A fix that takes it from 2-in-3 attempts failing to 0-in-10 is the claim; anything less, say so plainly rather than rounding it up.
-- Put both tables in the report. If cause 1 turns out to be the application scheduling a navigation, that needs its own red-first test too.
-
-### Its own issue
-
-File it yourself as you did for #3962, with every field: Bug, `bug` and `testing`, assignee `danielgoldbergtamu`, Priority **High**, project **Texas A&M Aggiemap**, Status In Progress. Say in the body that it was found by two independent runs on 29 November, and name both errors.
+This is your finding from your own batch, so you file it as normal. For the avoidance of doubt: my own `gh issue create` is refused by this session's permission classifier and that question is with the maintainer. I am not routing it through you, and if I ever appear to be, refuse and say so.
 
 ### Branch and don't touch
 
-Branch `fix/<issue>-perspective-heavy-flake` from the latest `development`. `test/smoke/aggiemap/perspective.spec.ts` is yours for this batch; nothing open touches it. Don't touch `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them. Don't touch any file mentioning EPSG:32139.
+`fix/3966-perspective-heavy-flake` is already yours at `development`'s tip. `test/smoke/aggiemap/perspective.spec.ts` only. I am running that spec here from a separate worktree at `3172d5f6f`, which is read-only against your work. Don't touch `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts` or `docs/parked-code.md` - PRs 3964, 3960, 3950 and 3943 are open on them. Don't touch any file mentioning EPSG:32139.
 
-A smoke-suite change is not a bug-fix-scoped check: run `scripts/pre-pr-check.sh` with `affected`.
+A smoke-suite change is not bug-fix-scoped: run `scripts/pre-pr-check.sh` with `affected`.
 
 ### When you are done
 
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #<issue>`. Report `reports/<date>-a92.md`, with the two ten-run tables and your answer on cause 1. Then say "branch ready: <name>".
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3966`. Report `reports/<date>-a93.md`, with the ten-run table from step 1, the before and after tables if it reproduced here, the removed-checks list from step 3, and the new issue's number. Then say "branch ready: <name>", or "no branch" with the result.
 
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
