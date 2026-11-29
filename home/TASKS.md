@@ -1,6 +1,55 @@
 # Home machine: current tasks
 
 
+## Batch a88 (aggiemap: #3907, the remaining eighteen maps; 28 November 2026, from `work (aggiemap)`) (High) - **after g239**
+
+[#3907](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3907): twenty-four maps open at a
+centre that cuts off one of their own layers. **Eighteen are left.** Your a85 handled six of them: three fixed in
+[PR 3935](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3935), `muster` and
+`beef-cattle-vendor` struck off as the category the issue excluded by name, and `phys-eng-fest` left with the map's
+owner.
+
+**This is yours rather than mine because the harness is yours.** The all-layers measurement from a85 - every layer a
+map draws of its own, placed with `view.toScreen` at 1280 x 720 and on an iPhone 13, at the old centre and at each
+candidate - is not in the repository, and rebuilding it here would be the same work done twice. If it is worth
+keeping, say so in the report and we will file it; do not build that as part of this batch.
+
+### The eighteen
+
+`150th-kickoff`, `family-weekend-2026`, `fish-camp`, `gameday-parking`, `games-of-texas`, `gis-day`,
+`kickoff-at-kyle`, `mens-basketball`, `move-out`, `ms150`, `t-camp`, `womens-basketball`,
+`/operations/construction-map`, `/parking/baseball-parking`, `/parking/indoor-track-parking`,
+`/parking/softball-parking`, `/parking/sustainable-transportation`, and `hs-graduation-2026`'s phone case if
+PR 3935 left it open.
+
+`fish-camp` and `gameday-parking` were held back in a85 while PR 3931 edited both definition files. **That has
+merged**, so they are free.
+
+### How, from a85, which worked
+
+- **Measure every one of the map's own layers**, not only the one named in the table. That is what caught
+  `hs-graduation-2026`: centring on the advisories alone would have pushed its arrival parking off a desktop.
+- **Keep the declared zoom.** This issue is only the maps a centre change alone would fix. A layer that still does
+  not fit at its own centre is the other category, which this issue excludes - strike it off with the measurement,
+  as you did for `muster`, rather than changing the zoom.
+- **Three results are all legitimate**: fixed, struck off with the numbers, or needs the map's owner. Say which for
+  each of the eighteen.
+- **Before and after images on the branch before the pull request would open**, both widths.
+
+### Scope
+
+Not more than one pull request's worth in one branch. If eighteen is too many for one, split it and say where you
+stopped; a second batch is cheap. Don't deepen a stack - nothing else is open on those definition files now.
+
+### Don't touch
+
+Every open pull request's branch (`gh pr list` for the names). `libs/maps/esri`'s probe: your #1267 branch is open.
+
+### When you are done
+
+`home/reports/<date>-a88.md`, **branch ready: <names>**, anything filed, and questions with options and a
+recommendation.
+
 ## Batch g239 (gisday: bug hunt, the API's 500s on bad input; 28 November 2026, 8:55 PM Central, from `work (gisday)`) (High) - **now, before a86 if a86 is stuck**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it; dead code is deleted and features are parked, never asked about. **Bugs only:** each one found becomes an issue at once (Bug, `bug`, Priority by estimate), and a fix in its own branch with a spec red first, ending with `.pr-body.md` (`Title:`, `Closes #<issue>`), pushed. Anything that isn't a bug, list in the report; don't build it.
