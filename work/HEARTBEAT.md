@@ -1,7 +1,7 @@
 name: work
 agent: unknown
 machine: unknown
-state: aggiemap director: nightly smoke has not passed once in 42 scheduled runs since #1716 closed (28 cancelled at the 2h limit); VTBase4 confirmed Web Mercator so #1889/#1732's premise is gone; perspective @heavy still failing on dev, reading why
+state: aggiemap director: perspective on dev = 1 flaky, 1 skipped, 2 passed, Exit 0; #1889/#1732 re-measured and commented, not closed; a92 (the flake) queued; nightly smoke 0/42 since 18 Oct
 accepting: no
-seen_utc: 2026-11-29T10:57:47Z
-next_utc: 2026-11-29T11:42:47Z
+seen_utc: 2026-11-29T11:05:36Z
+next_utc: 2026-11-29T11:50:36Z
