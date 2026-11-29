@@ -88,6 +88,32 @@ test.describe('the main map in 2D', () => {
     expect(errors, 'moving the map with the keyboard logged an error about coordinates').toEqual([]);
   });
 
+  /**
+   * #3986: the viewfinder named each building by its `bldgname`, which 1,021 of the 1,987 buildings in the campus
+   * service do not have (all of them have a number), and listed those as the template itself, `{attributes.bldgname}`.
+   * The middle of campus, where the map opens, has several. A building with no name is listed by its number instead, as
+   * its popup is headed.
+   */
+  test('the viewfinder lists every building by a name or number, never a template', async ({ page }) => {
+    test.setTimeout(180_000);
+
+    await openMainMap(page);
+    await page.locator('.esri-view-surface').first().focus();
+    await page.keyboard.press('ArrowUp');
+
+    const names = page.locator('.accessible-viewfinder-features .feature-name');
+
+    await expect(names.first(), 'the viewfinder listed no buildings in the middle of campus').toBeVisible({ timeout: 30_000 });
+
+    const listed = (await names.allInnerTexts()).map((name) => name.trim());
+
+    expect(
+      listed.filter((name) => /\{attributes\./.test(name)),
+      `the viewfinder showed a template for some buildings: ${JSON.stringify(listed)}`
+    ).toEqual([]);
+    expect(listed.filter((name) => name === ''), 'the viewfinder listed a building with no name at all').toEqual([]);
+  });
+
   test('a click on the map in directions sets a stop where it lands', async ({ page }) => {
     test.skip(!directionsAvailable(), 'directions are not offered in this environment');
     test.setTimeout(180_000);
