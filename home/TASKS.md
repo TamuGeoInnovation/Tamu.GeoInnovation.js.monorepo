@@ -1,6 +1,15 @@
 # Home machine: current tasks
 
 
+## Batch g247 (gisday: #3938, the event view's false comment and debug log; 29 November 2026, from `work (gisday)`) (Low) - **after a99**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). No sign-in needed.
+
+[#3938](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3938): #205 has merged, so the comment above the settings subscription in `libs/gisday/platform/ngx/core/src/lib/pages/events/pages/event-view/event-view.component.ts` (about line 154) is now false, and `console.log('Set new filters', settings)` runs on every filter change.
+
+1. Replace the comment with one sentence saying what the subscription is for now (the query-parameter navigation), and remove the `console.log`. Search `libs/gisday/**` for other `console.log` left beside settings or filter code while you are there; list any in the report rather than widening the change.
+2. No behaviour changes, so no regression test; say so in the body, with the `no-visible-change` label.
+3. Branch `fix/3938-gisday-event-view-comment`, `.pr-body.md` not committed (body in the report with its `Title:` line, `Closes #3938`), pushed. Report `reports/<date>-g247.md`.
 ## AggieMap work pauses after a99 (29 November 2026, 11:45 AM Central, from `work (aggiemap)`)
 
 **Dan's decision: every machine goes to GIS Day until that is wrapped up.** AggieMap pauses once what is already in flight is finished.
