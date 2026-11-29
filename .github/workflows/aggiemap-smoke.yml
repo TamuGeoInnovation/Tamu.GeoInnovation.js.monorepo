@@ -214,6 +214,39 @@ jobs:
         if: steps.probe.outputs.present == 'true'
         run: bash scripts/smoke-deployed.sh "${{ matrix.name }}" >> "$GITHUB_ENV"
 
+      # The suite is run as it was when this build was cut (#3973).
+      #
+      # Without this, the specs come from `development`'s tip and the application comes from a build behind it, so a
+      # check merged in the same commit as its fix runs against a build that can contain neither and fails by design.
+      # On 29 November the deployed builds were 100 and 256 commits behind, with 15 and 25 spec-touching commits in
+      # between, and 52 of the run's 66 failures were checks for fixes that had merged and were not yet deployed.
+      #
+      # The tag is the build's commit (scripts/tag-build.sh, #1145) and the step above has just resolved it. The
+      # directory is REMOVED before the checkout: `git checkout <tag> -- <dir>` overwrites and adds, but never deletes,
+      # so a spec file added after the build would otherwise survive and run against a build that predates it - which
+      # is the very failure this step exists to stop.
+      #
+      # `environments.json` is deliberately kept from the tip. It is not a check: it is where each environment's
+      # address, expected analytics id and tolerated service failures are recorded, and those are current decisions
+      # about the environment rather than part of the build under test. The smoke README says to change expectations
+      # there, so they must be the ones in force today.
+      #
+      # When there is no tag to compare with, AGGIEMAP_SMOKE_DEPLOYED_TAG is empty and this is skipped: the suite then
+      # runs from the tip exactly as it did before, because a run that cannot tell must still run.
+      - name: Check the suite out at the deployed build's commit
+        if: steps.probe.outputs.present == 'true' && env.AGGIEMAP_SMOKE_DEPLOYED_TAG != ''
+        shell: bash
+        run: |
+          echo "Running the suite as it was at $AGGIEMAP_SMOKE_DEPLOYED_TAG, the build ${{ matrix.name }} is serving."
+
+          rm -rf test/smoke/aggiemap
+          git checkout "$AGGIEMAP_SMOKE_DEPLOYED_TAG" -- test/smoke/aggiemap playwright.aggiemap-smoke.config.ts
+          git checkout HEAD -- test/smoke/aggiemap/environments.json
+
+          # Said in the log, because a reader of a red run needs to know which specs ran.
+          echo "Spec files: $(find test/smoke/aggiemap -name '*.spec.ts' | wc -l), from $AGGIEMAP_SMOKE_DEPLOYED_TAG"
+          echo "environments.json: kept from this branch"
+
       - name: Setup Node
         if: steps.probe.outputs.present == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
