@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a90** (#1267, the probe's `ready`): started 4:29 AM Central, 29 November. Step 1, measuring four maps on production. a86's census and PR 3950 already cover #1267; the report will say how they fit.
+- Nothing: listening for the next batch, 4:29 AM Central, 29 November.
 
 ## Finished
+- **Batch a90** (report `home/reports/2026-11-29-a90.md`, 4:29 AM Central): no branch; `ready` true at 5-7 s on all four maps on both environments, nothing unsettled or failed; PR 3950 already closes #1267 with the asked-for tests, which pass on today's code, so nothing could be red; Q-a90-1, 2 asked.
 - **Batch g246** (report `home/reports/2026-11-29-g246.md`, 4:24 AM Central): `fix/3961-gisday-detail-not-found` at `acf7bb499` ready (pre-pr-check Exit 0, affected Exit 0), stacked on PR 3963; one shared notFoundPage() used by the session, sponsor and presenter pages; red first; no questions.
 - **Batch a89** (report `home/reports/2026-11-29-a89.md`, 3:59 AM Central): `fix/3962-framing-third-batch` at `388da7644` ready (pre-pr-check Exit 0, its affected check Exit 0), five maps fixed (Gameday micromobility and Baseball accessible on one choice each), Family Weekend Friday struck off (387 px against the suite's 375 px phone); #3962 filed; harness posted on #3907; Q-a89-1 asked.
 - **Batch g245** (report `home/reports/2026-11-29-g245.md`, 2:55 AM Central): `fix/3952-gisday-get-404` at `2c5a8a440` ready (check and pre-pr-check Exit 0), stacked on 3946; 13 of 19 routes were the fault, one shared found(); no caller relies on the empty body; three dead-code rows on #1899; Q-g245-1 asked.
