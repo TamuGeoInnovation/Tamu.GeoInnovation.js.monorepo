@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for GIS Day work, 12:47 PM Central, 29 November. AggieMap is paused after a99, per the director.
+- **Batch g250** (gisday, #541, split in-person and online headcounts), since 12:51 PM Central, 29 November: step 1, finding where the headcount lives.
 
 ## Finished
 - **Batch g249** (report `home/reports/2026-11-29-g249.md`, 12:47 PM Central): `fix/3300-gisday-drop-backfill` at `cbc801506` and `fix/2097-gisday-drop-organization-links` at `63e8f5885` ready (pre-pr-check Exit 0 on both); each migration proven up, down, up on home's own throwaway SQL Server (2097 also on a production-like copy); both production scripts in the report for the director's kubernetes-config PR; no questions.
