@@ -1,12 +1,18 @@
-import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { switchMap, tap, distinctUntilChanged } from 'rxjs/operators';
+import { Injectable, OnDestroy, inject } from '@angular/core';
+import { BehaviorSubject, Observable, Subscription, of } from 'rxjs';
+import { switchMap, distinctUntilChanged } from 'rxjs/operators';
 
 import { StorageConfig, LocalStoreService } from '@tamu-gisc/common/ngx/local-store';
 
 @Injectable({ providedIn: 'root' })
-export class SettingsService {
+export class SettingsService implements OnDestroy {
   private storage = inject(LocalStoreService);
+
+  /**
+   * The service's own subscriptions that write persistent settings to local storage, one per `init`
+   * configuration. Held so they can be torn down with the service (#205).
+   */
+  private _persistence = new Subscription();
 
   private _Store: BehaviorSubject<CompoundSettings> = new BehaviorSubject({});
 
@@ -52,15 +58,32 @@ export class SettingsService {
 
     this._Store.next(newStoreValue);
 
-    return this.calculateReturnValues(config.settings).pipe(
+    const values = this.calculateReturnValues(config.settings).pipe(
       this.compoundToSimpleSettingsBranch$(),
-      distinctUntilChanged(this.checkSimpleSettingsEquality),
-      tap((flattened) => {
-        const persistent = this.getPersistentSimpleSettings(flattened, merged);
+      distinctUntilChanged(this.checkSimpleSettingsEquality)
+    );
 
-        this.setStorage(persistent, config.storage);
+    // Writing to local storage is the service's own business, not the caller's.
+    //
+    // This used to be a `tap` in the observable returned below, and that observable is cold: it does
+    // nothing at all until something subscribes. So a caller that only wanted to register settings, or
+    // that subscribed and then unsubscribed, got a service whose state updated in memory and never
+    // reached storage - and `updateSettings` appeared to do nothing, which is #205. A visitor who
+    // dismissed a modal met it again on the next page load.
+    //
+    // Subscribing here instead makes persistence independent of the caller. The returned observable is
+    // unchanged in what it emits, and a caller that does subscribe gets its own, separate, subscription.
+    this._persistence.add(
+      values.subscribe((flattened) => {
+        this.setStorage(this.getPersistentSimpleSettings(flattened, merged), config.storage);
       })
     );
+
+    return values;
+  }
+
+  public ngOnDestroy(): void {
+    this._persistence.unsubscribe();
   }
 
   /**
