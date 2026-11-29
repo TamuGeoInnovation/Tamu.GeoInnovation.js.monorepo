@@ -6,6 +6,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 
 import { OrganizationService } from './organization.service';
 import { Organization } from '../entities/all.entity';
+import { found } from '../_base/base-provider';
 
 @Controller('organizations')
 export class OrganizationController {
@@ -37,8 +38,8 @@ export class OrganizationController {
   @UseGuards(JwtGuard)
   @AllowAny()
   @Get(':guid')
-  public findOne(@Param('guid') guid: string) {
-    return this.orgService.getOrganization(guid);
+  public async findOne(@Param('guid') guid: string) {
+    return found(await this.orgService.getOrganization(guid), guid);
   }
 
   @UseGuards(JwtGuard)

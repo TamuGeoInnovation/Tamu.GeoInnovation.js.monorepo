@@ -6,6 +6,7 @@ import { siteHost } from '../_base/site-of-request';
 import { UserRsvpProvider } from './user-rsvp.provider';
 import { RsvpDashboardProvider } from './rsvp-dashboard.provider';
 import { RequiredBodyPipe } from '../_base/required-body';
+import { found } from '../_base/base-provider';
 
 @Controller('rsvps')
 export class UserRsvpController {
@@ -47,11 +48,14 @@ export class UserRsvpController {
   @UseGuards(JwtGuard, PermissionsGuard)
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.provider.findOne({
-      where: {
-        guid: guid
-      }
-    });
+    return found(
+      await this.provider.findOne({
+        where: {
+          guid: guid
+        }
+      }),
+      guid
+    );
   }
 
   @Permissions(['read:rsvps'])

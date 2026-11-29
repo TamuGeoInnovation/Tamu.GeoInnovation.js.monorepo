@@ -32,6 +32,19 @@ export function guidsOf(oneOrMoreEntityGuids: unknown): Array<string> {
   return guids;
 }
 
+/**
+ * What a lookup by guid found, or a 404 naming the guid when it found nothing (#3952). Each `GET <resource>/:guid` that
+ * returned the lookup as it came answered 200 with an empty body for a guid nothing has, so a caller could not tell a
+ * missing record from an empty one.
+ */
+export function found<V>(value: V | null | undefined, guid: string): V {
+  if (value === null || value === undefined) {
+    throw new NotFoundException(`Nothing has the guid ${guid}.`);
+  }
+
+  return value;
+}
+
 export abstract class BaseProvider<T extends { guid: string }> {
   constructor(private readonly repo: Repository<T>) {}
 

@@ -6,6 +6,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 
 import { Place } from '../entities/all.entity';
 import { PlaceService } from './place.service';
+import { found } from '../_base/base-provider';
 
 @Controller('places')
 export class PlaceController {
@@ -23,7 +24,7 @@ export class PlaceController {
 
   @Get(':guid')
   public async getEntity(@Param('guid') guid) {
-    return this.ps.getEntity(guid);
+    return found(await this.ps.getEntity(guid), guid);
   }
 
   @Get()
