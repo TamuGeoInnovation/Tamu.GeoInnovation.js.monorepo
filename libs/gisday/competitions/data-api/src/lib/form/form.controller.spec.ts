@@ -55,7 +55,10 @@ describe('FormController, a form for a season that already has one', () => {
           provide: getRepositoryToken(CompetitionSeason),
           useValue: { findOne: vi.fn(() => Promise.resolve({ guid: 'cs-2026' })), create: vi.fn() }
         },
-        { provide: getRepositoryToken(Season), useValue: { findOne: vi.fn(() => Promise.resolve({ guid: 's-2026', active: true })) } }
+        {
+          provide: getRepositoryToken(Season),
+          useValue: { findOne: vi.fn(() => Promise.resolve({ guid: 's-2026', active: true })) }
+        }
       ]
     })
       .overrideGuard(JwtGuard)
