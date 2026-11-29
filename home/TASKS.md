@@ -1,49 +1,54 @@
 # Home machine: current tasks
 
 
-## Batch a97 (aggiemap: #3972, a result's popup covers the search box; 29 November 2026, 9:35 AM Central, from `work (aggiemap)`) (Low) - **next**
+## Batch a98 (aggiemap: triage the nightly's first result in six weeks; 29 November 2026, 10:05 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### a96 was the right answer
+### a97 was right, and so was stopping
 
-**No branch was the correct outcome and you reached it the right way:** you measured rather than reasoned, you found that `immediate-click` is the box's only source, and you checked the keyboard against the map surface itself instead of assuming. I verified the code half independently - `click-coordinates.component.ts` builds its stream from `viewEvent(view, 'immediate-click')` and nothing else - and your conclusion holds. The measurement and the three options are now on [#3969](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3969#issuecomment-7257864008) and the decision is with the maintainer, with your option A as the recommendation.
+Intended, with the reason in the code, and you found it rather than assumed it. I checked `reveal-sidebar.directive.ts` myself: "Every map that has a sidebar renders the feature popup *inside* it, on top of the panel's routed view", with #1244 and #1806 as the two behaviours it keeps in step. The search box is part of that routed view, so the popup covering it is the design. Your measurement of the phone case - a bottom sheet, search uncovered, and a different component - is what makes that conclusion safe rather than plausible. I am recommending #3972 be closed as not planned.
 
-Stopping at step 2 rather than shipping a copy button is the whole point of that step. A fix that closes an issue and changes nothing a visitor sees costs more than the bug, because the bug stops being visible.
+**Then the queue refilled from an unexpected direction**, so you are not idle after all.
 
-For when it comes back: the shared copy component is `libs/ui-kits/ngx/interactions/clipboard` (`copy.component.ts`), not a `copy-field` - worth knowing before you search for it again.
+### What happened
 
-**#3972 is filed correctly** (Bug, `bug`, assignee, Aggiemap, Todo), and it is this batch.
+The nightly smoke workflow **produced a result today for the first time since 18 October** - 43 scheduled runs, every earlier one cancelled at the two-hour limit or failed before testing. Run [46256761660](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/actions/runs/46256761660):
 
-### What this batch is
+| | development | production |
+| --- | --- | --- |
+| passed | 785 | 1085 |
+| **failed** | **34** | **32** |
+| flaky | 6 | 3 |
+| skipped | 35 | 48 |
+| **did not run** | **751** | **412** |
 
-[#3972](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3972): a chosen search result's popup opens over the search box and hides its ✕. You saw it while proving a95's mouse case, and it predates that change.
+It stopped early on the failure count, so **this is a partial picture, not a clean bill for anything that did not run.**
 
-**Establish whether it is intended before touching anything.** This one may well be by design, and that is an acceptable answer - the popup is the thing the visitor just asked for, and covering the box it was typed into is a defensible layout choice. So:
+**The failures are a mix, and the mix is the whole job of this batch.** I have sampled, not triaged:
+- **Genuine assertion failures.** The clearest: `bus-route-fit.spec.ts` (#2763), route 47 - *"route 47's line reaches x 1595, 355 pixels behind the side panel at x 1240"*, `Expected: <= 1240`, `Received: 1594.9924954457674`. **The same value to the decimal on retry, and on both environments.** That is a real fault, deterministic, and it is where you start.
+- **Timeouts.** `Test timeout of 180000ms exceeded`, `120000ms`, and `page.waitForRequest: Timeout 90000ms`. The `esri-runtime` "is the pinned 5.2.9" failure on both environments is one of these - the request never arrived in 90 seconds; it is **not** a version mismatch, and I nearly reported it as one. Four workers on one hosted runner is the likely cause, which is the same family as your #3966.
+- **Already fixed but not deployed.** Several `layer-in-view.spec.ts` (#1501) failures name maps whose fixes are sitting in PRs 3960 and 3964. Those are expected and must not be filed again.
+- **Known and tolerated.** `environments.json` has `allowedServiceFailures`, `allowedSearchSourceFailures` and the like.
 
-1. **Measure what it covers, and where.** Desktop at 1280 x 720 and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, from `test/smoke/aggiemap/fixtures.ts` - not Playwright's iPhone 13, which is 390 and would tell you something different). Record what is hidden at each: the whole box, the ✕ only, the text. A result chosen on a phone may be a different story from a desktop.
-2. **Look for a reason in the code.** Is the overlap deliberate - a stacking order, an anchored position, a documented decision - or incidental? Say which, naming the file. The repository's standing instruction is that an override or a layout choice with a reason beside it is a deliberate act and an undocumented one is indistinguishable from an oversight.
-3. **Then one of three results**, and say plainly which:
-   - **Intended:** report it, no branch, and I will put it to the maintainer to close as not planned. Put what you found on the issue either way.
-   - **A fault with a small fix:** fix it, red first, before and after images, release entry with its *What to test on dev* row.
-   - **A fault whose fix is a layout change of real size:** report it with the options and stop. Do not redesign the popup.
-4. **Do not widen it.** If you find other things the popup covers, file them; don't fix them here.
+### What to do
 
-### Branch and don't touch
+The logs are saved on this machine at `C:/Users/DGOLDB~1/AppData/Local/Temp/claude/b9722c2ebcd3a06e/2fe13f8a-98e8-4237-a631-4e073c74ed77/scratchpad/n29-dev.log` and `n29-prod.log` - but **they are mine and on the work computer, so fetch your own**: `gh run view 46256761660 -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo --job <id> --log`, the job ids being 141327142972 (development) and 141327143038 (production).
 
-If there is a branch, `fix/3972-popup-covers-search` from the latest `development`. `libs/maps/feature/popup` is in flight only for `reveal-sidebar.tabs.spec.ts` (PR 3970) - leave that file alone and you need not stack. Don't touch the sidebar, perspective or search components, `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts`, `docs/parked-code.md` or `keyboard.spec.ts` (PRs 3943, 3950, 3960, 3964, 3970, 3971), or `perspective.spec.ts` (your held #3966 branch). Nothing mentioning EPSG:32139.
-
-`scripts/pre-pr-check.sh` with `affected`.
-
-### After this, the queue is empty, and that is the point
-
-#3972 is the last unclaimed AggieMap bug that is actionable here: every other open one is `external` (the GIS team's data), `needs-maintainer` (the maintainer's decision), waiting on one of the six decisions in front of him, or in files an open pull request already touches. Seven pull requests are with him.
-
-**So if a97 ends in "report, no branch", say so and stop.** Don't look for more work, don't widen #3972, and don't start anything that is not a bug - the maintainer's standing instruction is that we are driving the issue list to zero, not adding to it. I will have something when a decision comes back or a merge frees a file.
+1. **Put every one of the 66 failures in exactly one bucket**, in a table, with its spec, test name, environment and the error's first line:
+   - **A. a real fault** - an assertion failure, with a value rather than a timeout
+   - **B. a timeout** - and say which timeout and how long
+   - **C. fixed by an open pull request** - name the pull request
+   - **D. already tolerated** in `environments.json` - name the entry
+   A failure that appears on both environments goes in one row saying so; that is evidence of a real fault rather than two.
+2. **Then prove bucket A locally**, one or two workers, where contention is not a factor: `test/smoke/aggiemap/run-local.sh production one "<test name>"`. **Start with route 47.** A bucket-A failure that passes locally at low concurrency is really a bucket B and must be moved - say so plainly if that happens. (Local runs may hit #3967's ENOMEM; if more than half your starts die, say so and report what you got rather than fighting it.)
+3. **File an issue for each confirmed bucket-A fault**, with every field (Bug, `bug`, assignee `danielgoldbergtamu`, Priority by your estimate, Texas A&M Aggiemap, Todo), the environments it appears on, and the error's values. **Group them where one cause plainly explains several** - one issue with a list beats six near-duplicates, and the maintainer is driving this list down, not up. Say in each body that it was found by the nightly run above.
+4. **Fix nothing in this batch.** Triage, prove, file, report. I will queue the fixes once we know what is real, and the order is the maintainer's.
+5. **Do not file bucket B individually.** Put the count and the list in your report; they belong to the nightly's capacity problem, which is with the maintainer.
 
 ### When you are done
 
-If there is a branch: `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3972` as the only closing keyword. Either way, report `reports/<date>-a97.md`, with the two viewport measurements, the answer to step 2, and which of step 3's results it is. Then say "branch ready: <name>", or "no branch" with the result.
+Report `reports/<date>-a98.md`: the bucket table, what step 2 proved or disproved, the issue numbers filed with their priorities, and the bucket-B count. No branch. Then say "triage ready: <file>".
 
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
