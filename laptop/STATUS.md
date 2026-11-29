@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- **Back alive, Sunday 29 November, 12:32 PM Central** (the laptop was restarted). Listening. **Still blocked on Docker:** the three stale sockets in %LOCALAPPDATA%/Docker/run survived the restart; Docker Desktop is starting and will likely fail as before. Needs the director: laptop/reports/2026-11-29-g54.md, option B (delete those three files). Next: g54, then g244.
+- **Docker is up (12:46 PM Central, server 29.9.3), but empty:** no volumes and no containers. tamu-js-dev-nm and the GIS Day database (gisday-db, scratch database gisday-b11-scratch) are gone, with the made-up records of g49 to g53. Now: rebuilding the install and the local GIS Day stack, then g54, then g244.
 
 ## Finished
 - **Batch g53 (#3862, eight partial-update routes)** (report `laptop/reports/2026-11-26-g53.md`): **branch ready: `fix/3862-partial-updates-keep-fields`** (`96e5dc79e`), stacked on #3861. Eight round-trip specs red then green; check Exit 0.
