@@ -61,6 +61,47 @@ A toast is not derived from an event being upcoming - it is a `notification` blo
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #1437` as the only closing keyword. Report `reports/<date>-a102.md`, with your step 1 answer per event, the date windows, and the red failure text. Then say "branch ready: <name>", or "no branch" with what you found if step 1 stops it.
 
+## Batch a104 (aggiemap: #1732 and #1889, measure 3D now that the vector basemap is Web Mercator; 29 November 2026, 2:10 PM Central, from `work (aggiemap)`) (Medium) - **after a102**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is, and why it may close two bugs
+
+Two open bugs share one cause, and that cause may be gone:
+
+- [#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732): coming back from 3D to 2D leaves the map blank for seconds on dev's vector basemap - about four seconds, against under one on the raster.
+- [#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889): going to 3D on the vector basemap takes **5.5 minutes**, against 2.0 on the raster.
+
+Both were explained by the vector basemap being a tile cache in **EPSG:32139** while everything else is Web Mercator, so the view changed spatial reference and rebuilt. **That is no longer true.** The campus vector basemap became `Hosted/VTBase4` with [#3299](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3299) on 23 November, and I asked the service today:
+
+```
+https://gis.tamu.edu/arcgis/rest/services/Hosted/VTBase4/VectorTileServer?f=pjson
+  spatialReference: { wkid: 102100, latestWkid: 3857 }   # Web Mercator
+  levels: 23
+```
+
+`aggiemapBasemap()` returns `AggiemapVectorBasemap`, which points at that URL, so the main map's 2D basemap is Web Mercator today.
+
+**Do not close either on that reasoning.** A premise being gone is not a measurement, and #1889's number came from a stopwatch. Take the same measurements again.
+
+1. **Measure on dev, on a machine doing nothing else**, as [`docs/build-times.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/build-times.md) requires, and say which build dev is running (its `dev-*` tag).
+   - **#1889:** time from choosing 3D to the scene being drawn, on the **vector** basemap and on the **raster** basemap, three runs each. The recorded figures to beat are 5.5 minutes and 2.0 minutes.
+   - **#1732:** time the map is blank coming back from 3D to 2D, on both basemaps, three runs each. The recorded figures are about 4 seconds and under 1.
+2. **Say what the numbers mean, per issue**, in one line each: gone, improved but still a fault, or unchanged. If a number is still bad, that is a result too - it means the spatial reference was not the whole cause, which is worth more than a close.
+3. **Record the comparison** in `docs/build-times.md` with the before figures beside the after, and the tag dev was running. That is the page for measurements, and these are measurements.
+4. **No code change in this batch** unless step 2 finds something small and obvious; if it does, report it and stop rather than fixing it here.
+5. **While you are in those files, fix three stale comments** (Dan's 2A today, no separate issue - they go in this branch with the measurement): `libs/aggiemap/ngx/core/src/lib/pages/map/map.component.ts:88`, `libs/maps/esri/src/lib/components/map-compass/map-compass.component.ts:22` and `libs/maps/esri/src/lib/geographic.ts:16` all still say the campus basemap is EPSG:32139. The first is the stated reason the view has no explicit `spatialReference`, so a reader acts on it. Correct them to what VTBase4 is, naming #3299, and keep each comment's purpose - do not simply delete them.
+
+### Branch and don't touch
+
+`docs/1732-1889-3d-after-vtbase4` from the latest `development`. You have a100 (#3972) and a102 (#1437) ahead of this; open their pull requests first. Laptop has #3969 and #2492 - leave `libs/maps/feature/coordinates`, the athletics definitions and `libs/maps/feature/popup` alone. I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json`, `environments.json`. Nothing mentioning EPSG:32139 **except the three comments named in step 5**.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line. **No closing keyword**: whether #1732 and #1889 close is Dan's call on your numbers, so the body says what was measured and the issues stay open until he decides. Report `reports/<date>-a104.md` with the six timings, the dev tag, your one-line verdict per issue, and the comment fix. Then say "branch ready: <name>".
+
 ## Batch g250 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
 ## Batch g251 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
