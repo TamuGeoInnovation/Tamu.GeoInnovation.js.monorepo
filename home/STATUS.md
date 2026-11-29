@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 8:17 AM Central, 29 November.
+- **Batch a95** (#3968, the search box's icons by keyboard): started 8:22 AM Central, 29 November, stacked on PR 3970. Listing callers, then why the icons use `mousedown`.
 
 ## Finished
 - **Batch a94** (report `home/reports/2026-11-29-a94.md`, 8:17 AM Central): `fix/2535-keyboard-reachable` at `6a0719ef4` ready (check and pre-pr-check Exit 0); sidebar tabs and 2D/3D switch on `/map` work by keyboard through the shared ActivateDirective; red 8 of 8, green 8 of 8; #3968, #3969 filed; no questions.
