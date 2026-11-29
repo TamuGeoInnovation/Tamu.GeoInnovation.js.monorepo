@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Delete,
   Get,
@@ -13,6 +14,7 @@ import {
 
 import { UserClassProvider } from './user-class.provider';
 import { JwtGuard } from '@tamu-gisc/common/nest/auth';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('user-classes')
 export class UserClassController {
@@ -34,8 +36,8 @@ export class UserClassController {
 
   @UseGuards(JwtGuard)
   @Post()
-  public async insertUserClass(@Request() req) {
-    const chosenClass: string = req.body.guid;
+  public async insertUserClass(@Request() req, @Body(RequiredBodyPipe) body: { guid?: string }) {
+    const chosenClass: string = body.guid;
     const accountGuid = req.user.sub;
 
     return this.provider.insertUserClass(chosenClass, accountGuid);

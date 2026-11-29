@@ -43,6 +43,7 @@ import {
 
 import { ActiveSeasonDto } from './dto/active-season.dto';
 import { rethrowHttp } from '../_base/rethrow-http';
+import { requireList } from '../_base/required-body';
 
 @Injectable()
 export class SeasonService extends BaseProvider<Season> {
@@ -486,6 +487,8 @@ export class SeasonService extends BaseProvider<Season> {
     }
 
     if (updateSeasonDto.days) {
+      requireList(updateSeasonDto.days, 'days');
+
       // For days in updateSeasonDto.days that have a guid, update the existing day date
       // For days in updateSeasonDto.days that don't have a guid, create a new day
       // For days in existingCurrent.days that are not in updateSeasonDto.days, delete the day

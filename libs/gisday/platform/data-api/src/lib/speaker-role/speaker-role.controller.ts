@@ -4,6 +4,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { SpeakerRole } from '../entities/all.entity';
 import { SpeakerRoleProvider } from './speaker-role.provider';
+import { RequiredListPipe } from '../_base/required-body';
 
 @Controller('speaker-roles')
 export class SpeakerRoleController {
@@ -17,8 +18,8 @@ export class SpeakerRoleController {
   @Permissions(['create:speakers'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post('/bulk')
-  public async insertSpeakerRoles(@Body() body) {
-    const _roles: Partial<SpeakerRole>[] = body.roles.map((value: SpeakerRole) => {
+  public async insertSpeakerRoles(@Body('roles', new RequiredListPipe('roles')) roles: Array<SpeakerRole>) {
+    const _roles: Partial<SpeakerRole>[] = roles.map((value: SpeakerRole) => {
       const tag: Partial<SpeakerRole> = {
         name: value.name
       };
