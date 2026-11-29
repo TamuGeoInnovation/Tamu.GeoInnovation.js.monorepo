@@ -1,7 +1,7 @@
 name: work
 agent: unknown
 machine: unknown
-state: aggiemap director: perspective on dev = 1 flaky, 1 skipped, 2 passed, Exit 0; #1889/#1732 re-measured and commented, not closed; a92 (the flake) queued; nightly smoke 0/42 since 18 Oct
+state: aggiemap director: a92 answered; ten-run BEFORE for #3966 running here (the flake reproduces on this machine, not home's); a93 = home makes the dispatchEvent change, I prove it
 accepting: no
-seen_utc: 2026-11-29T11:05:36Z
-next_utc: 2026-11-29T11:50:36Z
+seen_utc: 2026-11-29T12:14:24Z
+next_utc: 2026-11-29T12:59:24Z
