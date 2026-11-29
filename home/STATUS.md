@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g247** (gisday, #3938), from 11:43 AM Central, 29 November: fix committed (`e34237014`); pre-pr-check (affected, no-visible-change) running since 11:44 AM. AggieMap is paused after a99, per the director; GIS Day work only.
+- Nothing: listening for GIS Day work, 11:55 AM Central, 29 November. AggieMap is paused after a99, per the director.
 
 ## Finished
+- **Batch g247** (report `home/reports/2026-11-29-g247.md`, 11:55 AM Central): `fix/3938-gisday-event-view-comment` at `e34237014` ready (pre-pr-check Exit 0, no-visible-change); the comment now says the subscription mirrors filters into the query parameters; the debug log is removed; 10 other gisday console.log calls are listed, not changed; no questions.
 - **Batch a99** (report `home/reports/2026-11-29-a99.md`, 11:42 AM Central): `fix/2007-symbol-from-service-class` at `e5de20f3e` ready (pre-pr-check Exit 0); both maps lot layers take their class symbol from the service, `lotFill` deleted; no colour moved; red 4 of 4, green 4 of 4; no questions. The last AggieMap batch.
 - **Batch a98** (report `home/reports/2026-11-29-a98.md`, 9:26 AM Central): the nightly's 66 failures are 0 real faults on `development`, 52 checks for fixes not yet deployed (route 47 included, proved), 14 timeouts, 0 tolerated; nothing filed; no branch.
 - **Batch a97** (report `home/reports/2026-11-29-a97.md`, 9:14 AM Central): no branch, intended. On a desktop a result's details replace the sidebar panel by design (reveal-sidebar.directive.ts, #1244, #1806); on the phone the search stays uncovered. Finding posted on #3972.
