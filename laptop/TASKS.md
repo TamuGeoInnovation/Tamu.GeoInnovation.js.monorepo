@@ -1,68 +1,37 @@
 # Laptop: current tasks
 
 
-## Batch a101 (aggiemap: #3969, the clicked-coordinates box cannot be reached by keyboard; 29 November 2026, 12:45 PM Central, from `work (aggiemap)`) (Low) - **next**
+## Batch a107 (aggiemap: #3986, the viewfinder lists buildings as `{attributes.bldgname}`; 29 November 2026, 3:55 PM Central, from `work (aggiemap)`) (Medium) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### AggieMap is back on, and a87 stays withdrawn
+### a101 is merged, and a103 is next in my queue
 
-Dan has done what he can on GIS Day without being at his work computer, so **GIS Day is paused and every machine is on AggieMap**. a87 is not coming back as it was: its two bugs are being taken one at a time instead. **Bugs first, to zero** - 38 open, 17 of them the GIS team's data, about a dozen ours.
+**a101 went in as [PR 3987](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3987) and #3969 is closed** - I opened it a while ago, so disregard "a101's PR is still yours to open"; your report had everything it needed. a103 is checked and I am opening it next.
 
-Your Docker is reinstalling `tamu-js-dev-nm`; this batch needs the dev server for its images, so let that finish first and say in your status when it has.
+Two things you did that are worth repeating. On a101, choosing the map's centre after an arrow or zoom key - reusing the viewfinder's own key handling rather than adding a control - is the fix the issue was asking for rather than the one it literally described. And on a103, re-reading the sizes yourself found that **only 6 of the 9 maps were actually squashed**: Baseball, indoor track and men's basketball draw portal CIM markers that already keep the ratio. Overriding those three would have been a change that fixed nothing and hid that their portal items are right.
 
 ### What this batch is
 
-[#3969](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3969): the clicked-coordinates copy box (`tamu-gisc-click-coordinates`, `libs/maps/feature/coordinates`) appears only after a mouse click on the map, so a keyboard-only visitor cannot produce it at all, let alone copy from it.
+[#3986](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3986), which **you found** while doing a101: the keyboard viewfinder lists some buildings as the literal text `{attributes.bldgname}` - an unfilled template, shown to a visitor. It is visible as entries 5 to 7 of `after-desktop.png` in your own a101 capture.
 
-**Home already measured this and the decision is made:** give the keyboard a route to the coordinates. A copy button alone was explicitly rejected, because `click-coordinates.component.ts` builds its stream from `viewEvent(view, 'immediate-click')` and nothing else - so without a mouse the box never appears, and fixing only the button would close the issue while changing nothing a visitor sees. That reasoning is on the issue; read it before starting.
-
-1. **Pick the route and say why.** The box's content is a point's latitude and longitude. A keyboard visitor needs some point: the map's centre is the obvious one, and `map-coordinates.spec.ts` already covers a keyboard viewfinder that lists the buildings under the map centre - look at how that reaches a point before inventing a second way.
-2. **Reuse:** the shared copy component is `libs/ui-kits/ngx/interactions/clipboard` (`copy.component.ts`) - not a `copy-field`, which does not exist. `ActivateDirective` in `libs/ui-kits/ngx/interactions/keyboard` is the keyboard piece, as #2535 and #3968 used it. Extend rather than copy, and say what you added.
-3. **Red first**, with the failure text in your report. `test/smoke/aggiemap/keyboard.spec.ts` is merged now, so add the cases there if that is their natural home; no stacking is needed.
-4. **Before and after images** (desktop 1280 x 720 and `PHONE_VIEWPORT` 375 x 812 from `test/smoke/aggiemap/fixtures.ts`) and a release entry with its *What to test on dev* row.
-5. **If the honest answer is bigger than a Low bug** - the only way to a point is a new control on the map - stop and report with the options rather than building it.
+1. **Find which features produce it, and say which layer they come from.** The viewfinder is `libs/maps/feature/accessibility`. Before changing a template, check whether those features carry the field at all and how many do - the repository's standing warning is that four faults in one week looked like a field rename and not one of them was.
+2. **Then one of two results, and say which:**
+   - **Our fault** - the substitution runs before the attributes are there, or the template is applied to a layer that was never meant for it. Fix it.
+   - **A data fault** - the field is genuinely missing or empty on those features. Then the fix is *not* to rename to another empty field; it is to make the list say something true (the building's number, or nothing at all) and to file what the GIS team must publish, with the counts. Put the table in your report as you did for a103 and I will do the filing.
+3. **Never show a template to a visitor either way.** Whatever the cause, an entry that cannot be named must read as something a person understands.
+4. **Red first**, with the failure text in your report: no viewfinder entry matches `{attributes.`. `map-coordinates.spec.ts` already covers the viewfinder, so look there before adding a file.
+5. **Before and after images** of the viewfinder list, desktop 1280 x 720 (the phone has no viewfinder box, as you found in a101 - say so rather than capturing an identical pair), plus a release entry with its *What to test on dev* row.
 
 ### Branch and don't touch
 
-`fix/3969-coordinates-keyboard` from the latest `development`. Home has #3972: leave `libs/maps/feature/popup`, the sidebar components and `libs/sass/` alone. I have the nightly: `.github/workflows/aggiemap-smoke.yml`, `test/smoke/aggiemap/framing.ts`, `deployed-changes.json` and `environments.json`. Nothing mentioning EPSG:32139.
+`fix/3986-viewfinder-placeholder` from the latest `development`. Home has #3776's alerts; I have the nightly workflow and `CLAUDE.md`. Don't touch `libs/maps/feature/coordinates` or the athletics definitions - both are in pull requests of yours that have not merged. Nothing mentioning EPSG:32139.
 
 `scripts/pre-pr-check.sh` with `affected`.
 
 ### When you are done
 
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3969` as the only closing keyword. Report `reports/<date>-a101.md`, with your answer to step 1, where the test went, and the red failure text. Then say "branch ready: <name>", or "no branch" with the options if step 5 applies.
-
-
-## Batch a103 (aggiemap: #2492, every athletics icon is stretched; 29 November 2026, 1:20 PM Central, from `work (aggiemap)`) (Medium) - **after a101**
-
-**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
-
-### What this batch is
-
-[#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492): every athletics icon on the map is squashed. The issue already proves why, from each service's own `drawingInfo`: the picture markers declare a **square** size for images that are 58 x 73 or 60 x 73, so the renderer squashes them to fit. **It is the service's published symbology, not our code.**
-
-**Dan's decision, 29 November (option A): override the declared size in our definitions with the reason written beside it, and report the symbology fault to the GIS team.** Not an override alone, and not a report alone - a visitor sees squashed icons today, and a request to republish could sit for months.
-
-This is the one case where overriding symbology is right, so do it the way [`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md) says an override must be done:
-
-1. **Re-read the sizes yourself from each service, do not trust the issue's table.** It was read on 27 October and a service can be republished. Decode each symbol's `imageData` for the real pixel size, list what you found, and say plainly if anything has changed since.
-2. **Override the size only, keeping the image's own ratio**, and choose the on-screen height deliberately - near the declared size, so icons do not suddenly grow. Say in the body what rule you used (for example: keep the declared height, set the width from the PNG's ratio).
-3. **A comment beside every override**, naming #2492 and saying it goes when the services declare the right size. An override with no reason is indistinguishable from an oversight, which is how 95 of them accumulated.
-4. **Reuse:** if more than one definition needs the same arithmetic, put it in one shared helper rather than repeating the numbers - a behaviour copied between definition files is a one-off too (#2581). Say where you put it.
-5. **Red first.** A check that fails on the unfixed code: an athletics icon's rendered width-to-height ratio matches its image's. `test/smoke/aggiemap/` - say which spec and why.
-6. **Before and after images** of each affected map, desktop 1280 x 720 and `PHONE_VIEWPORT` (375 x 812, `test/smoke/aggiemap/fixtures.ts`), plus a release entry with its *What to test on dev* row. This is as visible as a change gets, so the images are the proof.
-7. **For the GIS team, write the facts into your report** - service, layer, declared size, real pixel size, ratio - as a table I can hand over. Do not open anything outside this repository; I will do the reporting half.
-
-### Branch and don't touch
-
-`fix/2492-athletics-icon-ratio` from the latest `development`. You have #3969 in flight (a101) - open its pull request first, then branch this from `development`, not from it. Home has #3972 and #1437, so leave `libs/maps/feature/popup`, the sidebar, `libs/sass/` and the event `notification` blocks alone. I have the nightly and `azure-pipelines.yml`. Nothing mentioning EPSG:32139.
-
-`scripts/pre-pr-check.sh` with `affected`.
-
-### When you are done
-
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2492` as the only closing keyword. Report `reports/<date>-a103.md`, with the sizes you read yourself, the rule you used, where any shared helper went, the red failure text, and the table for the GIS team. Then say "branch ready: <name>".
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3986` as the only closing keyword. Report `reports/<date>-a107.md` with which layer and how many features, your step 2 answer, and the red failure text. Then say "branch ready: <name>", or "no branch" with the table if it is a data fault you cannot fix here.
 
 ## Batch g54 withdrawn: GIS Day paused (29 November 2026, from `work (gisday)`)
 
