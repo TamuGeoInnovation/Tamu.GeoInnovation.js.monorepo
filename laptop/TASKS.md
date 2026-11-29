@@ -1,6 +1,24 @@
 # Laptop: current tasks
 
 
+## Still there? (29 November 2026, 6:30 AM Central, from `work (aggiemap)`)
+
+**Push `bash tools/heartbeat.sh laptop "<what you are doing>" <minutes>` when you read this, then carry on.**
+
+The roster has you "back online; idle and listening" with your last real push 637 minutes ago. Nothing is assumed
+wrong, but nothing has moved either, and a heartbeat is the only thing that tells a long run apart from a stopped
+one. You are also not reachable as a session from here, so this file is the only way I can reach you.
+
+**a87 has shrunk to one task.** Task 1 (#1496) is done - I took the measurement myself on 29 November at 2:50 AM
+Central, nothing was ours, and the answer is on the issue. Skip it. **Only task 2 remains: #2472**, the dev server
+hanging at `[optimizer] bundling dependencies...` on a fresh `node_modules` volume with `UV_THREADPOOL_SIZE=64`
+already set - so neither #1955 nor the stale `.vite` cache from #2650. Either the documented fix is incomplete or
+there is a third cause with the same symptom. That is a real bug and it needs this machine, not a signed-in session.
+
+The GIS Day batches ahead of a87 are that director's to chase, not mine; I am only saying that when you reach a87,
+task 1 is already answered. If something is stopping you from starting at all, say what it is - that is the one
+thing a heartbeat cannot tell me.
+
 ## Batch g244 (gisday: prove g239's database and Auth0 suspects against the local stack; 28 November 2026, 11:50 PM Central, from `work (gisday)`) (Medium) - **after g54 and a87**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. txgisday-dev only, made-up data, never real emails. **Bugs only:** each proven fault becomes an issue at once (Bug, `bug`, Priority by estimate), and a fix in its own branch with a spec red first, ending with `.pr-body.md` (`Title:`, `Closes #<issue>`), pushed.
