@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a89** (#3907, the six measured no-loss maps): started 2:58 AM Central, 29 November. Posting the harness on #3907, then re-measuring on production.
+- Nothing: starting g246 next, 3:59 AM Central, 29 November.
 
 ## Finished
+- **Batch a89** (report `home/reports/2026-11-29-a89.md`, 3:59 AM Central): `fix/3962-framing-third-batch` at `388da7644` ready (pre-pr-check Exit 0, its affected check Exit 0), five maps fixed (Gameday micromobility and Baseball accessible on one choice each), Family Weekend Friday struck off (387 px against the suite's 375 px phone); #3962 filed; harness posted on #3907; Q-a89-1 asked.
 - **Batch g245** (report `home/reports/2026-11-29-g245.md`, 2:55 AM Central): `fix/3952-gisday-get-404` at `2c5a8a440` ready (check and pre-pr-check Exit 0), stacked on 3946; 13 of 19 routes were the fault, one shared found(); no caller relies on the empty body; three dead-code rows on #1899; Q-g245-1 asked.
 - **Batch a88** (report `home/reports/2026-11-29-a88.md`, 2:25 AM Central): `fix/3907-framing-second-batch` at `8c9541bdc` ready (check and pre-pr-check Exit 0), six maps fixed, closes new #3959; six measured fixes left for the next batch, four for map owners, two struck, Fish Camp left; Q-a88-1 to 5 asked.
 - **Batch g239** (report `home/reports/2026-11-28-g239.md`, 11:14 PM Central): 259 routes checked; #3944-#3948 filed, branches ready (pre-pr-check Exit 0 each; 3945 and 3946 stacked on 3944); database and Auth0 suspects not proven, listed; Q-g239-1, 2 asked.
