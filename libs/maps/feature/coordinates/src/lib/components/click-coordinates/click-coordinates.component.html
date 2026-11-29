@@ -1,5 +1,6 @@
 @if ((coords | async)?.latitude && (coords| async).longitude) {
-<div [class.active]="copying | async" [text]="coordText | async" (copying)="copying = $event" class="point-coords" clipboard-copy alt="Copy" title="Copy">
+<!-- Reached by Tab and copied with Enter or Space, as a click copies (#3969): clipboard.js copies on a click, so the keys click it, as in copy.component.html. -->
+<div [class.active]="copying | async" [text]="coordText | async" (copying)="copying = $event" class="point-coords" clipboard-copy alt="Copy" title="Copy" tabindex="0" role="button" [attr.aria-label]="'Copy the coordinates ' + (coordText | async)" (keydown.enter)="$any($event.target).click()" (keydown.space)="$any($event.target).click(); $event.preventDefault()">
   <p>Latitude: {{ (coords | async)?.latitude }}</p>
   <p>Longitude: {{ (coords | async)?.longitude }}</p>
 </div>
