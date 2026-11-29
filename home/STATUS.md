@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 4:29 AM Central, 29 November.
+- **Batch a91** (#1889, #1732: dev vector basemap in 3D): started 4:34 AM Central, 29 November. No open PR closes either. Step 1, measuring on the deployed dev site in a real browser.
 
 ## Finished
 - **Batch a90** (report `home/reports/2026-11-29-a90.md`, 4:29 AM Central): no branch; `ready` true at 5-7 s on all four maps on both environments, nothing unsettled or failed; PR 3950 already closes #1267 with the asked-for tests, which pass on today's code, so nothing could be red; Q-a90-1, 2 asked.
