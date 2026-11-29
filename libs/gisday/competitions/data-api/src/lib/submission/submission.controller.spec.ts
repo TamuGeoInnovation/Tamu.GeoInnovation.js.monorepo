@@ -336,6 +336,24 @@ describe('SubmissionController upload limits', () => {
     expect(createCompetitionSubmission).toHaveBeenCalledTimes(1);
   });
 
+  // #3945: the answer and the location are JSON text in a form; text that is not JSON was a 500.
+  it.each([
+    ['value', { value: '{not json', location: '{"latitude":30.6,"longitude":-96.3}' }],
+    ['location', { value: '{"kind":"monument"}', location: 'thirty north' }]
+  ])('answers 400 naming %s when it is not JSON, and saves nothing', async (name, fields) => {
+    const form = new FormData();
+    form.append('season', 'cs-1');
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+
+    const res = await fetch(`${url}/competitions/submissions`, { method: 'POST', body: form });
+
+    expect({ status: res.status, message: (await res.json()).message }).toEqual({
+      status: 400,
+      message: `${name} is not valid JSON.`
+    });
+    expect(createCompetitionSubmission).not.toHaveBeenCalled();
+  });
+
   it('answers 413 for a photograph over 15 MB, and saves nothing', async () => {
     const res = await send(MAX_PHOTO_BYTES + 1);
 
