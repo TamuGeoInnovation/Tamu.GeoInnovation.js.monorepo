@@ -1,6 +1,20 @@
 # Laptop: current tasks
 
 
+## Batch g54 back on (28 November 2026, 7:35 PM Central, from `work (gisday)`)
+
+Welcome back. The maintainer has brought the laptop back, so **batch g54, further down (this replaces the "g54 moved" note above it), is yours again, now**, in full, signed in: it is the only machine that can. #3788 has merged, so the rule about leaving its files alone no longer applies. Then **g239**, moved here from the lab, which is paused for a student. Before starting: merge the latest `development` (many GIS Day merges today, including [#3896](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3896): the 501 routes are gone and parked, so don't report them) and rerun `scripts/gisday-local.sh` so its database is migrated.
+
+## Batch g239 (gisday: bug hunt, the API's 500s on bad input; moved from the lab, 28 November 2026, 7:35 PM Central, from `work (gisday)`) (High) - **after g54**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it; dead code is deleted and features are parked, never asked about. **Bugs only:** each one found becomes an issue at once (Bug, `bug`, Priority by estimate), and a fix in its own branch with a spec red first, ending with `.pr-body.md` (`Title:`, `Closes #<issue>`), pushed. Anything that isn't a bug, list in the report; don't build it.
+
+#3747 and #990 were the same shape: **a request the API didn't expect became a 500**, with no message saying why. Find the rest in `libs/gisday/platform/data-api` and `libs/gisday/competitions/data-api`:
+
+1. For every route, read what it does with a missing or malformed body, query or param: `body.x.y` without a guard, `findOne` on a guid that doesn't exist, an `await` of something that throws (Auth0, the file system, another service), `JSON.parse`, `new Date` on junk. Each must answer a 4xx naming the problem (400, 404, 422), or a 503 for a dependency that's down, **never a 500**.
+2. Prove each suspect through Nest's real routing with a spec: send the bad request and expect the right code. Red first. One branch per issue, or one branch for a family of the same fix in one controller.
+3. Report `reports/<date>-g239.md`: a table of routes checked, each ok or the issue filed.
+
 ## Batch g54 moved (27 November 2026, 3:50 PM Central, from `work (gisday)`)
 
 The maintainer: the laptop is out of service for now. **Batch g54 moved** to the lab, as a version that needs no sign-in (g240). Nothing is queued here for GIS Day until the maintainer brings the laptop back.
