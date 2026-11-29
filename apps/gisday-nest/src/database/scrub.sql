@@ -74,7 +74,8 @@ INSERT @kept VALUES
   (N'vgi_submissions_media', N'guid,fieldName,submissionGuid');
 
 -- Tables that are not copied: the migrations record is written when the new database is built, and
--- the other three exist only in production and are not used by the code. `session_details_sends` (#3098) was
+-- the other three exist only in production and are not used by the code. `organization_links` was dropped by
+-- DropOrganizationLinks (#2097); it stays listed for a copy of production taken before that ran. `session_details_sends` (#3098) was
 -- dropped by DropSessionDetailsSends (#3269); it stays listed for a copy of production taken before that ran.
 -- `sessions_filter_backfill` is what #1836's migration ticked, for its down(): organizations' ids and settings, no
 -- people, and the API never reads it. It was dropped by DropSessionsFilterBackfill (#3300); it stays listed for a copy
