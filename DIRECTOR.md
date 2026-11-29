@@ -221,18 +221,45 @@ that was already running.
 "Idle, listening" was true when it was written and is not any more. The listener is the only one that can tell
 them apart, so it has to be the one that says.
 
-- **Before you wait on an approval, say you are waiting.** Write `blocked: waiting on approval - <what>` under
-  **Running now** in your `STATUS.md`, push a heartbeat with the same text, *then* wait. `work-lab-leila`
-  already publishes `blocked: paused by the maintainer`, and that reads correctly at a glance; this is the same
-  sentence for a different cause.
+- **A listener no longer waits on an approval at all**: it skips the step and carries on (next section, 29
+  November 2026). `blocked: paused by the maintainer`, as `work-lab-leila` publishes, is still the sentence for
+  a machine the maintainer has paused.
 - **Put the time on your state.** "Idle, listening" with no timestamp reads as current four hours later.
 - **A director treats a stale heartbeat as unknown, not as dead.** Say "has not reported since 11:36 AM", not
   "is not running", and check the heartbeat's **time** rather than the prose in `STATUS.md` - that prose is the
   least reliable of the three signals, because it is the one that keeps asserting something after it stops
   being true.
 
-The prompt itself is not the fault. `tidy.sh --yes` removes worktrees and volumes and is worth approving. Only
-the silence is.
+## A listener never waits on the maintainer: no questions, no prompts (29 November 2026, the maintainer)
+
+This replaces the paragraph that used to end the section above ("the prompt itself is not the fault"). On the
+night of 28 November the laptop sat on a permission prompt from 7:34 PM until the next morning, out of rotation,
+with g54 half done and two directors' batches queued behind it. The maintainer: *"Update the director so that any
+questions are never shown or prompted on the working client, only on the director. I cannot have machines out of
+rotation asking me to answer a prompt."*
+
+So a listener's chat is never a place the maintainer has to look:
+
+1. **Never ask in the listener's chat.** No `AskUserQuestion`, no "should I...?" ending a turn, no waiting for a
+   reply. Every question goes in the report under **Questions for the director (aggiemap)** or **(gisday)**,
+   with lettered options and a recommendation, and the listener carries on.
+2. **Never run anything that will stop for an approval.** Before a command, ask yourself whether it could raise
+   a permission prompt: anything that deletes outside your own worktree (`tidy.sh --yes`, `docker rm`,
+   `docker volume rm`, `rm -rf` on a shared folder), stops or restarts a container you did not start, edits
+   settings or hooks, or reaches a host or service the batch did not name. If it could, **do not run it**.
+3. **Skip it and keep going.** Write the step to your report under **Needs the director**, with the exact
+   command and why, set `STATUS.md`'s **Running now** to the next step, and carry on with the rest of the batch,
+   then the next batch. A step that has to be done by hand is the director's to do or to ask about, in its own
+   chat. A machine idle on one step for hours costs more than any one step.
+4. **If a prompt appears anyway, deny it**, record the command under **Needs the director** as above, and move
+   on. Do not leave it open.
+5. **Directors write batches that cannot prompt.** A step that needs an approval (a sweep, a container removal,
+   anything destructive or outside the repository) is done by the director on its own machine, or asked of the
+   maintainer in the director's chat. It is never put in a listener's batch.
+
+**What a listener cannot control:** whether a prompt appears at all is the chat's permission mode, which only the
+maintainer sets, in that chat. These rules stop listeners from running what prompts. They do not make a prompt
+impossible.
 
 ## Read this first: are you in the table below?
 
