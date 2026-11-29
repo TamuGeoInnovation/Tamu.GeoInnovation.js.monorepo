@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening; the AggieMap queue is empty until a decision or a merge frees work, 9:14 AM Central, 29 November.
+- **Batch a98** (triage the nightly run 46256761660): started 9:44 AM Central, 29 November. Fetching both jobs' logs.
 
 ## Finished
 - **Batch a97** (report `home/reports/2026-11-29-a97.md`, 9:14 AM Central): no branch, intended. On a desktop a result's details replace the sidebar panel by design (reveal-sidebar.directive.ts, #1244, #1806); on the phone the search stays uncovered. Finding posted on #3972.
