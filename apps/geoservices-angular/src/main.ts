@@ -36,8 +36,12 @@ const routes: Routes = [
     //   - and AuthService.state falls back to `loggedIn: false` on any error, so a transient legacy-API failure
     //     would bounce a signed-in user off pages they are entitled to. That is the risk to weigh.
     //
-    // What a signed-out visitor sees today is an empty account page, which is its own fault; #3919 carries that
-    // decision with the trade-off written down.
+    // #3919 settled it, and the answer was none of the guard options: the visitor is told instead. InternalComponent
+    // renders nothing until AuthService.state has answered, then either these pages or "sign in at <the legacy
+    // site>". That avoids the bounce in the last point above, and it is the only answer that also helps someone
+    // whose session ends while they are using the pages - a guard would send them away from a page they had been
+    // reading, with no explanation. So AuthGuard stays unused, and this note stays, because the question will be
+    // asked again.
     loadChildren: () => import('@tamu-gisc/geoservices/ngx').then((m) => m.geoservicesInternalRoutes)
   },
   {

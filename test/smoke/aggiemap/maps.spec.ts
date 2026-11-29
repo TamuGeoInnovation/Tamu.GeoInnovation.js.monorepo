@@ -346,8 +346,9 @@ for (const { mapPath, loadPath, title, borrowedFrom } of cases) {
     // nothing above could tell a map that paints from one that does not. See #1259.
     //
     // Polls rather than asserting once: maps painted between 6 and 13 seconds on both environments
-    // when this was measured, and the probe's `ready` is not a usable signal for it - it was observed
-    // never to become true within 80 seconds on most maps.
+    // when this was measured, and the probe's `ready` is not a signal for it: `ready` means every layer
+    // has loaded or failed, not that anything is on the canvas (docs/testing-maps.md). It does become
+    // true: within 9 seconds on every map on both environments on 28 November 2026 (#1267).
     const paint = await waitForPaint(page);
 
     test.info().annotations.push({
