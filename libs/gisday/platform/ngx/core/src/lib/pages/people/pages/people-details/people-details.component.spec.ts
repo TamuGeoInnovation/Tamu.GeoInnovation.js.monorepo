@@ -1,6 +1,7 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { ActivatedRoute, Router, provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
 
 import type { Speaker } from '@tamu-gisc/gisday/platform/data-api';
 import { SeasonService, SpeakerService } from '@tamu-gisc/gisday/platform/ngx/data-access';
@@ -175,5 +176,54 @@ describe('PeopleDetailsComponent search (#2919)', () => {
 
     expect(root.querySelector('.search-results-container')).toBeNull();
     expect(fixture.componentInstance.search.value).toBe('');
+  });
+});
+
+/**
+ * #3961. A presenter's page for a guid nothing has drew a blank presenter block, before and after the API answered 404
+ * for it (#3952). It now shows the site's own not-found page, with the address left as it was, as a session's page does.
+ */
+describe('PeopleDetailsComponent, a presenter nothing has (#3961)', () => {
+  function open(answer: () => ReturnType<typeof throwError>) {
+    TestBed.configureTestingModule({
+      imports: [PeopleDetailsComponent],
+      providers: [
+        provideRouter([]),
+        { provide: EnvironmentService, useValue: { value: () => '' } },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            params: of({ guid: 'no-such-presenter' }),
+            snapshot: { params: { guid: 'no-such-presenter' }, queryParamMap: { get: () => null } }
+          }
+        },
+        { provide: SpeakerService, useValue: { getPresenter: answer, getParticipatingPresenters: () => of(people) } },
+        { provide: SeasonService, useValue: { seasonForRoute: () => of({ season: { guid: 's-1' }, isPast: false }) } }
+      ]
+    });
+
+    const navigateByUrl = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const f = TestBed.createComponent(PeopleDetailsComponent);
+    f.detectChanges();
+
+    return { f, navigateByUrl };
+  }
+
+  it("shows the site's not-found page, keeping the address, when the presenter is not found", () => {
+    const { f, navigateByUrl } = open(() =>
+      throwError(() => new HttpErrorResponse({ status: 404, statusText: 'Not Found' }))
+    );
+
+    expect(navigateByUrl).toHaveBeenCalledWith('/not-found', { skipLocationChange: true });
+    f.destroy();
+  });
+
+  it('stays on the page for any other failure, as before', () => {
+    const { f, navigateByUrl } = open(() =>
+      throwError(() => new HttpErrorResponse({ status: 500, statusText: 'Server Error' }))
+    );
+
+    expect(navigateByUrl).not.toHaveBeenCalled();
+    f.destroy();
   });
 });
