@@ -20,13 +20,7 @@ describe('event notices (#2678)', () => {
 
   it('GIS Day raises one, through the week it says it is on', () => {
     expect(GisDayConfiguration.toast).toBeDefined();
-    expect(GisDayConfiguration.eventDates).toEqual([
-      '2026-11-16',
-      '2026-11-17',
-      '2026-11-18',
-      '2026-11-19',
-      '2026-11-20'
-    ]);
+    expect(GisDayConfiguration.eventDates).toEqual(['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20']);
   });
 
   it('GIS Day sends a visitor to its own event map', () => {

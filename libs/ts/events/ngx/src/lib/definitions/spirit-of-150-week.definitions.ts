@@ -63,7 +63,8 @@ export const SpiritOf150WeekConfiguration: EventConfiguration = {
   toast: {
     id: 'spirit-of-150-week-notification',
     title: '150 Cake & Ice Cream Map Available',
-    message: 'Celebrating with cake and ice cream? Click me to open the 150 Cake & Ice Cream Map to find every location on campus.',
+    message:
+      'Celebrating with cake and ice cream? Click me to open the 150 Cake & Ice Cream Map to find every location on campus.',
     acknowledge: true,
     action: {
       type: 'internal',
