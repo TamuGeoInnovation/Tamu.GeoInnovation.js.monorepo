@@ -7,6 +7,7 @@ import { AssetsService } from '../assets/assets.service';
 import { refuseUnsafeImage } from '../assets/image-upload';
 import { SeasonService } from '../season/season.service';
 import { rethrowHttp } from '../_base/rethrow-http';
+import { parseJsonField, requireList } from '../_base/required-body';
 import { SeasonScopedProvider, withoutIdentity } from '../_base/season-scoped-provider';
 
 @Injectable()
@@ -116,7 +117,10 @@ export class PlaceService extends SeasonScopedProvider<Place> {
 
       if (place.links && place.links.length > 0) {
         // Because the payload is formData, we need to parse the stringified JSON
-        const parsed: Array<Partial<PlaceLink>> = JSON.parse(place.links as unknown as string);
+        const parsed = requireList<Partial<PlaceLink>>(
+          typeof place.links === 'string' ? parseJsonField(place.links, 'links') : place.links,
+          'links'
+        );
 
         links = parsed.map((link) => {
           delete link.guid;
@@ -180,7 +184,10 @@ export class PlaceService extends SeasonScopedProvider<Place> {
 
       if (place.links && place.links.length > 0) {
         // Because the payload is formData, we need to parse the stringified JSON
-        const parsed: Array<Partial<PlaceLink>> = JSON.parse(place.links as unknown as string);
+        const parsed = requireList<Partial<PlaceLink>>(
+          typeof place.links === 'string' ? parseJsonField(place.links, 'links') : place.links,
+          'links'
+        );
 
         links = parsed.map((newOrOld) => {
           if (newOrOld.guid) {
@@ -294,7 +301,7 @@ export class PlaceService extends SeasonScopedProvider<Place> {
       return value;
     }
 
-    return JSON.parse(value);
+    return parseJsonField(value, 'visibilitySettings');
   }
 }
 
