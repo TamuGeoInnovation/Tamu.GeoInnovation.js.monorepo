@@ -55,8 +55,22 @@ export const SpiritOf150WeekConfiguration: EventConfiguration = {
   applicationName: '150 Cake & Ice Cream Map',
   shortApplicationName: '150 Cake & Ice Cream',
   eventDates: ['2026-10-05'],
+  // The anniversary's events share its icon in their notices (EVENT_SERIES_ICONS), as Kickoff at Kyle's does.
+  series: '150th',
   zoom: 15,
-  mapCenter: [-96.34683, 30.61039]
+  mapCenter: [-96.34683, 30.61039],
+  // Raised on the main map through the week before the event and on the day (#1437).
+  toast: {
+    id: 'spirit-of-150-week-notification',
+    title: '150 Cake & Ice Cream Map Available',
+    message:
+      'Celebrating with cake and ice cream? Click me to open the 150 Cake & Ice Cream Map to find every location on campus.',
+    acknowledge: true,
+    action: {
+      type: 'internal',
+      value: '/events/spirit-of-150-week'
+    }
+  }
 };
 
 export const SpiritOf150WeekOptions: SpecialEventOptions = [];
