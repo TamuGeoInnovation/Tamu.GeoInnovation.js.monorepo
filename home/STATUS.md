@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g239** (gisday: API 500s on bad input): started 9:32 PM Central, 28 November. Survey done (259 routes read); proving suspects red next.
+- Nothing: listening for the next batch, 11:14 PM Central.
 
 ## Finished
+- **Batch g239** (report `home/reports/2026-11-28-g239.md`, 11:14 PM Central): 259 routes checked; #3944-#3948 filed, branches ready (pre-pr-check Exit 0 each; 3945 and 3946 stacked on 3944); database and Auth0 suspects not proven, listed; Q-g239-1, 2 asked.
 - **Batch a86** (report `home/reports/2026-11-28-a86.md`, 9:32 PM Central): `fix/1267-probe-ready-failed-layer` at `381e16d92` ready (pre-pr-check Exit 0); #1615 not reproduced (160 of 160), fixed by #1805; census and hang on #1267; Q-a86-1 to 3 asked.
 - **Batch a85** (report `home/reports/2026-11-28-a85.md`, 5:59 AM Central): `fix/3907-framing-first-six` at `606a61030` ready (pre-pr-check Exit 0), stacked on PR 3906; #1411 not reproduced; Q-a85-1 to 3 asked.
 - **Batch a84** (report `home/reports/2026-11-28-a84.md`, 5:03 AM Central): `fix/1433-layers-in-draw-order` at `78236437d` and `fix/1828-acting-as-production-clears-notices` at `578eb5c7f` ready (pre-pr-check Exit 0 each); Q-a84-1 to 3 asked.
