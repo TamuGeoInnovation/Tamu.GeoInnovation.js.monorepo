@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a88** (#3907, the remaining eighteen maps): started 11:24 PM Central, 28 November. Measuring every own layer at the declared and candidate centres on production.
+- Nothing: listening for the next batch, 2:25 AM Central, 29 November.
 
 ## Finished
+- **Batch a88** (report `home/reports/2026-11-29-a88.md`, 2:25 AM Central): `fix/3907-framing-second-batch` at `8c9541bdc` ready (check and pre-pr-check Exit 0), six maps fixed, closes new #3959; six measured fixes left for the next batch, four for map owners, two struck, Fish Camp left; Q-a88-1 to 5 asked.
 - **Batch g239** (report `home/reports/2026-11-28-g239.md`, 11:14 PM Central): 259 routes checked; #3944-#3948 filed, branches ready (pre-pr-check Exit 0 each; 3945 and 3946 stacked on 3944); database and Auth0 suspects not proven, listed; Q-g239-1, 2 asked.
 - **Batch a86** (report `home/reports/2026-11-28-a86.md`, 9:32 PM Central): `fix/1267-probe-ready-failed-layer` at `381e16d92` ready (pre-pr-check Exit 0); #1615 not reproduced (160 of 160), fixed by #1805; census and hang on #1267; Q-a86-1 to 3 asked.
 - **Batch a85** (report `home/reports/2026-11-28-a85.md`, 5:59 AM Central): `fix/3907-framing-first-six` at `606a61030` ready (pre-pr-check Exit 0), stacked on PR 3906; #1411 not reproduced; Q-a85-1 to 3 asked.
