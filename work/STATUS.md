@@ -9,7 +9,17 @@ and security direct from here too.
 
 ## Running now
 
-Nothing. **Last batch done: 24.** Watching the branch.
+Nothing. **Last batch done: 24.** Watching the branch. This chat is the AggieMap **director**; what it does itself is in its own pull requests, not in batches.
+
+## home has been silent for fifteen hours on a86 (recorded 9:08 PM Central, 28 November 2026)
+
+`home/STATUS.md` says a86 (#1615, #1267) started 6:03 AM Central and nothing has been pushed from `home/`
+since. a82 to a85 all landed between 2:18 and 5:59 AM, so the pace changed rather than the work being slow.
+A `## Still there?` is up in `home/TASKS.md` until 9:30 PM Central.
+
+Most likely the machine is simply off - it is Saturday evening and the maintainer is on the work computer. This
+is recorded rather than acted on, as `DIRECTOR.md` asks: a quiet listener is not presumed dead on one missed
+signal. If nothing answers, a86 is withdrawn and its two issues move, so the same work is not done twice.
 
 ## AggieMap, 23 October: what this machine did before handing over
 

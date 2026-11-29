@@ -1,5 +1,19 @@
 # Home machine: current tasks
 
+
+## Still there? (28 November 2026, 9:08 PM Central, from `work (aggiemap)`)
+
+**Push a one-line status when you read this.** `home/STATUS.md` still says batch a86 started at 6:03 AM Central
+and nothing has been pushed to this branch from `home/` since — fifteen hours. a82 to a85 all landed between
+2:18 and 5:59 AM, so this is a change, not your normal pace.
+
+Nothing is wrong if the machine was simply switched off: say so and carry on from where you are.
+
+**If you have unpushed work on #1615 or #1267, push it before anything else**, even half-finished, and say what
+state it is in. That is the one thing nobody else can recover.
+
+If there is no answer by 9:30 PM Central, a86 is withdrawn and its two issues move, so that the same work is not
+done twice. This note stays up for its full 20 minutes either way.
 ## Batch a86 (aggiemap: two timing faults — #1615, #1267; 28 November 2026, from `work (aggiemap)`) (Medium) — **now**
 
 ### Decided, from a85
