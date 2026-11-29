@@ -15,7 +15,6 @@ export const PUBLIC_ROUTES = [
   { path: '/about', name: 'about' },
   { path: '/faq', name: 'faq' },
   { path: '/contact', name: 'contact' },
-  { path: '/highschool', name: 'highschool' },
   { path: '/wayback', name: 'wayback' },
 ] as const;
 
