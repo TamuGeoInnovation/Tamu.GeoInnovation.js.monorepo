@@ -7,6 +7,7 @@ import { DEFAULT_UPLOAD_LIMITS } from '@tamu-gisc/common/nest/services';
 
 import { Speaker } from '../entities/all.entity';
 import { SpeakerProvider } from './speaker.provider';
+import { RequiredListPipe } from '../_base/required-body';
 
 @Controller('speakers')
 export class SpeakerController {
@@ -128,7 +129,7 @@ export class SpeakerController {
   @Permissions(['create:speakers'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post('bulk')
-  public async postBulkSpeakers(@Body() payload) {
+  public async postBulkSpeakers(@Body(new RequiredListPipe('speakers')) payload) {
     return this.provider.insertBulk(payload);
   }
 

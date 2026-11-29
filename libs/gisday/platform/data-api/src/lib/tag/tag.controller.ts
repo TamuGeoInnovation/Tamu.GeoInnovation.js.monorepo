@@ -5,6 +5,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { Tag } from '../entities/all.entity';
 import { TagProvider } from './tag.provider';
+import { RequiredBodyPipe, RequiredListPipe } from '../_base/required-body';
 
 @Controller('tags')
 export class TagController {
@@ -48,8 +49,8 @@ export class TagController {
   @Permissions(['create:tags'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post('/bulk')
-  public async insertTags(@Body() body) {
-    const _tags: Partial<Tag>[] = body.tags.map((value: Tag) => {
+  public async insertTags(@Body('tags', new RequiredListPipe('tags')) tags: Array<Tag>) {
+    const _tags: Partial<Tag>[] = tags.map((value: Tag) => {
       const tag: Partial<Tag> = {
         name: value.name
       };
@@ -73,14 +74,14 @@ export class TagController {
   @Permissions(['create:tags'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post()
-  public async insertEntity(@Body() dto: Partial<Tag>) {
+  public async insertEntity(@Body(RequiredBodyPipe) dto: Partial<Tag>) {
     return this.provider.createTag(dto);
   }
 
   @Permissions(['update:tags'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Patch(':guid')
-  public async updateEntity(@Param('guid') guid: string, @Body() body: DeepPartial<Tag>) {
+  public async updateEntity(@Param('guid') guid: string, @Body(RequiredBodyPipe) body: DeepPartial<Tag>) {
     return this.provider.update(guid, body);
   }
 

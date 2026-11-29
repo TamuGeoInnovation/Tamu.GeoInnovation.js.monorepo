@@ -5,6 +5,7 @@ import { siteHost } from '../_base/site-of-request';
 
 import { UserRsvpProvider } from './user-rsvp.provider';
 import { RsvpDashboardProvider } from './rsvp-dashboard.provider';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('rsvps')
 export class UserRsvpController {
@@ -62,7 +63,7 @@ export class UserRsvpController {
 
   @UseGuards(JwtGuard)
   @Post()
-  public async insertUserRsvp(@Req() req, @Body() { eventGuid, rsvpTypeGuid = null }) {
+  public async insertUserRsvp(@Req() req, @Body(RequiredBodyPipe) { eventGuid, rsvpTypeGuid = null }) {
     return this.provider.insertUserRsvp(eventGuid, rsvpTypeGuid, req.user.sub);
   }
 

@@ -5,6 +5,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { RsvpType } from '../entities/all.entity';
 import { RsvpTypeProvider } from './rsvp-type.provider';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('rsvp-types')
 export class RsvpTypeController {
@@ -28,14 +29,14 @@ export class RsvpTypeController {
   @Permissions(['update:events'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post()
-  public async insertEntity(@Body() body: DeepPartial<RsvpType>) {
+  public async insertEntity(@Body(RequiredBodyPipe) body: DeepPartial<RsvpType>) {
     return this.provider.create(body);
   }
 
   @Permissions(['update:events'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Patch(':guid')
-  public async updateEntity(@Param('guid') guid: string, @Body() body: DeepPartial<RsvpType>) {
+  public async updateEntity(@Param('guid') guid: string, @Body(RequiredBodyPipe) body: DeepPartial<RsvpType>) {
     return this.provider.update(guid, body);
   }
 

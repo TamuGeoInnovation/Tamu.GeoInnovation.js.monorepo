@@ -5,6 +5,7 @@ import { JwtGuard, Permissions, PermissionsGuard } from '@tamu-gisc/common/nest/
 
 import { SubmissionType } from '../entities/all.entity';
 import { SubmissionTypeProvider } from './submission-type.provider';
+import { RequiredBodyPipe } from '../_base/required-body';
 
 @Controller('submission-types')
 export class SubmissionTypeController {
@@ -29,14 +30,14 @@ export class SubmissionTypeController {
   @Permissions(['update:competitions'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Post()
-  public async insertEntity(@Body() body: DeepPartial<SubmissionType>) {
+  public async insertEntity(@Body(RequiredBodyPipe) body: DeepPartial<SubmissionType>) {
     return this.provider.create(body);
   }
 
   @Permissions(['update:competitions'])
   @UseGuards(JwtGuard, PermissionsGuard)
   @Patch(':guid')
-  public async updateEntity(@Param('guid') guid: string, @Body() body: DeepPartial<SubmissionType>) {
+  public async updateEntity(@Param('guid') guid: string, @Body(RequiredBodyPipe) body: DeepPartial<SubmissionType>) {
     return this.provider.update(guid, body);
   }
 
