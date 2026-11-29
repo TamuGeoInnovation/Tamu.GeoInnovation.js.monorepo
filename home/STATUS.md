@@ -14,12 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a86** (#1615, #1267), still here, 8:52 PM Central (the long gap was a census run, not a stop):
-  - #1615 done, no branch: not reproduced, 160 of 160 loads highlighted on top on dev and production; already fixed by #1805 (PR 1812). One design question for the report.
-  - #1267 in progress: `fix/1267-probe-ready-failed-layer` pushed to the fork at `c2eeb1943` (two probe unit tests, green: they pin existing behaviour). Left: the stale `ready` comments in `paint.ts` and `maps.spec.ts`, from a readiness census of every map now running, then checks.
-  - Next: g239, after a86's report.
+- **Batch g239** (gisday: API 500s on bad input): started 9:32 PM Central, 28 November. Survey done (259 routes read); proving suspects red next.
 
 ## Finished
+- **Batch a86** (report `home/reports/2026-11-28-a86.md`, 9:32 PM Central): `fix/1267-probe-ready-failed-layer` at `381e16d92` ready (pre-pr-check Exit 0); #1615 not reproduced (160 of 160), fixed by #1805; census and hang on #1267; Q-a86-1 to 3 asked.
 - **Batch a85** (report `home/reports/2026-11-28-a85.md`, 5:59 AM Central): `fix/3907-framing-first-six` at `606a61030` ready (pre-pr-check Exit 0), stacked on PR 3906; #1411 not reproduced; Q-a85-1 to 3 asked.
 - **Batch a84** (report `home/reports/2026-11-28-a84.md`, 5:03 AM Central): `fix/1433-layers-in-draw-order` at `78236437d` and `fix/1828-acting-as-production-clears-notices` at `578eb5c7f` ready (pre-pr-check Exit 0 each); Q-a84-1 to 3 asked.
 - **Batch a83** (report `home/reports/2026-11-28-a83.md`, 3:20 AM Central): `fix/1704-discover-visible-everywhere` at `1ff2279a8` ready (pre-pr-check Exit 0); #3908 needs no change (fixed by #3824, not deployed); #1618 not reproduced (0 of 20 on dev, 0 of 20 local); #3927 filed; Q-a83-1 to 4 asked.
