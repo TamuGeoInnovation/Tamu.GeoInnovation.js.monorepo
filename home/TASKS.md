@@ -97,6 +97,15 @@ For **each** of these, query the service the issue names and report what it answ
 - **#1464**: `DCBush/FeatureServer/0` still publishes `zip` = `00318` (should be `20036`). Still true.
 - **#1247**: the same layer's `labelExpression` is still `[Number] CONCAT NEWLINE CONCAT [Abbrev]`, old ArcMap syntax with no Arcade `labelExpressionInfo`. Still true.
 - **#3434**: `VTBase4/FeatureServer/0` still holds `number = 'Y316'`, `type = 'GARAGE'`, with `bldgname`, `address` and `abbrev` empty. Still true.
+- **#3941**: on `arc.ts.tamu.edu`, layer 1 still has `NW0104`, `NW0305`, `NW4041` and `15R`, and layer 0's `route` lists
+  20 stops as `0104`, 12 as `0305`, 20 as `4041`, **none** under any `NW` spelling, and **0** for `15R`. Identical to the
+  28 November measurement. Still true.
+
+**And a trap I walked into for you: the host is not always `gis.tamu.edu`.** I queried `Hosted/Bus_Routes_view` there
+first and got *Service not found*, because Transportation's services are on `arc.ts.tamu.edu` on production and
+`gis.dev.tamu.edu` on development (`tsgisHost` in `libs/aggiemap/ngx/common/src/lib/connections.ts`). Read the host out
+of `connections.ts` for the layer you are checking rather than assuming, and say which host you used in your table -
+*Service not found* from the wrong host reads exactly like a retired service.
 
 ### A warning about `curl` on this work
 
