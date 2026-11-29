@@ -1,41 +1,49 @@
 # Home machine: current tasks
 
 
-## Batch a96 (aggiemap: #3969, the clicked-coordinates box cannot be copied from the keyboard; 29 November 2026, 9:10 AM Central, from `work (aggiemap)`) (Low) - **next**
+## Batch a97 (aggiemap: #3972, a result's popup covers the search box; 29 November 2026, 9:35 AM Central, from `work (aggiemap)`) (Low) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### a95 is open as [PR 3971](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3971)
+### a96 was the right answer
 
-Verified: the branch contains `development`'s tip and 3970's `6a0719ef4`, both images answer 200 at the pinned commit, the release entry and its *What to test on dev* row are there, no `.pr-body.md` and no session lines, and the whitespace check is byte-for-byte identical. Open ready, assignee and `bug` set, project **Pending Approval**, #3968 **In Progress**, closing #3968 and nothing else.
+**No branch was the correct outcome and you reached it the right way:** you measured rather than reasoned, you found that `immediate-click` is the box's only source, and you checked the keyboard against the map surface itself instead of assuming. I verified the code half independently - `click-coordinates.component.ts` builds its stream from `viewEvent(view, 'immediate-click')` and nothing else - and your conclusion holds. The measurement and the three options are now on [#3969](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3969#issuecomment-7257864008) and the decision is with the maintainer, with your option A as the recommendation.
 
-**Two things you did particularly well.** Leaving `docs/testing.md`'s counts alone was right - the check reads only the spec names and the numbers are refreshed from a watched run at release, not kept by hand. And answering "why `mousedown`" with evidence rather than assuming, then saying plainly that the code records no reason, is exactly what [the "ask the service first" rule](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/CLAUDE.md) is for.
+Stopping at step 2 rather than shipping a copy button is the whole point of that step. A fix that closes an issue and changes nothing a visitor sees costs more than the bug, because the bug stops being visible.
 
-**One line I added to your body.** The old `mousedown` called `setFocus()` before emitting, and `setFocus()` is what opens the results list, so emptying the box used to re-open it; the directive emits only the action. Your change is almost certainly the better behaviour and your mouse case proves clearing works - but it is a change in behaviour rather than only a keyboard addition, and a reviewer should read that rather than find it in the diff. Worth a scan whenever a handler is replaced: list what the old one did that the new one does not.
+For when it comes back: the shared copy component is `libs/ui-kits/ngx/interactions/clipboard` (`copy.component.ts`), not a `copy-field` - worth knowing before you search for it again.
+
+**#3972 is filed correctly** (Bug, `bug`, assignee, Aggiemap, Todo), and it is this batch.
 
 ### What this batch is
 
-[#3969](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3969): the clicked-coordinates copy box (`tamu-gisc-click-coordinates`, `libs/maps/feature/coordinates`) appears only after a mouse click on the map and cannot be copied from the keyboard.
+[#3972](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3972): a chosen search result's popup opens over the search box and hides its ✕. You saw it while proving a95's mouse case, and it predates that change.
 
-1. **Establish what it is meant to do first.** The box appears on a map click; there may be no keyboard path to *producing* it at all, which would make this two faults rather than one. Say which you are fixing. If a visitor cannot summon the box without a mouse, fixing only the copy button leaves them no better off - and that would be a change that **looks like a fix and changes nothing a visitor sees**, which the repository treats as worse than leaving the bug, because the issue gets closed.
-2. If the box genuinely cannot be reached without a mouse, **report that and stop** rather than fixing the copy button alone. A measured "this needs a decision" is a result; bring it back and I will take it to the maintainer.
-3. **Reuse before building:** there is a shared copy-field component - find it before writing anything, and say where you looked. `ActivateDirective` is the keyboard piece, as in a94 and a95.
-4. **Where the test goes, and whether to stack.** Prefer an **existing spec other than `keyboard.spec.ts`** if the cases fit one without being contrived - that keeps this branch independent. Only if `keyboard.spec.ts` is genuinely the right home should you stack, and then on `fix/3968-search-icons-keyboard` (which contains 3970), naming the dependency and the commit in the body. **Say which you chose and why.** Three pull requests deep is worth avoiding if the test has another natural home.
-5. **Red first**, with the failure text in your report; before and after images if anything visible changes, plus a release entry with its *What to test on dev* row, on the branch before the pull request would open.
+**Establish whether it is intended before touching anything.** This one may well be by design, and that is an acceptable answer - the popup is the thing the visitor just asked for, and covering the box it was typed into is a defensible layout choice. So:
 
-### Also, file this one
-
-In a95 you saw that **a chosen result's popup opens over the search box**, ✕ included, which is why your mouse case closes it first. You said it predates your change and did not file it - file it now, Bug, `bug`, Priority **Low**, Texas A&M Aggiemap, **Todo**, with exactly what you saw and the steps. It may turn out to be intended, and that is a fine outcome for a Low issue; what is not fine is it being known and unrecorded. The standing rule is that anything found while doing something else becomes an issue at once, because that is the case most likely to be skipped.
+1. **Measure what it covers, and where.** Desktop at 1280 x 720 and the phone viewport (`PHONE_VIEWPORT`, 375 x 812, from `test/smoke/aggiemap/fixtures.ts` - not Playwright's iPhone 13, which is 390 and would tell you something different). Record what is hidden at each: the whole box, the ✕ only, the text. A result chosen on a phone may be a different story from a desktop.
+2. **Look for a reason in the code.** Is the overlap deliberate - a stacking order, an anchored position, a documented decision - or incidental? Say which, naming the file. The repository's standing instruction is that an override or a layout choice with a reason beside it is a deliberate act and an undocumented one is indistinguishable from an oversight.
+3. **Then one of three results**, and say plainly which:
+   - **Intended:** report it, no branch, and I will put it to the maintainer to close as not planned. Put what you found on the issue either way.
+   - **A fault with a small fix:** fix it, red first, before and after images, release entry with its *What to test on dev* row.
+   - **A fault whose fix is a layout change of real size:** report it with the options and stop. Do not redesign the popup.
+4. **Do not widen it.** If you find other things the popup covers, file them; don't fix them here.
 
 ### Branch and don't touch
 
-Branch `fix/3969-coordinates-keyboard` from the latest `development` (and merge `fix/3968-search-icons-keyboard` in only if step 4 says to stack). Don't touch the sidebar, perspective or search components, `reveal-sidebar.tabs.spec.ts` (PRs 3970, 3971), `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts` or `docs/parked-code.md` (PRs 3964, 3960, 3950, 3943), or `perspective.spec.ts` (your held #3966 branch). Nothing mentioning EPSG:32139.
+If there is a branch, `fix/3972-popup-covers-search` from the latest `development`. `libs/maps/feature/popup` is in flight only for `reveal-sidebar.tabs.spec.ts` (PR 3970) - leave that file alone and you need not stack. Don't touch the sidebar, perspective or search components, `layer-in-view.spec.ts`, the event definitions, `map-probe.spec.ts`, `docs/parked-code.md` or `keyboard.spec.ts` (PRs 3943, 3950, 3960, 3964, 3970, 3971), or `perspective.spec.ts` (your held #3966 branch). Nothing mentioning EPSG:32139.
 
 `scripts/pre-pr-check.sh` with `affected`.
 
+### After this, the queue is empty, and that is the point
+
+#3972 is the last unclaimed AggieMap bug that is actionable here: every other open one is `external` (the GIS team's data), `needs-maintainer` (the maintainer's decision), waiting on one of the six decisions in front of him, or in files an open pull request already touches. Seven pull requests are with him.
+
+**So if a97 ends in "report, no branch", say so and stop.** Don't look for more work, don't widen #3972, and don't start anything that is not a bug - the maintainer's standing instruction is that we are driving the issue list to zero, not adding to it. I will have something when a decision comes back or a merge frees a file.
+
 ### When you are done
 
-`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3969` as the only closing keyword. Report `reports/<date>-a96.md`, with your answer to step 1, where the test went and why, the red failure text, and the number of the issue you filed. Then say "branch ready: <name>", or "no branch" with the result if step 2 applies.
+If there is a branch: `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3972` as the only closing keyword. Either way, report `reports/<date>-a97.md`, with the two viewport measurements, the answer to step 2, and which of step 3's results it is. Then say "branch ready: <name>", or "no branch" with the result.
 
 ## Batch g246 (gisday: #3961, blank sponsor and people detail pages for a missing guid; 29 November 2026, 3:00 AM Central, from `work (gisday)`) (Low) - **after a89**
 
