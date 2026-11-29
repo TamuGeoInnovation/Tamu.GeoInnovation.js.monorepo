@@ -1052,3 +1052,26 @@ when its task says so, and no other branches or tags. It opens no pull requests 
   not catch it is under
   [Things that are easy to get wrong](#things-that-are-easy-to-get-wrong). Three corrections in one
   session on 25 November 2026 before it was named (#3651).
+- **A GraphQL rate limit whose own numbers say it is not rate-limiting, while REST answers normally.**
+  Every GraphQL call fails, a bare `{viewer{login}}` included, with
+  `{"type":"RATE_LIMIT","code":"graphql_rate_limit"}` — while `gh api rate_limit` reports thousands of
+  GraphQL points remaining and a `reset` that slides *further away* each time it is read. The sliding is
+  the tell: rejected calls never count against the bucket, so it cannot drain and the reset never
+  arrives. The binding limit is a secondary throttle that `rate_limit` does not report, and it is
+  intermittent — a probe succeeds and the real command seconds later does not. **REST is unaffected**,
+  so when `gh pr create`, `gh issue create` or any `gh project` command dies this way, do the same thing
+  over REST (`POST /repos/{owner}/{repo}/pulls`, `…/issues`, `…/issues/{n}/assignees`, `…/labels`)
+  instead of waiting; PR 3975 was opened that way while `gh pr create` refused. Do not retry hard, which
+  feeds it: loop over the work itself and mark each piece done the first time it lands (#3985).
+- **`gh project item-list` answers `unknown owner type` here, while `item-add` and `item-edit` work.**
+  A script that uses it to find an issue's project item finds nothing, sets nothing, and — inside a retry
+  loop — blames the throttle above. On 29 November 2026 every "move the issue to In Progress" step did
+  exactly that, silently, and two issues sat at Todo with their pull requests already on the board,
+  because adding a pull request uses `item-add`. Find the item through GraphQL instead
+  (`issueOrPullRequest(number:$n){ … projectItems(first:5){nodes{id project{number}}}}`), then
+  `gh project item-edit --id <PVTI_…>` (#3985).
+- **An issue from before 2022 still has a legacy base64 node id**, `MDU6SXNzdWU2ODE5NzM4NzM=` rather than
+  `I_kwDO…`. A guard written as `case "$id" in I_*)` skips every such issue **without saying so**, which
+  on a sweep of old issues means the oldest ones — the ones most likely to need the change — are the only
+  ones that never get it. GitHub accepts the legacy id and answers with a deprecation warning, so accept
+  both shapes, or do not match on the id at all and let the mutation's own error speak (#3985).
