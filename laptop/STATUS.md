@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- **Batch a103 (#2492, athletics icon sizes)**, started 2:21 PM Central, in C:/TAMU/wt-2492. Now (3:27 PM): green on the six maps that draw the services' markers (outdoor track, soccer, softball, swimming, volleyball, women's basketball). Baseball, indoor track and men's basketball draw portal CIM markers that already keep the ratio, so they get no override. Taking after images.
+- **Batch a103 (#2492, athletics icon sizes)**, started 2:21 PM Central, in C:/TAMU/wt-2492. Now (3:34 PM): after images and release entry done; branch pushed; pre-pr-check (affected) running, about 30 minutes. Dev server stopped for it.
 
 ## Finished
 - **Batch g53 (#3862, eight partial-update routes)** (report `laptop/reports/2026-11-26-g53.md`): **branch ready: `fix/3862-partial-updates-keep-fields`** (`96e5dc79e`), stacked on #3861. Eight round-trip specs red then green; check Exit 0.
