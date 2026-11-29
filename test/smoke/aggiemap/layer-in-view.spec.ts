@@ -17,12 +17,42 @@ import { waitForMapDrawn, waitForMapReady } from './map-probe';
  * part of the map nothing covers: beside the side panel on a desktop, and the whole map on a phone.
  */
 
+const FAMILY_WEEKEND_FRIDAY = '/events/family-weekend-2026/map/d?date=2026-04-10T05%3A00%3A00.000Z';
+const GAMEDAY_MICROMOBILITY_ENTRY = '/events/gameday-parking/map/d?transport-type=micromobility&direction=entry';
+const GAMEDAY_MICROMOBILITY_EXIT = '/events/gameday-parking/map/d?transport-type=micromobility&direction=exit';
+const BASEBALL_ACCESSIBLE = '/parking/baseball-parking/map/d?map-mode=accessible';
+
+/**
+ * A builder map framed on one choice must not move its others (#3962): each of these still opens at its map's own
+ * centre and zoom, as its definition declares them.
+ */
+const OPENS_AT: Array<{ path: string; center: [number, number]; zoom: number }> = [
+  { path: '/events/family-weekend-2026/map/d?date=2026-04-11T05%3A00%3A00.000Z', center: [-96.3405, 30.61114], zoom: 16 },
+  { path: '/events/gameday-parking/map/d?transport-type=pedestrian', center: [-96.34344, 30.61011], zoom: 16 },
+  { path: '/parking/baseball-parking/map/d?map-mode=event', center: [-96.34509, 30.60416], zoom: 17 }
+];
+
 /**
  * `on` names the one width a case holds at, where its layer is wider than a phone's map at the declared zoom and the
  * zoom is kept for the rest of the map (#3907). Without it a case holds at both.
  */
 const CASES: Array<{ path: string; layer: string; on?: 'desktop' | 'phone' }> = [
   { path: '/parking/soccer-parking', layer: 'soccer-parking-lots' },
+  // #3962, the third handful of #3907. Three are builder maps, framed on the one choice that needs it.
+  { path: FAMILY_WEEKEND_FRIDAY, layer: 'family-weekend-friday-parking-lots' },
+  { path: GAMEDAY_MICROMOBILITY_ENTRY, layer: 'football-micromobility-parking' },
+  { path: GAMEDAY_MICROMOBILITY_ENTRY, layer: 'football-bike-dismount-zones' },
+  // The choice is micromobility, so its exit view moves too; the same two layers gain there and nothing is lost.
+  { path: GAMEDAY_MICROMOBILITY_EXIT, layer: 'football-micromobility-parking' },
+  { path: GAMEDAY_MICROMOBILITY_EXIT, layer: 'football-bike-dismount-zones' },
+  { path: BASEBALL_ACCESSIBLE, layer: 'baseball-accessible-shuttles', on: 'desktop' },
+  { path: BASEBALL_ACCESSIBLE, layer: 'baseball-accessible-symbols', on: 'desktop' },
+  { path: BASEBALL_ACCESSIBLE, layer: 'baseball-gate-road-closure', on: 'desktop' },
+  { path: '/events/move-out', layer: 'Move-Out Allowed Street Parking', on: 'desktop' },
+  { path: '/operations/construction-map', layer: 'planned-construction-map-popup', on: 'desktop' },
+  { path: '/operations/construction-map', layer: 'planned-construction-area', on: 'desktop' },
+  { path: '/parking/sustainable-transportation', layer: 'sustainable-transportation-bike-fix-stations', on: 'desktop' },
+  { path: '/parking/sustainable-transportation', layer: 'sustainable-transportation-bike-dismount-zones' },
   // #3907, the first handful.
   { path: '/events/fire-school', layer: 'fire-school-parking-lots', on: 'desktop' },
   { path: '/events/fire-school', layer: 'fire-school-road-closures' },
@@ -127,3 +157,33 @@ for (const { name, viewport, isMobile } of VIEWPORTS) {
     }
   });
 }
+
+test.describe('a builder map framed on one choice leaves its other choices where they were (#3962)', () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+
+  for (const { path, center, zoom } of OPENS_AT) {
+    test(`${path} opens at [${center.join(', ')}], zoom ${zoom}`, async ({ page }) => {
+      test.setTimeout(150_000);
+      await blockAnalytics(page);
+      await page.goto(path);
+      await waitForMapReady(page, `the map at ${path} never finished loading`);
+      await waitForMapDrawn(page, `the map at ${path} never finished drawing`, { timeout: 60_000 });
+
+      const opened = await page.evaluate(() => {
+        const view = (
+          document.querySelector('arcgis-map') as unknown as {
+            view: { center: { longitude: number; latitude: number }; zoom: number };
+          }
+        ).view;
+
+        return { center: [view.center.longitude, view.center.latitude], zoom: view.zoom };
+      });
+      const near = Math.abs(opened.center[0] - center[0]) < 1e-4 && Math.abs(opened.center[1] - center[1]) < 1e-4;
+
+      expect(
+        near && opened.zoom === zoom,
+        `${path} opens at [${opened.center.map((n) => n.toFixed(5)).join(', ')}], zoom ${opened.zoom}`
+      ).toBe(true);
+    });
+  }
+});
