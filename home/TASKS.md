@@ -1,6 +1,29 @@
 # Home machine: current tasks
 
 
+## Batch g248 (gisday: #3890, remove the high school section; 29 November 2026, from `work (gisday)`) (Medium) - **after g247**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). No sign-in needed.
+
+[#3890](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3890). **Decided (the maintainer, 29 November):** drop the high school section; Houston-area GIS Day is no longer hosted. This is deleted, not parked: it is not coming back.
+
+1. Remove the High School Portal (`libs/gisday/platform/ngx/core/src/lib/pages/highschool/`) and the high school competition page (`.../pages/competitions/highschool/`), their routes (`wrapper.routes.ts`, `competitions.routes.ts`), the header and competitions-landing links, the `index.ts` exports, and anything in `libs/gisday/common/src/lib/sites.ts` that exists only for them.
+2. **Leave data alone**: if the event form (`event-add-edit-form.component.ts`) or an entity has a high-school field, do not remove it in this change; list it in the report.
+3. An old `/highschool` address must land somewhere sensible (the not-found page or home); a spec for the route, red first.
+4. Before/after screenshots of the header menu and the competitions landing page (desktop and phone), under `docs/screenshots/3890-gisday-no-high-school/`, and a release-notes entry (`app: gisday`).
+5. Branch `fix/3890-gisday-no-high-school`, `.pr-body.md` not committed (body in the report with its `Title:` line, `Closes #3890`), pushed. Report `reports/<date>-g248.md`.
+
+## Batch g249 (gisday: #2097 and #3300, two leftover production tables; 29 November 2026, from `work (gisday)`) (Low) - **after g248**
+
+**The rules:** as g248. Your local stack only; nothing touches production. Made-up data only.
+
+**Decided (the maintainer, 29 November):** drop both tables, each with a migration and a production script that he runs.
+
+1. **#3300** (`sessions_filter_backfill`): first find the merge commit of #1836's migration (`TickPastSessionsFilters1795477533912`) and whether a `prod-*` tag contains it (`git tag --contains <sha> -l 'prod-*'`). If none does, stop this half and say so in the report.
+2. **#2097** (`organization_links`): grep the repository for anything reading it; then compare the tables a migration-built database has against the list #2097 gives for production, and list any other table production has that migrations do not (from the issue and `docs/gisday-migrations.md`; you have no production access, so say what you could not check).
+3. One migration per issue, each `down()` recreating its table empty, following #3269 (`session_details_sends`) and `docs/gisday-migrations.md`. Proven on your local stack: run up, then down, then up.
+4. Each production script as #3269's: write it into the report (and the branch, under `docs/` if that is where #3269 keeps its copy), not into kubernetes-config; the director opens that pull request.
+5. Branches `fix/3300-gisday-drop-backfill` and `fix/2097-gisday-drop-organization-links`, bodies in the report with `Title:` and `Closes #N`. Report `reports/<date>-g249.md`.
 ## Batch g247 (gisday: #3938, the event view's false comment and debug log; 29 November 2026, from `work (gisday)`) (Low) - **after a99**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never ask the maintainer anything and never run a step that would prompt (DIRECTOR.md, 29 November). No sign-in needed.
