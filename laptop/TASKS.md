@@ -15,6 +15,72 @@ Welcome back. The maintainer has brought the laptop back, so **batch g54, furthe
 2. Prove each suspect through Nest's real routing with a spec: send the bad request and expect the right code. Red first. One branch per issue, or one branch for a family of the same fix in one controller.
 3. Report `reports/<date>-g239.md`: a table of routes checked, each ok or the issue filed.
 
+## Batch a87 (aggiemap: two bugs - #1496, #2472; 28 November 2026, from `work (aggiemap)`) (High) - **after g239**
+
+**Welcome back.** This is AggieMap work, separate from the GIS Day batches above; questions from it come
+back under **Questions for the director (aggiemap)**. Take it alongside whatever GIS Day queues, in the
+order the batches arrive, one heavy run at a time.
+
+**The rules:** merge the latest `development` before any check; a spec red first, then green; before/after
+images on the branch **before** the pull request would open; `.pr-body.md` as the last commit
+(`Title:`, `Closes #<issue>`); `scripts/pre-pr-check.sh` must exit 0 and its last line goes in the body.
+Never wait for a fix to merge - stack on it and say so.
+
+### Task 1: #1496, the football micromobility routes drawing as a slab
+
+[#1496](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1496) is already
+diagnosed, which is why it is first: the **portal item** carries the authored `CIMLineSymbol` (1.95 pt
+stroke, arrowheads at the extremities) and the **service definition** carries a flattened `esriSLS` that
+took the arrowhead's size, 15, and used it as the line width. #1486 removed the hard-coded renderer, so
+the map now draws the degraded fallback.
+
+- **Ask both services first, and put the answers in the issue.** CLAUDE.md's rule, and the four faults in
+  one week behind it: query `FBike_entry/FeatureServer/1` and `FBike_exit/FeatureServer/2`, and their
+  portal items `cb87385f2e1840ad9d68ad36c3d52595` and `b5fbe92817f949128559cc4a1fda009a`, and confirm the
+  two renderers still differ the way the issue says. If they no longer do, that is the result - say so and
+  do not change a definition.
+- **Read [`docs/map-layers.md`](docs/map-layers.md) before writing anything.** It says where symbology
+  comes from, how to override it, and what has to be recorded beside an override. An override with no
+  reason written next to it is indistinguishable from an oversight, which is how 95 of them accumulated.
+- **This may be a data fault for the GIS team rather than ours.** A service definition that mangles an
+  authored symbol is theirs to republish. If that is the conclusion, it goes in
+  [`docs/gis-service-differences.md`](docs/gis-service-differences.md) **with its kind**, and the fix here
+  is whatever makes the map right in the meantime, with the register row as its reason.
+- Before/after images of the Football micromobility map, both widths.
+
+### Task 2: #2472, the dev server stalling at the optimizer with the documented fix applied
+
+[#2472](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2472): the dev server
+hangs at `[optimizer] bundling dependencies...` on a **fresh** `node_modules` volume with
+`UV_THREADPOOL_SIZE=64` already set, so it is not #1955 and not the stale `.vite` cache CLAUDE.md
+documents for #2650. Either that fix is incomplete or there is a third cause with the same symptom.
+
+You are the right machine for this: you run `aggiemap-dev` from `tamu-js-dev-nm` already.
+
+- **Reproduce it as a count, not an anecdote.** Start the server from cold N times and report how many
+  stalled. A cause that only shows sometimes cannot be proven fixed by one good start.
+- **Rule out the two known causes explicitly**, by name and with evidence, before looking for a third:
+  the thread pool (#1955) and a `.vite`/`.vite-temp` left by a killed optimizer (#2650). Say which you
+  eliminated and how.
+- **An investigation that ends in a clear report is a finished task here.** If the answer is "a third
+  cause, and here is what it is", or "the documented fix works and the two 27 October runs had X", both
+  are results. Write what the next person should do.
+- If it ends in a change to the documented command or to CLAUDE.md, that is a pull request like any other.
+
+### Don't touch
+
+- **The GIS Day batches above and anything they name.** They are the GIS Day director's.
+- `tools/visual-baselines/` - `fix/3927-only-matches-whole` is mine and open.
+- `docs/parked-code.md` - `park/3937-cms-register` is mine and open.
+- Every open pull request's branch; `gh pr list` gives the names, which is shorter to read than a list
+  that goes stale while you work.
+- `libs/maps/esri`'s map probe and the selection highlight: home has #1267 and #1615 in flight (a86).
+
+### When you are done
+
+`laptop/reports/2026-11-28-a87.md`, **branch ready: <names>**, anything filed, and questions with options
+and a recommendation. Don't wait on an answer to finish the rest.
+
 ## Batch g54 moved (27 November 2026, 3:50 PM Central, from `work (gisday)`)
 
 The maintainer: the laptop is out of service for now. **Batch g54 moved** to the lab, as a version that needs no sign-in (g240). Nothing is queued here for GIS Day until the maintainer brings the laptop back.
