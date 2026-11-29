@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g249** (gisday, #3300 and #2097), since about 12:08 PM Central: both migrations proven up, down, up on home's own throwaway SQL Server; production scripts written. pre-pr-check running for fix/3300-gisday-drop-backfill since 12:30 PM (its checks passed, now in check-in-volume), then fix/2097-gisday-drop-organization-links. Heartbeat 12:33 PM.
+- Nothing: listening for GIS Day work, 12:47 PM Central, 29 November. AggieMap is paused after a99, per the director.
 
 ## Finished
+- **Batch g249** (report `home/reports/2026-11-29-g249.md`, 12:47 PM Central): `fix/3300-gisday-drop-backfill` at `cbc801506` and `fix/2097-gisday-drop-organization-links` at `63e8f5885` ready (pre-pr-check Exit 0 on both); each migration proven up, down, up on home's own throwaway SQL Server (2097 also on a production-like copy); both production scripts in the report for the director's kubernetes-config PR; no questions.
 - **Batch g248** (report `home/reports/2026-11-29-g248.md`, 12:31 PM Central): `fix/3890-gisday-no-high-school` at `8cb30fca6` ready (pre-pr-check Exit 0, after a format fix); portal, essay contest, routes, phone menu link and their checks removed; old addresses go to not-found (red 2 of 2, green); data values left and listed; one question.
 - **Batch g247** (report `home/reports/2026-11-29-g247.md`, 11:55 AM Central): `fix/3938-gisday-event-view-comment` at `e34237014` ready (pre-pr-check Exit 0, no-visible-change); the comment now says the subscription mirrors filters into the query parameters; the debug log is removed; 10 other gisday console.log calls are listed, not changed; no questions.
 - **Batch a99** (report `home/reports/2026-11-29-a99.md`, 11:42 AM Central): `fix/2007-symbol-from-service-class` at `e5de20f3e` ready (pre-pr-check Exit 0); both maps lot layers take their class symbol from the service, `lotFill` deleted; no colour moved; red 4 of 4, green 4 of 4; no questions. The last AggieMap batch.
