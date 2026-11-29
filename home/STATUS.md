@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for the next batch, 9:07 AM Central, 29 November.
+- **Batch a97** (#3972, a result's popup covers the search box): started 9:12 AM Central, 29 November. Measuring at 1280 x 720 and 375 x 812.
 
 ## Finished
 - **Batch a96** (report `home/reports/2026-11-29-a96.md`, 9:07 AM Central): no branch; the coordinates box is produced only by a pointer click (Enter, Space, arrows on the focused map do nothing), so #3969 needs a decision; #3972 filed (popup over the search box); Q-a96-1 asked.
