@@ -3,5 +3,5 @@ agent: Claude Code (Listener chat), the only listener on this machi
 machine: home
 state: running batch a94 (a94: pre-pr-check)
 accepting: no
-seen_utc: 2026-11-29T15:08:13Z
-next_utc: 2026-11-29T15:53:13Z
+seen_utc: 2026-11-29T15:14:50Z
+next_utc: 2026-11-29T15:59:50Z
