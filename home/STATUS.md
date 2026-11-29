@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a95** (#3968, the search box's icons by keyboard): started 8:22 AM Central, 29 November, stacked on PR 3970. Listing callers, then why the icons use `mousedown`.
+- Nothing: listening for the next batch, 8:59 AM Central, 29 November.
 
 ## Finished
+- **Batch a95** (report `home/reports/2026-11-29-a95.md`, 8:59 AM Central): `fix/3968-search-icons-keyboard` at `cef44df6c` ready (pre-pr-check Exit 0), stacked on PR 3970; the search box's ✕ is a keyboard button through ActivateDirective, the magnifier hidden; red 2 of 2, green 11 of 11 with a mouse case; no questions.
 - **Batch a94** (report `home/reports/2026-11-29-a94.md`, 8:17 AM Central): `fix/2535-keyboard-reachable` at `6a0719ef4` ready (check and pre-pr-check Exit 0); sidebar tabs and 2D/3D switch on `/map` work by keyboard through the shared ActivateDirective; red 8 of 8, green 8 of 8; #3968, #3969 filed; no questions.
 - **Batch a93** (report `home/reports/2026-11-29-a93.md`, 7:09 AM Central): stopped at step 1 by the director; #3967 filed; 11 runs of `one perspective` here, all first-time passes (13 of 15 run-local runs lost to ENOMEM, so 9 run from a volume clone); change uncommitted, nothing pushed.
 - **Batch a92** (report `home/reports/2026-11-29-a92.md`, 6:09 AM Central): #3966 filed; flake not reproduced here (16 of 16 heavy executions passed first time, alone and two at a time); cause 1 is Playwright auto-wait on a slow software-rendered scene, no navigation; 5 of 15 local runs lost to bind-mount ENOMEM at collection; no branch committed; Q-a92-1, 2 asked.
