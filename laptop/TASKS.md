@@ -182,3 +182,36 @@ Home has `libs/ts/events`, the suite's definitions parser, and the parking-fault
 ### When you are done
 
 Report `reports/2026-11-30-a121.md` with ten counts per failure, your classification of each, and the issues filed. Then say "no branch", or ask.
+
+## Batch a126 (aggiemap: #3933, production fails three nightly checks that assert what only dev has; 30 November 2026, 4:40 PM Central, from `work (aggiemap)`) (High) - **after a121**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### Where things stand
+
+The home machine went offline mid-batch at about 3:05 PM with nothing pushed, so #4018 moved to the lab. You and the lab are the two machines running.
+
+### What this batch is
+
+[#3933](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3933): production fails three nightly checks that assert something only development has. It is `prod-health`, so every night it produces a red that is **not** a production fault - which is the worst kind of red, because it teaches everyone to ignore the nightly.
+
+You are the right machine for it: you read the sharded nightly's reports this morning for #4002 and know what those jobs produce.
+
+1. **Read the issue, then today's nightly**, and say for each of the three: what it asserts, why production cannot satisfy it, and whether that is still true. One of them may have been fixed by something merged today - four GIS-team watch specs and a 3D fix went in.
+2. **Then one of three answers, named as such, per check:**
+   - **the check is wrong on production** - it should be gated to development the way `DEVELOPMENT_ONLY_*` and `development-only.ts` already do it. Reuse that mechanism; do not invent a second one.
+   - **production is genuinely missing something** - then it is a fault, and it gets an issue of its own with the measurement.
+   - **already fixed** - say so with what you asked, and I close it.
+3. **`development-only-gates.spec.ts` must stay satisfied.** It fails when the gating lists and the suite's lists disagree, so anything you gate has to be listed in both places. That check exists precisely to stop a half-done gating.
+4. **Red first** where you change a check: show it failing on production today, and passing after.
+5. **No new mechanism.** `CLAUDE.md`'s rule for this is explicit: a thing that reads a service is left out of the build; structure is gated at run time. Say which kind each of the three is.
+
+### Branch and don't touch
+
+`fix/3933-production-only-checks` from the latest `development`. The lab has `scope.spec.ts` and `definitions.ts` for #4018; I have `.github/workflows/`, `scripts/tidy.sh` and `web.config`. Leave `gis-faults-*.spec.ts` alone - they merged today and the nightly has not run them yet.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3933` as the only closing keyword if all three are answered - if only some are, say so and close nothing. Report `reports/2026-11-30-a126.md` with each check, its answer, and the red-then-green evidence. Then say "branch ready: fix/3933-production-only-checks", or "no branch" with the three answers.

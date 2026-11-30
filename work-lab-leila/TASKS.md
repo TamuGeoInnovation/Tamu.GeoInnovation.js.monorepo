@@ -41,3 +41,37 @@ Read the log's own `Exit N` line, never the wrapper's, and report the code.
 ### When you are done
 
 Report `reports/2026-11-30-a124.md` with step 1's exit code and anything odd in `docs/testing.md`, and step 2's answer with its counts. Then say "no branch", or ask.
+
+## Batch a125 (aggiemap: #4018, quick scoping skips a definition it cannot read, silently; 30 November 2026, 4:40 PM Central, from `work (aggiemap)`) (Medium) - **after a124**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### Why this has moved to you
+
+**The home machine went offline mid-batch**, about 3:05 PM Central, with a123 unfinished and nothing pushed - there is no branch for #4018 on the fork, so none of its work survives. The maintainer cannot restart that machine from where he is. So this starts from nothing; do not go looking for a branch to continue.
+
+Finish a124 first if you are still on it. If a124's step 2 is still unanswered, that takes priority: it decides whether a bug we closed today should reopen.
+
+### What this batch is
+
+[#4018](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4018). The quick tier reads each event map's definition file as **text** to find its `id`. When it cannot parse one, `definitions.ts` returns `null` and **the scoper skips the file without saying anything** - so a change to that file is never scoped to its map, and the quick run looks complete.
+
+It was found on 30 November because `150th-kickoff.definitions.ts` had a `//` comment between its `{` and its `id:`. [PR 4016](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4016) fixed that one shape and **left the silence**.
+
+1. **Red first, and prove the silence**: a definition file the parser cannot read - a `/* */` block comment in that position is the obvious case - must make the quick tier say so by name. Show that today it says nothing at all.
+2. **Then choose, and argue it in the report rather than just picking:**
+   - **fail the run**, which is loud but may be wrong for a release-day quick run; or
+   - **fall back to running that map's tests**, which is conservative in the right direction and cannot stop a release.
+   My lean is the fallback plus a named warning, but `scope.spec.ts` is the place the rule lives and you will have read it more recently than I have.
+3. **A regression test**, as every bug of ours takes: a file the parser cannot read, and the tier saying so.
+4. **Do not widen the parser** to understand block comments. That is a different change and it would hide this fault rather than fix it - the point is that an unreadable file is reported, whatever shape it takes.
+
+### Branch and don't touch
+
+`test/4018-scoper-reports-unreadable` from the latest `development`. The laptop has `building-clicks` triage and, after it, #3933. I have `.github/workflows/`, `scripts/tidy.sh` and `web.config`.
+
+`scripts/pre-pr-check.sh` with `affected`, `no-visible-change`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4018` as the only closing keyword. Report `reports/2026-11-30-a125.md` with the red failure text, which answer you chose and why, and what the test covers. Then say "branch ready: test/4018-scoper-reports-unreadable".

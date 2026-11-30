@@ -1,5 +1,14 @@
 # Home machine: current tasks
 
+## OFFLINE since about 3:05 PM Central, 30 November 2026
+
+This machine stopped reporting mid-batch on a123 and its session is unreachable; the maintainer cannot
+restart it from where he is. **a123 (#4018) was never pushed** - there is no branch for it on the fork - so
+that work is gone rather than waiting, and **#4018 has moved to the lab as a125.**
+
+If this session comes back: announce yourself in `home/STATUS.md`, **do not resume a123**, and ask for a
+batch. Everything below is history.
+
 
 ## Batch a108 (aggiemap: #3967, local smoke runs lose a third of their starts to ENOMEM; 30 November 2026, 9:30 AM Central, from `work (aggiemap)`) (High) - **next**
 
