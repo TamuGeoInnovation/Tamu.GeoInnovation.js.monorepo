@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for AggieMap work, 3:02 PM Central, 30 November.
+- **Batch a123** (#4018, the quick scoper reports a definition it cannot read), started 3:04 PM Central: reading scope.ts, then red first.
 
 ## Finished
 - **Batch a119** (report `home/reports/2026-11-30-a119.md`, 3:02 PM Central): `test/3929-3825-3995-1496-parking-faults` at `5cb029c14` ready (pre-pr-check Exit 0); none of the four already fixed; gis-faults-parking.spec.ts, 4 of 4 on production, every message proven; refusals retried, never read as a fix; closes #4017 (filed, part of #4005); no questions.
