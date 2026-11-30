@@ -66,7 +66,7 @@ export function makeWhere(
     //
     // The value is text a visitor typed, so it is escaped before it is quoted (#1790): an apostrophe is
     // doubled, and in a LIKE comparison `%`, `_` and the escape character are matched literally.
-    const getValueDeclaration = (wildcard, value: string, isLike: boolean) => {
+    const getValueDeclaration = (wildcard: string | null, value: string, isLike: boolean) => {
       const escaped = escapeSqlString(isLike ? value.replace(/[\\%_]/g, (c) => `${LIKE_ESCAPE}${c}`) : value);
       const escapeClause = isLike ? ` ESCAPE '${LIKE_ESCAPE}'` : '';
 
@@ -81,7 +81,7 @@ export function makeWhere(
       }
     };
 
-    const getKeyTransformation = (transformation, key) => {
+    const getKeyTransformation = (transformation: string | null, key: string) => {
       if (transformation !== null) {
         return `${transformation.toUpperCase()}(${key})`;
       } else {
