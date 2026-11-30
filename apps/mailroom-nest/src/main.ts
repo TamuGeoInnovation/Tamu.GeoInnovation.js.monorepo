@@ -9,7 +9,7 @@ import { NestFactory } from '@nestjs/core';
 import * as dotenv from 'dotenv';
 dotenv.config({ quiet: true });
 
-import { Mailer } from '@tamu-gisc/mailroom/data-api';
+import { Mailer, parseCallers } from '@tamu-gisc/mailroom/data-api';
 import { logStartupEnvironment } from '@tamu-gisc/common/nest/environment';
 
 import { AppModule } from './app/app.module';
@@ -32,6 +32,15 @@ async function bootstrap() {
     process.env.TYPEORM_DATABASE === ''
   ) {
     console.error('Missing db environment variables. Check .env config file.');
+    process.exit(1);
+  }
+
+  // Mailroom never starts open: with no caller, or a malformed one, it stops here and says which (#4032).
+  try {
+    const callers = parseCallers(process.env.MAILROOM_CALLERS);
+    Logger.log(`Callers: ${callers.map((caller) => `${caller.name} (${caller.scope})`).join(', ')}`);
+  } catch (e) {
+    console.error(`${(e as Error).message} Check .env config file.`);
     process.exit(1);
   }
 

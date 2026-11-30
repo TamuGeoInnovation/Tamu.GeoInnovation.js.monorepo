@@ -7,6 +7,20 @@ App that can handle sending plain emails and emails with attachments via simple 
 - Email from a customer to a team member (Kissing bug, geoservices, etc)
 - Email from a service to a customer (IdP password reset, verification links, news letter)
 
+## Who may call it
+
+Every request carries the caller's own key, as `Authorization: Bearer <key>`. `MAILROOM_CALLERS` lists them as
+comma-separated `name:scope:key` entries, and the app does not start without one:
+
+| Scope | May |
+| :---- | :-- |
+| `send` | Send mail (`POST /`, `POST /form`) |
+| `manage` | List, read and delete the stored mail (`GET /all`, `GET /:id`, `DELETE /:id`) |
+
+`GET /` answers anyone, for health probes. A request without a known key gets 401, and one with the wrong scope 403.
+Applications in this repository send the key in their `MAILROOM_API_KEY`. `mailroom-angular` sends none, because a key
+in a browser application is public, so it cannot list or delete mail here.
+
 ## POST request
 
 The structure you should be sending the POST request should mimic that of the `IMailroomEmailOutbound` found here:

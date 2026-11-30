@@ -17,5 +17,6 @@ services:
       - ORIGINS=${ORIGINS}
       - LOGGING=${LOGGING}
       - MAILROOM_URL=${MAILROOM_URL}
+      - MAILROOM_API_KEY=${MAILROOM_API_KEY}
       - MAILROOM_FROM=${MAILROOM_FROM}
     restart: always
