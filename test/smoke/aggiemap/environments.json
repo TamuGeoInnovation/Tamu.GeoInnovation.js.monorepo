@@ -1,6 +1,7 @@
 {
   "development": {
     "baseUrl": "https://dev.aggiemap.tamu.edu",
+    "allowedMissingCacheHeaders": "#1600 - the caching headers are in apps/aggiemap-angular/src/web.config and this environment serves a build from before it. The check asserts they are still missing, so this allowance fails the day they arrive and has to be removed.",
     "allowedOutboundLinkFailures": {},
     "allowedEmptyFilters": {
       "/parking/move-in": {
@@ -65,6 +66,7 @@
   },
   "production": {
     "baseUrl": "https://aggiemap.tamu.edu",
+    "allowedMissingCacheHeaders": "#1600 - the caching headers are in apps/aggiemap-angular/src/web.config and this environment serves a build from before it. The check asserts they are still missing, so this allowance fails the day they arrive and has to be removed.",
     "allowedOutboundLinkFailures": {},
     "allowedEmptyFilters": {
       "/parking/move-in": {
