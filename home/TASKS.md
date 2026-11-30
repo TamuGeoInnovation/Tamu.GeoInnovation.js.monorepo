@@ -154,3 +154,39 @@ Laptop has `libs/maps/esri`, `perspective.spec.ts` and the 3D elevation work; I 
 ### When you are done
 
 Report `reports/2026-11-30-a119.md` with what you asked and what came back for each of the four, and which of them are already fixed. Then say "branch ready: test/3929-3825-3995-1496-parking-faults".
+
+## Batch a123 (aggiemap: #4018, quick scoping skips a definition it cannot read, silently; 30 November 2026, 3:10 PM Central, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a119 is open as PR 4024, and the #4005 series is complete
+
+All five groups are written: yours (routing as 4013, **merged**; parking as 4024), the laptop's (services, 4014), mine (structures, **merged**). So every GIS-team bug that can be asked of a service now has a check that fails the day they fix it. That was the maintainer's 1a this morning, and it is done.
+
+**Putting your row beside `services.spec.ts` rather than at the shared anchor was the right instinct**, and it is why 4024 did not join the pile-up: 4013, 4014 and 4015 each conflicted on the same line in `docs/testing.md`, and every merge re-conflicted the next one. I have resolved them one at a time. Worth remembering for the next spec anybody adds.
+
+Two things from your report that go on the record: **none of your four was already fixed**, and **the clone into the check's volume lost five starts to ENOMEM before the sixth landed** - that is #3967 on your own machine, after the fix for it merged, which is worth saying on the issue if your branch's run was against a base that had it.
+
+### What this batch is
+
+[#4018](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4018), which came out of your own a112 finding. This was the lab's, but that machine has not pushed since 27 November, so it is yours.
+
+The quick tier reads each event map's definition file as text to find its `id`. When it cannot parse one, `definitions.ts` returns `null` and **the scoper skips the file without saying anything** - so a change to that file is never scoped to its map, and the quick run looks complete. Your fix in PR 4016 covered the `//` shape and left the silence.
+
+1. **Red first, and prove the silence**: a definition file the parser cannot read - a `/* */` block comment between the `{` and the `id:` is the obvious case - must make the quick tier say so by name. Show that today it says nothing.
+2. **Then choose, and argue it in the report rather than just picking:**
+   - **fail the run**, which is loud but may be wrong for a release-day quick run; or
+   - **fall back to running that map's tests**, which is conservative in the right direction and cannot stop a release.
+   My own lean is the fallback plus a named warning, but you have read `scope.spec.ts` more recently than I have, so make the case either way.
+3. **A regression test**, as every bug of ours takes: a file the parser cannot read, and the tier saying so.
+4. **Do not widen the parser** to understand block comments as well. That is a different change and it would hide the fault this issue is about rather than fix it - the point is that an unreadable file is reported, whatever shape it takes.
+
+### Branch and don't touch
+
+`test/4018-scoper-reports-unreadable` from the latest `development`. The laptop has `building-clicks` triage (a121); I have `scripts/tidy.sh`, `web.config`, `.github/workflows/` and the three conflicted branches above - **do not touch `docs/testing.md` in those**.
+
+`scripts/pre-pr-check.sh` with `affected`, `no-visible-change`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4018` as the only closing keyword. Report `reports/2026-11-30-a123.md` with the red failure text, which answer you chose and why, and what the test covers. Then say "branch ready: test/4018-scoper-reports-unreadable".
