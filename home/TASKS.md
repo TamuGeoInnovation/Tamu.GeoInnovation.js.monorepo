@@ -32,3 +32,36 @@ That is the same fault, with the same cause and the same remedy, as the one `scr
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3967` as the only closing keyword, and the `no-visible-change` label named (this has no visible result). Report `reports/2026-11-30-a108.md` with the before and after rates, which parts of `check-in-volume.sh` you reused, and what you found about `local`/`local-production`. Then say "branch ready: fix/3967-smoke-run-in-volume".
+
+
+## Batch a112 (aggiemap: #2068, sixteen maps show "This event has passed" over the map; 30 November 2026, 9:55 AM Central, from `work (aggiemap)`) (Medium) - **after a108**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is
+
+[#2068](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2068): sixteen live maps have every `eventDates` entry in the past, so each shows a visitor a **"This event has passed" dialog over the map**. The issue's own table splits them three ways, and the maintainer decided all three today (6A). Take them in this order; each stands alone, so a problem with one does not hold the others.
+
+**1. The dialog stops blocking the map.** A visitor who reaches a past event map today gets a dead end: a dialog over a map they cannot use. Instead the map opens normally, with a **dismissible** notice saying the dates shown have passed. That is the whole visible change, and it fixes all sixteen at once without knowing anybody's dates.
+   - Use what already exists. The notice mechanism is the one the event maps already use (`libs/ts/events/ngx`, and the notices that auto-dismiss after about ten seconds - see `CLAUDE.md`'s warning about photographing them). **Do not build a second notice component**, and do not add a one-off style. Say in your report which existing piece you used.
+   - A past map must still be usable: layers, search and the legend all work. Check one of the sixteen by hand and say which.
+
+**2. The three 150th Anniversary maps are retired, not fixed.** The anniversary is over and will not come back, so this is dead code rather than something to park: remove the maps, their definitions and their checks, and send their addresses to the not-found page the way [PR 3978](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3978) did for the high-school section. Name the three in your report from the issue's table.
+   - **If anything you are about to delete looks reusable by another map**, stop and say so rather than deleting it - that is the one case where this becomes a parking question, and `docs/parked-code.md` says what that takes.
+   - Leave the shared schedule map alone; it is not a 150th map and it is not yours to retire.
+
+**3. The twelve campus events need their dates from the team**, which nothing here can produce. [#2039](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2039) is the issue for that and it stays open; **do not invent dates, and do not remove those twelve maps.** After step 1 they are no longer a dead end, which is the point. Three of them carry a `scheduleUrl` to a human page - note in your report whether the notice should link it, but do not add the link in this batch without saying why.
+
+### Red first
+
+The check is that no map shows a blocking dialog when its dates are in the past, and that a past map's layers still work. Prove it red against today's code, with the failure text in your report, before step 1's change. The sixteen are a good list to drive it from, but assert on the behaviour, not on the count - the count changes the moment the team sends dates.
+
+### Branch and don't touch
+
+`fix/2068-past-event-notice` from the latest `development`, after a108's branch is pushed. Laptop has `libs/maps/esri`'s symbol work for #2081 and the heavy 3D spec - leave both alone. I have `CLAUDE.md`. Nothing in `.github/workflows/`.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2068` as the only closing keyword - **no closing keyword for #2039**, which waits on the team. Before and after images of one past map, desktop and phone, with the notice held open (hover to pause it). Release-notes entry with its *What to test on dev* row. Report `reports/2026-11-30-a112.md` with which existing notice you reused, the three maps you retired, the red failure text, and anything you refused to delete. Then say "branch ready: fix/2068-past-event-notice".

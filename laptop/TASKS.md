@@ -32,3 +32,31 @@ You were idle from 10:16 PM to this morning. That was mine, not yours: nothing w
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3966` as the only closing keyword. Report `reports/2026-11-30-a109.md` with the two counts out of twenty, your step 2 answer, and your step 3 answer. Then say "branch ready: fix/3966-heavy-3d-flake", or "no branch" with the counts if nothing reproduces here.
+
+
+## Batch a111 (aggiemap: #2081, Points of Interest is drawn as a 4-point dot; 30 November 2026, 9:55 AM Central, from `work (aggiemap)`) (Medium) - **after a109**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is, and the one thing to be careful about
+
+[#2081](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2081): Points of Interest on the main map is drawn with a **4-point magenta circle**, published by the service, so it is near-invisible beside the picture markers on the same map. Nothing in this repository overrides it today.
+
+**This is deliberately an override, and overrides are the thing this repository is most careful about.** Read [`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md) before you write a line: a layer's symbology comes from its service, and 95 hard-coded symbols accumulated here because nobody wrote down why. The maintainer's decision today (3A) is that this one is worth taking **while the service is wrong**, and I have already filed the request for the GIS team to fix it at source: [#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995).
+
+1. **Confirm the symbol first, from the service**, and put the numbers in your report: renderer, symbol type, size, colour, feature count. If the service now publishes something legible, **there is nothing to do** - say so and stop; that is a good outcome, and #2081 closes against your reading.
+2. **Override the size only, nothing else.** Keep the service's colour, its outline and its geometry - those are choices somebody made. Size is the one thing that makes it invisible. Pick the smallest size that is legible beside the accessible-entrance picture markers and say how you chose it, with the two sizes side by side in an image.
+3. **The comment beside the override is part of the change, not decoration.** It names #3995, says the override exists because the service publishes a 4-point circle, and says it comes out when the service publishes something legible. `docs/map-layers.md` says what to record; follow it rather than inventing a format.
+4. **Do not rename anything.** The layer is called `Statues` at the service and the map lists it as "Points of Interest"; whether those are the same idea is a question for the GIS team and it is in #3995. Renaming on a guess is the exact failure #1961 and #2500 were.
+5. **A check that would have caught it.** An invisible marker is hard to assert on, so the honest check is on the resolved symbol rather than on pixels: the layer's drawn renderer must not be smaller than the size you chose. Put it where the main map's layers are already checked, and prove it red against today's code.
+6. **Before and after images** of the main map with Points of Interest on, desktop 1280 x 720, zoomed close enough that the 45 features are on screen - a full-campus view will not show the difference. Plus a release-notes entry with its *What to test on dev* row.
+
+### Branch and don't touch
+
+`fix/2081-poi-symbol-size` from the latest `development`. Home has `test/smoke/aggiemap/run-local.sh`, `docs/build-times.md` and the past-event work in `libs/ts/events` - leave all three alone. I have `CLAUDE.md`.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2081` as the only closing keyword - and **do not write a closing keyword for #3995**, which stays open for the GIS team. Report `reports/2026-11-30-a111.md` with the service's numbers, the size you chose and why, and the red failure text. Then say "branch ready: fix/2081-poi-symbol-size".
