@@ -260,4 +260,20 @@ test.describe("a map's address is the application's (#2775)", () => {
     expect(route(`type: 'event', mapType: 'athletics'`)).toBe('/events/x');
     expect(route(`mapType: 'athletics'`)).toBe('/events/x');
   });
+
+  test('reads a definition with a comment between its brace and its id (#2068)', () => {
+    const parsed = parseDefinition(
+      'x.definitions.ts',
+      `export const X: EventConfiguration = {
+  // Why the id is what it is.
+  // A second line.
+  id: 'x',
+  name: 'X',
+  discover: { type: 'event', mapTypes: ['campus', '150'] }
+};`
+    );
+
+    expect(parsed?.id).toBe('x');
+    expect(parsed?.route).toBe('/events/x');
+  });
 });
