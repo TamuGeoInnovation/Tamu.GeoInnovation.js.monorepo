@@ -22,10 +22,13 @@ const cache = new Map();
 
 const server = http.createServer((req, res) => {
   const root = path.resolve(dir);
-  let file = path.join(root, decodeURIComponent(req.url.split('?')[0]));
-  // Only files inside the build; anything else gets index.html, as an unknown path does (#3776).
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory())
-    file = path.join(root, 'index.html');
+  const requested = path.resolve(root, '.' + decodeURIComponent(req.url.split('?')[0]));
+  // Only files inside the build; anything else gets index.html, as an unknown path does. Resolved, checked, then used,
+  // which is the order CodeQL recognises (#3776).
+  const file =
+    requested.startsWith(root + path.sep) && fs.existsSync(requested) && fs.statSync(requested).isFile()
+      ? requested
+      : path.join(root, 'index.html');
   const ext = path.extname(file);
   const compress = ['.js', '.css', '.html', '.json', '.svg'].includes(ext);
   if (!cache.has(file)) {

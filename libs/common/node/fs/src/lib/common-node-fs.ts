@@ -1,5 +1,5 @@
 import { writeFile, readdir, mkdir, stat, unlink } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, sep } from 'node:path';
 
 export function commonNodeFs(): string {
   return 'common-node-fs';
@@ -66,10 +66,13 @@ export async function writeFileToDisk(
       endFileName = `${options.suffix}${endFileName}`;
     }
 
-    const target = resolve(path, endFileName);
+    const folder = resolve(path);
+    const target = resolve(folder, endFileName);
 
-    // A prefix or suffix is the caller's own, but the written file still has to be in `path`.
-    if (dirname(target) !== resolve(path)) {
+    // A prefix or suffix is the caller's own, but the written file still has to be in `path`, directly. `startsWith` on
+    // the resolved path is the check CodeQL recognises as keeping a path inside a folder (#3776); `dirname` keeps it
+    // out of the folder's subfolders as well.
+    if (!target.startsWith(folder + sep) || dirname(target) !== folder) {
       throw new Error(`"${endFileName}" would be written outside ${path}.`);
     }
 

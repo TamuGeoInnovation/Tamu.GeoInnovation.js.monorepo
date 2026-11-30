@@ -33,7 +33,9 @@ describe('UES Operations search sources (#2420)', () => {
     expect(map?.url).toBe(Connections.uesOperationsUrl);
 
     for (const layer of uesLayers) {
-      expect(layer.url, layer.name).toMatch(new RegExp(`^${Connections.uesOperationsUrl}/\\d+$`));
+      // Compared as text, not as a pattern made from the URL, whose dots would match any character (CodeQL #29, #3776).
+      expect(layer.url.replace(/\/\d+$/, ''), layer.name).toBe(Connections.uesOperationsUrl);
+      expect(layer.url, layer.name).toMatch(/\/\d+$/);
     }
   });
 
