@@ -119,6 +119,7 @@ export class ClassProvider extends SeasonScopedProvider<Class> {
     const cl = await this.classRepo
       .createQueryBuilder('class')
       .leftJoinAndSelect('class.students', 'userClass')
+      .leftJoinAndSelect('class.season', 'season')
       .where('class.guid = :classGuid', { classGuid })
       .getOne();
 
@@ -133,13 +134,22 @@ export class ClassProvider extends SeasonScopedProvider<Class> {
     const studentGuids = students.map((s) => s.accountGuid);
 
     if (students.length > 0) {
-      const checkinsByUser = await this.checkinRepo
+      // The sessions of the class's own season, each once (#4010). Counting every check-in gave a returning student last
+      // year's sessions too, and a session checked in to twice counted twice. A class saved without a season counts every
+      // season's, as before, since there is no season to count. The column is nullable though the type says otherwise.
+      const season = cl.season as Season | null;
+      const query = this.checkinRepo
         .createQueryBuilder('checkin')
+        .innerJoin('checkin.event', 'event')
         .select('checkin.accountGuid')
-        .addSelect('COUNT(checkin.guid)', 'checkinCount')
-        .where('checkin.accountGuid IN (:...accountGuids)', { accountGuids: studentGuids })
-        .groupBy('checkin.accountGuid')
-        .getRawMany();
+        .addSelect('COUNT(DISTINCT event.guid)', 'checkinCount')
+        .where('checkin.accountGuid IN (:...accountGuids)', { accountGuids: studentGuids });
+
+      if (season) {
+        query.andWhere('event.season = :seasonGuid', { seasonGuid: season.guid });
+      }
+
+      const checkinsByUser = await query.groupBy('checkin.accountGuid').getRawMany();
 
       const simpleRoster = from(studentGuids).pipe(
         concatMap((guid) => {
