@@ -64,3 +64,50 @@ This was the lab's a113 and has moved to you: a student is using that machine ag
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #555` as the only closing keyword. Before and after images in `docs/screenshots/555-3d-buildings/`, a release-notes entry with its *What to test on dev* row. Report `reports/2026-11-30-a116.md` with your step 1 capture, which mode you chose, the three control buildings, and the red failure text or why no check is honest. Then say "branch ready: fix/555-3d-buildings-on-the-ground", or "no branch" with what you saw.
+
+## Batch a118 (aggiemap: the GIS team's service and search faults get checks - #2670, #3879, #3941, #2716; 30 November 2026, 12:10 PM Central, from `work (aggiemap)`) (High) - **after a115, before a116**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### The shape every batch in this series follows (the maintainer's 1A, 30 November 2026)
+
+**Twenty of the thirty open bugs are the GIS team's, and nothing watches any of them.** Only #2702, #2845 and #555 are mentioned anywhere in the suite. So when they fix one, nobody notices, and the issue stays open for ever - which is why the open count does not fall.
+
+`services.spec.ts` already has the pattern this series copies, at the end of its own check:
+
+```
+`${url} answers again; remove it from allowedServiceFailures (${known})`
+```
+
+**A check that asserts the fault is still there, and fails when it goes away**, naming the issue to close. Not a check that tolerates it silently.
+
+The rules for every one of these:
+
+1. **Ask the service, do not assume.** Each test queries the live service and asserts the fault as the issue records it, with the numbers in the issue. If the fault is **already gone**, that is the best possible outcome: say so in the report with what you asked and what came back, write no test for it, and I close the issue.
+2. **The failure message is the deliverable.** When the GIS team fixes it, the test fails, and the message must tell a stranger at 3 AM exactly what to do: what was wrong, that it now looks right, and `close #N and delete this test`. A message that only says "expected 32, got 0" wastes the fix.
+3. **One new spec file per batch**, so these never conflict with each other. Its row goes in `docs/testing.md`; leave every number in that file alone, the Total included.
+4. **Production, not dev.** These are production data faults. Where a service is only on production, say so and skip on dev with a reason, as the suite does elsewhere.
+5. **No tolerating entries in `environments.json`** unless a fault makes an existing check fail today - these are new checks of their own, not allowances.
+6. **Nothing about how the application draws.** If a fault can only be seen in the application rather than asked of the service, say so and leave it out: it belongs with a different kind of check and I would rather have nothing than a flaky one.
+7. **An intermittent fault gets no test** unless you can make it deterministic. #4003 (count queries refused about one attempt in three) is the example: a test that needs nine attempts to be sure is a test that will fail for the wrong reason. Say so rather than writing it.
+
+### This batch's four
+
+- **[#2670](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2670)** - a production build of UES Operations cannot read three Transportation services, which answer `Token Required`. Ask the three; the test fails the day they answer without a token.
+- **[#3879](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3879)** - two UES searches query a number field as text, so they can never match. Run the two queries as the application sends them and assert they still return nothing, **and** that the field is still numeric - those are two different fixes and the message should say which happened.
+- **[#3941](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3941)** - `Bus_Routes_view`'s two layers spell the NW routes differently, and 15R has no stops. **Ask `arc.ts.tamu.edu`, not `gis.tamu.edu`**: the transportation services are on the Transportation host and a wrong host answers "Service not found", which reads as the layer being gone.
+- **[#2716](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2716)** - Nature Rx popup photographs: ten files missing. Request the ten and assert they still 404. The sizes half of that issue is a request, not a fault, so it gets no test - say so.
+
+`test/smoke/aggiemap/gis-faults-services.spec.ts`, four tests, one row in `docs/testing.md`.
+
+### Branch and don't touch
+
+`test/2670-3879-3941-2716-service-faults` from the latest `development`, after a115's branch is pushed. Home has `run-local.sh`, `docs/build-times.md`, `libs/ts/events` and `gis-faults-routing.spec.ts`; I have `scripts/tidy.sh`, `web.config`, `.github/workflows/`, `map.service.ts` and `gis-faults-structures.spec.ts`. **Do not edit `environments.json`.**
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line, **no `Closes`** - these four stay open until the GIS team fixes them - and a line naming the issues the tests watch. `no-visible-change`. Report `reports/2026-11-30-a118.md` with what you asked and what came back for each. Then say "branch ready: test/2670-3879-3941-2716-service-faults".
+
+**a116 (#555) follows this**, unchanged.
