@@ -41,21 +41,100 @@
 # records. The first run installs them, in a few seconds, and so does any run after those versions
 # change. Docker leaves an empty node_modules folder in a checkout that had none.
 #
+# The suite runs from a clone in a Docker volume, not from the checkout (#3967). Bind-mounted, every file the suite
+# read crossed Docker's file sharing from the Windows drive, and collection - which scans the repository - failed
+# with ENOMEM on a third of all starts, and once on 13 of 15. It is the fault scripts/check-in-volume.sh exists for,
+# and the same remedy: that script's mount of the main checkout read-only at /src (a worktree's .git points at a
+# Windows path the container cannot follow), its fetch into a clone kept in a volume, its retry_once around every
+# read of the share, and its container_free to keep two runs out of one volume. Each run:
+#   - takes the first free volume of tamu-js-smoke-src-1, -2 and -3, so up to three runs can go at once, each in its
+#     own clone; a fourth waits for none and stops, saying so;
+#   - fetches this checkout's commit into it, then copies over it this checkout's uncommitted edits, added files and
+#     deletions, read from the checkout one file each, so a spec being proven red runs as it is on disk;
+#   - copies back what the suite writes into the checkout: test-results/ (traces and screenshots of failures), and
+#     framing-baseline.json when UPDATE_FRAMING_BASELINE=1.
+# local and local-production are unchanged by this: the container still joins the dev server's network.
+#
 # With BUILD_TIMES_RECORD=1, a run writes a small file into docs/build-times/runs/ in this checkout
 # (scripts/run-times.sh, #1593): when it started, in US Central, the machine (BUILD_TIMES_MACHINE), what
 # ran, Playwright's totals and the elapsed time. Use it when measuring something; it is off otherwise.
+# Reads the command line: <environment> [quick|release|full|one <spec or name>] [playwright args...]. Sets
+# `env_name`, `tier` and `pw_args`, the arguments Playwright is given; prints the usage and fails on a command it
+# cannot run. Run from the top of the checkout, where `one` looks for a spec file. Tested by scripts/run-local.test.sh,
+# which sources this file, so a tier cannot be dropped without a test failing.
+smoke_args() {
+  env_name="${1:-}"
+  case "$env_name" in
+    development | production | local | local-production) shift ;;
+    *)
+      echo "usage: $0 development|production|local|local-production [quick|release|full|one <spec file or test name>] [playwright args...]" >&2
+      return 2
+      ;;
+  esac
+  tier=release
+  case "${1:-}" in
+    quick | release | full)
+      tier=$1
+      shift
+      ;;
+    one)
+      # One spec file or one test, so a single check can be proven red or green without a whole tier.
+      local target="${2:-}"
+      if [ -z "$target" ]; then
+        echo "usage: $0 $env_name one <spec file, e.g. legend.spec.ts, or part of a test's name> [playwright args...]" >&2
+        return 2
+      fi
+      tier=one
+      shift 2
+      # --no-deps: the heavy tests run after the rest only in a tier (#1716). Without it, Playwright runs every
+      # heavy test in the suite after the one spec asked for.
+      set -- --no-deps "$@"
+      if [ -f "test/smoke/aggiemap/${target##*/}" ] && [[ "$target" == *.spec.ts ]]; then
+        set -- "test/smoke/aggiemap/${target##*/}" "$@"
+        echo "One spec: test/smoke/aggiemap/${target##*/}"
+      else
+        # --grep is a regular expression; escape the name so brackets, dots and parentheses in it match themselves.
+        set -- --grep "$(printf '%s' "$target" | sed 's/[][\.*^$+?(){}|]/\\&/g')" "$@"
+        echo "Every test whose name contains: $target"
+      fi
+      ;;
+  esac
+  pw_args=("$@")
+}
+
+# Prints the checkout's differences from its commit that the run must see, one per line: each edited, added or
+# untracked file that is not ignored, and `-<path>` for each deleted one. Tested by scripts/run-local.test.sh.
+smoke_changes() {
+  git diff --name-only --diff-filter=d HEAD
+  git ls-files -o --exclude-standard
+  git diff --name-only --diff-filter=D HEAD | sed 's/^/-/'
+}
+
+# Prints the first of the three source volumes no running smoke container is using (removing a stopped leftover of
+# that name, as container_free does), or fails when all three are busy.
+smoke_volume() {
+  local i
+  for i in 1 2 3; do
+    if container_free "smoke-tamu-js-smoke-src-$i" 2>/dev/null; then
+      echo "tamu-js-smoke-src-$i"
+      return 0
+    fi
+  done
+  echo "Three smoke runs are already going on this machine (docker ps shows smoke-tamu-js-smoke-src-1 to 3). Wait for one to finish." >&2
+  return 1
+}
+
+# check-in-volume.sh's container_free and retry_once (#3695); sourcing it defines them and stops before its own run.
+# shellcheck source=../../../scripts/check-in-volume.sh
+. "$(git rev-parse --show-toplevel)/scripts/check-in-volume.sh"
+
+[ "${BASH_SOURCE[0]}" = "$0" ] || return 0
+
 set -euo pipefail
 
-env_name="${1:-}"
-case "$env_name" in
-  development | production | local | local-production) shift ;;
-  *)
-    echo "usage: $0 development|production|local|local-production [quick|release|full|one <spec file or test name>] [playwright args...]" >&2
-    exit 2
-    ;;
-esac
-
 cd "$(git rev-parse --show-toplevel)"
+smoke_args "$@" || exit 2
+set -- ${pw_args[@]+"${pw_args[@]}"}
 # shellcheck source=../../../scripts/run-times.sh
 . scripts/run-times.sh
 started="$(run_times_now)"
@@ -83,35 +162,9 @@ if [ "$env_name" = local ] || [ "$env_name" = local-production ]; then
 fi
 
 volume=tamu-js-smoke-nm
-
-tier=release
-case "${1:-}" in
-  quick | release | full)
-    tier=$1
-    shift
-    ;;
-  one)
-    # One spec file or one test, so a single check can be proven red or green without a whole tier.
-    tier=one
-    target="${2:-}"
-    if [ -z "$target" ]; then
-      echo "usage: $0 $env_name one <spec file, e.g. legend.spec.ts, or part of a test's name> [playwright args...]" >&2
-      exit 2
-    fi
-    shift 2
-    # --no-deps: the heavy tests run after the rest only in a tier (#1716). Without it, Playwright runs every
-    # heavy test in the suite after the one spec asked for.
-    set -- --no-deps "$@"
-    if [ -f "test/smoke/aggiemap/${target##*/}" ] && [[ "$target" == *.spec.ts ]]; then
-      set -- "test/smoke/aggiemap/${target##*/}" "$@"
-      echo "One spec: test/smoke/aggiemap/${target##*/}"
-    else
-      # --grep is a regular expression; escape the name so brackets, dots and parentheses in it match themselves.
-      set -- --grep "$(printf '%s' "$target" | sed 's/[][\.*^$+?(){}|]/\\&/g')" "$@"
-      echo "Every test whose name contains: $target"
-    fi
-    ;;
-esac
+main=$(cd "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")" && { pwd -W 2>/dev/null || pwd; })
+source_volume=$(smoke_volume) || exit 1
+changes=$(smoke_changes)
 
 if [ "$tier" = full ]; then
   export AGGIEMAP_SMOKE_FRAMING=full
@@ -146,17 +199,35 @@ case "$env_name" in
     ;;
 esac
 
-echo "Smoke suite: $env_name, $tier tier, $image"
+echo "Smoke suite: $env_name, $tier tier, $image, from a clone in $source_volume at $(git rev-parse --short HEAD)${changes:+ with $(printf '%s\n' "$changes" | grep -c .) uncommitted change(s)}"
 
-# The output is copied to a file for Playwright's totals, which go into the run's record.
-output="$(mktemp)"
-trap 'rm -f "$output"' EXIT
-set +e
-docker run --rm ${network_args[@]+"${network_args[@]}"} -v "$mount:/work" -v "$volume:/work/node_modules" -w /work \
-  -e SMOKE_ENV="$env_name" -e SMOKE_VOLUME="$volume" -e PW_VERSION="$pw_version" -e NPM_CONFIG_UPDATE_NOTIFIER=false -e UPDATE_FRAMING_BASELINE -e AGGIEMAP_SMOKE_TIER -e AGGIEMAP_SMOKE_CHANGED -e AGGIEMAP_SMOKE_BLANK_LOADS \
-  -e AGGIEMAP_SMOKE_BASEMAP_LOADS -e AGGIEMAP_SMOKE_BASEMAP_MAX_FAILED_RATE -e AGGIEMAP_SMOKE_DEPLOYED_TAG -e AGGIEMAP_SMOKE_UNDEPLOYED_COMMITS \
-  -e AGGIEMAP_SMOKE_FRAMING="${AGGIEMAP_SMOKE_FRAMING:-release}" "$image" \
-  node -e '
+# The container's own script: bring the clone to this checkout's state, run the Node script below, and copy back
+# what the suite wrote. POSIX sh, since the Playwright image's sh is dash.
+prepare='
+set -u
+step() { shift; "$@"; }
+git config --global --add safe.directory "*"
+[ -d .git ] || git init -q
+retry_once "fetch $SMOKE_COMMIT from the checkout" git fetch -q /src "$SMOKE_COMMIT" || exit 3
+git checkout -q -f --detach FETCH_HEAD && git clean -fdq || exit 3
+overlay() {
+  printf "%s\n" "$SMOKE_CHANGES" | while IFS= read -r f; do
+    case "$f" in
+      "") ;;
+      -*) rm -f "/work/${f#-}" ;;
+      *) mkdir -p "$(dirname "/work/$f")" && cp "/host/$f" "/work/$f" || exit 1 ;;
+    esac
+  done
+}
+retry_once "copy the uncommitted changes" overlay || exit 3
+node -e "$SMOKE_NODE" -- "$@"
+code=$?
+rm -rf /host/test-results
+[ ! -d test-results ] || cp -a test-results /host/
+[ "${UPDATE_FRAMING_BASELINE:-}" != 1 ] || cp test/smoke/aggiemap/framing-baseline.json /host/test/smoke/aggiemap/
+exit "$code"
+'
+smoke_node='
     const fs = require("fs");
 
     // Install the two packages into the volume unless it already holds the versions the lock records.
@@ -198,7 +269,20 @@ docker run --rm ${network_args[@]+"${network_args[@]}"} -v "$mount:/work" -v "$v
       { stdio: "inherit", env }
     );
     process.exit(run.status === null ? 1 : run.status);
-  ' -- "$@" 2>&1 | tee "$output"
+'
+
+# The output is copied to a file for Playwright's totals, which go into the run's record.
+output="$(mktemp)"
+trap 'rm -f "$output"' EXIT
+set +e
+docker run --rm --name "smoke-$source_volume" ${network_args[@]+"${network_args[@]}"} \
+  -v "$source_volume:/work" -v "$volume:/work/node_modules" -v "$main:/src:ro" -v "$mount:/host" -w /work \
+  -e SMOKE_COMMIT="$(git rev-parse HEAD)" -e SMOKE_CHANGES="$changes" -e SMOKE_NODE="$smoke_node" \
+  -e SMOKE_ENV="$env_name" -e SMOKE_VOLUME="$volume" -e PW_VERSION="$pw_version" -e NPM_CONFIG_UPDATE_NOTIFIER=false -e UPDATE_FRAMING_BASELINE -e AGGIEMAP_SMOKE_TIER -e AGGIEMAP_SMOKE_CHANGED -e AGGIEMAP_SMOKE_BLANK_LOADS \
+  -e AGGIEMAP_SMOKE_BASEMAP_LOADS -e AGGIEMAP_SMOKE_BASEMAP_MAX_FAILED_RATE -e AGGIEMAP_SMOKE_DEPLOYED_TAG -e AGGIEMAP_SMOKE_UNDEPLOYED_COMMITS \
+  -e AGGIEMAP_SMOKE_FRAMING="${AGGIEMAP_SMOKE_FRAMING:-release}" "$image" \
+  sh -c "$(declare -f retry_once)
+$prepare" smoke "$@" 2>&1 | tee "$output"
 code=${PIPESTATUS[0]}
 set -e
 run_times_record docs/build-times/runs "$started" smoke \
