@@ -77,7 +77,11 @@ describe('MapComponent (event-passed flow)', () => {
     build({
       id: 'tailgating',
       eventDates: ['2020-01-01'],
-      eventPassedWarning: { title: 'Football season is over', message: 'From last season.', followupMessage: 'Subject to change.' }
+      eventPassedWarning: {
+        title: 'Football season is over',
+        message: 'From last season.',
+        followupMessage: 'Subject to change.'
+      }
     });
     componentInstance.ngOnInit();
 

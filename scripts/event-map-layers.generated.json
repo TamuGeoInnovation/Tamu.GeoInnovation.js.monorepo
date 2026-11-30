@@ -1,22 +1,5 @@
 {
   "maps": {
-    "150th-kickoff": {
-      "name": "150th Opening Ceremony",
-      "layers": [
-        {
-          "id": "150th-kickoff-event-locations",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/150th_Kickoff/FeatureServer/0"
-        },
-        {
-          "id": "150th-kickoff-shuttle-route",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/150th_Kickoff/FeatureServer/1"
-        },
-        {
-          "id": "150th-kickoff-parking",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/150th_Kickoff/FeatureServer/2"
-        }
-      ]
-    },
     "4h-roundup-2026": {
       "name": "4-H Roundup",
       "layers": [
@@ -729,15 +712,6 @@
         }
       ]
     },
-    "kickoff-at-kyle": {
-      "name": "Kickoff at Kyle",
-      "layers": [
-        {
-          "id": "kickoff-at-kyle-parking",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/Kickoff_at_Kyle/FeatureServer/0"
-        }
-      ]
-    },
     "maintenance-parking": {
       "name": "Maintenance Parking",
       "layers": [
@@ -1141,15 +1115,6 @@
         }
       ]
     },
-    "spirit-of-150-week": {
-      "name": "150 Cake & Ice Cream",
-      "layers": [
-        {
-          "id": "spirit-of-150-week-cake-ice-cream",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/Spirit_of_150_Week/FeatureServer/0"
-        }
-      ]
-    },
     "spring-move-out": {
       "name": "Spring Move Out",
       "layers": [
@@ -1419,6 +1384,18 @@
       },
       {
         "map": "argentina-vs-honduras-2026",
+        "reason": "retired: the event is over, and its map is never shown (#1098)"
+      },
+      {
+        "map": "spirit-of-150-week",
+        "reason": "retired: the event is over, and its map is never shown (#1098)"
+      },
+      {
+        "map": "150th-kickoff",
+        "reason": "retired: the event is over, and its map is never shown (#1098)"
+      },
+      {
+        "map": "kickoff-at-kyle",
         "reason": "retired: the event is over, and its map is never shown (#1098)"
       },
       {

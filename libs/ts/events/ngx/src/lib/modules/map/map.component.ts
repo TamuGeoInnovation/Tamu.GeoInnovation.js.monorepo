@@ -182,8 +182,10 @@ export class MapComponent implements OnInit, OnDestroy {
           id: `event-passed-${root?.configuration?.id}`,
           title: warning?.title || 'This event has passed',
           message: [
-            warning?.message || 'The information on this map may be outdated and should be used for informational purposes only.',
-            warning?.followupMessage || 'A new map will be released as we get closer to the next upcoming date for this event.'
+            warning?.message ||
+              'The information on this map may be outdated and should be used for informational purposes only.',
+            warning?.followupMessage ||
+              'A new map will be released as we get closer to the next upcoming date for this event.'
           ].join(' ')
         });
       } else {
