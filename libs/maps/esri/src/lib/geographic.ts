@@ -13,9 +13,10 @@ let projector: Promise<(point: esri.Point) => esri.Point> | undefined;
  * A point's WGS 84 longitude and latitude, whatever the spatial reference of the view it came from (#1875).
  *
  * Esri fills in a point's `longitude` and `latitude` only in a geographic or Web Mercator reference. On dev
- * the main map's 2D basemap is in Texas Centric (wkid 32139), where both are null, so a click's `mapPoint`
- * there has no latitude to show. Such a point is projected with Esri's project operator, which is loaded
- * on first use and kept.
+ * the main map's 2D basemap was in Texas Centric (wkid 32139), where both are null, so a click's `mapPoint`
+ * there had no latitude to show. It is Web Mercator since #3299 (Hosted/VTBase4), but a view in any other
+ * projected reference has the same gap, so such a point is projected with Esri's project operator, which
+ * is loaded on first use and kept.
  */
 export async function toGeographic(point: esri.Point): Promise<LongitudeLatitude> {
   if (typeof point.longitude === 'number' && typeof point.latitude === 'number') {

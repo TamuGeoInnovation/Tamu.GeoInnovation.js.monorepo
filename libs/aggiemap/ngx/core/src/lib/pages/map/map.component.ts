@@ -84,9 +84,11 @@ export class MapComponent implements OnInit, OnDestroy {
             // container: this.mapViewEl.nativeElement,
             map: undefined, // Reference to the map object created before the scene
             center: [-96.344672, 30.61306],
-            // No explicit spatialReference: the view takes it from the basemap. The campus basemap is
-            // a vector tile cache in EPSG:32139, and Esri does not reproject vector tiles - pinning the
-            // view to Web Mercator here left the basemap loading correctly and drawing nothing.
+            // No explicit spatialReference: the view takes it from the basemap. Esri does not reproject
+            // vector tiles, so a view pinned to any other reference loads the vector basemap and draws
+            // nothing - as pinning Web Mercator did while the campus basemap was a tile cache in EPSG:32139.
+            // It is Hosted/VTBase4 now, in Web Mercator (#3299), and taking the reference from the basemap
+            // keeps a map right whichever basemap it uses.
             // `center` stays lon/lat, which is projected into whichever spatial reference the view adopts.
             constraints: {
               minScale: 100000, // minZoom is the max you can zoom OUT into space

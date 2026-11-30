@@ -19,7 +19,8 @@ import esri = __esri;
  *
  * Our own rather than Esri's (#1853). The Compass widget is on its way out, and its replacement,
  * `<arcgis-compass>`, swaps the needle for a plain arrow whenever the view is not in Web Mercator or
- * WGS84, which on the campus basemap (EPSG:32139) is always, and back again on a Web Mercator basemap.
+ * WGS84. On the campus basemap that was always, while it was in EPSG:32139; it is Web Mercator since
+ * #3299 (Hosted/VTBase4), but a basemap in any other reference would swap it again.
  * At campus scale true north is straight up to within a fraction of a degree, and an icon that changes
  * with the basemap reads as a glitch (#1845). The widget took an icon; the component does not.
  *
