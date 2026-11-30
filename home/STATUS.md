@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: a117 reported at 12:14 PM Central; a112 next.
+- **Batch a112** (#2068, past event maps), started 12:15 PM Central: reading the issue and the "event has passed" dialog.
 
 ## Finished
 - **Batch a117** (report `home/reports/2026-11-30-a117.md`, 12:14 PM Central): `test/2592-2614-2845-routing-faults` at `bf993ea27` ready (pre-pr-check Exit 0); all three faults still on production, one test each in gis-faults-routing.spec.ts, every fixed-state message proven; closes #4006 (filed, part of #4005); no questions.
