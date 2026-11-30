@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for AggieMap work, 2:07 PM Central, 30 November.
+- **Batch a119** (#3929, #3825, #3995, #1496, checks that notice their own fix), started 2:08 PM Central: filing the Task, then asking each service.
 
 ## Finished
 - **Batch a112** (report `home/reports/2026-11-30-a112.md`, 2:07 PM Central): `fix/2068-past-event-notice` at `f672d16d0` ready (pre-pr-check Exit 0); a past map shows the existing notice, not a dialog (red on dev, green on a local build); the three 150th maps retired with status retired; the smoke parser now reads a definition with a comment before its id; one question (schedule links).
