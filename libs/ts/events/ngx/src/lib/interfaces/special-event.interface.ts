@@ -61,8 +61,9 @@ export interface EventConfiguration {
   scheduleUrl?: string | string[];
 
   /**
-   * Overrides the text of the warning shown once the latest `eventDates` entry has passed. Any field
-   * left out keeps the default wording, and omitting this property keeps the default warning.
+   * Overrides the text of the notice shown once the latest `eventDates` entry has passed (#2068). Any
+   * field left out keeps the default wording, and omitting this property keeps the default notice.
+   * `message` and `followupMessage` are shown one after the other.
    *
    * Used by maps that stay useful after their dates, such as a seasonal map that remains published
    * year-round but should tell users the season is over.

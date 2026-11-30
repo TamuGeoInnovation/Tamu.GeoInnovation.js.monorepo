@@ -14,6 +14,8 @@ on:
       - 'scripts/**'
       - '.github/workflows/**'
       - 'test/smoke/aggiemap/environments.json'
+      # run-local.test.sh tests the smoke runner's command line (#3967).
+      - 'test/smoke/aggiemap/run-local.sh'
 
 permissions:
   contents: read
