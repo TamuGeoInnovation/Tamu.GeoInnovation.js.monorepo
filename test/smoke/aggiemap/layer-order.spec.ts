@@ -38,12 +38,19 @@ const declared: Record<string, { developmentLayers?: string[] }> = JSON.parse(
 /** Fresh loads per map. */
 const LOADS = 3;
 
-/** Maps whose definitions order one layer above another, with the pair: `above` must draw above `below`. */
-const ORDERS = [
+/**
+ * Maps whose definitions order one layer above another, with the pair: `above` must draw above `below`. `settle` is how
+ * long the map has to finish drawing, where the 90 s `waitForMapDrawn` gives by default is not enough.
+ */
+const ORDERS: Array<{ route: string; above: string; below: string; settle?: number }> = [
+  // 150 s to settle, not 90 (#2397). It draws in 21 to 25 s alone, but takes two to three times as long on a shared
+  // machine: on GitHub's runner on 30 November 2026, at four workers, 7 of 9 attempts ran out of the 90 s and its two
+  // passes took 87 and 89 s. A failure there costs 90 s three times over, so the longer wait is the cheaper one.
   {
     route: '/parking/indoor-track-parking/map/d',
     above: 'indoor-track-parking-accessible-parking',
-    below: 'indoor-track-parking-lots'
+    below: 'indoor-track-parking-lots',
+    settle: 150_000
   },
   // The kiosk's buildings are a near-invisible click layer. Above the dining locations, they took every click on a
   // location inside a building and opened the building's popup instead (#2552).
@@ -77,11 +84,17 @@ for (const order of ORDERS) {
         `the map's development version does not have both layers, so there is no order to check (#2143, #2350)`
       );
 
+      if (order.settle) {
+        // The wait for the map, and half a minute for loading the page before it and reading the order after.
+        test.setTimeout(order.settle + 30_000);
+      }
+
       await blockAnalytics(page);
       await page.goto(order.route, { waitUntil: 'domcontentloaded' });
 
       const drawn = await waitForMapDrawn(page, `${order.route} never finished drawing both layers`, {
-        until: (layers) => layers.some((l) => l.id === order.above) && layers.some((l) => l.id === order.below)
+        until: (layers) => layers.some((l) => l.id === order.above) && layers.some((l) => l.id === order.below),
+        timeout: order.settle
       });
       const ids = drawn.map((layer) => layer.id);
 
