@@ -23,13 +23,14 @@ const types = {
 
 http
   .createServer((req, res) => {
-    const url = decodeURIComponent(req.url.split('?')[0]);
-    let file = path.join(root, url);
+    const requested = path.resolve(root, '.' + decodeURIComponent(req.url.split('?')[0]));
 
-    // Only files inside the build: `root + sep`, so a sibling folder whose name starts with the build's is not (#3776).
-    if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      file = path.join(root, 'index.html');
-    }
+    // Only files inside the build: `root + sep`, so a sibling folder whose name starts with the build's is not. The path
+    // is resolved, then checked, then used, which is the order CodeQL recognises (#3776). Anything else gets index.html.
+    const file =
+      requested.startsWith(root + path.sep) && fs.existsSync(requested) && fs.statSync(requested).isFile()
+        ? requested
+        : path.join(root, 'index.html');
 
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);

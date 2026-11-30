@@ -4,7 +4,13 @@ import { map, mapTo, shareReplay, switchMap, takeUntil, withLatestFrom } from 'r
 
 import { TemplateRenderer } from '@tamu-gisc/common/utils/string';
 import { EnvironmentService } from '@tamu-gisc/common/ngx/environment';
-import { EsriModuleProviderService, MapServiceInstance, EsriMapService, viewEvent } from '@tamu-gisc/maps/esri';
+import {
+  EsriModuleProviderService,
+  MAP_KEYBOARD_NAVIGATION_KEYS,
+  MapServiceInstance,
+  EsriMapService,
+  viewEvent
+} from '@tamu-gisc/maps/esri';
 import { NgClass, AsyncPipe } from '@angular/common';
 
 import esri = __esri;
@@ -31,6 +37,12 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
    * Display template for listed focused features.
    */
   public readonly template = input<string>(undefined);
+
+  /**
+   * The template for a feature `template` cannot name, because a field it reads is empty on that feature (#3986). A
+   * feature neither can name is listed as "Unnamed", so a visitor never reads a template.
+   */
+  public readonly fallbackTemplate = input<string | undefined>(undefined);
 
   /**
    * Determines the maximum number of features that will display in the
@@ -85,7 +97,7 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
         const viewContainer = view.container;
 
         // Catch a select few keys to query buildings feature layer
-        if (['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', '-', '=', '+'].includes(event.key)) {
+        if (MAP_KEYBOARD_NAVIGATION_KEYS.includes(event.key)) {
           this.$accessibleNavigation.next(true);
 
           // Set timeout required to allow the state variables to reflect in the UI.
@@ -150,7 +162,7 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
                     this.viewFinderFeatures.set(
                       features.features.slice(0, this.listLimit()).map((f): IViewfinderResult => {
                         return {
-                          display: new TemplateRenderer({ template: this.template(), lookup: f }).render(),
+                          display: this.nameOf(f),
                           graphic: f
                         };
                       })
@@ -188,6 +200,30 @@ export class MapViewfinderComponent implements OnInit, OnDestroy {
   public ngOnDestroy() {
     this._$destroy.next(undefined);
     this._$destroy.complete();
+  }
+
+  /**
+   * A feature's name in the list: `template`, filled from the feature, or `fallbackTemplate` where a field `template`
+   * reads is empty, or "Unnamed". A template with an empty field used to be listed as it was written, braces and all
+   * (#3986): 1,021 of the campus service's 1,987 buildings have no `bldgname`.
+   */
+  public nameOf(feature: esri.Graphic): string {
+    // Stands in for an empty field, so a template that could not be filled is told apart from one that was.
+    const empty = '\u0000';
+
+    for (const template of [this.template(), this.fallbackTemplate()]) {
+      if (!template) {
+        continue;
+      }
+
+      const name = new TemplateRenderer({ template, lookup: feature, options: { nullishReplacement: empty } }).render();
+
+      if (name !== undefined && !name.includes(empty) && name.trim() !== '') {
+        return name;
+      }
+    }
+
+    return 'Unnamed';
   }
 }
 

@@ -34,6 +34,7 @@ import {
   rendererForLayer,
   serviceClassRenderer
 } from './portal-symbology';
+import { sizePictureMarker } from './picture-marker-size';
 import { applyStyleLayerChanges, BaseLayerConstructors, makeBaseLayer, StyleLayerChanges } from './basemap-layers';
 
 import esri = __esri;
@@ -785,24 +786,12 @@ export class EsriMapService {
       return;
     }
 
-    const { width, height } = override;
-    if (width === undefined && height === undefined) {
+    // A fixed size, or, with only `preserveAspectRatio`, each marker in its own image's shape (#2492).
+    if (override.width === undefined && override.height === undefined && !override.preserveAspectRatio) {
       return;
     }
 
-    const applyToSymbol = (symbol: unknown): void => {
-      if (!symbol || (symbol as { type?: string }).type !== 'picture-marker') {
-        return;
-      }
-
-      const target = symbol as { width?: number; height?: number };
-      if (width !== undefined) {
-        target.width = width;
-      }
-      if (height !== undefined) {
-        target.height = height;
-      }
-    };
+    const applyToSymbol = (symbol: unknown): void => sizePictureMarker(symbol, override);
 
     const applyToRenderer = (renderer: esri.Renderer | undefined | null): void => {
       if (!renderer) {

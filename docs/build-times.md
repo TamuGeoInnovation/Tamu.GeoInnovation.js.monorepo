@@ -809,6 +809,40 @@ second entry for each, for 7 to 17 kB raw apiece. The legend, layer list, basema
 are route components or sidebar tabs; the sidebar reads its tabs once, so a tab inside `@defer` would
 never be wired up.
 
+## Switching to 3D and back
+
+How long the main map takes to switch to 3D, and how long it is blank coming back to 2D, on dev's vector basemap and on
+the raster one ([#1889](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1889),
+[#1732](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1732)). Both were put down to the
+vector basemap being a tile cache in EPSG:32139, so that the view changed reference and rebuilt on every switch; it is
+`Hosted/VTBase4`, in Web Mercator, since [#3299](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3299).
+
+### On dev after VTBase4, 29 November 2026
+
+`dev-2026-11-26` (`57efe8b6b`, which carries the VTBase4 change), `https://dev.aggiemap.tamu.edu/map/d/settings`, home
+machine, nothing else running. Headless Chromium in the Playwright container with software rendering (SwiftShader), 1280 x
+720, one page per basemap, three switches each way, 3 seconds apart. **To 3D** is from the click until the view has
+a framing and has not been drawing for a full second. **Blank in 2D** is from the click back until the map area is no
+longer one flat colour, read from frames sampled every 150 ms (a blank frame is about 12 kB as PNG, a drawn one 550 to
+860 kB). Two passes, 2:02 and 2:46 PM Central; the first pass's 3D times were lost to a fault in the measuring script, so
+its 2D times are given beside the second's.
+
+|                  | Vector (`Hosted/VTBase4`)                  | Raster (`FCOR/TAMU_Basemap_20261008`)            |
+| ---------------- | ------------------------------------------ | ------------------------------------------------ |
+| To 3D, drawn     | 25.5, 18.3, 22.1 s                         | 50.9 (first, cold), 18.9, 17.0 s                 |
+| Blank back in 2D | 5.6, 4.4, 5.9 s (first pass 5.3, 3.0, 3.0) | 1.05, 0.74, 0.67 s (first pass 0.70, 0.68, 0.78) |
+| 2D drawn         | 5.8, 4.6, 6.0 s                            | 1.7, 1.7, 1.4 s                                  |
+
+**Before**, as the issues record them: to 3D **5.5 minutes** on the vector basemap against **2.0 minutes** on the raster
+(#1889, by stopwatch in a browser); blank in 2D **3.3 to 3.9 s** against **0.6 to 0.8 s** (#1732, 12 October 2026, the
+smoke suite's browser on a local server, also software rendering).
+
+**What it shows.** Going to 3D now takes seconds, and the vector basemap is no slower than the raster: the minutes of
+#1889 are gone, though a stopwatch in a real browser and a headless one are not the same instrument, so it is the
+ratio between the basemaps, which is now about 1, that carries. Coming back to 2D is not better: the vector basemap still
+leaves the map blank three to eight times as long as the raster, as in #1732's own measurement. So the change of
+reference was not what made the return slow; the view on the vector basemap takes that long to draw again, on its own.
+
 ## Where the other records are
 
 This file is for runs as they happen. Two existing records keep their own shape and are not folded
