@@ -282,6 +282,24 @@ Socket's own side was never finished. Count a new app as working only once its f
 Never push to a Dependabot branch: it lives on `TamuGeoInnovation` and Dependabot rewrites it. A fix it needs (for
 example the READMEs that hard-code a Playwright image version) is its own small pull request.
 
+**Before writing anything that reads people's data, find the answer that already exists.** This covers Auth0, the GIS
+Day database, Entra and the TAMU directory. The operations repository (kubernetes-config, private) keeps the scripts, and
+its `6. GIS Day/README.md` opens with **Questions already answered**: each question about people, with its source, script
+and page. For example:
+
+- a NetID or UIN is in Entra (`ENTRA.md`);
+- a student's major is in the TAMU directory, not Entra (`TAMU-DIRECTORY.md`);
+- `tamu-majors.csv` says which department offers a major;
+- `class-attendance.ps1` writes the Canvas attendance files.
+
+Read that table and those two pages first. Search by the data you need (`major`, `uin`, `department`), not only by the
+tool's name, in that repository, in the AGOL cleanup project (`danielgoldbergtamu/TAMU-AGOL-Cleanup`, whose Entra and
+directory clients the GIS Day scripts import) and here. Reuse what is there, and add a row for any question you answer
+newly.
+
+On 30 November 2026 a session rebuilt an Entra lookup and spent an afternoon rediscovering where a student's major comes
+from. It had been answered on 14 November, but was written down only under a script's name (#4025).
+
 **Ask the service before you change a definition or a popup template.** Four faults in one week looked
 like a one-word field rename and not one of them was: [#657](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/657) (both services return their lots with
 no geometry, so no popup can open - [#2520](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2520)), [#1961](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1961) (the field was right and filled 116
