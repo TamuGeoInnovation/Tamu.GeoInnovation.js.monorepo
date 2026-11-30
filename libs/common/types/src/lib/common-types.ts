@@ -478,6 +478,16 @@ export type LayerSource = LayerSourceType & {
    * are stale. A class the service no longer has leaves the layer as the service draws it.
    */
   symbolFromServiceClass?: string;
+
+  /**
+   * Draws every point marker the layer's renderer has at least this many points across, keeping everything else about
+   * it - colour, outline, shape, classes - as the portal item or the service publishes it.
+   *
+   * An override (docs/map-layers.md), for a service whose marker is too small to see (#2081). A marker already this
+   * size or larger is left alone, so it stops doing anything once the service publishes one that can be seen. Say
+   * beside it what the service publishes and the issue asking for it to be fixed.
+   */
+  minimumMarkerSize?: number;
 };
 
 /**

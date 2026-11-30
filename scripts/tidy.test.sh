@@ -392,6 +392,29 @@ check 'the every-check sweep leaves detached worktrees to the free-space sweep' 
 grep -q 'tidy.sh" --branches' "$(dirname "$0")/check-in-volume.sh" && r=yes || r=no
 check 'every check sweeps branches and worktrees' 'yes' "$r"
 
+# #3999: a worktree a running container has mounted is kept. Removing it does not stop the container, and the
+# container then recreates a cache folder in the emptied path, leaving an orphan no sweep can clear.
+mounts="$tmp/container-mounts"
+cat > "$mounts" <<'EOF'
+aggiemap-dev C:/TAMU/wt-1618
+mongo /var/lib/docker/volumes/mongodata/_data
+gisday-dev C:\TAMU\wt-2000\apps
+EOF
+
+check 'a path is compared with forward slashes, lower case and no trailing slash' 'c:/tamu/wt-1618' "$(comparable_path 'C:\TAMU\wt-1618\')"
+check 'the container mounting a worktree is named' 'aggiemap-dev' "$(containers_mounting 'C:/TAMU/wt-1618' "$mounts")"
+check 'a mount of a folder INSIDE the worktree counts, and backslashes match' 'gisday-dev' "$(containers_mounting 'C:/TAMU/wt-2000' "$mounts")"
+check 'a worktree nothing mounts is not held' '' "$(containers_mounting 'C:/TAMU/wt-9999' "$mounts")"
+check 'a volume path is not mistaken for a worktree' '' "$(containers_mounting 'C:/TAMU/wt-mongodata' "$mounts")"
+: > "$mounts"
+check 'no containers at all holds nothing' '' "$(containers_mounting 'C:/TAMU/wt-1618' "$mounts")"
+
+# The guard has to be in both removal paths, not only the report.
+grep -q 'containers_mounting "$path" "$tmp/container-mounts"' "$(dirname "$0")/tidy.sh" && r=yes || r=no
+check 'the worktree phase asks whether a container has it mounted' 'yes' "$r"
+grep -q 'containers_mounting "$dir" "$tmp/container-mounts"' "$(dirname "$0")/tidy.sh" && r=yes || r=no
+check '--remove-orphans asks the same before removing an orphan' 'yes' "$r"
+
 if [ "$failed" -ne 0 ]; then
   printf '\n%d case(s) failed.\n' "$failed" >&2
   exit 1

@@ -34,6 +34,7 @@ import {
   rendererForLayer,
   serviceClassRenderer
 } from './portal-symbology';
+import { rendererWithMinimumMarkerSize } from './minimum-marker-size';
 import { sizePictureMarker } from './picture-marker-size';
 import { applyStyleLayerChanges, BaseLayerConstructors, makeBaseLayer, StyleLayerChanges } from './basemap-layers';
 
@@ -397,6 +398,11 @@ export class EsriMapService {
       delete props.symbolFromServiceClass;
     }
 
+    // Read by applyMinimumMarkerSize as the renderer arrives; not a property ArcGIS knows.
+    if ('minimumMarkerSize' in props) {
+      delete props.minimumMarkerSize;
+    }
+
     // Delete any additional properties to avoid polluting layer instances
     if ('loadOnInit' in props) {
       delete props.loadOnInit;
@@ -412,6 +418,7 @@ export class EsriMapService {
         recordSymbologySource(layer, declaresOwnRenderer(source) ? 'own' : 'service');
         this.applyLegendOverrideToLayerSymbols(layer, legendOverride);
         this.applyPortalItemSymbology(layer, source);
+        this.applyMinimumMarkerSize(layer, (source as LayerSource).minimumMarkerSize);
         this.applyServiceLayerName(layer, (props as { title?: unknown }).title);
         return layer;
       });
@@ -726,6 +733,34 @@ export class EsriMapService {
       })
       .catch(() => {
         // See above: a layer that draws its service's symbology is the previous behaviour, not a fault.
+      });
+  }
+
+  /**
+   * A layer source naming `minimumMarkerSize` draws its point markers at least that size, and changes nothing else
+   * (#2081). The renderer arrives from the service when the layer loads, and may be replaced by the portal item's, so
+   * every renderer the layer is given is checked; one already large enough is left alone, which also ends the watch's
+   * own reassignment.
+   */
+  private applyMinimumMarkerSize(layer: esri.FeatureLayer, minimum: number | undefined): void {
+    if (!minimum) {
+      return;
+    }
+
+    this.moduleProvider
+      .require(['reactiveUtils', 'rendererJsonUtils'])
+      .then(([reactiveUtils, rendererJsonUtils]: [esri.reactiveUtils, { fromJSON: (json: unknown) => esri.Renderer }]) => {
+        reactiveUtils.watch(
+          () => layer.renderer,
+          (renderer) => {
+            const raised = renderer ? rendererWithMinimumMarkerSize(renderer.toJSON(), minimum) : null;
+
+            if (raised) {
+              layer.renderer = rendererJsonUtils.fromJSON(raised);
+            }
+          },
+          { initial: true }
+        );
       });
   }
 
