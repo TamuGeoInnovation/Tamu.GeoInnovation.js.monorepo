@@ -15,7 +15,7 @@
     -->
   <div class="grouped-stack">
     @for (item of groupedItems(); track item; let i = $index) {
-    <div class="grouped-item" [class.grouped-item--hidden]="i !== groupIndex()" [attr.aria-hidden]="i !== groupIndex() ? 'true' : null" [attr.tabindex]="item.action && i === groupIndex() ? 0 : null" [attr.role]="item.action ? 'button' : null" (click)="actionGroupItem(item)" (keydown.enter)="actionGroupItem(item)" (keydown.space)="actionGroupItem(item); $event.preventDefault()" [class.actionable]="item.action" [class.grouped-item--high]="item.priority === 'high'">
+    <div class="grouped-item" [attr.data-notification-id]="item.id" [class.grouped-item--hidden]="i !== groupIndex()" [attr.aria-hidden]="i !== groupIndex() ? 'true' : null" [attr.tabindex]="item.action && i === groupIndex() ? 0 : null" [attr.role]="item.action ? 'button' : null" (click)="actionGroupItem(item)" (keydown.enter)="actionGroupItem(item)" (keydown.space)="actionGroupItem(item); $event.preventDefault()" [class.actionable]="item.action" [class.grouped-item--high]="item.priority === 'high'">
       @if (item.imgUrl) {
       <div class="grouped-image">
         <img [src]="item.imgUrl" [title]="item.imgAltText" [alt]="item.imgAltText" />
