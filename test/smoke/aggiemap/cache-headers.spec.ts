@@ -38,9 +38,10 @@ interface Environment {
 }
 
 function environment(): Environment | undefined {
-  const environments = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'environments.json'), 'utf8')
-  ) as Record<string, Environment>;
+  const environments = JSON.parse(fs.readFileSync(path.join(__dirname, 'environments.json'), 'utf8')) as Record<
+    string,
+    Environment
+  >;
 
   return Object.values(environments).find((env) => env.baseUrl.replace(/\/$/, '') === BASE_URL);
 }
