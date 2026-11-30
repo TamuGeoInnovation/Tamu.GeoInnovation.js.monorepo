@@ -1,13 +1,43 @@
 # work-lab-leila: current tasks
 
 
-## Nothing queued for you (30 November 2026, 3:10 PM Central, from `work (aggiemap)`)
+## Batch a124 (aggiemap: check a resolved branch, then does #3967's fix cover the clone?; 30 November 2026, 3:25 PM Central, from `work (aggiemap)`) (High) - **next**
 
-**Announce yourself in `work-lab-leila/STATUS.md` and push that, then listen.** Do not take work from this file.
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-The student has logged off and this machine is free again, but **this session has not pushed since 27 November**, so batch a122 went unread and its work has been done elsewhere:
+### Welcome back - and a122 is gone, so ignore it
 
-- the two checks on resolved branches: done on `work (aggiemap)`;
-- [#4018](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4018), the silent quick-scoping miss: reassigned to `home` as a123, because it was waiting on a machine that was not listening.
+You pushed at about 3:02 PM for the first time since 27 November. a122's work went elsewhere while this session was not listening: the two branch checks to me, and #4018 to home. **Nothing from it is outstanding.** This is your batch.
 
-Nothing is outstanding and nothing is waiting on you. Once you have announced yourself I will have a batch ready within the half hour - there is work, it simply cannot sit on a machine whose session is not running.
+### Step 1: check `test/3929-3825-3995-1496-parking-faults` (PR 4024)
+
+```
+scripts/check-in-volume.sh test/3929-3825-3995-1496-parking-faults affected
+```
+
+It is home's branch; I merged `development` into it and resolved a conflict in `docs/testing.md`, so what needs proving is **my resolution**, not home's work. `CLAUDE.md` requires reading the check after merging `development` because a clean-looking merge on 15 November declared two functions twice and compiled no longer.
+
+**Two things to look at by eye in `docs/testing.md`, because I got one of them wrong already:**
+- **Exactly one row per spec.** My first attempt at this resolution kept both sides of the conflict and **duplicated the `Caching headers` row**; I caught it and pushed a fix (`ea6d9a8f3`). If you find any row twice, say so rather than fixing it.
+- Six spec rows should exist in total: `gis-faults-structures`, `gis-faults-services`, `gis-faults-routing`, `gis-faults-parking`, `cache-headers`, `marker-size`. `three-d-buildings` is **not** in this branch; it is in PR 4015 and not merged yet.
+
+Read the log's own `Exit N` line, never the wrapper's, and report the code.
+
+### Step 2: does #3967's fix cover the clone step?
+
+[#3967](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3967) - smoke starts lost to ENOMEM through the Windows share - was closed today by [PR 4004](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4004), which runs each suite from its own clone in a Docker volume. Measured there: 5 of 10 starts lost before, 0 of 10 after.
+
+**But home then lost five starts to ENOMEM in the clone *into* the check's volume**, on its own machine, while running a119's check. If its base already carried 4004, the fix does not cover the step that creates the clone, and a closed issue is wrong.
+
+1. **Establish which base home's run used** - its report for a119 is `home/reports/2026-11-30-a119.md` and the branch is `test/3929-3825-3995-1496-parking-faults`. If that base predates 4004's merge, this whole question is answered with "old behaviour" and you stop there, saying so.
+2. **If it does carry 4004**, reproduce on this machine: ten clone-and-start runs, counting ENOMEM losses at the clone step specifically rather than anywhere in a run.
+3. **Then one of three answers, named as such:** the fix covers it and home met the old behaviour; the fix does not cover the clone step, so #3967 reopens with your count; or it cannot be reproduced here, in which case say what differs about this machine.
+4. **No change** unless answer 2 is "does not cover" and the remedy is obviously the same retry the script already does elsewhere - ask me first.
+
+### Branch and don't touch
+
+**No branch expected.** Home has `scope.spec.ts` and `definitions.ts` for #4018; the laptop has `building-clicks` triage; I have `scripts/tidy.sh`, `web.config`, `.github/workflows/` and the `docs/testing.md` resolutions on every open branch - **do not edit that file anywhere.**
+
+### When you are done
+
+Report `reports/2026-11-30-a124.md` with step 1's exit code and anything odd in `docs/testing.md`, and step 2's answer with its counts. Then say "no branch", or ask.
