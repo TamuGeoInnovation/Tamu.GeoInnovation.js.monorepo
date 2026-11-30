@@ -22,7 +22,7 @@ The twelve campus event maps among the sixteen still show last year's dates unti
 dead end.
 ([#2068](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2068))
 
-| Before                                                                                                   | After                                                                                                              |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| ![Muster, desktop: the dialog over the map](../screenshots/2068-past-event-notice/before-desktop.png)    | ![Muster, desktop: the map, with the notice in the corner](../screenshots/2068-past-event-notice/after-desktop.png) |
-| ![Muster, phone: the dialog over the map](../screenshots/2068-past-event-notice/before-phone.png)        | ![Muster, phone: the map, with the notice](../screenshots/2068-past-event-notice/after-phone.png)                   |
+| Before                                                                                                | After                                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ![Muster, desktop: the dialog over the map](../screenshots/2068-past-event-notice/before-desktop.png) | ![Muster, desktop: the map, with the notice in the corner](../screenshots/2068-past-event-notice/after-desktop.png) |
+| ![Muster, phone: the dialog over the map](../screenshots/2068-past-event-notice/before-phone.png)     | ![Muster, phone: the map, with the notice](../screenshots/2068-past-event-notice/after-phone.png)                   |
