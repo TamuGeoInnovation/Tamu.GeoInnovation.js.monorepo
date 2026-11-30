@@ -111,3 +111,31 @@ The rules for every one of these:
 `.pr-body.md` not committed; the body in your report with its `Title:` line, **no `Closes`** - these four stay open until the GIS team fixes them - and a line naming the issues the tests watch. `no-visible-change`. Report `reports/2026-11-30-a118.md` with what you asked and what came back for each. Then say "branch ready: test/2670-3879-3941-2716-service-faults".
 
 **a116 (#555) follows this**, unchanged.
+
+## Batch a120 (aggiemap: #4002, the heavy phase does not fit, and nobody should pick a number without measuring it; 30 November 2026, 12:50 PM Central, from `work (aggiemap)`) (High) - **after a116**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a115 and a118 are open as PRs 4012 and 4014
+
+Both are yours, and #2716 is closed on your measurement. Two of your findings today have changed what other machines are doing: the artifact-folder collision went into home's #3967 change, and your reading of the sharded nightly's HTML reports became [#4002](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4002). **This batch is that issue**, because you already know its reports better than anyone.
+
+### What this batch is
+
+All 8 shards of the first sharded nightly hit the 2,400 s global timeout, and **264 production heavy tests never started**, `maintenance-parking` and `service-loading` among them - the two heaviest parking maps, unchecked on production. #4002 lists three possible remedies and says a measurement must come first. **This batch is the measurement, and nothing else.**
+
+1. **Time the heavy population on its own**, on production, from this machine: how many heavy tests there are, and how long each takes. One run, timed per test, with the worker count stated. That is the number everything else depends on.
+2. **Say what the total is, and against what.** The per-shard budget today is 2,400 s with `timeout-minutes: 45`; a GitHub runner is slower than this machine, so give the figure here **and** what it implies with a plain multiplier, stating the multiplier as an assumption rather than a measurement. Do not pretend to know the runner's speed.
+3. **Then say which of #4002's three remedies the number supports**, with the arithmetic: more shards, a longer global timeout, or the heavy phase as its own job. If the number says "more shards" needs a number, give that number.
+4. **No change to `aggiemap-smoke.yml` in this batch.** That file is mine and the decision is the maintainer's; a measurement he can act on is worth more today than a change he has to review blind.
+5. **If the heavy population has grown**, say so against [#1719](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1719), which asks whether maps became heavier to load on 6 October. You may be able to answer that issue in passing.
+
+### Branch and don't touch
+
+**No branch** unless step 3 turns out to need a one-line config change you can prove, and then ask me first. This batch ends in a comment on #4002 and a report.
+
+Home has `libs/ts/events` (a112) and the parking-faults spec (a119); I have `scripts/tidy.sh`, `web.config`, `.github/workflows/` and `map.service.ts`. Nothing of yours conflicts.
+
+### When you are done
+
+Report `reports/2026-11-30-a120.md` with the per-test timings, the total, the worker count, your assumed runner multiplier and which remedy the arithmetic supports. Post the same numbers on #4002 as a comment. Then say "no branch" - or ask, if step 3 found something one line long.

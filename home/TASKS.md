@@ -111,3 +111,46 @@ The rules for every one of these:
 `.pr-body.md` not committed; the body in your report with its `Title:` line, `Closes #N` **for none of the three** - they stay open until the GIS team fixes them - and instead a line saying which issues the new tests watch. Take the `no-visible-change` label. Report `reports/2026-11-30-a117.md` with, for each of the three, what you asked the service and what came back. Then say "branch ready: test/2592-2614-2845-routing-faults".
 
 **a112 (#2068) follows this**, unchanged.
+
+## Batch a119 (aggiemap: the last #4005 group - parking spaces and symbology: #3929, #3825, #3995, #1496; 30 November 2026, 12:50 PM Central, from `work (aggiemap)`) (High) - **after a112**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a117 is open as PR 4013, and this is the last group of the series
+
+Four groups of [#4005](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4005) are written: yours (routing, PR 4013), the laptop's (services, PR 4014), mine (structures, PR 4009). **This is the fourth and last.**
+
+Two things from the others are worth having in front of you:
+
+- **The laptop's #2716 turned out to be already fixed** - all 86 Nature Rx photographs load and the missing file is no longer listed - so it wrote no test and I closed the issue. That is the best outcome this series produces, and it only happens because each fault is asked of the live service instead of taken from its issue.
+- **Your own #2845 finding** - that `directions.spec.ts`'s #2843 case turns green silently when the fault is fixed - is the clearest statement anyone has made of why this work exists.
+
+### The shape, as in a117
+
+A check that **asserts the fault is still there and fails when it goes away**, naming the issue to close - the pattern at the end of `services.spec.ts`. A fault already fixed means no test, a report saying what you asked and what came back, and I close the issue. The failure message is the deliverable: what was wrong, that it now looks right, `close` the issue by number and delete the test.
+
+### This batch's four
+
+- **[#3929](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3929)** - the parking-spaces layer codes **32** spaces `Regular` beside **33,747** `Reg`. Count both spellings; the test fails when either reaches zero.
+- **[#3825](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3825)** - a motorcycle space's id, level and RNS number are empty on all **1,016** records. Count the records and the empties.
+- **[#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995)** - Points of Interest publishes a 4-point circle **and the portal item publishes a 4-point CIM marker**. Both, not one: the map draws the portal item's, which is why a service-only fix would change nothing. Assert both sizes; the test fails when either grows.
+  - **Do not duplicate `picture-marker-ratio.spec.ts` or the new `marker-size.spec.ts`.** Those watch what the *map draws*, including our own override; this watches what the **source publishes**. Say in the body which does which.
+- **[#1496](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1496)** - Football micromobility routes draw as a 15-point slab because the service definition flattens the authored symbol. Ask the service for the renderer and assert the flattened form.
+
+`test/smoke/aggiemap/gis-faults-parking.spec.ts`, one row in `docs/testing.md`.
+
+**#4003 is deliberately not in this batch**: a count query refused about one attempt in three cannot be asserted without the test being flaky itself.
+
+### Branch, the Task, and don't touch
+
+`test/3929-3825-3995-1496-parking-faults` from the latest `development`, after a112's branch is pushed.
+
+**File the Task first**, as you did for #4006: Type Task, `testing`, assigned as usual, body starting `Part of #4005` with no closing keyword, titled "Smoke checks that notice when the GIS team fixes a parking or symbology fault (#3929, #3825, #3995, #1496)". The pull request closes **that Task only**. Tell me its number and I set Priority and project.
+
+Laptop has `libs/maps/esri`, `perspective.spec.ts` and the 3D elevation work; I have `scripts/tidy.sh`, `web.config`, `.github/workflows/`, `map.service.ts` and `gis-faults-structures.spec.ts`. **Do not edit `environments.json`.**
+
+`scripts/pre-pr-check.sh` with `affected`, `no-visible-change`.
+
+### When you are done
+
+Report `reports/2026-11-30-a119.md` with what you asked and what came back for each of the four, and which of them are already fixed. Then say "branch ready: test/3929-3825-3995-1496-parking-faults".
