@@ -209,6 +209,21 @@ bind-mounted, can take 40 minutes. The Playwright image's version comes from `pa
 script stops if the lock records a different one. Docker leaves an empty `node_modules` folder behind
 in a checkout that had none.
 
+**It runs the suite from a clone in a Docker volume, not from the checkout** (#3967). Bind-mounted from a
+Windows drive, a third of all starts died with `ENOMEM` while Playwright collected the specs, which scan the
+repository; that is the fault `scripts/check-in-volume.sh` runs checks in a volume for. The script fetches the
+checkout's commit into one of three volumes, `tamu-js-smoke-src-1` to `-3` (so three runs can go at once), copies
+the checkout's uncommitted edits, new files and deletions over it, so a spec being proven red runs as it is on
+disk, and afterwards copies `test-results/` back, and `framing-baseline.json` when `UPDATE_FRAMING_BASELINE=1`.
+`local` and `local-production` work as before. The commands below still bind-mount the checkout, and can fail the
+same way on Windows.
+
+- **Each run has its own `test-results`** inside its clone, so two runs from one checkout no longer delete each
+  other's traces mid-retry (#3966). **With two runs from one checkout, the one that finishes last leaves its
+  `test-results` in the checkout**: the other run's traces are gone from there once it does.
+- **A fourth run at once stops at the start**, saying that three are already going, rather than waiting or sharing
+  a clone.
+
 **Each environment's settings live in [`environments.json`](environments.json)**: its address, the
 Google Analytics id it should report to, and the layers it is allowed to fail. The workflow and the
 script both read that file, so a change there applies to scheduled, manual and local runs alike.

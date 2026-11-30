@@ -44,11 +44,12 @@ describe('DiscoveryService', () => {
 
   it('lists a map on every page named in mapTypes', () => {
     const applications = service.getInternalDiscoverApplications();
-    const kickoffAtKyle = applications.find((app) => app.id === 'kickoff-at-kyle');
+    // Kickoff at Kyle was the example until the 150th maps were retired (#2068); a retired map is listed nowhere.
+    const parade = applications.find((app) => app.id === 'aggie-family-parade');
 
     // The 150th maps belong on Campus Events and on the anniversary page. Declaring the second
     // must not cost them the first, which is what a single `mapType` would have done.
-    expect(kickoffAtKyle?.mapTypes).toEqual(['campus', '150']);
+    expect(parade?.mapTypes).toEqual(['campus', '150']);
   });
 
   it('supports explicit discover tab overrides for operations maps', () => {
