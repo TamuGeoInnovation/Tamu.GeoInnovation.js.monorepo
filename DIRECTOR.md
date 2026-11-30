@@ -298,6 +298,8 @@ having nothing to say.
 
 ## When the maintainer says the lab is unavailable, nothing relies on it (29 November 2026, the maintainer)
 
+**And paused again the same day, 5:35 PM Central:** *"please stop using the lab computer. The student is getting on. Cancel the work that is there, any builds, and re-assign the work elsewhere."* Two batches were withdrawn mid-queue and taken by `work (aggiemap)`. That is twice in one day and three times in a week: **a director should queue the lab only work that can be abandoned without loss**, and should expect to reassign it.
+
 **Lifted again at 2:40 PM Central on 30 November 2026:** the maintainer says the student has logged off, so `work-lab-leila` takes batches and builds again. The pause below stood for under three hours.
 
 **Said again on 30 November 2026, about 11:50 AM Central:** *"Student is back on the lab computer. Stop sending it work and do not do builds there until I tell you."* `work-lab-leila/TASKS.md` was emptied to a withdrawal note the same minute, and its one outstanding batch (#555, which needs a real screen) went to the laptop as a116. This is the third time it has been paused for a student, so treat the pause as the normal state of that machine and its availability as the exception.
