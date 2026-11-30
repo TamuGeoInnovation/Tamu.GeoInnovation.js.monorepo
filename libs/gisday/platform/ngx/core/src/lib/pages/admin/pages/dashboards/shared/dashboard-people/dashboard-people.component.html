@@ -25,7 +25,9 @@
         <th>Name</th>
         <th>Email</th>
         <th>{{ isStudent(group.type) ? 'Classification' : 'Position' }}</th>
-        <th>{{ isStudent(group.type) ? 'Field of study' : 'Department' }}</th>
+        <!-- Major and department, each its own column for everyone (#4022). -->
+        <th>Major</th>
+        <th>Department</th>
         <th>{{ isStudent(group.type) ? 'University' : 'Employer' }}</th>
         @for (column of countColumns(); track column.key) {
         <th>{{ column.label }}</th>
@@ -39,6 +41,7 @@
         <td>{{ person.firstName || person.lastName ? (person.firstName ?? '') + ' ' + (person.lastName ?? '') : 'Account not found' }}</td>
         <td>{{ person.email }}</td>
         <td>{{ isStudent(group.type) ? person.classification : person.position }}</td>
+        <td>{{ person.major }}</td>
         <td>{{ person.department }}</td>
         <td>{{ person.organization }}</td>
         @for (column of countColumns(); track column.key) {

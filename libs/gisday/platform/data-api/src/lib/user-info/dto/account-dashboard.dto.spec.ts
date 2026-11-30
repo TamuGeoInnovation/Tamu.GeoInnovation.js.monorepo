@@ -7,6 +7,7 @@ const person = (organization: string | null, type: RsvpDashboardPerson['type'] =
   email: null,
   type,
   classification: null,
+  major: null,
   department: null,
   position: null,
   organization,

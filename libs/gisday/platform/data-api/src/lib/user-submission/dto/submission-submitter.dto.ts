@@ -10,7 +10,12 @@ export interface SubmissionSubmitter {
   firstName: string | null;
   lastName: string | null;
   email: string | null;
-  /** The field of study for a student, the department for anyone else. */
+  /** Their major (`education.fieldOfStudy`), whatever they signed up as (#4022). */
+  major: string | null;
+  /**
+   * Their department (`occupation.department`), whatever they signed up as (#4022). One field used to hold a student's
+   * field of study, or anyone else's department, so the other was never shown.
+   */
   department: string | null;
 }
 
@@ -21,11 +26,6 @@ export function submitterOf(profile: Auth0ProfileAsRead): SubmissionSubmitter {
   const info = profile.user_info;
   const education = profile.user_metadata?.education;
   const occupation = profile.user_metadata?.occupation;
-  const isStudent = profile.app_metadata?.gisday?.attendeeType === 'student';
-
-  const department = isStudent
-    ? education?.fieldOfStudy || occupation?.department
-    : occupation?.department || education?.fieldOfStudy;
 
   // An account with no given or family name (some social sign-ins) still has a display name.
   const named = Boolean(info?.given_name || info?.family_name);
@@ -34,6 +34,7 @@ export function submitterOf(profile: Auth0ProfileAsRead): SubmissionSubmitter {
     firstName: (named ? info?.given_name : info?.name) || null,
     lastName: (named && info?.family_name) || null,
     email: info?.email || null,
-    department: department || null
+    major: education?.fieldOfStudy || null,
+    department: occupation?.department || null
   };
 }

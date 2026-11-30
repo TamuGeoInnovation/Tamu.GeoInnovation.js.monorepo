@@ -180,6 +180,7 @@ export const SUBMISSION_TABLE_WIDTHS = {
   name: 120,
   submitted: 104,
   submittedBy: 130,
+  major: 110,
   department: 110,
   type: 112,
   format: 100,

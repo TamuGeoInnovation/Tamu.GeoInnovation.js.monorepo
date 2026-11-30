@@ -52,6 +52,7 @@ const submitters: Array<VgiSubmitter> = [
     email: 'ann@example.edu',
     type: 'industry',
     classification: null,
+    major: null,
     department: null,
     position: null,
     organization: null,

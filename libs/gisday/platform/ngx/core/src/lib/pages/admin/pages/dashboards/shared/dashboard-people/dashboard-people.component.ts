@@ -51,7 +51,9 @@ export function peopleCsv(
     'Person type',
     'Classification',
     'Position',
-    'Department / field of study',
+    // Two columns since #4022, for everyone: one used to hold a student's field of study or anyone else's department.
+    'Major',
+    'Department',
     'University / employer',
     ...countColumns.map((c) => c.label),
     dateLabel,
@@ -65,7 +67,8 @@ export function peopleCsv(
       'Person type': group.label,
       Classification: p.classification ?? '',
       Position: p.position ?? '',
-      'Department / field of study': p.department ?? '',
+      Major: p.major ?? '',
+      Department: p.department ?? '',
       'University / employer': p.organization ?? '',
       ...Object.fromEntries(countColumns.map((c) => [c.label, p.counts?.[c.key] ?? 0])),
       [dateLabel]: p.created,
@@ -88,22 +91,26 @@ export const PERSON_TYPE_COLUMNS: Array<DashboardTableColumn> = RSVP_PERSON_TYPE
 }));
 
 /**
- * The narrowest each column of the people's tables may be, in pixels (#2894). The six a person always has fit the width
- * an opened row gives them beside the admin menu at 1280 px (about 820 px), as they did when they were shares of it. A
- * count column holds its heading, "Submissions", whole: shared out by percentage, the VGI dashboard's three count
+ * The narrowest each column of the people's tables may be, in pixels (#2894). The seven a person always has fit the
+ * width an opened row gives them beside the admin menu at 1280 px (about 820 px), as six did when they were shares of
+ * it. A count column holds its heading, "Submissions", whole: shared out by percentage, the VGI dashboard's three count
  * columns were left a letter wide, and the date column below them one letter a line. The email column gave 10 px when
  * the people's box was capped (#3120): a long list's up-and-down scrollbar leaves them about 800 px.
+ *
+ * Major became a column of its own in #4022, so the seven are narrower than the six were. The first detail holds
+ * "Classification", the widest of the details' headings, whole; the others hold "Department" and "University"; the date
+ * wraps between its words.
  */
-export const PEOPLE_TABLE_WIDTHS = { name: 140, email: 190, detail: 120, date: 110, count: 110 } as const;
+export const PEOPLE_TABLE_WIDTHS = { name: 130, email: 170, firstDetail: 120, detail: 100, date: 80, count: 110 } as const;
 
-/** Each column's narrowest, in order: name, email, the three details, any counts, then the date. */
+/** Each column's narrowest, in order: name, email, the four details, any counts, then the date. */
 export function peopleColumnWidths(countColumns: number): Array<number> {
-  const { name, email, detail, date, count } = PEOPLE_TABLE_WIDTHS;
+  const { name, email, firstDetail, detail, date, count } = PEOPLE_TABLE_WIDTHS;
 
-  return [name, email, detail, detail, detail, ...Array<number>(countColumns).fill(count), date];
+  return [name, email, firstDetail, detail, detail, detail, ...Array<number>(countColumns).fill(count), date];
 }
 
-/** A student's group shows classification, field of study and university; anyone else's, position, department and employer. */
+/** A student's group shows classification and university; anyone else's, position and employer. Major and department are both shown for everyone (#4022). */
 export function isStudent(type: RsvpPersonType): boolean {
   return type === 'undergraduate' || type === 'graduate' || type === 'student';
 }

@@ -59,6 +59,7 @@ const person = (p: Partial<RsvpDashboardPerson>): RsvpDashboardPerson => ({
   email: null,
   type: 'not-given',
   classification: null,
+  major: null,
   department: null,
   position: null,
   organization: null,
