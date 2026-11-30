@@ -1,34 +1,36 @@
 # Laptop: current tasks
 
 
-## Batch a114 (aggiemap: #2397, production's nightly times out drawing parking maps; 30 November 2026, 11:15 AM Central, from `work (aggiemap)`) (Medium) - **next**
+## Batch a115 (aggiemap: #2397's remnant, the indoor-track pair's poll; 30 November 2026, 11:40 AM Central, from `work (aggiemap)`) (Medium) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
-### a111 is open as PR 4001, and your portal-item finding changed what we are asking the GIS team
+### Both of your questions are answered, and the third point became an issue
 
-Everything of yours is in: a109 as the two answers on #3966, a111 as [PR 4001](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4001). The three screenshot links all resolve, which I checked before opening it.
+**Q1: A, as you recommended** - that is this batch, below.
 
-**The finding that mattered most today was not the fix.** You read the probe and found the map draws the **portal item's** CIM marker, also size 4, not the service's `esriSMS` - so a change written against the service alone would have changed nothing on screen. That is [#2500](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2500)'s trap exactly, and [#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995) now asks the GIS team for both places with your table in it. Also right: `minimumMarkerSize` doing nothing once a published marker is big enough, so their fix lands without waiting for ours to come out.
+**Q2: A, filed.** [#4003](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4003), `bug` + `external`, Medium: the three layers by name, one attempt in three failing after #2616's retry, and the point that it sits beside #2702 - two services refusing the same kind of query. Your wording of the failure is in it verbatim.
+
+**Your point 3 needed more than a comment: #1716 is closed.** So the capacity finding is now [#4002](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4002), `bug` + `testing`, **High** - all 8 shards hitting the 2,400 s global timeout, the per-shard 62/72/89/41, the 264 production heavy tests that never start, and `maintenance-parking` and `service-loading` not running on any shard. The numbers are on #1716 too, for whoever reads it. **That issue is not yours yet**; it wants a heavy-only timed run before anybody picks a number, and I may take it here.
+
+Two things of yours worth repeating: reading the HTML reports **because** the jobs now fail instead of being cancelled, and refusing to accept #2397's premise - the parking maps have five times the headroom they were accused of lacking.
 
 ### What this batch is
 
-[#2397](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2397): production's nightly smoke times out drawing several parking maps on GitHub's runners. **This was the lab's batch a110; the lab has not pushed since 27 November, so it is yours.**
+The one real remnant of [#2397](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2397): `layer-order.spec.ts`'s **indoor track pair** waits 90 s for the map to settle, and on the runner last night it failed **7 of 9 attempts**, while its two passes took **87 and 89 s**. A check whose passes land within 3 seconds of its limit is a check that will fail on any slower night, and it costs the run its whole 90 s each time it does.
 
-**The nightly changed yesterday** ([PR 3982](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3982) and [3984](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3984), both merged): four shards per environment, a 40-minute global timeout per shard, where before one job ran everything. So read the issue against today's workflow before anything else.
-
-1. **Say which timeout actually bit**: the per-test timeout, the job's, or the suite's global one. Quote today's values from `aggiemap-smoke.yml` and the Playwright config - the issue predates the shards.
-2. **Measure the named parking maps on production from this machine**, three runs each, and give the draw times against the per-test timeout. This is not a GitHub runner, so say that plainly and give the comparison you can: how much headroom there is here, and therefore whether a runner a few times slower would still fail.
-3. **Then one of three answers, named as such:** fixed by the shards (close, with the numbers); still a real risk (which map, what margin - leave it open with the measurement on it); or a map genuinely too slow for any sane timeout, which is a fault in that map and gets its own issue.
-4. **No code change** unless answer 3 is "still a real risk" and the remedy is obviously a per-test timeout on those tests rather than a bigger global one.
-5. **One thing to use, not to fix:** your own a109 finding means two runs from one checkout can delete each other's traces. If you need runs at once, give each its own `--output` folder, and do not edit `run-local.sh` - home is changing it for #3967.
+1. **Raise that pair's `waitForMapDrawn` to 150 s, with `test.setTimeout` to match.** Only that pair: nothing else in the spec changes, and no other spec's poll moves.
+2. **Prove it the way you proposed:** 9 attempts at 4 workers before and 9 after, on production, from this machine. Both counts in the report and in the body. Your own before figures were 0 of 9 failures at one worker (29 to 38 s) and 3 of 9 at six workers, so say which worker count each number came from - the comparison is worthless without it.
+3. **Say what it costs when it passes**, not only that it passes: a longer poll is only free if the map really settles earlier. Give the drawn times from the 9 "after" attempts.
+4. **If 150 s does not make it pass at 4 workers**, stop and report that: the answer is then #4002's, not a bigger number here.
+5. **No screenshots** (no visible result), so the pull request takes `no-visible-change`.
 
 ### Branch and don't touch
 
-`fix/2397-parking-draw-timeouts` **only if step 4 calls for a change**; otherwise no branch and one issue comment. Home has `test/smoke/aggiemap/run-local.sh`, `docs/build-times.md` and the past-event work in `libs/ts/events`; I have `scripts/tidy.sh` and `apps/aggiemap-angular/src/web.config`. **Nothing in `.github/workflows/`** - read it, do not change it.
+`fix/2397-indoor-track-poll` from the latest `development`. Home has `test/smoke/aggiemap/run-local.sh`, `docs/build-times.md` and `libs/ts/events`; I have `scripts/tidy.sh`, `apps/aggiemap-angular/src/web.config` and anything in `.github/workflows/`. Do not touch `heavy.spec.ts` or `perspective.spec.ts`.
 
-If you do branch: `scripts/pre-pr-check.sh` with `affected`, `.pr-body.md` not committed, `Closes #2397` as the only closing keyword, `no-visible-change`.
+`scripts/pre-pr-check.sh` with `affected`.
 
 ### When you are done
 
-Report `reports/2026-11-30-a114.md` with today's timeout values, your three-run numbers per map, and which of the three answers it is. Then say "branch ready: fix/2397-parking-draw-timeouts" or "no branch", and what you commented on the issue.
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2397` as the only closing keyword. Report `reports/2026-11-30-a115.md` with the two counts of nine, the worker count for each, and the drawn times. Then say "branch ready: fix/2397-indoor-track-poll".
