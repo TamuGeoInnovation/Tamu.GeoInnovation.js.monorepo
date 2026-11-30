@@ -311,7 +311,7 @@ export function MainMapLayerSources(
         ...commonLayerProps,
         // The hosted service has no Status field (unlike the legacy FCOR service), so
         // "currently active" construction is now determined solely by end date.
-        definitionExpression: `enddate > CAST('${new Date().toISOString()}' AS DATE )`,
+        definitionExpression: `enddate > CAST('${new Date().toISOString()}' AS DATE )`
       }
     },
     {
