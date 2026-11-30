@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a119** (#3929, #3825, #3995, #1496, checks that notice their own fix), started 2:08 PM Central: filing the Task, then asking each service.
+- Nothing: listening for AggieMap work, 3:02 PM Central, 30 November.
 
 ## Finished
+- **Batch a119** (report `home/reports/2026-11-30-a119.md`, 3:02 PM Central): `test/3929-3825-3995-1496-parking-faults` at `5cb029c14` ready (pre-pr-check Exit 0); none of the four already fixed; gis-faults-parking.spec.ts, 4 of 4 on production, every message proven; refusals retried, never read as a fix; closes #4017 (filed, part of #4005); no questions.
 - **Batch a112** (report `home/reports/2026-11-30-a112.md`, 2:07 PM Central): `fix/2068-past-event-notice` at `f672d16d0` ready (pre-pr-check Exit 0); a past map shows the existing notice, not a dialog (red on dev, green on a local build); the three 150th maps retired with status retired; the smoke parser now reads a definition with a comment before its id; one question (schedule links).
 - **Batch a117** (report `home/reports/2026-11-30-a117.md`, 12:14 PM Central): `test/2592-2614-2845-routing-faults` at `bf993ea27` ready (pre-pr-check Exit 0); all three faults still on production, one test each in gis-faults-routing.spec.ts, every fixed-state message proven; closes #4006 (filed, part of #4005); no questions.
 - **Batch a108** (report `home/reports/2026-11-30-a108.md`, 11:52 AM Central): `fix/3967-smoke-run-in-volume` at `741ce134b` ready (pre-pr-check Exit 0, --closes 3966,3967); runs from a volume clone; name-filter starts lost 5 of 10 before, 0 of 10 after (267 s to 214 s median); #3966 collisions ENOENT before, 0 of 3 after; local tiers unchanged, not run; no questions.
