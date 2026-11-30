@@ -139,3 +139,46 @@ Home has `libs/ts/events` (a112) and the parking-faults spec (a119); I have `scr
 ### When you are done
 
 Report `reports/2026-11-30-a120.md` with the per-test timings, the total, the worker count, your assumed runner multiplier and which remedy the arithmetic supports. Post the same numbers on #4002 as a comment. Then say "no branch" - or ask, if step 3 found something one line long.
+
+## Batch a121 (aggiemap: the five heavy tests that failed in a120 - real, flaky, or #4003's kind?; 30 November 2026, 2:20 PM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a120 is the best-measured piece of work today
+
+The numbers are on #4002 and the remedy question is with the maintainer. Three things in it are worth repeating because they are what made it usable:
+
+- **You measured the runner's speed instead of assuming a multiplier** - 0.96 by total, 1.01 median, from 92 paired first attempts - and then applied none. Every estimate of mine today would have been a guess at that number.
+- **You charged the five failures three times**, as the nightly would, rather than timing a clean run and calling it the answer.
+- **You found the thing that makes remedy 3 insufficient on its own**: ordinary shard 3 is at **2,323 s of 2,400** without any heavy tests at all. Moving heavy out would have looked like a fix and left the nightly one slow night from failing.
+
+### What this batch is
+
+**The five failures from your own run.** One attempt each, so nothing is yet known about which are real:
+
+| Test | What it said |
+| --- | --- |
+| `building-clicks`, fish-camp session G | 7 of 8 clicks; missed Kyle Service in `surface-lots-layer` |
+| `building-clicks`, summer-ii-move-out | features their own layer does not answer a hit test for |
+| `building-clicks`, maintenance-parking | 7 of 8 clicks; missed Cox-McFerrin Center in `buildings-layer` |
+| `building-clicks`, move-in | the map never reported `drawing: false` |
+| `map-layers`, maintenance-parking | a layer's feature count failed (#4003's kind) |
+
+1. **Run each ten times on production** and give the count. That is what separates a fault from a flake, and it is the whole point of the batch.
+2. **Then classify each, named as such:**
+   - **a real fault** - it fails consistently and the application or the data is wrong. File it, with the counts, and say whether it is ours or the GIS team's.
+   - **a flake** - it fails sometimes with nothing wrong. Say what the mechanism is, not just that it is flaky; `CLAUDE.md` requires a flaky test to get an issue and a fix the same day, proven by many runs before and after.
+   - **#4003's kind** - a count query refused about one attempt in three. The `map-layers` one looks like this already; if so, say so and add nothing new.
+3. **The two that are also in last night's failed-or-flaky lists** - fish-camp and summer-ii-move-out - are the most likely to be real. Start there.
+4. **Do not take a sample from the rows under test.** `CLAUDE.md`'s warning about the buildings layer applies directly to `building-clicks`: a "7 of 8" miss may be the filter working. Name the feature it missed and check `view.hitTest` finds the layer, rather than asserting a popup opened.
+5. **No fix in this batch unless one is a single obvious line** - ask me first if it is. The classification is the deliverable.
+
+### Branch and don't touch
+
+**No branch expected.** If step 2 files issues, list them with a suggested priority and I will set the fields.
+
+Home has `libs/ts/events`, the suite's definitions parser, and the parking-faults spec (a119); I have `scripts/tidy.sh`, `web.config`, `.github/workflows/` and `map.service.ts`. Leave `building-clicks.spec.ts` itself alone unless step 5 applies.
+
+### When you are done
+
+Report `reports/2026-11-30-a121.md` with ten counts per failure, your classification of each, and the issues filed. Then say "no branch", or ask.
