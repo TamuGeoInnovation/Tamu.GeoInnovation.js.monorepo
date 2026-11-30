@@ -5,7 +5,6 @@ export * from './lib/modules/forms/components/report-bad-route/report-bad-route.
 export * from './lib/modules/experiments/components/experiments-list/experiments-list.component';
 export * from './lib/modules/modals/components/beta-prompt/beta-prompt.component';
 export * from './lib/modules/modals/components/bonfire-modal/bonfire-modal.component';
-export * from './lib/modules/modals/components/event-passed-warning/event-passed-warning.component';
 // Moved to the shared modal library so GIS Day can use it too (#2662); still exported here for AggieMap's callers.
 export { AlertModalComponent } from '@tamu-gisc/ui-kits/ngx/layout/modal/alert-modal';
 export type { AlertModalData } from '@tamu-gisc/ui-kits/ngx/layout/modal/alert-modal';
