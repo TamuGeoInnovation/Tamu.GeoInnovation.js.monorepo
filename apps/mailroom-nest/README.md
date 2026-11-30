@@ -12,9 +12,9 @@ App that can handle sending plain emails and emails with attachments via simple 
 Every request carries the caller's own key, as `Authorization: Bearer <key>`. `MAILROOM_CALLERS` lists them as
 comma-separated `name:scope:key` entries, and the app does not start without one:
 
-| Scope | May |
-| :---- | :-- |
-| `send` | Send mail (`POST /`, `POST /form`) |
+| Scope    | May                                                                           |
+| :------- | :---------------------------------------------------------------------------- |
+| `send`   | Send mail (`POST /`, `POST /form`)                                            |
 | `manage` | List, read and delete the stored mail (`GET /all`, `GET /:id`, `DELETE /:id`) |
 
 `GET /` answers anyone, for health probes. A request without a known key gets 401, and one with the wrong scope 403.
