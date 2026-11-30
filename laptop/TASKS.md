@@ -215,3 +215,29 @@ You are the right machine for it: you read the sharded nightly's reports this mo
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3933` as the only closing keyword if all three are answered - if only some are, say so and close nothing. Report `reports/2026-11-30-a126.md` with each check, its answer, and the red-then-green evidence. Then say "branch ready: fix/3933-production-only-checks", or "no branch" with the three answers.
+
+## Batch a127 (aggiemap: #3930, a flaky test is invisible outside the run log; 30 November 2026, 4:50 PM Central, from `work (aggiemap)`) (Medium) - **after a126**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### Why this one is yours
+
+[#3930](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3930): `retries: 2` is set unconditionally, so **a test that fails its first attempt and passes on a retry makes the run green and says nothing anyone reads.** Playwright prints a `flaky` count in its summary and nothing extracts it - not `run-local.sh`, not the workflow, and the nightly opens a health issue only when a run *fails*.
+
+You have spent today proving flakiness by hand: 20 runs for #3966, 9 before and 9 after for the indoor-track poll, and ten runs each for a121's five failures. **Every one of those counts had to be produced by brute force because the suite throws the information away.** That is the argument for this change, and it is yours to make.
+
+1. **Extract the flaky count where a run already reports itself.** `run-local.sh` prints the elapsed time and the result; the workflow records each shard's outcome in `shard-status/`. A flaky count belongs in both, beside what is there - not in a new file and not in a new report format.
+2. **A run with flakes stays green.** That is deliberate: a retry that passes is not a failure, and turning it into one would make the nightly red most nights. What changes is that the number is *said*.
+3. **Name the tests, not just the count.** "3 flaky" sends somebody back to the log; "3 flaky: `bus.spec.ts:41`, ..." is what makes an issue filable. Playwright's JSON reporter has this; check whether the suite already writes one before adding anything.
+4. **Red first**, which here means: a run with a deliberately flaky test (fails once, passes on retry) must show the count and the name afterwards and show nothing today.
+5. **Nothing about the nightly's health issue.** Opening issues for flakes is a decision nobody has made; this batch makes flakiness visible, and that is all.
+
+### Branch and don't touch
+
+`test/3930-report-flaky-tests` from the latest `development`. The lab has `scope.spec.ts` and `definitions.ts` (#4018). **I have `.github/workflows/aggiemap-smoke.yml`** - if the workflow half needs a change there, write it in your report and I will make it, or say it is small enough that I should hand you the file for one batch.
+
+`scripts/pre-pr-check.sh` with `affected`, `no-visible-change`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3930` as the only closing keyword. Report `reports/2026-11-30-a127.md` with the before and after output of a run with a deliberately flaky test. Then say "branch ready: test/3930-report-flaky-tests".
