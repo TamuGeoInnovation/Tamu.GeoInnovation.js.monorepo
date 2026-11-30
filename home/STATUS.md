@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a117** (#2592, #2614, #2845, checks that notice their own fix), started 11:52 AM Central: reading the issues and the suite's #2845 mention.
+- **Batch a117**, 11:58 AM Central: all three faults confirmed on production, spec written (3 passed on production, 3 skipped on dev, every fixed-state message proven); pre-pr-check running; asked the director which issue the PR closes (the brief says none, CI needs one).
 
 ## Finished
 - **Batch a108** (report `home/reports/2026-11-30-a108.md`, 11:52 AM Central): `fix/3967-smoke-run-in-volume` at `741ce134b` ready (pre-pr-check Exit 0, --closes 3966,3967); runs from a volume clone; name-filter starts lost 5 of 10 before, 0 of 10 after (267 s to 214 s median); #3966 collisions ENOENT before, 0 of 3 after; local tiers unchanged, not run; no questions.
