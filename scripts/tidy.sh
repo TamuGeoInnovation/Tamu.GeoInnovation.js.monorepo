@@ -213,6 +213,48 @@ kept_by_caller() {
   [ -n "${TIDY_KEEP_BRANCH:-}" ] && [ "$1" = "$TIDY_KEEP_BRANCH" ]
 }
 
+# A path as both git and Docker can be compared: forward slashes, no trailing slash, lower case. Docker on Windows
+# reports a bind mount's source with backslashes or forward slashes depending on how it was given, and git prints
+# `C:/TAMU/wt-1`, so the two never match as they come.
+comparable_path() {
+  local p="${1//\\//}"
+  p="${p,,}"
+  printf '%s' "${p%/}"
+}
+
+# Prints the running containers that have <path> bind-mounted, one per line, reading <mounts> as container_mounts
+# writes it: `<name> <source>`, one per line. A container mounting the folder itself or anything inside it counts.
+#
+# A worktree a running container has mounted must not be removed (#3999). Removing it does not stop the container: on
+# the work computer a dev server ran for two days against a worktree whose contents had gone, erroring with an Angular
+# compiler stack that reads exactly like a broken install - and because the container then recreated `.angular/cache`
+# in the emptied folder, the folder came back with no `.git` and no registration, as an orphan that `--yes` can never
+# clear (#3678). So this guard keeps the dev server working AND stops the orphan being made.
+containers_mounting() {
+  local path="$1" mounts="$2" want name source lower
+  want="$(comparable_path "$path")"
+  [ -s "$mounts" ] || return 0
+  while read -r name source; do
+    [ -n "$source" ] || continue
+    lower="$(comparable_path "$source")"
+    case "$lower" in
+      "$want" | "$want"/*) printf '%s
+' "$name" ;;
+    esac
+  done < "$mounts" | sort -u
+}
+
+# Writes `<name> <source>` for every bind mount of every RUNNING container, for containers_mounting to read. Silent and
+# empty when Docker is not answering: a sweep must still work without it, as it does for volumes.
+container_mounts() {
+  local ids id
+  ids="$(docker ps -q 2>/dev/null)" || return 0
+  for id in $ids; do
+    docker inspect "$id" --format '{{$name := .Name}}{{range .Mounts}}{{if .Source}}{{$name}} {{.Source}}
+{{end}}{{end}}' 2>/dev/null
+  done | sed 's|^/||' | grep -v '^ *$' || true
+}
+
 # Prints what removing a branch takes, in order: its worktree first (`worktree <path>`), then the branch
 # (`branch <name>`). Git will not delete a branch a worktree has checked out, which is why the first cleanup on home on
 # 26 November failed on most branches and needed a second command. <worktree> is `-` for none.
@@ -410,10 +452,17 @@ if [ -s "$tmp/own-git" ]; then
     echo "    $dir ($(kib_human "${kib:-0}"))"
   done < "$tmp/own-git"
 fi
+# The orphan phase runs before the worktree phase, so the mounts may not have been read yet.
+[ -f "$tmp/container-mounts" ] || container_mounts > "$tmp/container-mounts" 2>/dev/null || : > "$tmp/container-mounts"
 if [ "$remove_orphans" = yes ] && [ "$orphans" -gt 0 ]; then
   echo "Removing $orphans orphaned folder(s), checking each again first."
   removed=0
   while IFS="$(printf '\t')" read -r kib dir; do
+    holders="$(containers_mounting "$dir" "$tmp/container-mounts")"
+    if [ -n "$holders" ]; then
+      echo "    NOT removing $dir: a running container has it mounted ($(echo $holders)), which is how such a folder is made (#3999)"
+      continue
+    fi
     remove_orphan "$dir" "$(dirname "$main")" "$tmp/porcelain" && removed=$((removed + 1)) && echo "    removed $dir"
   done < "$tmp/orphaned"
   echo "  Removed $removed of $orphans."
@@ -425,9 +474,18 @@ mv "$tmp/worktrees-not-self" "$tmp/worktrees"
 
 # A worktree with uncommitted changes is kept, merged branch or not. On 24 November 2026, 7 of 367
 # candidates were dirty: one held a real edit to a release-notes file and five held only check logs.
+# What the running containers have mounted, asked once. A worktree one of them is using is kept (#3999).
+[ -f "$tmp/container-mounts" ] || container_mounts > "$tmp/container-mounts" 2>/dev/null || : > "$tmp/container-mounts"
 : > "$tmp/worktrees-clean"
 while IFS= read -r path; do
   [ -d "$path" ] || continue
+  holders="$(containers_mounting "$path" "$tmp/container-mounts")"
+  if [ -n "$holders" ]; then
+    echo "  keeping $path (a running container has it mounted: $(echo $holders)). Stop it first:"
+    echo "    docker rm -f $(echo $holders)"
+    echo "  Removing it now would break that container, and the container would recreate the folder as an orphan no sweep can clear (#3999)."
+    continue
+  fi
   # A folder git lists but cannot read (its .git file is gone) used to end the whole sweep under `set -e`, with exit
   # 128 and nothing removed; it is kept and named instead, since what it holds cannot be checked (#3438).
   if ! status="$(git -C "$path" --no-optional-locks status --porcelain 2>/dev/null)"; then
