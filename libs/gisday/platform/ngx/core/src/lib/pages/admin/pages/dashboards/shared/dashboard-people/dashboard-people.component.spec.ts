@@ -18,6 +18,7 @@ const person = (p: Partial<DashboardPerson>): DashboardPerson => ({
   email: null,
   type: 'not-given',
   classification: null,
+  major: null,
   department: null,
   position: null,
   organization: null,
@@ -26,9 +27,24 @@ const person = (p: Partial<DashboardPerson>): DashboardPerson => ({
 });
 
 const people = [
-  person({ firstName: 'Zoe', lastName: 'Young', email: 'zoe@example.edu', type: 'undergraduate', classification: 'Senior' }),
+  person({
+    firstName: 'Zoe',
+    lastName: 'Young',
+    email: 'zoe@example.edu',
+    type: 'undergraduate',
+    classification: 'Senior',
+    major: 'Geography'
+  }),
   person({ firstName: 'Ana', lastName: 'Lee', email: 'ana@example.edu', type: 'undergraduate', classification: 'Junior' }),
-  person({ firstName: 'Pat', lastName: 'Kim', email: 'pat@example.edu', type: 'academia', position: 'Professor', organization: 'Texas A&M University' })
+  person({
+    firstName: 'Pat',
+    lastName: 'Kim',
+    email: 'pat@example.edu',
+    type: 'academia',
+    position: 'Professor',
+    department: 'Geography',
+    organization: 'Texas A&M University'
+  })
 ];
 
 describe('groupPeople()', () => {
@@ -46,7 +62,7 @@ describe('peopleCsv()', () => {
     const rows = Papa.parse<Record<string, string>>(csv, { header: true }).data;
 
     expect(csv.split(/\r?\n/)[0]).toBe(
-      "Last name,First name,Email,Person type,Classification,Position,Department / field of study,University / employer,RSVP'd"
+      "Last name,First name,Email,Person type,Classification,Position,Major,Department,University / employer,RSVP'd"
     );
     expect(rows.map((r) => [r['Last name'], r['Person type'], r['Classification'], r['Position']])).toEqual([
       ['Lee', 'Undergraduate', 'Junior', ''],
@@ -54,13 +70,26 @@ describe('peopleCsv()', () => {
       ['Kim', 'Faculty & academia', '', 'Professor']
     ]);
     expect(rows[2]['University / employer']).toBe('Texas A&M University');
+    // #4022: major and department in their own columns, whatever the person's type.
+    expect(rows.map((r) => [r['Last name'], r['Major'], r['Department']])).toEqual([
+      ['Lee', '', ''],
+      ['Young', 'Geography', ''],
+      ['Kim', '', 'Geography']
+    ]);
     expect(rows[0]["RSVP'd"]).toBe('2026-11-01T15:00:00.000Z');
   });
 });
 
 describe('PERSON_TYPE_COLUMNS', () => {
   it('heads a column per type, in order, with a soft hyphen in Undergraduate and classification only (#3219)', () => {
-    expect(PERSON_TYPE_COLUMNS.map((c) => c.key)).toEqual(['undergraduate', 'graduate', 'student', 'academia', 'industry', 'not-given']);
+    expect(PERSON_TYPE_COLUMNS.map((c) => c.key)).toEqual([
+      'undergraduate',
+      'graduate',
+      'student',
+      'academia',
+      'industry',
+      'not-given'
+    ]);
     expect(PERSON_TYPE_COLUMNS.map((c) => c.label)).toEqual([
       'Under\u00adgraduate',
       'Graduate',
@@ -93,7 +122,10 @@ describe('DashboardPeopleComponent', () => {
   it('lists the people under their types, with the date column named as given', () => {
     const el = show({ people, dateLabel: 'Checked in' });
 
-    expect(Array.from(el.querySelectorAll('h4')).map((h) => h.textContent.trim())).toEqual(['Undergraduate (2)', 'Faculty & academia (1)']);
+    expect(Array.from(el.querySelectorAll('h4')).map((h) => h.textContent.trim())).toEqual([
+      'Undergraduate (2)',
+      'Faculty & academia (1)'
+    ]);
     expect(el.querySelector('th:last-child').textContent).toBe('Checked in');
     expect(el.textContent).toContain('ana@example.edu');
   });
@@ -107,14 +139,18 @@ describe('DashboardPeopleComponent', () => {
     ];
     const el = show({ people: counted, dateLabel: 'First submitted', countColumns });
 
-    expect(Array.from(el.querySelectorAll('h4 + table th')).map((th) => th.textContent.trim()).slice(-3)).toEqual([
-      'Submissions',
-      'New finds',
-      'First submitted'
-    ]);
+    expect(
+      Array.from(el.querySelectorAll('h4 + table th'))
+        .map((th) => th.textContent.trim())
+        .slice(-3)
+    ).toEqual(['Submissions', 'New finds', 'First submitted']);
 
-    const rows = Papa.parse<Record<string, string>>(peopleCsv(counted, 'First submitted', countColumns), { header: true }).data;
-    expect(rows.find((r) => r.Email === 'pat@example.edu')).toEqual(expect.objectContaining({ Submissions: '3', 'New finds': '2' }));
+    const rows = Papa.parse<Record<string, string>>(peopleCsv(counted, 'First submitted', countColumns), {
+      header: true
+    }).data;
+    expect(rows.find((r) => r.Email === 'pat@example.edu')).toEqual(
+      expect.objectContaining({ Submissions: '3', 'New finds': '2' })
+    );
   });
 
   /**
@@ -135,19 +171,19 @@ describe('DashboardPeopleComponent', () => {
 
     expect(el.querySelector('tamu-gisc-dashboard-scroll .dashboard-scroll')).not.toBeNull();
     expect(tables.every((t) => t.closest('.dashboard-scroll'))).toBe(true);
-    expect(widths).toHaveLength(9);
+    expect(widths).toHaveLength(10);
     expect(tables[0].style.minWidth).toBe(`${widths.reduce((a, b) => a + b, 0)}px`);
     expect(Array.from(tables[0].querySelectorAll('col')).map((c) => (c as HTMLElement).style.width)).toEqual(
       widths.map((w) => `${w}px`)
     );
   });
 
-  it("gives each column room for its heading, and fits a person's six columns beside the admin menu at 1280 px", () => {
+  it("gives each column room for its heading, and fits a person's seven columns beside the admin menu at 1280 px", () => {
     // "Submissions" in the table's bold heading, with its padding, is about 104 px wide: an estimate, which the lab's
     // screenshot of an opened VGI row at 1280 px checks.
     expect(PEOPLE_TABLE_WIDTHS.count).toBeGreaterThanOrEqual(104);
     // An opened row gives the people about 820 px beside the admin menu at 1280 px (the table's 879, less the detail's
-    // padding): six columns fit there without a scrollbar, as they did as shares of it. Capped (#3120), a long list has an
+    // padding): seven columns fit there without a scrollbar, as six did as shares of it (a seventh, Major, since #4022). Capped (#3120), a long list has an
     // up-and-down scrollbar too, which takes 15 px of that: the lab measured 801 px at 1280 px, so they must fit in 800,
     // or every long RSVP list grew a sideways scrollbar for 9 px.
     expect(peopleColumnWidths(0).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(800);
@@ -171,12 +207,12 @@ describe('DashboardPeopleComponent', () => {
    * down, with the page's background so the rows scrolling under them do not show through. jsdom lays nothing out and the
    * tests are given no component styles, so the rule is read where it is written; the browser measured the rest.
    */
-  it('keeps each table\'s column headings at the top of the capped box as it scrolls', () => {
+  it("keeps each table's column headings at the top of the capped box as it scrolls", () => {
     const el = show({ people });
     const box = el.querySelector('tamu-gisc-dashboard-scroll > .dashboard-scroll-capped') as HTMLElement;
 
     // Every heading is a table's own, inside the capped box: nothing of the component's scrolls between the two.
-    expect(box.querySelectorAll('table.dashboard-person-table > thead > tr > th').length).toBe(12);
+    expect(box.querySelectorAll('table.dashboard-person-table > thead > tr > th').length).toBe(14);
 
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { readFileSync } = require('fs');
@@ -196,7 +232,9 @@ describe('DashboardPeopleComponent', () => {
 
   it('says so while reading, if the people could not be read, and if there are none', () => {
     expect(show({ people: null }).textContent).toContain('Reading the people');
-    expect(show({ people: [], emptyText: 'Nobody has checked in yet.' }).textContent).toContain('Nobody has checked in yet.');
+    expect(show({ people: [], emptyText: 'Nobody has checked in yet.' }).textContent).toContain(
+      'Nobody has checked in yet.'
+    );
     expect(show({ people, failed: true }).textContent).toContain('could not be read');
   });
 });

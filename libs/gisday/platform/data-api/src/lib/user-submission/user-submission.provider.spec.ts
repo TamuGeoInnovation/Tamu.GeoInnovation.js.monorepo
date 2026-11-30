@@ -1388,7 +1388,7 @@ describe('UserSubmissionProvider', () => {
         vi.spyOn(seasonService, 'findOne').mockResolvedValue({ guid: 'season-1' } as never);
       });
 
-      it("gives each submission its submitter's name, email and department", async () => {
+      it("gives each submission its submitter's name, email and major and department", async () => {
         vi.spyOn(submissionRepo, 'find').mockResolvedValue([submission({ accountGuid: 'student' })]);
         vi.spyOn(profiles, 'profilesOf').mockResolvedValue(new Map([['student', profile('student') as never]]));
 
@@ -1399,11 +1399,12 @@ describe('UserSubmissionProvider', () => {
           firstName: 'Ana',
           lastName: 'Ruiz',
           email: 'student@tamu.edu',
-          department: 'Geography'
+          major: 'Geography',
+          department: 'Planning'
         });
       });
 
-      it('takes the department, not the field of study, for anyone but a student', async () => {
+      it('gives anyone else their major and department too, each in its own field (#4022)', async () => {
         vi.spyOn(submissionRepo, 'find').mockResolvedValue([submission({ accountGuid: 'faculty' })]);
         vi.spyOn(profiles, 'profilesOf').mockResolvedValue(
           new Map([['faculty', profile('faculty', { app_metadata: { gisday: { attendeeType: 'academia' } } }) as never]])
@@ -1411,7 +1412,7 @@ describe('UserSubmissionProvider', () => {
 
         const [entry] = await provider.getSubmissionsForSeason('season-1');
 
-        expect(entry.submitter.department).toBe('Planning');
+        expect(entry.submitter).toMatchObject({ major: 'Geography', department: 'Planning' });
       });
 
       it('shows the display name when the account has no given or family name', async () => {

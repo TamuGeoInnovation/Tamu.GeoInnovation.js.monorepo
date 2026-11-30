@@ -45,6 +45,7 @@ const people: Array<RsvpDashboardPerson> = [
     email: 'ana@example.edu',
     type: 'undergraduate',
     classification: 'Junior',
+    major: null,
     department: null,
     position: null,
     organization: 'Texas A&M University',

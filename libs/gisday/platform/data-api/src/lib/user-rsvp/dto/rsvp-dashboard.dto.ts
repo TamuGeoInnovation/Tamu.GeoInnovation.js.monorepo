@@ -39,7 +39,12 @@ export interface RsvpDashboardPerson {
   type: RsvpPersonType;
   /** What a student wrote as their classification. */
   classification: string | null;
-  /** A student's field of study, or anyone else's department. */
+  /** Their major (`education.fieldOfStudy`), whatever they signed up as (#4022). */
+  major: string | null;
+  /**
+   * Their department (`occupation.department`), whatever they signed up as (#4022). One field used to hold a student's
+   * field of study or anyone else's department, so a student's department and anyone else's major were never shown.
+   */
   department: string | null;
   /** Anyone but a student: their position. */
   position: string | null;
@@ -112,7 +117,8 @@ export function personOf(
     email: info?.email || null,
     type,
     classification: (isStudent && education?.classification) || null,
-    department: (isStudent ? education?.fieldOfStudy : occupation?.department) || null,
+    major: education?.fieldOfStudy || null,
+    department: occupation?.department || null,
     position: (!isStudent && occupation?.position) || null,
     organization: isStudent
       ? nameOf(education?.institution, education?.otherInstitution)
