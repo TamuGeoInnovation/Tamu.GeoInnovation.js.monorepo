@@ -298,6 +298,8 @@ having nothing to say.
 
 ## When the maintainer says the lab is unavailable, nothing relies on it (29 November 2026, the maintainer)
 
+**Said again on 30 November 2026, about 11:50 AM Central:** *"Student is back on the lab computer. Stop sending it work and do not do builds there until I tell you."* `work-lab-leila/TASKS.md` was emptied to a withdrawal note the same minute, and its one outstanding batch (#555, which needs a real screen) went to the laptop as a116. This is the third time it has been paused for a student, so treat the pause as the normal state of that machine and its availability as the exception.
+
 His words: *"How about we stop relying on the lab when I tell you that it is unavailable because a student is using it, such as now."*
 
 `work-lab-leila` is a shared machine. When he says it is unavailable, **both** of the things that depend on it stop, not just the obvious one:
