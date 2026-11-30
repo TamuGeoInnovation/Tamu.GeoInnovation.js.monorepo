@@ -136,7 +136,8 @@ export class ClassProvider extends SeasonScopedProvider<Class> {
     if (students.length > 0) {
       // The sessions of the class's own season, each once (#4010). Counting every check-in gave a returning student last
       // year's sessions too, and a session checked in to twice counted twice. A class saved without a season counts every
-      // season's, as before, since there is no season to count.
+      // season's, as before, since there is no season to count. The column is nullable though the type says otherwise.
+      const season = cl.season as Season | null;
       const query = this.checkinRepo
         .createQueryBuilder('checkin')
         .innerJoin('checkin.event', 'event')
@@ -144,8 +145,8 @@ export class ClassProvider extends SeasonScopedProvider<Class> {
         .addSelect('COUNT(DISTINCT event.guid)', 'checkinCount')
         .where('checkin.accountGuid IN (:...accountGuids)', { accountGuids: studentGuids });
 
-      if (cl.season?.guid) {
-        query.andWhere('event.season = :seasonGuid', { seasonGuid: cl.season.guid });
+      if (season) {
+        query.andWhere('event.season = :seasonGuid', { seasonGuid: season.guid });
       }
 
       const checkinsByUser = await query.groupBy('checkin.accountGuid').getRawMany();
