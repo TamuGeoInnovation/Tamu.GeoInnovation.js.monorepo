@@ -208,7 +208,9 @@ set -u
 step() { shift; "$@"; }
 git config --global --add safe.directory "*"
 [ -d .git ] || git init -q
-retry_once "fetch $SMOKE_COMMIT from the checkout" git fetch -q /src "$SMOKE_COMMIT" || exit 3
+# Only that commit, never its history: the run needs none (quick works out its changes on the host), and a full first
+# fetch into an empty clone read the whole history through the share and failed twice in a row with "bad pack header".
+retry_once "fetch $SMOKE_COMMIT from the checkout" git fetch -q --depth=1 /src "$SMOKE_COMMIT" || exit 3
 git checkout -q -f --detach FETCH_HEAD && git clean -fdq || exit 3
 overlay() {
   printf "%s\n" "$SMOKE_CHANGES" | while IFS= read -r f; do
