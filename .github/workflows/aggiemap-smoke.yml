@@ -62,20 +62,37 @@ jobs:
             *)           selected='["production","development"]' ;;
           esac
 
-          # Each environment runs as SHARDS shards (#3974). One runner at four workers got through 860 of
-          # 1,611 tests on development and 1,168 of 1,580 on production in 1.8 hours, so a whole run needed
-          # about 3.5 and 2.5 hours in a job that is cut off well before either, and the nightly produced a
-          # result once between 18 October and 29 November. Four shards put each job near 400 tests.
-          shards=4
+          # Each environment runs as two kinds of job, because `heavy` is a TEARDOWN project and
+          # `--shard` runs a teardown project in full in every shard: sharding the suite as one thing ran
+          # all 90 heavy tests four times and finished none of them. Measured 30 November 2026 (#4002):
+          # every shard hit the 2,400 s limit, 41 heavy tests started nowhere, 28 started twice, and
+          # `maintenance-parking` and `service-loading` never ran on production at all.
+          #
+          #   chromium  the ordinary tests, with --no-deps so the teardown does not follow them. Without
+          #             heavy, the four old shards came to 1,467 / 2,042 / 2,323 / 242 s - one of them at
+          #             97% of the limit on ordinary tests alone, which is why this is six and not four.
+          #   heavy     the 90 heavy tests on their own, where --shard does divide them: 3,962 s in total,
+          #             so four shards is 1,440 s at worst with every failure charged three retries.
+          #
+          # Splitting is by TEST, not by file: the config sets fullyParallel, and last night's four
+          # production shards each held exactly 449 tests. An earlier comment here said the opposite and
+          # was wrong.
+          projects='[
+            { "project": "chromium", "args": "--project=chromium --no-deps", "count": 6 },
+            { "project": "heavy",    "args": "--project=heavy",              "count": 4 }
+          ]'
 
-          matrix=$(jq -c --argjson selected "$selected" --argjson count "$shards" '
+          matrix=$(jq -c --argjson selected "$selected" --argjson projects "$projects" '
             . as $envs
             | { include: [ $selected[] as $name
-                | range(1; $count + 1) as $shard
+                | $projects[] as $p
+                | range(1; $p.count + 1) as $shard
                 | $envs[$name]
                 | { name: $name,
+                    project: $p.project,
+                    project_args: $p.args,
                     shard: $shard,
-                    shard_count: $count,
+                    shard_count: $p.count,
                     base_url: .baseUrl,
                     gtag: .gtag,
                     label: .healthLabel,
@@ -95,7 +112,7 @@ jobs:
           echo "environments=$environments" >> "$GITHUB_OUTPUT"
 
   smoke:
-    name: ${{ matrix.name }} ${{ matrix.shard }}/${{ matrix.shard_count }}
+    name: ${{ matrix.name }} ${{ matrix.project }} ${{ matrix.shard }}/${{ matrix.shard_count }}
     needs: setup
     runs-on: ubuntu-24.04
     # Generous on purpose. A job that exceeds this is *cancelled*, not failed, and `if: failure()`
@@ -281,14 +298,17 @@ jobs:
       # than being killed by the job limit with nothing written and no health issue (#1748). The output
       # is kept so the report step can say the run did not finish.
       #
-      # --shard splits by spec FILE, not by test, so the 43 spec files divide unevenly by design: a shard
-      # holding framing.spec.ts carries more than its quarter. That is why the limit is 45 rather than 30.
+      # `--shard` splits by TEST here, because the config sets fullyParallel. A comment in this place used
+      # to say it splits by spec file and gave that as the reason for the 45-minute limit; it was wrong
+      # (#4002). The limit stands on the measured worst shard instead: 1,440 s for heavy and about
+      # 1,400 s for the ordinary six, both inside the 2,400 s Playwright stops at.
       - name: Run smoke tests
         if: steps.probe.outputs.present == 'true'
         shell: bash
         run: |
           set -o pipefail
           npx playwright test --config=playwright.aggiemap-smoke.config.ts \
+            ${{ matrix.project_args }} \
             --shard=${{ matrix.shard }}/${{ matrix.shard_count }} \
             --global-timeout=2400000 2>&1 | tee smoke-output.txt
 
@@ -298,7 +318,7 @@ jobs:
         if: failure() || cancelled()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: aggiemap-smoke-${{ matrix.name }}-${{ matrix.shard }}-${{ github.run_id }}
+          name: aggiemap-smoke-${{ matrix.name }}-${{ matrix.project }}-${{ matrix.shard }}-${{ github.run_id }}
           path: playwright-report/
           retention-days: 14
 
@@ -322,13 +342,13 @@ jobs:
           fi
 
           printf '%s %s %s\n' "$JOB_STATUS" "${PROBE:-false}" "$detail" \
-            > "shard-status/${{ matrix.name }}-${{ matrix.shard }}.txt"
+            > "shard-status/${{ matrix.name }}-${{ matrix.project }}-${{ matrix.shard }}.txt"
 
       - name: Upload this shard's result
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: smoke-status-${{ matrix.name }}-${{ matrix.shard }}-${{ github.run_id }}
+          name: smoke-status-${{ matrix.name }}-${{ matrix.project }}-${{ matrix.shard }}-${{ github.run_id }}
           path: shard-status/
           retention-days: 7
 
