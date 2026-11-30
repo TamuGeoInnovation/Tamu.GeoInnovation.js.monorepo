@@ -4,7 +4,7 @@ import * as path from 'path';
 import { expect, test } from './fixtures';
 import { MANIFEST_PATH, MapManifest } from './global-setup';
 import { smokeBaseUrl } from './gis-hosts';
-import { PROBE_GLOBAL } from './map-probe';
+import { PROBE_GLOBAL, waitForMapReady } from './map-probe';
 
 /**
  * Event maps agree about whether their event is over, at College Station time (#1302).
@@ -55,8 +55,14 @@ function allowedUndated(): Record<string, string> {
 
 const ALLOWED_UNDATED = allowedUndated();
 
+/** The dialog that used to say an event was over, over the map. It must never come back (#2068). */
 const PASSED_WARNING = '.event-passed-modal';
 const MAP_NOTICE = '.map-notice-modal';
+/**
+ * The notice that says an event is over, in the app's grouped notifications (#2068), told apart from an upcoming event's
+ * notice by the id the map gives it, `event-passed-<event id>`.
+ */
+const PASSED_NOTICE = '.notification-grouped-wrapper .grouped-item[data-notification-id^="event-passed-"]';
 
 /** Long enough that every real event is over, and long enough that none has begun. */
 const WELL_AFTER = new Date('2030-01-15T12:00:00');
@@ -80,63 +86,93 @@ test.describe('an event map knows whether its event is over', () => {
       // simply by being quicker than the modal.
       await page.waitForTimeout(8_000);
 
-      await expect(page.locator(PASSED_WARNING), `${route} called its event over before it had happened`).toHaveCount(0);
+      await expect(page.locator(PASSED_NOTICE), `${route} called its event over before it had happened`).toHaveCount(0);
     });
 
     /**
-     * The other direction (#1687).
+     * The other direction (#1687), and what saying so must not cost (#2068).
      *
      * Everything above guards against a map calling its event over too early. Nothing guarded
      * against the warning not appearing at all - and that warning is what tells a visitor the
      * information in front of them is stale. October Ring Day showing it correctly had only ever
      * been confirmed by eye.
      *
-     * Every event configuration carries `eventDates` - all 70, checked when this was written - so
-     * every map that draws one is expected to say so. `eventHasPassed` returns `false` without
-     * dates, so a map appearing later without them fails here, which is right: a map that can never
-     * say its event is over is itself a fault.
+     * It used to be a dialog over the map, and sixteen maps whose dates had all passed met every
+     * visitor with it: a dead end over a map they could not use (#2068). So it is a notice now, the
+     * same one the event maps already raise for an upcoming event, and the map behind it works: no
+     * dialog, the map surface takes a click, and the map finishes loading its layers.
+     *
+     * The notice is asserted as soon as the page loads, not after a wait: it dismisses itself after
+     * about ten seconds, as every notice does.
+     *
+     * Every event configuration carries `eventDates`, so every map that draws one is expected to say
+     * so. `eventHasPassed` returns `false` without dates, so a map appearing later without them fails
+     * here, which is right: a map that can never say its event is over is itself a fault.
      *
      * **Builder maps are the exception, and not a special case worth hard-coding.** A third of the
      * event routes open a chooser - transport type, graduation date, camp session - and draw no map
-     * until something is picked, so there is nothing to warn on. Written first without this, the
-     * check failed on exactly those six routes and on nothing else. Rather than list them, which
-     * would go stale as builders are added, the test asks the page whether it drew a map at all: the
-     * probe only exists once one has.
+     * until something is picked, so there is nothing to warn on. Rather than list them, which would go
+     * stale as builders are added, the test asks the page whether it drew a map at all: the probe only
+     * exists once one has.
      */
-    test(`${route} says the event has passed long after it`, async ({ page }) => {
-      await page.clock.setFixedTime(WELL_AFTER);
+    test(`${route} says the event has passed long after it, and the map still works`, async ({ page }) => {
+      // install, not setFixedTime: the clock starts at this date and then runs, which the map needs to finish loading.
+      // A frozen clock never lets it report ready (as map-notice.spec.ts found).
+      await page.clock.install({ time: WELL_AFTER });
       await page.goto(route, { waitUntil: 'domcontentloaded' });
 
-      // Given time to appear, as above - the map and its modal take a moment.
-      await page.waitForTimeout(8_000);
-
-      const drewAMap = await page.evaluate(
-        (name) => Boolean((window as unknown as Record<string, unknown>)[name]),
-        PROBE_GLOBAL
-      );
+      // The map and its notice take a moment; the builder routes never draw a map.
+      const drewAMap = await expect
+        .poll(() => page.evaluate((name) => Boolean((window as unknown as Record<string, unknown>)[name]), PROBE_GLOBAL), {
+          timeout: 15_000
+        })
+        .toBe(true)
+        .then(
+          () => true,
+          () => false
+        );
 
       test.skip(!drewAMap, `${route} opens a builder rather than a map, so it has nothing to warn on`);
 
       const known = ALLOWED_UNDATED[route];
-      const warned = await page.locator(PASSED_WARNING).count();
 
       if (known) {
         // Not skipped: a map that starts warning has gained dates, and the entry should go.
-        expect(warned, `${route} says its event is over now; remove it from allowedUndatedEventMaps (${known})`).toBe(0);
+        await page.waitForTimeout(5_000);
+        expect(
+          await page.locator(PASSED_NOTICE).count(),
+          `${route} says its event is over now; remove it from allowedUndatedEventMaps (${known})`
+        ).toBe(0);
 
         return;
       }
 
-      expect(warned, `${route} did not say its event was over, with the clock set to ${WELL_AFTER.getFullYear()}`).toBe(1);
+      // Soft, so a map that fails says everything that is wrong with it: no notice, a dialog, a map it covers.
+      await expect
+        .soft(
+          page.locator(PASSED_NOTICE).first(),
+          `${route} did not say its event was over, with the clock set to ${WELL_AFTER.getFullYear()}`
+        )
+        .toBeVisible({ timeout: 10_000 });
+      await expect
+        .soft(
+          page.locator(PASSED_WARNING),
+          `${route} put a dialog over the map to say its event was over, so a visitor cannot use the map (#2068)`
+        )
+        .toHaveCount(0);
+
+      // Playwright's own check that a click would land on the map, not on something covering it.
+      await page.locator('.esri-view-surface').first().click({ trial: true, timeout: 10_000 });
+      await waitForMapReady(page, `${route}: the map behind the notice did not finish loading its layers`);
     });
 
-    test(`${route} never opens the warning and a notice together`, async ({ page }) => {
-      // Two modals open at once left the second as an empty box with only its close button (#1298).
+    test(`${route} never says the event is over and opens a map notice together`, async ({ page }) => {
+      // A map whose event is over must not announce a change to it as well (#1298).
       await page.clock.setFixedTime(WELL_AFTER);
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(8_000);
 
-      const both = (await page.locator(PASSED_WARNING).count()) > 0 && (await page.locator(MAP_NOTICE).count()) > 0;
+      const both = (await page.locator(PASSED_NOTICE).count()) > 0 && (await page.locator(MAP_NOTICE).count()) > 0;
 
       expect(both, `${route} opened the passed-event warning and a map notice together`).toBe(false);
     });
@@ -184,7 +220,7 @@ test.describe('All Maps and the event maps agree', () => {
       await page.waitForTimeout(6_000);
 
       await expect(
-        page.locator(PASSED_WARNING),
+        page.locator(PASSED_NOTICE),
         `All Maps lists ${route} as upcoming, but its own map says the event has passed`
       ).toHaveCount(0);
     }

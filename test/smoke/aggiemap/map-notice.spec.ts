@@ -31,14 +31,27 @@ test.use({ timezoneId: TIMEZONE });
 
 const NOTICE = 'tamu-gisc-map-notice';
 
-/** An event whose map carries a notice. The clock above keeps it upcoming. */
-const MAP_WITH_NOTICE = '/events/150th-kickoff';
-// Kickoff at Kyle deliberately: it is an event map like the one above, on the same date, with a toast
-// but no notice. So a pass proves the trigger is conditional rather than simply not firing - which a
-// map from a different part of the app would not.
-const MAP_WITHOUT_NOTICE = '/events/kickoff-at-kyle';
+/**
+ * An event whose map carries a notice, and one like it without, or null while no current map carries one.
+ *
+ * The 150th Opening Ceremony was the only map with a notice, and Kickoff at Kyle, on the same date, the one without.
+ * Both were retired with the anniversary (#2068), so a retired map opens the ended page and there is nothing here to
+ * open. The mechanism stays, and the map component's unit test covers it. When a map gains a `notice`, name it here,
+ * with an event map like it that has none, and these run again.
+ */
+const MAP_WITH_NOTICE: string | null = null;
+const MAP_WITHOUT_NOTICE: string | null = null;
 
-async function openMap(page: Page, path: string): Promise<void> {
+test.skip(
+  MAP_WITH_NOTICE === null,
+  'no current map carries a notice since the 150th Opening Ceremony was retired (#2068); name the next one in map-notice.spec.ts'
+);
+
+async function openMap(page: Page, path: string | null): Promise<void> {
+  if (path === null) {
+    throw new Error('no map is named in map-notice.spec.ts, so there is nothing to open');
+  }
+
   await blockAnalytics(page);
   // install, not setFixedTime: the clock starts at this date and then runs, which the map needs to
   // finish loading. A frozen clock never lets it report ready.

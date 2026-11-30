@@ -22,29 +22,33 @@ import { MapComponent } from './map.component';
 // construct. It asserted only `toBeTruthy()`, which the build already guarantees. The
 // event-passed-flow block below is the real coverage: it builds the component with mocks and
 // exercises actual behaviour.
-// Additional unit test for event-passed modal behavior using mocked services
+// A map whose event is over says so in a notice, and opens no dialog over the map (#2068): sixteen maps whose dates had
+// all passed met every visitor with a dialog they had to clear before they could use the map.
 describe('MapComponent (event-passed flow)', () => {
   let componentInstance: MapComponent;
   let mockModalService: Partial<any>;
+  let mockNotificationService: { toast: ReturnType<typeof vi.fn> };
   let mockEventSettingsService: Partial<any>;
 
-  beforeEach(() => {
+  function build(configuration: object) {
     mockModalService = {
       open: vi.fn(() => ({ subscribe: (cb: any) => cb(true) }))
     };
+    mockNotificationService = { toast: vi.fn() };
 
     mockEventSettingsService = {
       hasSettings: false,
       hasOptions: false,
-      eventConfiguration: vi.fn(() => ({ configuration: { id: 'test-event', eventDates: ['2020-01-01'] } })),
+      eventConfiguration: vi.fn(() => ({ configuration })),
       queryParamsFromSettings: ''
     };
 
+    TestBed.resetTestingModule();
     componentInstance = TestBed.configureTestingModule({
       providers: [
         { provide: ResponsiveService, useValue: { isMobile: of(false) } },
         { provide: EnvironmentService, useValue: { value: vi.fn(() => ({})) } },
-        { provide: NotificationService, useValue: {} },
+        { provide: NotificationService, useValue: mockNotificationService },
         { provide: TestingService, useValue: { get: vi.fn(() => of(false)) } },
         { provide: Router, useValue: { navigate: vi.fn() } },
         { provide: ActivatedRoute, useValue: { snapshot: { queryParams: {} }, parent: null } },
@@ -55,12 +59,57 @@ describe('MapComponent (event-passed flow)', () => {
         { provide: BasemapGalleryService, useValue: { applyNearmapCaptureFromUrl: vi.fn() } }
       ]
     }).runInInjectionContext(() => new MapComponent());
-  });
+  }
 
-  it('opens event-passed modal when dates are past', () => {
+  it('says the event has passed in a notice, and opens no dialog over the map', () => {
+    build({ id: 'test-event', eventDates: ['2020-01-01'] });
     componentInstance.ngOnInit();
 
-    expect((mockModalService as any).open.mock.calls.length).toBe(1);
+    expect(mockModalService.open).not.toHaveBeenCalled();
+    expect(mockNotificationService.toast).toHaveBeenCalledTimes(1);
+    expect(mockNotificationService.toast.mock.calls[0][0]).toMatchObject({
+      id: 'event-passed-test-event',
+      title: 'This event has passed'
+    });
+  });
+
+  it("uses a map's own wording for the notice", () => {
+    build({
+      id: 'tailgating',
+      eventDates: ['2020-01-01'],
+      eventPassedWarning: {
+        title: 'Football season is over',
+        message: 'From last season.',
+        followupMessage: 'Subject to change.'
+      }
+    });
+    componentInstance.ngOnInit();
+
+    expect(mockNotificationService.toast.mock.calls[0][0]).toMatchObject({
+      title: 'Football season is over',
+      message: 'From last season. Subject to change.'
+    });
+  });
+
+  it('raises no notice for an event still to come', () => {
+    build({ id: 'test-event', eventDates: ['2099-01-01'] });
+    componentInstance.ngOnInit();
+
+    expect(mockNotificationService.toast).not.toHaveBeenCalled();
+  });
+
+  // A map's own notice (a venue change, a closure) is still a dialog the visitor acknowledges, and only before the
+  // event. Its smoke check has no map to open since the only map with one was retired (#2068), so it is held here.
+  it("opens a map's own notice for an event still to come, and not once it has passed", () => {
+    const notice = { title: 'Venue change', message: 'Moved indoors.', sessionKey: 'test-notice' };
+
+    build({ id: 'test-event', eventDates: ['2099-01-01'], notice });
+    componentInstance.ngOnInit();
+    expect(mockModalService.open).toHaveBeenCalledWith(expect.anything(), { data: notice });
+
+    build({ id: 'test-event', eventDates: ['2020-01-01'], notice });
+    componentInstance.ngOnInit();
+    expect(mockModalService.open).not.toHaveBeenCalled();
   });
 });
 

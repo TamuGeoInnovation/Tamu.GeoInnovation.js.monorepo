@@ -556,6 +556,40 @@ difference is the test, not the environment. The rule this is an instance of: a
 click on something that may be disabled gets its own short timeout, or a failure costs the whole test
 budget.
 
+### Starting a run from a clone in a volume (#3967, #3966)
+
+Home, 30 November 2026, 9:31 AM to about 12:30 PM Central, nothing else running. `run-local.sh development one ...`, with
+`--retries=0` for the counts. **Before** is `development` at `1b664cc23`, bind-mounting the checkout. **After** is the
+#3967 branch, running from a clone in a Docker volume. The run files are in [`runs/`](build-times/runs), dated 30 November.
+
+| Ten starts each | Before: lost at collection to ENOMEM | After |
+| --- | --- | --- |
+| `one esri-runtime.spec.ts` (a file), one at a time | 0 of 10 | - |
+| `one esri-runtime.spec.ts`, two at a time | 0 of 10 | - |
+| `one "3D is a globe"` (a name, a92's command), one at a time | **5 of 10**, at `retired.ts:28`, `:54`, `:62` and `outbound-links.ts:114` | **0 of 10** |
+| Its elapsed time, the starts that ran | 250 to 290 s, median 267 s (5 runs) | 197 to 242 s, median 214 s (10 runs) |
+
+- **The condition is the filter, not load.** A file filter loads one spec. A name filter loads every spec, and some read
+  the repository when they load, which is what failed through the share. Both sittings of 29 November (5 of 15 and 13
+  of 15) used name filters.
+- **About 50 s faster a start**, because collection reads the clone, not the Windows drive.
+
+**Two runs at once from one checkout, three tries (#3966).** A scratch spec, never committed: it fails its first
+attempt, so the retry records a trace, then holds the retry 22 s. The second run starts 9 s after the first.
+
+| | Before | After |
+| --- | --- | --- |
+| A run failed with the trace ENOENT | 2 of the 2 tries that got that far; the third lost a run to ENOMEM first | 0 of 3: all six runs flaky, as the spec intends |
+
+**What the clone does not remove.**
+- **Its setup still reads the checkout through the share:** one fetch, and each uncommitted file.
+- **What that cost while it was being built:**
+  - From empty clones, a full fetch failed twice in a row with "bad pack header". The run now fetches only the commit it runs.
+  - Two runs at once each failed to read an uncommitted file twice in a row, 5 s apart. Those reads now get five tries, 10 to 40 s apart.
+- **On the final measurement,** from empty clones, none needed a second try, so the five tries were not exercised.
+- **The scans themselves still happen.** `retired.ts` and `outbound-links.ts` read the repository at import, so every
+  collection pays for them, even for specs nobody selected. The clone makes those reads cheap; it does not stop them.
+
 ## Page load
 
 How long the main map takes to appear, and what it downloads first ([#1454](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1454)). Measured with

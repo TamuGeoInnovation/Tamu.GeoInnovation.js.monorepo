@@ -59,8 +59,11 @@ export function parseDefinition(file: string, source: string): DefinedMap | null
   // The name may be single- or double-quoted: an apostrophe in the name forces double quotes, as in
   // `name: "Men's Basketball"`. Matching only single quotes missed both basketball maps, which is
   // how #1427 found this - the scoped run refused to narrow rather than narrowing wrongly.
+  //
+  // Comment lines may come between the brace and the id: the 150th Opening Ceremony's explains why its id is
+  // `150th-kickoff`, and until #2068 retired it that comment kept the map from being read at all.
   const configuration = source.match(
-    /: EventConfiguration = \{\r?\n\s+id: '([^']+)',\r?\n\s+name: (?:'([^']*)'|"([^"]*)")/
+    /: EventConfiguration = \{\r?\n(?:\s*\/\/[^\n]*\r?\n)*\s+id: '([^']+)',\r?\n\s+name: (?:'([^']*)'|"([^"]*)")/
   );
 
   if (!configuration) {
