@@ -116,7 +116,9 @@ test.describe('an event map knows whether its event is over', () => {
      * exists once one has.
      */
     test(`${route} says the event has passed long after it, and the map still works`, async ({ page }) => {
-      await page.clock.setFixedTime(WELL_AFTER);
+      // install, not setFixedTime: the clock starts at this date and then runs, which the map needs to finish loading.
+      // A frozen clock never lets it report ready (as map-notice.spec.ts found).
+      await page.clock.install({ time: WELL_AFTER });
       await page.goto(route, { waitUntil: 'domcontentloaded' });
 
       // The map and its notice take a moment; the builder routes never draw a map.
