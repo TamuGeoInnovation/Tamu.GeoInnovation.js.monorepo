@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- **Batch a111 (#2081)** next, from 10:19 AM Central.
+- **Batch a111 (#2081, Points of Interest symbol size)**, started 10:19 AM Central, in C:/TAMU/wt-2081. Now: reading the service and docs/map-layers.md.
 
 ## Finished
 - **Batch g53 (#3862, eight partial-update routes)** (report `laptop/reports/2026-11-26-g53.md`): **branch ready: `fix/3862-partial-updates-keep-fields`** (`96e5dc79e`), stacked on #3861. Eight round-trip specs red then green; check Exit 0.
