@@ -65,3 +65,49 @@ The check is that no map shows a blocking dialog when its dates are in the past,
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #2068` as the only closing keyword - **no closing keyword for #2039**, which waits on the team. Before and after images of one past map, desktop and phone, with the notice held open (hover to pause it). Release-notes entry with its *What to test on dev* row. Report `reports/2026-11-30-a112.md` with which existing notice you reused, the three maps you retired, the red failure text, and anything you refused to delete. Then say "branch ready: fix/2068-past-event-notice".
+
+## Batch a117 (aggiemap: the GIS team's routing and trip faults get checks - #2592, #2614, #2845; 30 November 2026, 12:10 PM Central, from `work (aggiemap)`) (High) - **after a108, before a112**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### The shape every batch in this series follows (the maintainer's 1A, 30 November 2026)
+
+**Twenty of the thirty open bugs are the GIS team's, and nothing watches any of them.** Only #2702, #2845 and #555 are mentioned anywhere in the suite. So when they fix one, nobody notices, and the issue stays open for ever - which is why the open count does not fall.
+
+`services.spec.ts` already has the pattern this series copies, at the end of its own check:
+
+```
+`${url} answers again; remove it from allowedServiceFailures (${known})`
+```
+
+**A check that asserts the fault is still there, and fails when it goes away**, naming the issue to close. Not a check that tolerates it silently.
+
+The rules for every one of these:
+
+1. **Ask the service, do not assume.** Each test queries the live service and asserts the fault as the issue records it, with the numbers in the issue. If the fault is **already gone**, that is the best possible outcome: say so in the report with what you asked and what came back, write no test for it, and I close the issue.
+2. **The failure message is the deliverable.** When the GIS team fixes it, the test fails, and the message must tell a stranger at 3 AM exactly what to do: what was wrong, that it now looks right, and `close #N and delete this test`. A message that only says "expected 32, got 0" wastes the fix.
+3. **One new spec file per batch**, so these never conflict with each other. Its row goes in `docs/testing.md`; leave every number in that file alone, the Total included.
+4. **Production, not dev.** These are production data faults. Where a service is only on production, say so and skip on dev with a reason, as the suite does elsewhere.
+5. **No tolerating entries in `environments.json`** unless a fault makes an existing check fail today - these are new checks of their own, not allowances.
+6. **Nothing about how the application draws.** If a fault can only be seen in the application rather than asked of the service, say so and leave it out: it belongs with a different kind of check and I would rather have nothing than a flaky one.
+7. **An intermittent fault gets no test** unless you can make it deterministic. #4003 (count queries refused about one attempt in three) is the example: a test that needs nine attempts to be sure is a test that will fail for the wrong reason. Say so rather than writing it.
+
+### This batch's three
+
+- **[#2592](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2592)** - the new routing network has no `Drive_ADA` or `Bus_ADA`, so accessible driving and bus directions cannot be offered. Ask the network service what travel modes it publishes; the test fails the day those two appear.
+- **[#2614](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2614)** - a short bus trip is routed round a 6-mile loop. Solve the trip the issue names and assert the length is still wrong, with the figure from the issue. If the service now returns a sane route, that is a fix and the issue closes.
+- **[#2845](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2845)** - MSC entrance FID 111 locates onto a disconnected piece of the network. It is cited once in the suite already: **find that mention first** and say whether it already watches this. If it does, this one needs nothing and you say so.
+
+`test/smoke/aggiemap/gis-faults-routing.spec.ts`, three tests, one row in `docs/testing.md`.
+
+### Branch and don't touch
+
+`test/2592-2614-2845-routing-faults` from the latest `development`. Laptop has `layer-order.spec.ts` (a115) and the 3D elevation work (a116); I have `scripts/tidy.sh`, `apps/aggiemap-angular/src/web.config`, `.github/workflows/`, `libs/maps/esri/src/lib/services/map/map.service.ts` (#1732) and a spec of my own in this series, `gis-faults-structures.spec.ts`. **Do not edit `environments.json`.**
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line, `Closes #N` **for none of the three** - they stay open until the GIS team fixes them - and instead a line saying which issues the new tests watch. Take the `no-visible-change` label. Report `reports/2026-11-30-a117.md` with, for each of the three, what you asked the service and what came back. Then say "branch ready: test/2592-2614-2845-routing-faults".
+
+**a112 (#2068) follows this**, unchanged.
