@@ -80,7 +80,9 @@ export const SoftballParking_DevelopmentLayerSources: LayerSource[] = SoftballPa
 ).map((source) =>
   athleticsDevelopmentSource({
     id: (source as { id: string }).id,
-    url: `${eventUrl}/${softballParkingDevelopmentIndex[(source as { id: string }).id]}`
+    url: `${eventUrl}/${softballParkingDevelopmentIndex[(source as { id: string }).id]}`,
+    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
+    icons: (source as { id: string }).id === SoftballParkingDefinitions.ACCESSIBLE_PARKING.id
   })
 );
 

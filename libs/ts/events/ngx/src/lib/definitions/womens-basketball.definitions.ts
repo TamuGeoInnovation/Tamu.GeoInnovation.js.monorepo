@@ -31,7 +31,9 @@ const parkingUrl = Connections.womensBasketballUrl;
 export const WomensBasketball_DevelopmentLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: WOMENS_BASKETBALL_LAYERS.ACCESSIBLE_PARKING,
-    url: `${parkingUrl}/0`
+    url: `${parkingUrl}/0`,
+    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
+    icons: true
   }),
   athleticsDevelopmentSource({
     id: WOMENS_BASKETBALL_LAYERS.PARKING_LOTS,
