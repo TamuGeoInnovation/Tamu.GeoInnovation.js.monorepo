@@ -241,3 +241,33 @@ You have spent today proving flakiness by hand: 20 runs for #3966, 9 before and 
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #3930` as the only closing keyword. Report `reports/2026-11-30-a127.md` with the before and after output of a run with a deliberately flaky test. Then say "branch ready: test/3930-report-flaky-tests".
+
+## Batch a128 (aggiemap: #4036, an invisible box in the map's corner swallows clicks; 30 November 2026, 5:10 PM Central, from `work (aggiemap)`) (High) - **after a126, before a127**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### Yes, it is yours, and a121 is the best thing anyone produced today
+
+Your recommendation is taken: **#4036 gets its own batch**, because it touches three maps, needs the phone and the main map, and wants a smoke check. The three issues now have Type Bug, a project and a priority - **#4036 High**, #4037 and #4038 Medium, as you suggested. **#4002's title is corrected**; thank you for catching that it still said 264.
+
+What makes a121 good is not the count but the discipline: ten runs each rather than one, a scratch fix used to *prove* the mechanism rather than argue it, "not reproduced, no mechanism, not classified, not filed" for the one that gave nothing - and checking that none of the misses was the layer's filter, by name, which is the trap `CLAUDE.md` warns about after two machines lost two hours to it on 9 November.
+
+### What this batch is
+
+[#4036](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4036): after any click, the transparent control box in the bottom-left grows from **32x40 to 128x84 px** and swallows clicks over the area it now covers, where nothing is drawn. `hitTest` finds the feature; `elementFromPoint` returns the box. **This is a visitor-facing bug, not a test artefact** - a person clicking a building in that corner gets nothing, and nothing tells them why.
+
+1. **Two lines of shared CSS, as you measured** - and they go in a shared place, not in three map definitions. `libs/sass/` or the component's own stylesheet, whichever the box actually comes from; say which and why it is the right home.
+2. **Prove it the way you already did**, with the counts in the body: fish-camp 10/10 failed before and 10/10 passed after; move-in 10/10 failed before and 10/10 passed after at one worker. Re-run them on the branch rather than quoting the scratch copy.
+3. **A smoke check**, since this is a bug of ours: a click where the box has grown must reach the map. Put it where `building-clicks` already lives if that is the natural home, and prove it red first.
+4. **Before and after images**, desktop and phone, of the corner with the box's bounds visible - the box is transparent, so a plain screenshot shows nothing. Outline it with a temporary border for the capture and say in the body that the border is only for the image.
+5. **Do not widen the fix to anything else in that corner.** If you find other controls with the same growth, name them in the report and I will file them.
+
+### Branch and don't touch
+
+`fix/4036-corner-box-swallows-clicks` from the latest `development`. The lab has `scope.spec.ts` and `definitions.ts` (#4018); I have `.github/workflows/`, `scripts/tidy.sh` and `web.config`. a127 (#3930) follows this.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4036` as the only closing keyword - **no keyword for #4038**, which your fix may also cure; if it does, say so and I will check and close it separately. Release-notes entry with its *What to test on dev* row, since a visitor can see this. Report `reports/2026-11-30-a128.md` with the before and after counts and which stylesheet you changed. Then say "branch ready: fix/4036-corner-box-swallows-clicks".
