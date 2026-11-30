@@ -95,6 +95,10 @@ export const KickoffAtKyleTs: AggiemapCustomMapConfiguration = {
     // announced -- if the same applies here, set this to false.
     visible: true,
     type: 'event',
+    // The 150th anniversary is over and will not come back (Kickoff at Kyle, 2 October 2026), so its map is retired (#2068):
+    // its address opens the ended page, and it is listed nowhere. Retired rather than deleted, so an old link
+    // still explains itself.
+    status: 'retired',
     // Listed on Campus Events and on the 150th Anniversary page. Both, not either:
     // these are campus events that also belong to the anniversary set.
     mapTypes: ['campus', '150'],

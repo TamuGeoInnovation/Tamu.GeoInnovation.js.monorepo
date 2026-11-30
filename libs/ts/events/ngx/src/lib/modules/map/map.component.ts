@@ -32,7 +32,7 @@ import { eventHasPassed } from '@tamu-gisc/common/utils/date';
 import { EventSettingsService } from '../../services/settings/event-settings.service';
 import { EventService } from '../../services/event/event.service';
 import { ModalService } from '@tamu-gisc/ui-kits/ngx/layout/modal';
-import { EventPassedWarningComponent, MapNoticeComponent } from '@tamu-gisc/aggiemap/ngx/ui/shared';
+import { MapNoticeComponent } from '@tamu-gisc/aggiemap/ngx/ui/shared';
 import { ReveilleConsoleLogComponent } from '@tamu-gisc/ui-kits/ngx/branding';
 
 import { NgClass, AsyncPipe } from '@angular/common';
@@ -162,17 +162,30 @@ export class MapComponent implements OnInit, OnDestroy {
     // Whether this map's event is over: every one of its dates has fully ended, in local time. Shared
     // with the rest of AggieMap through `eventHasPassed`; reading `'2026-10-02'` as UTC midnight here
     // called the 150th Opening Ceremony over on the evening of 1 October (#1298).
-    // The popup waits one full day after the last date, so an event is never called over while people
+    // The notice waits one full day after the last date, so an event is never called over while people
     // may still be using its map on the day, or the morning after.
     const passed = eventHasPassed(root?.configuration?.eventDates, Date.now(), EVENT_PASSED_GRACE_DAYS);
 
-    // Either the passed-event warning or this map's one-off notice (a venue change, a closure), never
+    // Either the passed-event notice or this map's one-off notice (a venue change, a closure), never
     // both. A map whose event is over should say so rather than announce a change to something that
-    // has already happened - and two modals opened together left the second one as an empty box with
-    // only its close button. This no longer relies on a notice being removed before its event ends.
+    // has already happened. This no longer relies on a notice being removed before its event ends.
+    //
+    // That the event is over is a notice, not a dialog (#2068): a dialog over the map was a dead end
+    // for anyone who reached a past map - sixteen of them on 30 November 2026 - while the map behind
+    // it still works. The same notices an upcoming event raises; the visitor can close it, and it
+    // goes by itself after a few seconds.
     try {
       if (passed) {
-        this.ms.open<boolean>(EventPassedWarningComponent, { data: root?.configuration?.eventPassedWarning });
+        const warning = root?.configuration?.eventPassedWarning;
+
+        this.ns.toast({
+          id: `event-passed-${root?.configuration?.id}`,
+          title: warning?.title || 'This event has passed',
+          message: [
+            warning?.message || 'The information on this map may be outdated and should be used for informational purposes only.',
+            warning?.followupMessage || 'A new map will be released as we get closer to the next upcoming date for this event.'
+          ].join(' ')
+        });
       } else {
         const notice = root?.configuration?.notice;
 
