@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a108** (#3967, #3966), 10:31 AM Central: before measured (name filter 5 of 10 lost to ENOMEM; collision ENOENT in both tries that got that far); the volume runner committed (`18b1459bb`), now measuring the same ten starts and three collision tries on it.
+- Nothing: a108 reported at 11:52 AM Central; a117 next.
 
 ## Finished
+- **Batch a108** (report `home/reports/2026-11-30-a108.md`, 11:52 AM Central): `fix/3967-smoke-run-in-volume` at `741ce134b` ready (pre-pr-check Exit 0, --closes 3966,3967); runs from a volume clone; name-filter starts lost 5 of 10 before, 0 of 10 after (267 s to 214 s median); #3966 collisions ENOENT before, 0 of 3 after; local tiers unchanged, not run; no questions.
 - **Batch a104** (report `home/reports/2026-11-29-a104.md`, 3:18 PM Central): `docs/1732-1889-3d-after-vtbase4` at `29dab376c` pushed; #1889 gone (3D in 17 to 26 s on both basemaps), #1732 unchanged (vector blank 3 to 6 s against raster under 1 s), recorded in build-times.md, three comments corrected; pre-pr-check Exit 0 at 3:27 PM with the body closing #1889 (the director's B), #1732 left open.
 - **Batch a106** (report `home/reports/2026-11-29-a106.md`, 3:18 PM Central): `fix/3776-codeql-high-alerts` at `71ce9b05b` ready (pre-pr-check Exit 0); the three path guards reshaped to the form CodeQL reads (behaviour identical, 13 of 13), the UES spec compares its URL as text; nothing dismissed; no questions.
 - **Batch a102** (report `home/reports/2026-11-29-a102.md`, 2:02 PM Central): `fix/1437-upcoming-event-toasts` at `546928bd8` ready (pre-pr-check Exit 0); 150 Cake & Ice Cream and Soccer raise a notice to their own maps; red 2 of 2, green 7 of 7; images with the clock set inside each window; no questions.
