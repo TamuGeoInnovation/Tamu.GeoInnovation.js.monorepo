@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a108** (#3967), step 1, 10:00 AM Central: 0 of 10 single starts and 0 of 10 two-at-a-time starts lost (a one-test spec); now a92's own command, `one "3D is a globe"`, ten starts, before deciding the rate.
+- **Batch a108** (#3967, #3966), 10:31 AM Central: before measured (name filter 5 of 10 lost to ENOMEM; collision ENOENT in both tries that got that far); the volume runner committed (`18b1459bb`), now measuring the same ten starts and three collision tries on it.
 
 ## Finished
 - **Batch a104** (report `home/reports/2026-11-29-a104.md`, 3:18 PM Central): `docs/1732-1889-3d-after-vtbase4` at `29dab376c` pushed; #1889 gone (3D in 17 to 26 s on both basemaps), #1732 unchanged (vector blank 3 to 6 s against raster under 1 s), recorded in build-times.md, three comments corrected; pre-pr-check Exit 0 at 3:27 PM with the body closing #1889 (the director's B), #1732 left open.
