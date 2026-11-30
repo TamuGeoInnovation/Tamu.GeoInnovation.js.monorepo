@@ -45,8 +45,9 @@
 # read crossed Docker's file sharing from the Windows drive, and collection - which scans the repository - failed
 # with ENOMEM on a third of all starts, and once on 13 of 15. It is the fault scripts/check-in-volume.sh exists for,
 # and the same remedy: that script's mount of the main checkout read-only at /src (a worktree's .git points at a
-# Windows path the container cannot follow), its fetch into a clone kept in a volume, its retry_once around every
-# read of the share, and its container_free to keep two runs out of one volume. Each run:
+# Windows path the container cannot follow), its fetch into a clone kept in a volume, and its container_free to keep
+# two runs out of one volume. Each read of the share still left is tried up to five times, not twice as there, because
+# two runs starting at once failed the same read twice in a row. Each run:
 #   - takes the first free volume of tamu-js-smoke-src-1, -2 and -3, so up to three runs can go at once, each in its
 #     own clone; a fourth waits for none and stops, saying so;
 #   - fetches this checkout's commit into it, then copies over it this checkout's uncommitted edits, added files and
@@ -124,7 +125,7 @@ smoke_volume() {
   return 1
 }
 
-# check-in-volume.sh's container_free and retry_once (#3695); sourcing it defines them and stops before its own run.
+# check-in-volume.sh's container_free (#3406); sourcing it defines it and stops before its own run.
 # shellcheck source=../../../scripts/check-in-volume.sh
 . "$(git rev-parse --show-toplevel)/scripts/check-in-volume.sh"
 
@@ -205,12 +206,23 @@ echo "Smoke suite: $env_name, $tier tier, $image, from a clone in $source_volume
 # what the suite wrote. POSIX sh, since the Playwright image's sh is dash.
 prepare='
 set -u
-step() { shift; "$@"; }
+# Every read of the checkout through the share gets five tries, 10 to 40 s apart. Two runs starting at once failed the
+# same read twice in a row, five seconds apart, so the one retry check-in-volume.sh allows was not enough here (#3967).
+retry() {
+  label="$1"; n=1
+  shift
+  until "$@"; do
+    [ "$n" -lt 5 ] || return 1
+    echo "=== $label failed (try $n of 5); reading the checkout through Docker file sharing fails now and then, so trying again in $((n * 10)) s (#3967)"
+    sleep $((n * 10))
+    n=$((n + 1))
+  done
+}
 git config --global --add safe.directory "*"
 [ -d .git ] || git init -q
 # Only that commit, never its history: the run needs none (quick works out its changes on the host), and a full first
 # fetch into an empty clone read the whole history through the share and failed twice in a row with "bad pack header".
-retry_once "fetch $SMOKE_COMMIT from the checkout" git fetch -q --depth=1 /src "$SMOKE_COMMIT" || exit 3
+retry "fetch $SMOKE_COMMIT from the checkout" git fetch -q --depth=1 /src "$SMOKE_COMMIT" || exit 3
 git checkout -q -f --detach FETCH_HEAD && git clean -fdq || exit 3
 overlay() {
   printf "%s\n" "$SMOKE_CHANGES" | while IFS= read -r f; do
@@ -221,7 +233,7 @@ overlay() {
     esac
   done
 }
-retry_once "copy the uncommitted changes" overlay || exit 3
+retry "copy the uncommitted changes" overlay || exit 3
 node -e "$SMOKE_NODE" -- "$@"
 code=$?
 rm -rf /host/test-results
@@ -283,8 +295,7 @@ docker run --rm --name "smoke-$source_volume" ${network_args[@]+"${network_args[
   -e SMOKE_ENV="$env_name" -e SMOKE_VOLUME="$volume" -e PW_VERSION="$pw_version" -e NPM_CONFIG_UPDATE_NOTIFIER=false -e UPDATE_FRAMING_BASELINE -e AGGIEMAP_SMOKE_TIER -e AGGIEMAP_SMOKE_CHANGED -e AGGIEMAP_SMOKE_BLANK_LOADS \
   -e AGGIEMAP_SMOKE_BASEMAP_LOADS -e AGGIEMAP_SMOKE_BASEMAP_MAX_FAILED_RATE -e AGGIEMAP_SMOKE_DEPLOYED_TAG -e AGGIEMAP_SMOKE_UNDEPLOYED_COMMITS \
   -e AGGIEMAP_SMOKE_FRAMING="${AGGIEMAP_SMOKE_FRAMING:-release}" "$image" \
-  sh -c "$(declare -f retry_once)
-$prepare" smoke "$@" 2>&1 | tee "$output"
+  sh -c "$prepare" smoke "$@" 2>&1 | tee "$output"
 code=${PIPESTATUS[0]}
 set -e
 run_times_record docs/build-times/runs "$started" smoke \
