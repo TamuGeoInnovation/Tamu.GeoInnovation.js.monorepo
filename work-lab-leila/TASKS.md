@@ -9,6 +9,10 @@
 
 The maintainer freed this machine at about 9:35 AM Central today - the student's session is finished. **AggieMap is the whole focus now; GIS Day is wrapped.** Your last batch here was g242 on 27 November, which was git only.
 
+### Changed again at 11:15 AM: a110 is withdrawn entirely; your batch is a113 (#555)
+
+**Do not do a110.** #2472 went to me earlier and I answered it on the issue (it did not reproduce: the dev server served in 119 s on a fresh volume). #2397 has gone to the laptop, because this machine had not pushed since 27 November. **a113 (#555), below, is your batch** - it needs a real screen, which is why it is still here.
+
 ### Changed at 10:45 AM: #2472 is mine now, so a110 is #2397 only
 
 **Do not do the #2472 half below.** This machine had not pushed since 27 November when a110 was written, and the dev-server stall needs a machine with Docker free now rather than whenever this session starts, so I am doing it here. Everything about #2397 stands exactly as written, and a113 (#555) still follows.
