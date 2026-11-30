@@ -1,4 +1,5 @@
 import { DataSource, Repository } from 'typeorm';
+import { firstValueFrom, isObservable } from 'rxjs';
 
 import { ManagementService } from '@tamu-gisc/common/nest/auth';
 
@@ -14,6 +15,7 @@ describe('ClassProvider queries, built by typeorm', () => {
   let dataSource: DataSource;
   let provider: ClassProvider;
   let classRepo: Repository<Class>;
+  let statements: Array<{ sql: string; parameters: Array<unknown> }>;
 
   // A season as the API loads it: its nullable columns come back null, not undefined.
   const season = Object.assign(new Season(), { guid: 's-1', year: 2026, active: true, startDate: null, endDate: null });
@@ -24,7 +26,7 @@ describe('ClassProvider queries, built by typeorm', () => {
 
   beforeAll(async () => {
     dataSource = await queryCheckingDataSource();
-    recordWrites(dataSource);
+    ({ statements } = recordWrites(dataSource));
   });
 
   beforeEach(() => {
@@ -84,5 +86,30 @@ describe('ClassProvider queries, built by typeorm', () => {
 
   it("builds a class's attendance roster", async () => {
     await expect(provider.getSimplifiedAttendance('c-1')).resolves.toEqual([]);
+  });
+
+  // #4010: a roster's count was every check-in the student ever made, so a returning student's file carried last year's
+  // sessions, and a session checked in to twice counted twice. It counts the class's own season's sessions, once each.
+  it("counts each student's distinct sessions in the class's own season", async () => {
+    const loaded = Object.assign(new Class(), { guid: 'c-1', season, students: [{ accountGuid: 'acct-1' }] });
+    const classQuery = { leftJoinAndSelect: () => classQuery, where: () => classQuery, getOne: async () => loaded };
+    classRepo.createQueryBuilder = (() => classQuery) as never;
+    provider = new ClassProvider(
+      classRepo,
+      queryCheckingRepository(dataSource, CheckIn),
+      { getUserMetadata: async () => ({ user_info: { id: 'acct-1' } }) } as unknown as ManagementService,
+      seasonService
+    );
+    statements.length = 0;
+
+    const result = await provider.getSimplifiedAttendance('c-1');
+    if (isObservable(result)) {
+      await firstValueFrom(result);
+    }
+
+    const count = statements.find((s) => /FROM "checkins"/i.test(s.sql));
+    expect(count?.sql).toMatch(/COUNT\(DISTINCT "event"\."guid"\)/i);
+    expect(count?.sql).toMatch(/"event"\."seasonGuid" = @\d+/i);
+    expect(count?.parameters).toContain('s-1');
   });
 });

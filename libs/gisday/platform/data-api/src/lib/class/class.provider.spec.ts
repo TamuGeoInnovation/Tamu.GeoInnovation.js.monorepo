@@ -21,7 +21,7 @@ describe('ClassProvider', () => {
 
   const queryBuilder = (result: unknown, kind: 'getOne' | 'getRawMany' = 'getOne') => {
     const qb: Record<string, Mock> = {};
-    for (const m of ['leftJoinAndSelect', 'select', 'addSelect', 'where', 'groupBy']) {
+    for (const m of ['leftJoinAndSelect', 'innerJoin', 'select', 'addSelect', 'where', 'andWhere', 'groupBy']) {
       qb[m] = vi.fn(() => qb);
     }
     qb.getOne = vi.fn().mockResolvedValue(kind === 'getOne' ? result : null);

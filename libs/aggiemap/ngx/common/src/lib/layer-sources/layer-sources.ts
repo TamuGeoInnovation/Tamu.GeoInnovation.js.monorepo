@@ -29,10 +29,17 @@ export const ThreeDLayers: Array<LayerSource> = [
       outFields: ['*'],
       definitionExpression: "WhereFrom = 'arch'",
       popupEnabled: false,
+      // Each building's base on the ground, wherever its model's own heights put it (#555). The models carry their real
+      // ground elevation, 85.7 to 111.5 m across the 731 of them, and this scene's ground is flat at 0 m (it has no
+      // elevation layer), so no one offset can be right: `absolute-height` with -107 m, used until 30 November 2026,
+      // buried 182 buildings to the roof and sank 519 by more than a metre (Entomology Research Lab 0815's base at
+      // -4.6 m, where it showed as a flat slab that flickered against its footprint), and floated 96 by up to 4.5 m.
+      // Checked on dev against Entomology Research Lab and four buildings that looked right before - Academic Building,
+      // Rudder Tower, Evans Library and Kyle Field - which look the same (docs/screenshots/555-3d-buildings/).
+      // `relative-to-ground` with no offset is not the same thing: it adds the models' 100 m to the ground, and every
+      // building floats out of view. `three-d-buildings.spec.ts` checks where the layer places them.
       elevationInfo: {
-        mode: 'absolute-height',
-        offset: -107,
-        unit: 'meters'
+        mode: 'on-the-ground'
       },
       renderer: {
         type: 'simple',
