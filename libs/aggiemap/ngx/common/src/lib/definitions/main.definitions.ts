@@ -322,6 +322,13 @@ export function MainMapLayerSources(
       popupComponent: definitions.POINTS_OF_INTEREST.popupComponent,
       listMode: 'show',
       visible: false,
+      // An override (docs/map-layers.md): the service and its portal item publish a circle 4 points across (asked on 30
+      // November 2026: a simple marker of 4 at the service, a CIM vector marker of 4 in the item), which cannot be seen
+      // beside the 14-point accessible-entrance markers on the same map (#2081). Only the size changes; the colour,
+      // outline and shape are the service's. 8 is the smallest that reads as a marker beside them (4, 8, 10, 12 and 14
+      // compared, docs/screenshots/2081-poi-symbol-size/). Asked of the GIS team in #3995; take this out when the service
+      // publishes a marker that can be seen - it already does nothing to a marker of 8 or more.
+      minimumMarkerSize: 8,
       native: {
         ...commonLayerProps
       }

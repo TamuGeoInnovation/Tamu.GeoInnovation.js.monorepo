@@ -129,6 +129,19 @@ It does not replace the service's symbol; it stops a non-square picture marker b
 are fine to keep when the service's marker is not square, and they are not what [#1508][1508] is
 removing.
 
+## A marker too small to see
+
+`minimumMarkerSize` on a layer source draws every point marker the layer's renderer has at least that many points
+across, and changes nothing else: the colour, the outline, the shape and the classes stay the portal item's or the
+service's, read when the layer loads. It is an override, so it carries the comment [below](#if-you-do-override-something),
+and it is right only when the published marker cannot be seen. Points of Interest's service publishes a circle 4 points
+across beside 14-point accessible-entrance markers, so the main map draws it at 8, chosen from five sizes captured side
+by side, while the GIS team is asked to publish one that can be seen
+([#2081](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2081),
+[#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995)). A marker already at the
+minimum or larger is left exactly as published, so a service that is fixed is drawn as published again before anyone
+removes the setting. `marker-size.spec.ts` checks each layer that sets it.
+
 ---
 
 ## Titles
