@@ -258,6 +258,15 @@ jobs:
 
           rm -rf test/smoke/aggiemap
           git checkout "$AGGIEMAP_SMOKE_DEPLOYED_TAG" -- test/smoke/aggiemap playwright.aggiemap-smoke.config.ts
+
+          # libs as well, and for a reason that cost a whole night's run (#4039): the suite does not only
+          # import from libs, it READS FILES UNDER libs AS TEXT - retired.ts, scope.ts and definitions.ts all
+          # do. Handed the tip's libs, the tag's suite threw while loading and not one test ran on either
+          # environment. `rm -rf` first for the same reason as above: checkout adds and overwrites, never
+          # deletes.
+          rm -rf libs
+          git checkout "$AGGIEMAP_SMOKE_DEPLOYED_TAG" -- libs
+
           git checkout HEAD -- test/smoke/aggiemap/environments.json
 
           # Said in the log, because a reader of a red run needs to know which specs ran.
