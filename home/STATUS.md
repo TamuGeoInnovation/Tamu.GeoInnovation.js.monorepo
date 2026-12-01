@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a129** (#4070, step 2 of the unwinding), `refactor/4070-ring-day-graduation-standalone`, since about 1:55 AM Central, 1 December: expanded and committed locally, checks next.
+- Nothing: listening, 2:10 AM Central, 1 December. Not starting step 4.
 
 ## Finished
+- **Batch a129** (report `home/reports/2026-12-01-a129.md`): `refactor/4070-ring-day-graduation-standalone` ready (pre-pr-check Exit 0); all five resolved definitions identical; graduation-summer already standalone; no questions.
 - **Batch a128** (report `home/reports/2026-12-01-a128.md`): `refactor/4069-satellite-campus-standalone` at `584d9ff57` ready (pre-pr-check Exit 0, both apps built); all ten snapshots byte-identical.
 - **Batch a126** (report `home/reports/2026-12-01-a126.md`): `fix/4060-definedmaps-drops-tailgating` at `bfb2482ea` ready (pre-pr-check Exit 0); 67 of 70 definitions read before, 68 after, two built in code.
 - **Batch a125** (report `home/reports/2026-11-30-a125.md`): merged code at `03685af20`, 0 of 10 lost, median 225.5 s; warm clone, no read retried, so the five tries and the setup reads are still untested.
