@@ -1,6 +1,10 @@
+import * as fs from 'fs';
+
 import { Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
+import { definedMaps } from './definitions';
+import { MANIFEST_PATH, MapManifest } from './global-setup';
 import { PROBE_GLOBAL } from './map-probe';
 import { retiredMaps } from './retired';
 
@@ -32,8 +36,29 @@ const LISTING_PAGES = [
   '/all-maps/operations'
 ];
 
-/** A current map every environment lists, so an empty search cannot pass by finding nothing at all. */
-const CURRENT = 'Kickoff at Kyle';
+/**
+ * Maps that are current here, most likely first, so an empty search cannot pass the checks below by finding
+ * nothing at all.
+ *
+ * Read from the definitions rather than named (#4088). It was ``'Kickoff at Kyle'``, and #2068 then retired
+ * that map, so the control that proves search works became a map search is **right** not to offer - and the
+ * failure said search should have found it. Nothing connected the definition's `status` to the spec naming it.
+ *
+ * A map both not retired and listed by this environment cannot become a retired map. Several are tried and one
+ * has to be offered, which is the guard’s actual job - proving search returns results at all - and is stronger
+ * than one hard-coded name, which only ever proved it for that name.
+ */
+const CURRENT_CANDIDATES = currentCandidates();
+
+function currentCandidates(): Array<{ name: string; id: string }> {
+  const listed = new Set((JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')) as MapManifest).maps);
+
+  return definedMaps()
+    .filter((map) => !map.retired && listed.has(map.route))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    .slice(0, 5)
+    .map(({ name, id }) => ({ name, id }));
+}
 
 /** Dev's list of every event, retired ones included. Links inside it are not "offering" a map. */
 const ALL_EVENTS = '.all-events-section';
@@ -79,8 +104,27 @@ test.describe('retired maps', () => {
   test('search does not offer a retired map', async ({ page }) => {
     await page.goto('/all-maps');
 
-    const current = await searchResults(page, CURRENT);
-    expect(current, `searching "${CURRENT}" should find it, or this test proves nothing`).toContain(CURRENT);
+    expect(
+      CURRENT_CANDIDATES.length,
+      'no map in the definitions is both current and listed here, so search cannot be proved to work at all'
+    ).toBeGreaterThan(0);
+
+    const offered: string[] = [];
+
+    for (const candidate of CURRENT_CANDIDATES) {
+      const results = await searchResults(page, candidate.name);
+
+      if (results.includes(candidate.name)) {
+        offered.push(candidate.name);
+        break;
+      }
+    }
+
+    expect(
+      offered,
+      `search offered none of ${CURRENT_CANDIDATES.map((c) => c.name).join(', ')}, every one of them a current ` +
+        'map listed here, so the retired checks below would pass by finding nothing'
+    ).not.toEqual([]);
 
     for (const map of RETIRED) {
       for (const term of [map.name, map.id]) {
