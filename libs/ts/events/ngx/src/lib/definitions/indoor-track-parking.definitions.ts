@@ -42,48 +42,6 @@ export const IndoorTrackParkingDefinitions = {
   }
 };
 
-export const IndoorTrackParkingColdLayerSources: LayerSource[] = [
-  {
-    type: 'feature',
-    id: IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id,
-    title: IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.name,
-    url: IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.url,
-    visible: true,
-    listMode: 'show',
-    // Overridden (#1992): the service's renderer, copied from Soccer and Softball's, gives its wheelchair
-    // symbol only to `Disabled,Soccer` and `Disabled,Softball`, so none of the `Disabled,TrackIndoor`
-    // spaces was drawn and the legend entry was empty. Every space the expression below selects is drawn
-    // with the service's own symbol. Remove once the service's renderer names `TrackIndoor`.
-    symbolFromServiceClass: 'Accessible Parking',
-    native: {
-      outFields: ['*'],
-      // The view holds every event's points, of every kind; only the accessible spaces belong here, and
-      // with one symbol for all of them nothing else may be selected.
-      definitionExpression: `event = 'TrackIndoor' AND type IN ('Accessible', 'Disabled')`
-    }
-  } as unknown as LayerSource,
-  {
-    type: 'feature',
-    id: IndoorTrackParkingDefinitions.PARKING.id,
-    url: IndoorTrackParkingDefinitions.PARKING.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      outFields: ['*']
-    }
-  },
-  {
-    type: 'feature',
-    id: IndoorTrackParkingDefinitions.BUILDING.id,
-    url: IndoorTrackParkingDefinitions.BUILDING.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      outFields: ['*']
-    }
-  }
-];
-
 /**
  * Indoor Track on the development GIS server (#2143).
  *
@@ -98,18 +56,20 @@ export const IndoorTrackParkingColdLayerSources: LayerSource[] = [
  * Derived from the production sources so the popups, definition expressions and draw order cannot
  * drift from them; only the layer indexes move.
  */
-const indoorTrackParkingDevelopmentIndex: Record<string, number> = {
+const indoorTrackParkingLayerIndex: Record<string, number> = {
   [IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id]: 0,
   [IndoorTrackParkingDefinitions.BUILDING.id]: 1,
   [IndoorTrackParkingDefinitions.PARKING.id]: 2
 };
 
-export const IndoorTrackParking_DevelopmentLayerSources: LayerSource[] = IndoorTrackParkingColdLayerSources.filter(
-  (source) => (source as { id: string }).id in indoorTrackParkingDevelopmentIndex
-).map((source) =>
+export const IndoorTrackParkingLayerSources: LayerSource[] = [
+  IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING,
+  IndoorTrackParkingDefinitions.PARKING,
+  IndoorTrackParkingDefinitions.BUILDING
+].map((definition) =>
   athleticsDevelopmentSource({
-    id: (source as { id: string }).id,
-    url: `${eventUrl}/${indoorTrackParkingDevelopmentIndex[(source as { id: string }).id]}`
+    id: definition.id,
+    url: `${eventUrl}/${indoorTrackParkingLayerIndex[definition.id]}`
   })
 );
 
@@ -136,9 +96,10 @@ export const IndoorTrackParkingTs: AggiemapCustomMapConfiguration = {
   options: IndoorTrackParkingOptions,
   // One schema everywhere (#2453). The athletics services are being republished so that production
   // carries what development already does, and the old production columns are abandoned - so the
-  // two-schema fork this map carried is gone and every environment reads these sources. The array
-  // the old production sources lived in stays only where these are derived from it.
-  sources: IndoorTrackParking_DevelopmentLayerSources,
+  // two-schema fork this map carried is gone and every environment reads these sources. The array the
+  // old production sources lived in went with #2606: nothing sent it, and its indexes and filters had
+  // stopped matching any service.
+  sources: IndoorTrackParkingLayerSources,
   references: INDOOR_TRACK_PARKING_LAYERS,
   discover: {
     id: IndoorTrackParkingConfiguration.id,
