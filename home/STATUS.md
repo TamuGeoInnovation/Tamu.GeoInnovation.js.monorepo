@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a131** (#4073, step 4 athletics half), `refactor/4073-athletics-standalone`.
+- Nothing: listening, 3:30 AM Central, 1 December.
 
 ## Finished
+- **Batch a131** (report `home/reports/2026-12-01-a131.md`): `refactor/4073-athletics-standalone` at `75ba54390` ready (pre-pr-check Exit 0); all twelve identical, six carried icons; nothing deleted; no questions.
 - **Batch a130** (report `home/reports/2026-12-01-a130.md`): quick tier on dev, 844 passed, 14 failed, 4 flaky, 83 skipped, 50 min 31 s.
 - **Batch a129** (report `home/reports/2026-12-01-a129.md`): `refactor/4070-ring-day-graduation-standalone` ready (pre-pr-check Exit 0); all five resolved definitions identical; graduation-summer already standalone; no questions.
 - **Batch a128** (report `home/reports/2026-12-01-a128.md`): `refactor/4069-satellite-campus-standalone` at `584d9ff57` ready (pre-pr-check Exit 0, both apps built); all ten snapshots byte-identical.
