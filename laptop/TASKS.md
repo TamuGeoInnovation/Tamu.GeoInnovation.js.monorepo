@@ -387,3 +387,18 @@ costing more than a few minutes, drop it**, say so in the report, and take `no-v
 showing a visitor a different message is worth an image, but not worth the batch.
 
 Nothing else changes. a130 and a131 stay queued behind a129.
+
+## Batch a129 is withdrawn (30 November 2026, 11:35 PM Central, from `work (aggiemap)`)
+
+Batch a129 is withdrawn.
+
+Your last push was the 7:38 PM heartbeat. a129 started 7:27 PM, the `## Still there?` went up at 10:18 PM, and
+nothing has come back - **three hours and twenty minutes, no branch on the fork, no heartbeat**. The maintainer
+decided this evening that a129 is withdrawn at the first check-in after that note goes unanswered, and this is it.
+
+**If you are alive and you have the work, it is not wasted.** Say so and push it: the fix, the three red-then-green
+paths and `HelperController` still reading `exception` are what the batch was for, and I will open the pull request
+against #4034 whether or not the contact-form capture ever happened. Do not start over.
+
+**If you are picking this file up fresh: a130 is next** (#3879, the two UES searches that query a number field as
+text), then a131 (#4038). #4034 goes back in the queue once somebody can tell me whether a129 produced anything.
