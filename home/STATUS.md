@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a136** (#4102): layer-in-view three times from `7e6811309`, nothing else on the machine, since 12:28 PM Central.
+- Nothing: listening, 1:04 PM Central, 1 December.
 
 ## Finished
+- **Batch a136** (report `home/reports/2026-12-01-a136.md`): layer-in-view three times: 2 failed and 4 flaky, then 3 flaky, then 3 flaky. Micromobility draws in about 15 s alone, 50 to 59 s with six maps at once; the budget is 60. Two questions for the director.
 - **Batch a135**: withdrawn by the director, who is running the release tier. Home's had started seconds before and was stopped at 11:18 AM Central before its first test finished; no results, nothing filed.
 - **Batch a134** (report `home/reports/2026-12-01-a134.md`): `fix/4089-cim-symbols` at `418311fa8` ready (pre-pr-check Exit 0); dev 6 of 6 green, production still 6 of 6 red; no questions.
 - **Batch a133** (report `home/reports/2026-12-01-a133.md`): `fix/4093-building-link-neighbours` at `d8e840258` ready (pre-pr-check Exit 0); the framing moved on purpose (#2763); no questions.
