@@ -1,0 +1,1296 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Baseball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Baseball Parking",
+    "eventDates": [
+      "2027-02-19",
+      "2027-02-20",
+      "2027-02-21",
+      "2027-02-23",
+      "2027-02-24",
+      "2027-02-26",
+      "2027-02-27",
+      "2027-02-28",
+      "2027-03-02",
+      "2027-03-09",
+      "2027-03-12",
+      "2027-03-13",
+      "2027-03-14",
+      "2027-03-16",
+      "2027-03-23",
+      "2027-03-25",
+      "2027-03-26",
+      "2027-03-27",
+      "2027-04-06",
+      "2027-04-09",
+      "2027-04-10",
+      "2027-04-11",
+      "2027-04-13",
+      "2027-04-20",
+      "2027-04-23",
+      "2027-04-24",
+      "2027-04-25",
+      "2027-05-04",
+      "2027-05-07",
+      "2027-05-08",
+      "2027-05-09",
+      "2027-05-20",
+      "2027-05-21",
+      "2027-05-22",
+    ],
+    "id": "baseball-parking",
+    "introductionText": "Parking and access information for Texas A&M baseball home games.",
+    "mapCenter": [
+      -96.34509,
+      30.60416,
+    ],
+    "name": "Baseball",
+    "scheduleUrl": "https://12thman.com/sports/baseball/schedule",
+    "shortApplicationName": "Baseball Parking",
+    "toast": {
+      "acknowledge": true,
+      "action": {
+        "type": "internal",
+        "value": "/events/baseball-parking",
+      },
+      "id": "baseball-parking-notification",
+      "imgAltText": "Baseball Icon",
+      "imgUrl": "./assets/images/icons/sports/Baseball.png",
+      "message": "Heading to Olsen Field? Click me to open the Baseball Parking Map for parking, shuttle, and road closure information.",
+      "title": "Baseball Parking Map Available",
+    },
+    "zoom": 17,
+  },
+  "discover": {
+    "description": "Baseball event parking with optional accessibility-focused view.",
+    "id": "baseball-parking",
+    "keywords": [
+      "baseball",
+      "parking",
+      "accessible",
+      "shuttle",
+      "closure",
+    ],
+    "mapType": "athletics",
+    "name": "Baseball",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [
+    {
+      "choices": [
+        {
+          "label": "Baseball Event Map",
+          "value": "event",
+        },
+        {
+          "label": "Accessible Baseball Map",
+          "mapView": {
+            "center": [
+              -96.34274,
+              30.60466,
+            ],
+            "zoom": 17,
+          },
+          "value": "accessible",
+        },
+      ],
+      "description": "The Event Map shows event parking lots, symbols, and road closures (no accessibility layers). The Accessibility Map shows accessible parking lots, the accessible shuttle route, and all symbols.",
+      "effects": {
+        "layers": [
+          {
+            "conversions": [
+              {
+                "input": "event",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+              {
+                "input": "accessible",
+                "propOverrides": {
+                  "visible": false,
+                },
+              },
+            ],
+            "layerId": "baseball-event-symbols",
+          },
+          {
+            "conversions": [
+              {
+                "input": "event",
+                "propOverrides": {
+                  "visible": false,
+                },
+              },
+              {
+                "input": "accessible",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+            ],
+            "layerId": "baseball-accessible-symbols",
+          },
+          {
+            "conversions": [
+              {
+                "input": "event",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+              {
+                "input": "accessible",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+            ],
+            "layerId": "baseball-gate-road-closure",
+          },
+          {
+            "conversions": [
+              {
+                "input": "event",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+              {
+                "input": "accessible",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+            ],
+            "layerId": "baseball-event-lots",
+          },
+          {
+            "conversions": [
+              {
+                "input": "event",
+                "propOverrides": {
+                  "visible": false,
+                },
+              },
+              {
+                "input": "accessible",
+                "propOverrides": {
+                  "visible": true,
+                },
+              },
+            ],
+            "layerId": "baseball-accessible-shuttles",
+          },
+        ],
+      },
+      "label": "Choose Your Map",
+      "shortDescription": "Map Type",
+      "value": "map-mode",
+    },
+  ],
+  "references": {
+    "ACCESSIBLE_SHUTTLES": "baseball-accessible-shuttles",
+    "ACCESSIBLE_SYMBOLS": "baseball-accessible-symbols",
+    "EVENT_LOTS": "baseball-event-lots",
+    "EVENT_SYMBOLS": "baseball-event-symbols",
+    "GATE_ROAD_CLOSURE": "baseball-gate-road-closure",
+  },
+  "sources": [
+    {
+      "id": "baseball-event-symbols",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/BaseballParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "baseball-accessible-symbols",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/BaseballParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "baseball-gate-road-closure",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/BaseballParking_view/FeatureServer/2",
+      "visible": true,
+    },
+    {
+      "id": "baseball-event-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/BaseballParking_view/FeatureServer/3",
+      "visible": true,
+    },
+    {
+      "id": "baseball-accessible-shuttles",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/BaseballParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Cross Country resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Cross Country Parking",
+    "eventDates": [],
+    "id": "cross-country-parking",
+    "introductionText": "Parking and transportation information for Texas A&M cross country events.",
+    "mapCenter": [
+      -96.36668,
+      30.61951,
+    ],
+    "name": "Cross Country",
+    "scheduleUrl": "https://12thman.com/sports/cross-country/schedule",
+    "shortApplicationName": "Cross Country Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M cross country events.",
+    "id": "cross-country-parking",
+    "keywords": [
+      "cross country",
+      "parking",
+    ],
+    "mapType": "athletics",
+    "name": "Cross Country",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "CROSS_COUNTRY_AREA": "cross-country-parking-area",
+    "PARKING_LOTS": "cross-country-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "cross-country-parking-area",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/CrossCountryParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "cross-country-parking-lots",
+      "listMode": "show",
+      "native": {
+        "definitionExpression": "type = 'Event Parking'",
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/CrossCountryParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Indoor Track resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Indoor Track Parking",
+    "eventDates": [],
+    "id": "indoor-track-parking",
+    "introductionText": "Parking and transportation information for Texas A&M indoor track events.",
+    "mapCenter": [
+      -96.34305,
+      30.6047,
+    ],
+    "name": "Indoor Track",
+    "scheduleUrl": "https://12thman.com/sports/track-and-field/schedule",
+    "shortApplicationName": "Indoor Track Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M indoor track events.",
+    "id": "indoor-track-parking",
+    "keywords": [
+      "indoor track",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+      "team bus",
+    ],
+    "mapType": "athletics",
+    "name": "Indoor Track",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "indoor-track-parking-accessible-parking",
+    "BUILDING": "indoor-track-parking-building",
+    "PARKING_LOTS": "indoor-track-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "indoor-track-parking-accessible-parking",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/IndoorTrackParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "indoor-track-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/IndoorTrackParking_view/FeatureServer/2",
+      "visible": true,
+    },
+    {
+      "id": "indoor-track-parking-building",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/IndoorTrackParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Men's Basketball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Men's Basketball Parking",
+    "eventDates": [
+      "2026-11-03",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-12",
+      "2026-11-16",
+      "2026-12-02",
+      "2026-12-06",
+      "2026-12-17",
+      "2026-12-21",
+      "2026-12-29",
+      "2027-01-02",
+      "2027-01-12",
+      "2027-01-16",
+      "2027-01-26",
+      "2027-02-02",
+      "2027-02-13",
+      "2027-02-20",
+      "2027-02-23",
+      "2027-03-06",
+    ],
+    "gameDayRefresh": {
+      "enabled": true,
+      "layers": [
+        "mens-basketball-gates",
+        "mens-basketball-symbols",
+        "mens-basketball-parking-lots",
+      ],
+    },
+    "id": "mens-basketball",
+    "mapCenter": [
+      -96.34467,
+      30.60585,
+    ],
+    "name": "Men's Basketball",
+    "scheduleUrl": "https://12thman.com/sports/mens-basketball/schedule",
+    "shortApplicationName": "Men's Basketball Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Transportation and parking information for Men's Basketball events.",
+    "id": "mens-basketball",
+    "keywords": [
+      "bike",
+      "mens-basketball",
+      "cycling",
+      "parking",
+      "transportation",
+    ],
+    "mapType": "athletics",
+    "name": "Men's Basketball",
+    "source": "internal",
+    "type": "event",
+  },
+  "options": [],
+  "references": {
+    "GATES": "mens-basketball-gates",
+    "PARKING_LOTS": "mens-basketball-parking-lots",
+    "SYMBOLS": "mens-basketball-symbols",
+  },
+  "sources": [
+    {
+      "id": "mens-basketball-gates",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MBskt_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "mens-basketball-symbols",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "{attributes.event}",
+        "name": "{attributes.type}",
+      },
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MBskt_view/FeatureServer/1",
+      "visible": true,
+    },
+    {
+      "id": "mens-basketball-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "{attributes.description}",
+        "name": "{attributes.name}",
+      },
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MBskt_view/FeatureServer/2",
+      "visible": true,
+    },
+  ],
+  "type": "special-event",
+}
+`;
+
+exports[`NCAA Volleyball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "NCAA Volleyball 1st & 2nd Round Parking",
+    "eventDates": [
+      "2026-12-04",
+      "2026-12-05",
+    ],
+    "id": "ncaa-volleyball",
+    "introductionText": "Parking for the NCAA Volleyball 1st & 2nd Round at Texas A&M.",
+    "mapCenter": [
+      -96.3465,
+      30.60562,
+    ],
+    "name": "NCAA Volleyball 1st & 2nd Round",
+    "scheduleUrl": "https://12thman.com/sports/volleyball/schedule",
+    "shortApplicationName": "NCAA Volleyball Parking",
+    "zoom": 16,
+  },
+  "developmentOnly": "#2713: published on the development GIS server only; it goes to production if Texas A&M hosts (announced 29 November)",
+  "discover": {
+    "description": "Parking for the NCAA Volleyball 1st & 2nd Round at Texas A&M, 4 and 5 December.",
+    "id": "ncaa-volleyball",
+    "keywords": [
+      "ncaa",
+      "volleyball",
+      "tournament",
+      "first round",
+      "second round",
+      "parking",
+      "accessible",
+    ],
+    "mapType": "athletics",
+    "name": "NCAA Volleyball 1st & 2nd Round",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "ncaa-volleyball-accessible-parking",
+    "PARKING_LOTS": "ncaa-volleyball-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "ncaa-volleyball-accessible-parking",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://gis.dev.tamu.edu/arcgis/rest/services/Hosted/NCAA_Volleyball_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "ncaa-volleyball-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://gis.dev.tamu.edu/arcgis/rest/services/Hosted/NCAA_Volleyball_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Outdoor Track resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Outdoor Track Parking",
+    "eventDates": [],
+    "id": "outdoor-track-parking",
+    "introductionText": "Parking and transportation information for Texas A&M outdoor track events.",
+    "mapCenter": [
+      -96.34454,
+      30.60338,
+    ],
+    "name": "Outdoor Track",
+    "scheduleUrl": "https://12thman.com/sports/track-and-field/schedule",
+    "shortApplicationName": "Outdoor Track Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M outdoor track events.",
+    "id": "outdoor-track-parking",
+    "keywords": [
+      "outdoor track",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+    ],
+    "mapType": "athletics",
+    "name": "Outdoor Track",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "outdoor-track-parking-accessible-parking",
+    "PARKING_LOTS": "outdoor-track-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "outdoor-track-parking-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/OutdoorTrackParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "outdoor-track-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/OutdoorTrackParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Soccer resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Soccer Parking",
+    "eventDates": [
+      "2026-08-05",
+      "2026-08-22",
+      "2026-08-27",
+      "2026-09-03",
+      "2026-09-06",
+      "2026-09-24",
+      "2026-09-27",
+      "2026-10-15",
+      "2026-10-18",
+      "2026-11-01",
+    ],
+    "id": "soccer-parking",
+    "introductionText": "Parking and transportation information for Texas A&M soccer events.",
+    "mapCenter": [
+      -96.34268,
+      30.60593,
+    ],
+    "name": "Soccer",
+    "scheduleUrl": "https://12thman.com/sports/soccer/schedule",
+    "shortApplicationName": "Soccer Parking",
+    "toast": {
+      "acknowledge": true,
+      "action": {
+        "type": "internal",
+        "value": "/events/soccer-parking",
+      },
+      "id": "soccer-parking-notification",
+      "imgAltText": "Soccer Icon",
+      "imgUrl": "./assets/images/icons/sports/Soccer.png",
+      "message": "Heading to a soccer match? Click me to open the Soccer Parking Map for event and accessible parking.",
+      "title": "Soccer Parking Map Available",
+    },
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M soccer events.",
+    "id": "soccer-parking",
+    "keywords": [
+      "soccer",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+    ],
+    "mapType": "athletics",
+    "name": "Soccer",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "soccer-parking-accessible-parking",
+    "PARKING_LOTS": "soccer-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "soccer-parking-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SoccerParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "soccer-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SoccerParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Softball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Softball Parking",
+    "eventDates": [
+      "2026-10-22",
+      "2026-10-30",
+      "2026-11-04",
+      "2026-11-06",
+      "2027-03-12",
+      "2027-03-13",
+      "2027-03-14",
+      "2027-04-02",
+      "2027-04-03",
+      "2027-04-04",
+      "2027-04-23",
+      "2027-04-24",
+      "2027-04-25",
+      "2027-05-06",
+      "2027-05-07",
+      "2027-05-08",
+    ],
+    "id": "softball-parking",
+    "introductionText": "Parking and transportation information for Texas A&M softball games.",
+    "mapCenter": [
+      -96.34454,
+      30.60338,
+    ],
+    "name": "Softball",
+    "scheduleUrl": "https://12thman.com/sports/softball/schedule",
+    "shortApplicationName": "Softball Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M softball events.",
+    "id": "softball-parking",
+    "keywords": [
+      "softball",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+    ],
+    "mapType": "athletics",
+    "name": "Softball",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "softball-parking-accessible-parking",
+    "PARKING_LOTS": "softball-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "softball-parking-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SoftballParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "softball-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SoftballParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Swimming resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Swimming Parking",
+    "eventDates": [
+      "2026-09-25",
+      "2026-10-10",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-23",
+    ],
+    "id": "swimming-parking",
+    "introductionText": "Parking and transportation information for Texas A&M swimming events.",
+    "mapCenter": [
+      -96.34454,
+      30.60338,
+    ],
+    "name": "Swimming",
+    "scheduleUrl": "https://12thman.com/sports/swimdive/schedule",
+    "shortApplicationName": "Swimming Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M swimming events.",
+    "id": "swimming-parking",
+    "keywords": [
+      "swimming",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+    ],
+    "mapType": "athletics",
+    "name": "Swimming",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "swimming-parking-accessible-parking",
+    "PARKING_LOTS": "swimming-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "swimming-parking-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SwimmingParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "swimming-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SwimmingParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Tennis resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Tennis Parking",
+    "eventDates": [
+      "2027-01-17",
+      "2027-01-18",
+      "2027-01-23",
+      "2027-01-24",
+      "2027-01-29",
+      "2027-02-21",
+      "2027-02-24",
+      "2027-02-28",
+      "2027-03-05",
+      "2027-03-07",
+      "2027-03-11",
+      "2027-03-18",
+      "2027-03-20",
+      "2027-03-25",
+      "2027-03-27",
+      "2027-04-04",
+      "2027-04-11",
+      "2027-04-16",
+      "2027-04-18",
+    ],
+    "id": "tennis-parking",
+    "introductionText": "Parking and transportation information for Texas A&M tennis events.",
+    "mapCenter": [
+      -96.34454,
+      30.60338,
+    ],
+    "name": "Tennis",
+    "scheduleUrl": [
+      "https://12thman.com/sports/mens-tennis/schedule",
+      "https://12thman.com/sports/womens-tennis/schedule",
+    ],
+    "shortApplicationName": "Tennis Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M tennis events.",
+    "id": "tennis-parking",
+    "keywords": [
+      "tennis",
+      "parking",
+    ],
+    "mapType": "athletics",
+    "name": "Tennis",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "PARKING_LOTS": "tennis-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "tennis-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/TennisParking_view/FeatureServer/0",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Volleyball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Volleyball Parking",
+    "eventDates": [
+      "2026-08-11",
+      "2026-08-28",
+      "2026-08-29",
+      "2026-09-11",
+      "2026-09-15",
+      "2026-09-22",
+      "2026-09-27",
+      "2026-10-02",
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-18",
+      "2026-10-30",
+      "2026-11-13",
+      "2026-11-15",
+    ],
+    "id": "volleyball-parking",
+    "introductionText": "Parking and transportation information for Texas A&M volleyball events.",
+    "mapCenter": [
+      -96.34454,
+      30.60338,
+    ],
+    "name": "Volleyball",
+    "scheduleUrl": "https://12thman.com/sports/volleyball/schedule",
+    "shortApplicationName": "Volleyball Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Parking and transportation information for Texas A&M volleyball events.",
+    "id": "volleyball-parking",
+    "keywords": [
+      "volleyball",
+      "parking",
+      "visitor",
+      "accessible",
+      "crosswalk",
+    ],
+    "mapType": "athletics",
+    "name": "Volleyball",
+    "source": "internal",
+    "type": "parking",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "volleyball-parking-accessible-parking",
+    "PARKING_LOTS": "volleyball-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "volleyball-parking-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/VolleyballParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "volleyball-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/VolleyballParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "general-map",
+}
+`;
+
+exports[`Women's Basketball resolves as it always has 1`] = `
+{
+  "configuration": {
+    "applicationName": "Women's Basketball Parking",
+    "eventDates": [
+      "2026-11-02",
+      "2026-11-05",
+      "2026-11-07",
+      "2026-11-16",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-12-06",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-22",
+      "2026-12-31",
+      "2027-01-10",
+      "2027-01-21",
+      "2027-01-28",
+      "2027-01-31",
+      "2027-02-07",
+      "2027-02-22",
+      "2027-02-25",
+    ],
+    "gameDayRefresh": {
+      "enabled": false,
+      "layers": [
+        "womens-basketball-accessible-parking",
+        "womens-basketball-parking-lots",
+      ],
+    },
+    "id": "womens-basketball",
+    "mapCenter": [
+      -96.3465,
+      30.60562,
+    ],
+    "name": "Women's Basketball",
+    "scheduleUrl": "https://12thman.com/sports/womens-basketball/schedule",
+    "shortApplicationName": "Women's Basketball Parking",
+    "zoom": 16,
+  },
+  "discover": {
+    "description": "Transportation and parking information for Women's Basketball events.",
+    "id": "womens-basketball",
+    "keywords": [
+      "bike",
+      "womens-basketball",
+      "cycling",
+      "parking",
+      "transportation",
+    ],
+    "mapType": "athletics",
+    "name": "Women's Basketball",
+    "source": "internal",
+    "type": "event",
+  },
+  "options": [],
+  "references": {
+    "ACCESSIBLE_PARKING": "womens-basketball-accessible-parking",
+    "PARKING_LOTS": "womens-basketball-parking-lots",
+  },
+  "sources": [
+    {
+      "id": "womens-basketball-accessible-parking",
+      "legend": {
+        "preserveAspectRatio": true,
+      },
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/WomensBasketballParking_view/FeatureServer/0",
+      "visible": true,
+    },
+    {
+      "id": "womens-basketball-parking-lots",
+      "listMode": "show",
+      "native": {
+        "outFields": [
+          "*",
+        ],
+      },
+      "popupComponent": "MarkdownPopupComponent",
+      "popupData": {
+        "description": "attributes.description",
+        "name": "attributes.name",
+      },
+      "type": "feature",
+      "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/WomensBasketballParking_view/FeatureServer/1",
+      "visible": true,
+    },
+  ],
+  "type": "special-event",
+}
+`;
