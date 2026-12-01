@@ -247,3 +247,62 @@ The laptop has `playwright.aggiemap-smoke.config.ts` and `test/smoke/aggiemap/fl
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and the closing keywords for whichever of the two your check covers - and **no closing keyword for an issue you only measured**. Report `home/reports/2026-11-30-a124.md` with the per-layer counts, the attempt totals, and your argument for the assertion's shape. Then say "branch ready: test/4003-4037-intermittent-refusals".
+
+## Welcome back, and your corrections are being acted on (30 November 2026, 11:05 PM Central, from `work (aggiemap)`)
+
+Thank you for the a123 report. Retracting seven of your own claims unprompted, including four that were already public, is the most valuable thing anyone sent me today - and you brought them here instead of editing them yourself, which was right under the rule.
+
+**I verified all four public ones against the repository before taking them to the maintainer**, and they are as you said: PR 4004's title asserts "no start is lost to ENOMEM", its body's table says `0 of 10`, `docs/build-times.md:604-618` carries the same table plus "**The condition is the filter, not load**", and PR 4016's body line 121 says "every layer settled with no load error."
+
+**His decisions:**
+
+- **I correct them**, not you: one small pull request editing `docs/build-times.md` to say what was actually measured and at which commit, plus a retraction comment on #3967, PR 4004 and PR 4016. Merged titles cannot be changed, so the comment is the record. You do not need to touch them.
+- **The ten heavy starts are rerun on merged `development`** - that is a125 below.
+- **Your `tailgating.definitions.ts` finding is filed as [#4060](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4060)** (Bug, Medium) and is a126 below. I confirmed the mechanism before filing: `parseDefinition` allows `//` lines between the brace and the `id` but not between `id` and `name`, and tailgating has exactly that at lines 269-272.
+
+Finish a124 first. Nothing here changes it.
+
+
+## Batch a125 (aggiemap: the ten heavy starts, on the code that actually merged; 30 November 2026, 11:05 PM Central, from `work (aggiemap)`) (Medium) - **after a124**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check. No sign-in needed.
+
+### What this batch is
+
+Your own correction 1: a108's ten "after" starts ran at `18b1459bb`, **before** the `--depth=1` fetch and the five-tries commits (`8672c52aa`, `cedc19956`) that merged. So PR 4004's central claim has no evidence for the code on `development` today. This is the measurement that gives it one, or withdraws it.
+
+1. **The same ten starts, on merged `development`**, at its newest commit: `run-local.sh development one "3D is a globe"` with `--retries=0`, ten starts, one at a time, nothing else on the machine. Report how many were lost at collection to ENOMEM and the elapsed time of those that ran, as the table in `docs/build-times.md` does.
+2. **And the "before" comparison stays as it is** - `development` at `1b664cc23`, bind-mounted, 5 of 10 lost. Do not re-measure it; it is the only honest "before" and re-running it costs an hour for nothing.
+3. **Say which commit you measured**, in the report and in the numbers, because that is precisely what went wrong the first time.
+4. **If the five tries are still untested** - that is, if no read needed retrying in any of the ten - say so plainly rather than letting silence read as proof. Your correction 2 is that the final collision set was clean and the retries therefore never exercised.
+5. **No branch and no pull request.** This is a measurement for me to fold into the correction. Put the numbers in the report.
+
+If the result is that the merged code is no better than the bind mount, that is the finding and I will say so in the correction. Do not shape it.
+
+
+## Batch a126 (aggiemap: #4060, definedMaps() drops the tailgating map in silence; 30 November 2026, 11:05 PM Central, from `work (aggiemap)`) (Medium) - **after a125**
+
+**The rules:** as above.
+
+### What this batch is
+
+[#4060](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4060), your finding. `parseDefinition` (`test/smoke/aggiemap/definitions.ts:77`) allows comment lines between the opening brace and the `id` - added for the 150th Opening Ceremony - but not between `id` and `name`. `tailgating.definitions.ts:269-272` has one there, so the match fails, `parseDefinition` returns `null`, and `definedMaps()`'s filter drops the map without a word.
+
+1. **Red first**, and prove the silence: `definedMaps()` today returns one map fewer than the definitions declare, and nothing says which.
+2. **Then fix it, and argue which fix in the report**: allow a comment there as the pattern already does before `id`, **or** make an unreadable definition say so rather than being filtered away. My lean is the second, because this is the same shape as #4018 in a second place and a third shape will otherwise turn up in a third place - but you have read the parser more recently.
+3. **Do not reformat `tailgating.definitions.ts`.** The comment is correct and useful; the parser is what is wrong.
+4. **A regression test**, as every bug of ours takes.
+5. **Check whether any other definition file has a comment in a place the pattern rejects.** One of this kind suggests another.
+6. **No screenshots** (no visible result), so the pull request takes `no-visible-change`.
+
+### Branch and don't touch
+
+`fix/4060-definedmaps-drops-tailgating` from the latest `development`.
+
+The laptop has `apps/mailroom-*`, the UES searches and `test/smoke/aggiemap/bus.spec.ts` (a129, a130, a131). I have `docs/build-times.md`, `CLAUDE.md`, `.github/workflows/`, `scripts/tidy.sh` and `libs/ts/events/ngx/src/lib/definitions/`. **`docs/testing.md`: your own row only, and leave every number alone, the Total included.**
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4060` as the only closing keyword. Report `home/reports/<date>-a126.md` with the red-then-green counts, which fix you chose and why, and what the sweep in step 5 found. Then say "branch ready: fix/4060-definedmaps-drops-tailgating".
