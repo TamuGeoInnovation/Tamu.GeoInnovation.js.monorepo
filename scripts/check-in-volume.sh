@@ -245,18 +245,33 @@ keep_failed_log() {
   cp "$log" "$kept" && echo "$kept"
 }
 
-# Runs <command> as the step <label>, and once more if it fails (#3695). For the steps that read the checkout at /src:
-# the container reads it through Docker's file sharing from the Windows drive, and that fails now and then with
-# "Cannot allocate memory" before anything is checked, then passes when run again. Twice, never a loop: a second
-# failure is a real one. Runs inside the container, which defines `step`, so it is POSIX sh. Tested by
-# scripts/check-in-volume.test.sh.
+# Runs <command> as the step <label>, and again if it fails, up to five tries (#3695, #3967). For the steps that read
+# the checkout at /src: the container reads it through Docker's file sharing from the Windows drive, and that fails
+# now and then with "Cannot allocate memory" before anything is checked, then passes when run again.
+#
+# It was one retry until 30 November 2026, when the home machine lost FIVE starts in a row to that failure before the
+# sixth landed - so "a second failure is a real one" was not true, and a check that had nothing wrong with it reported
+# exit 3. run-local.sh met the same thing and settled on five tries 10 to 40 s apart (#3967); this is that, so the two
+# scripts agree. The delay grows because two runs starting together failed the same read twice five seconds apart.
+#
+# CHECK_RETRY_DELAY still sets the first wait, for the test suite and for anyone who wants it shorter.
+# Runs inside the container, which defines `step`, so it is POSIX sh. Tested by scripts/check-in-volume.test.sh.
 retry_once() {
   label="$1"
   shift
-  step "$label" "$@" && return 0
-  echo "=== $label failed; trying once more in ${CHECK_RETRY_DELAY:-5} s, since reading the checkout through Docker's file sharing fails now and then and passes when run again (#3695)"
-  sleep "${CHECK_RETRY_DELAY:-5}"
-  step "$label (second try)" "$@"
+  n=1
+  base="${CHECK_RETRY_DELAY:-5}"
+  while :; do
+    if [ "$n" -eq 1 ]; then
+      step "$label" "$@" && return 0
+    else
+      step "$label (try $n of 5)" "$@" && return 0
+    fi
+    [ "$n" -lt 5 ] || return 1
+    echo "=== $label failed (try $n of 5); reading the checkout through Docker's file sharing fails now and then, so trying again in $((base * n)) s (#3695, #3967)"
+    sleep $((base * n))
+    n=$((n + 1))
+  done
 }
 
 # Prints, for a check that stopped with exit 3, that it never got as far as checking anything, and why when the log

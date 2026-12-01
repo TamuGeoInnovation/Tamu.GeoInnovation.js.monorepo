@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { DEFINITIONS_DIR, DEFINITIONS_PREFIX, parseDefinition } from './definitions';
+import { DEFINITIONS_DIR, DEFINITIONS_PREFIX, declaresEventConfiguration, parseDefinition } from './definitions';
 
 /**
  * The quick tier: which of the suite to run for what a build changed (#1717, after #1427).
@@ -194,6 +194,12 @@ export interface QuickSet {
   stems: string[];
   /** Changed files nothing here maps to a test. The core is all that covers them. */
   unmapped: string[];
+  /**
+   * Definitions files that declare a map the parser could not read (#4018). Their tests are still selected,
+   * by file stem, because a map someone has just edited is the last one a run should skip - but the file is
+   * named, because a parser that cannot read a definition is a fault rather than a shape to tolerate.
+   */
+  unreadable: string[];
 }
 
 /**
@@ -209,6 +215,7 @@ export function quickSetFor(
   const routes = new Set(CORE_ROUTES);
   const stems = new Set<string>();
   const unmapped: string[] = [];
+  const unreadable: string[] = [];
 
   for (const file of changed) {
     // A changed smoke spec runs whole, before the general rule that specs cannot reach a map.
@@ -235,12 +242,17 @@ export function quickSetFor(
     if (definition && name) {
       routes.add(definition.route);
       stems.add(name.slice(0, -'.definitions.ts'.length));
+    } else if (name?.endsWith('.definitions.ts') && declaresEventConfiguration(readFile(name))) {
+      // It is a map; the parser just cannot read this one. Keep its stem so its routes are still chosen,
+      // and name the file rather than letting it look like a shared helper (#4018).
+      unreadable.push(name);
+      stems.add(name.slice(0, -'.definitions.ts'.length));
     } else if (features.length === 0) {
       unmapped.push(file);
     }
   }
 
-  return { specs: [...specs].sort(), routes: [...routes], stems: [...stems], unmapped };
+  return { specs: [...specs].sort(), routes: [...routes], stems: [...stems], unmapped, unreadable };
 }
 
 /** Escape a value for use inside a regular expression. */
@@ -269,6 +281,15 @@ export function describeQuickSet(set: QuickSet): string {
     `  Routes: ${set.routes.join(' ')}`,
     `  And every route whose id contains: ${set.stems.join(' ') || '(none)'}`
   ];
+
+  if (set.unreadable.length > 0) {
+    lines.push(
+      `  ${set.unreadable.length} definitions file(s) declare a map whose id could not be read, so their routes ` +
+        `were chosen by file name instead. Fix the parser or the file - a map it cannot read is a map that can ` +
+        `go untested (#4018):`,
+      ...set.unreadable.map((file) => `    ${file}`)
+    );
+  }
 
   if (set.unmapped.length > 0) {
     lines.push(

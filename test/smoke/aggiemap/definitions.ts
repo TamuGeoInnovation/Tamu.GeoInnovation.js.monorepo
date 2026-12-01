@@ -55,6 +55,18 @@ export interface DefinedMap {
  * Returns null when the file declares no `EventConfiguration` - several files in the directory are
  * shared helpers or symbol art rather than a map.
  */
+/**
+ * Whether a definitions file declares a map at all.
+ *
+ * `parseDefinition` returns null for two different reasons, and before #4018 nothing could tell them apart: a
+ * file that declares no `EventConfiguration` is a shared helper or symbol art and is rightly ignored, while a
+ * file that declares one the parser cannot read is a **map that will not be tested**. The second is a fault and
+ * has to be said out loud; the first is ordinary.
+ */
+export function declaresEventConfiguration(source: string): boolean {
+  return /: EventConfiguration = \{/.test(source);
+}
+
 export function parseDefinition(file: string, source: string): DefinedMap | null {
   // The name may be single- or double-quoted: an apostrophe in the name forces double quotes, as in
   // `name: "Men's Basketball"`. Matching only single quotes missed both basketball maps, which is

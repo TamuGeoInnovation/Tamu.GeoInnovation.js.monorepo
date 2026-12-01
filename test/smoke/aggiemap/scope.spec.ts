@@ -39,7 +39,15 @@ const sources: Record<string, string> = {
       discover: { type: 'parking' }
     };
   `,
-  'symbols.definitions.ts': `export const SOME_SYMBOL = 'not a map';`
+  'symbols.definitions.ts': `export const SOME_SYMBOL = 'not a map';`,
+  'block-comment.definitions.ts': `
+    export const blockComment: EventConfiguration = {
+      /* Why this id is what it is. */
+      id: 'block-comment',
+      name: 'Block Comment',
+      discover: { type: 'event' }
+    };
+  `
 };
 
 const read = (file: string) => {
@@ -280,5 +288,32 @@ test.describe("a map's address is the application's (#2775)", () => {
 
     expect(parsed?.id).toBe('x');
     expect(parsed?.route).toBe('/events/x');
+  });
+  test('a definitions file the parser cannot read is named as unreadable, and its tests still run (#4018)', () => {
+    // The file declares an EventConfiguration, so it IS a map - the parser simply cannot read this
+    // shape. Reporting it as "maps to no test of its own", which is what a shared helper gets, is how
+    // a map someone had just edited went untested with nothing to show for it.
+    const set = quickSetFor([`${DEFINITIONS}block-comment.definitions.ts`], read);
+
+    expect(set.unreadable).toEqual(['block-comment.definitions.ts']);
+    expect(set.unmapped).toEqual([]);
+
+    // The fallback: its stem selects its routes, so the map it belongs to is still covered.
+    expect(set.stems).toContain('block-comment');
+    expect('/events/block-comment loads and serves its layers').toMatch(routeGrep(set));
+  });
+
+  test('a file that declares no configuration is still just unmapped, not unreadable (#4018)', () => {
+    const set = quickSetFor([`${DEFINITIONS}symbols.definitions.ts`], read);
+
+    expect(set.unreadable).toEqual([]);
+    expect(set.unmapped).toEqual([`${DEFINITIONS}symbols.definitions.ts`]);
+  });
+
+  test('describeQuickSet says an unreadable file by name, and says what it means (#4018)', () => {
+    const described = describeQuickSet(quickSetFor([`${DEFINITIONS}block-comment.definitions.ts`], read));
+
+    expect(described).toContain('block-comment.definitions.ts');
+    expect(described).toMatch(/could not be read/i);
   });
 });
