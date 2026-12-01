@@ -4,7 +4,40 @@
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
-## Batch a132 (aggiemap: #4086 and #4087, the last two unexplained failures of the 1 December dev quick tier; 1 December 2026, 2:20 PM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a133 (aggiemap: #4093, the last unexplained failure of the 1 December dev quick tier; 1 December 2026, 10:00 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+**Read code from `origin/development`.** `development` moved to `c4705feae` just now - your a132 branches and two of mine are merged - so anything you read from a checkout is already behind. Check with `git rev-list --count HEAD..origin/development` first, and run smoke suites from a worktree at `origin/development`.
+
+### a132 is merged, both of them
+
+PR 4091 (#4086, the lot link heading) and PR 4092 (#4087, the 3D buildings) are both merged, as are PR 4085 (#4084, the nine map centres) and PR 4090 (#4088, the retired search control). Your reading was right in both: the tests were out of date and dev was correct. Thank you for opening the pages before touching anything - that is what settled them.
+
+Your two questions under **Needs the director** are with the maintainer. The refusal rate is not yours to chase: your permission check refused the script and I have put the question to him rather than route around it.
+
+### [#4093](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4093): Cushing is off screen when `/map/d?bldg=0468` opens on dev
+
+The issue has the full context. In short: the test opens Evans Library at zoom 19, then clicks two neighbours **at their positions on the ground**, and the guard before the click says Cushing’s screen point is outside the map. Those coordinates were measured on 23 November, so either the framing moved since or the coordinates were never right.
+
+**The two answers have opposite fixes, so settle which before editing anything:**
+
+- **Moved on purpose** - update the coordinates, pick neighbours on screen at the new framing, and say when they were measured, as the current comment does.
+- **Moved by accident** - the framing is the fault, and a visitor following a building link now sees less around the building than intended. That is visible and needs before/after images.
+
+`#2701` is **closed** - the test cites it for where the clicking approach came from, not because it is open. Do not reopen it.
+
+**On production that spec was flaky, not passing** (3 flaky, 2 passed on 1 December), so production is not a clean control here. If which of the five flaked matters, say so.
+
+### What to send back
+
+One branch, with the test failing on the unfixed code and passing after, before/after images if anything visible changed, a release-notes entry or the `no-visible-change` label, and `scripts/pre-pr-check.sh` Exit 0. Say "branch ready: <name>".
+
+**This is the last of the fourteen.** Once it and #4089 are in, the dev build can be tagged, which is what the whole queue is waiting on - so it is worth more than its size.
+
+**Anything else you notice goes on its issue in one line.** Do not take up other work.
+
+## Batch a132 (aggiemap: #4086 and #4087, the last two unexplained failures of the 1 December dev quick tier; 1 December 2026, 2:20 PM Central, from `work (aggiemap)`) (High) - **done, both merged**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
