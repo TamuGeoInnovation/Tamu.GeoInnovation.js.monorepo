@@ -4,6 +4,36 @@
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
+## Batch a137 (aggiemap: #4102 on production, to say whether it is ours; 1 December 2026, 12:35 PM Central, from `work (aggiemap)`) (High) - **after a136, same machine, nothing else running**
+
+**The maintainer, 1 December 2026:** *"We should get that this is not an error currently on production which would indicate that the error is with the GIS team data servers and not a thing that we introduced. If it is the GIS team problem, we are clear to go ahead."*
+
+**Run the same spec against production, three times, after a136 finishes**, on the same idle machine so the two environments are measured under the same conditions:
+
+```bash
+test/smoke/aggiemap/run-local.sh production one layer-in-view.spec.ts
+```
+
+### Read the messages, not the counts
+
+**Production will fail some of these for a reason that has nothing to do with #4102, and counting them together would answer the question wrongly.** The cases for `/parking/soccer-parking`, `/operations/construction-map`, `/events/hs-graduation-2026` and `/events/gis-day` were added by #3906, #3935, #3960 and #3964 - **none of which is on production**, which is 314 commits behind. Those maps still open at their old centres there, so their layers are legitimately not in view.
+
+| A failure saying | Means | Counts toward #4102 |
+| --- | --- | --- |
+| `never finished drawing`, timeout 60000ms | the layer did not draw in time | **yes** |
+| the layer does not fit, or is partly off screen | production has the old framing | no |
+
+**So report two tallies per run, by message**, and say which routes fall in each. A single failed-versus-passed number for production cannot answer the maintainer’s question.
+
+### What the answer decides
+
+- **If `never finished drawing` happens on production too**, the drawing time is not something this build introduced, and the maintainer has said that clears the way to tag and carry on. Say so plainly, with the rate.
+- **If production never says it** and dev does, then it is in the build or in the development GIS server, and that is a different and more serious answer. Do not soften it.
+
+**Either way, do not change the 60-second budget and do not fix anything.** Report, with the numbers.
+
+**Put what you find on [#4102](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4102)** - both tallies, both environments, every run separately. That issue is the record; my own runs go on it too.
+
 ## Batch a136 (aggiemap: #4102, layer-in-view on a second machine; 1 December 2026, 12:30 PM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout, and run the suite from a worktree at the commit named below. No sign-in needed.
