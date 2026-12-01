@@ -25,8 +25,13 @@
   @include flexbox();
   @include flex-direction(column);
 
+  // The box is transparent and as wide as its widest control, so where it draws nothing a click is the map's (#4036).
+  pointer-events: none;
+
   // For every map UI element/component except the last, add a margin bottom to space elements.
   .map-ui-element {
+    pointer-events: auto;
+
     &:not(:last-child) {
       margin-bottom: 0.5rem;
     }
