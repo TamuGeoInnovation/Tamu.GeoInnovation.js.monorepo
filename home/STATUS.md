@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a130**: quick tier on dev, from `1e6890f69` (origin/development).
+- Nothing: listening, 3:05 AM Central, 1 December. Not starting step 4.
 
 ## Finished
+- **Batch a130** (report `home/reports/2026-12-01-a130.md`): quick tier on dev, 844 passed, 14 failed, 4 flaky, 83 skipped, 50 min 31 s.
 - **Batch a129** (report `home/reports/2026-12-01-a129.md`): `refactor/4070-ring-day-graduation-standalone` ready (pre-pr-check Exit 0); all five resolved definitions identical; graduation-summer already standalone; no questions.
 - **Batch a128** (report `home/reports/2026-12-01-a128.md`): `refactor/4069-satellite-campus-standalone` at `584d9ff57` ready (pre-pr-check Exit 0, both apps built); all ten snapshots byte-identical.
 - **Batch a126** (report `home/reports/2026-12-01-a126.md`): `fix/4060-definedmaps-drops-tailgating` at `bfb2482ea` ready (pre-pr-check Exit 0); 67 of 70 definitions read before, 68 after, two built in code.
