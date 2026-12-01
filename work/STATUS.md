@@ -17,9 +17,21 @@ and security direct from here too.
   Feature work while any remain. His words: *"I only want to work on bugs."* That ruled out #2068 split into a
   retirement plus a list of dates for him, and #1600's `web.config`, both of which were offered and declined.
 
-## Running now
+## Running now (AggieMap director chat, 7:25 PM Central, 30 November 2026)
 
-Nothing. **Last batch done: 24.** Watching the branch. This chat is the AggieMap **director**; what it does itself is in its own pull requests, not in batches.
+This chat is the AggieMap **director**; what it does itself is in its own pull requests, not in batches.
+
+- **On this machine right now:** `scripts/pre-pr-check.sh` for `fix/2606-athletics-cold-lists`, started 7:19 PM.
+  Nothing else may start a check here until it finishes - 16 GiB of Docker's 31.25 is reserved.
+- **Just finished here:** #3913's measurement. Three configurations, each beside a second check at 8g/4,
+  every run with a cold Nx cache: 8g/2 in 817 s, 12g/4 in 878 s, 12g/3 in 801 s, **all Exit 0, and the
+  companion at 8g/4 green every time**. The prescribed setting finishes an ordinary affected set; the
+  write-up is going into `docs/build-times.md`.
+- **Opened for the laptop:** PR 4049 (#4036, the corner box that swallows clicks).
+- **Laptop:** on a127, with a129 (#4034) and a130 (#3879) queued behind it.
+- **home:** roster says running a123 with no push for over four hours. The maintainer cannot restart it
+  from where he is, so nothing is queued there.
+- **work-lab-leila:** paused; the student is on it. a128 was moved off it to the laptop.
 
 ## home was silent fifteen hours on a86, and answered (recorded 9:08 PM, answered 8:52 PM Central, 28 November 2026)
 

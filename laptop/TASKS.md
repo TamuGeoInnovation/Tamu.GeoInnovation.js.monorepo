@@ -271,3 +271,69 @@ What makes a121 good is not the count but the discipline: ten runs each rather t
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4036` as the only closing keyword - **no keyword for #4038**, which your fix may also cure; if it does, say so and I will check and close it separately. Release-notes entry with its *What to test on dev* row, since a visitor can see this. Report `reports/2026-11-30-a128.md` with the before and after counts and which stylesheet you changed. Then say "branch ready: fix/4036-corner-box-swallows-clicks".
+
+## Batch a129 (aggiemap: #4034, a failed send is answered as a success; 30 November 2026, 7:25 PM Central, from `work (aggiemap)`) (High) - **after a127**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a128 is open as PR 4049, and your two corrections are in its body
+
+[PR 4049](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4049) is open with your body as written, labelled `bug`, on the board as Pending Approval, and all four screenshots resolve. #4036 is In Progress.
+
+Both of the things you flagged went in rather than being smoothed over, because they are the useful part:
+
+- **move-in's `building-clicks` cannot show red on the branch**, because it samples a different six buildings and clicks none in the corner - so you clicked Ag Engineering by name instead of pairing two different tests. That is also a finding about the test: whether `building-clicks` sees a fault like this depends on which six it picks. It is in the body in those terms.
+- **#4038 is not cured**, measured at two workers, 1 of 3 still running out of the drawing wait. The body says so and carries no closing keyword for it.
+
+### What this batch is
+
+[#4034](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4034): `MailroomExceptionFilter` answers with the exception's message and **sets no status**, so a send that fails - a relay error, an address that is not one - comes back as a success with an `exception` field in the body. `MailerService` and GIS Day's `ContactService` check only the status, so the visitor is told their message was sent. Only `HelperController` reads `exception`.
+
+1. **The filter answers with the exception's own status, or 500 when it has none.** That is the fix.
+2. **Each caller reports the failure.** `MailerService` and GIS Day's `ContactService` at least; check for others that call mailroom and ignore the body.
+3. **A test red before the fix, for each of those paths** - the filter's own, and each caller's. Prove them red against the unfixed code and say so with the counts, as you did on a128.
+4. **`HelperController` keeps working**: it reads `exception`, so check the field is still there beside the status rather than replaced by it.
+5. **The C# callers are out of scope here.** #4034's third step is a check that cannot be done from this repository; say in your report that it is still owed and I will raise it with the maintainer before this is deployed. Do not close that part silently.
+6. **No screenshots** (no visible result in a map), so the pull request takes `no-visible-change`. If a GIS Day contact form shows a different message to a visitor, that *is* visible - say so and capture it.
+
+### Branch and don't touch
+
+`fix/4034-failed-send-is-a-failure` from the latest `development`.
+
+**This stacks on [PR 4035](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4035)** (`feat/4032-mailroom-callers`, mine, open and green), which touches the same application. Merge `fork/feat/4032-mailroom-callers` into your branch before checking, name the dependency in the body, and open anyway - do not wait for it to merge. If the merge is not clean, say what conflicted rather than resolving it by guess.
+
+I have `.github/workflows/`, `scripts/tidy.sh`, `apps/aggiemap-angular/src/web.config`, `libs/ts/events/ngx/src/lib/definitions/` and `docs/build-times.md`. Home has `test/smoke/aggiemap/run-local.sh`.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4034` as the only closing keyword. Report `reports/2026-11-30-a129.md` with the red-then-green counts per path and what is still owed on the C# side. Then say "branch ready: fix/4034-failed-send-is-a-failure".
+
+
+## Batch a130 (aggiemap: #3879, two UES searches that can never match; 30 November 2026, 7:25 PM Central, from `work (aggiemap)`) (Medium) - **after a129**
+
+**The rules:** as above.
+
+### What this batch is
+
+[#3879](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3879): Domestic Cold Water and Natural Gas Meters each search a **number** field with a text comparison, so the service refuses the query and a visitor searching a meter number gets nothing. #2420 stopped them hanging; it did not make them work.
+
+**Step 1 is not optional and it comes first: ask the service.** Query each layer's own definition for the field's type and what comparison it accepts. Do not infer it from the field's name. This repository has been caught four times by a rename that looked like a fix and changed nothing a visitor sees - #657, #1961, #2500, #2510 - and `CLAUDE.md` says so under *Ask the service before you change a definition*. **If the field is missing or empty on the service, that is a data fault for the GIS team**: file it and do not change the search to another empty field.
+
+Then:
+
+2. **Search it as a number** where that is what it is, so an exact meter number matches.
+3. **Say what a partial number should do.** A text comparison on a number field is often there because somebody wanted "starts with 123". If that was the intent, it needs the service's own support rather than a cast - say which it is in the body, and if the service cannot do it, say that too.
+4. **A regression test, proven red**, asserting a known meter number is found. Take the number from the service, not from a guess, and say which record it is.
+5. **Check whether any other UES search has the same shape.** Two of this kind suggests a third; the issue asks for it. Name what you looked at and what you found, including "none" if that is the answer.
+
+### Branch and don't touch
+
+`fix/3879-ues-number-searches` from the latest `development`. Same ownership list as a129.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+Body with `Closes #3879` as the only closing keyword, the field types as the service reports them, and the red-then-green counts. Report `reports/2026-11-30-a130.md`. Then say "branch ready: fix/3879-ues-number-searches".
