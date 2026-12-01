@@ -27,17 +27,15 @@ enum BaseballMapMode {
 const eventUrl = Connections.baseballParkingUrl;
 
 /**
- * Baseball's layers (#2209, #2606). The hosted view is the map's only source and every environment reads
- * it; measured on 30 November 2026 the production service holds `0=Baseball Symbols`, `1=Accessible Shuttle
- * Route`, `2=Closures` and `3=Baseball Event Parking Lots`, the indexes below. Only the filters and the popup
- * fields differ from the service's own - see `athleticsDevelopmentSource`.
+ * Baseball on the development server (#2209). Its view's layers sit at the same indexes as
+ * production's, so only the filters and the popup fields change - see `athleticsDevelopmentSource`.
  *
  * Since the republish (#2453) both maps draw the whole lots layer, `Reserved` lots such as 100j
  * included, so there is no second lots layer at all: one would draw the same lots a second time. The symbols layer has nothing to split on, so each map's symbols
  * layer reads all of it; the option shows one or the other. The shuttle is declared after the lots so
  * it draws over them.
  */
-export const BaseballParkingLayerSources: LayerSource[] = [
+export const BaseballParking_DevelopmentLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: BASEBALL_PARKING_LAYERS.EVENT_SYMBOLS,
     url: `${eventUrl}/0`
@@ -188,7 +186,7 @@ export const BaseballParkingTs: AggiemapCustomMapConfiguration = {
   // One schema everywhere (#2453, #2465). The athletics services are being republished so that
   // production carries what development already does, and the old production columns are
   // abandoned - so this map no longer keeps a production half filtering on `baseball` and `event`.
-  sources: BaseballParkingLayerSources,
+  sources: BaseballParking_DevelopmentLayerSources,
   references: BASEBALL_PARKING_LAYERS,
   type: 'general-map',
   discover: {

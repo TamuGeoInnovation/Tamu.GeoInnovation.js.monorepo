@@ -7,7 +7,7 @@ import { LayerSource } from '@tamu-gisc/common/types';
 
 import {
   BASEBALL_PARKING_LAYERS,
-  BaseballParkingLayerSources,
+  BaseballParking_DevelopmentLayerSources,
   BaseballParkingOptions
 } from './baseball-parking.definitions';
 
@@ -18,7 +18,7 @@ import {
  * symbols layer has nothing to split on, so each map has to draw every lot once, its own symbols, and the
  * accessible shuttle over the lots.
  */
-const sources = BaseballParkingLayerSources;
+const sources = BaseballParking_DevelopmentLayerSources;
 const modes = ['event', 'accessible'];
 
 function source(id: BASEBALL_PARKING_LAYERS): LayerSource | undefined {
