@@ -211,7 +211,7 @@ Batch a123 is withdrawn.
 Your heartbeat has also not been written since 3:05 PM, so the roster calls you stuck. If you are reading this, push something small first so it clears.
 
 
-## Batch a124 (aggiemap: #4003 and #4037, two services that refuse about one query in three and one in eight; 30 November 2026, 7:58 PM Central, from `work (aggiemap)`) (Medium) - **next, after a123 is withdrawn**
+## Batch a124 (aggiemap: #4003 and #4037, two services that refuse about one query in three and one in eight; 30 November 2026, 7:58 PM Central, from `work (aggiemap)`) (Medium) - **next; a123 is dropped, see the note above**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
 
