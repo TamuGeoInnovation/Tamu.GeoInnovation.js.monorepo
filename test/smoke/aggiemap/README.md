@@ -173,9 +173,19 @@ the question needs is how a dev release came to wait hours on a suite (#1717).
 
 | Tier | Command | What runs | Time | Run it | Do not run it |
 | --- | --- | --- | --- | --- | --- |
-| **quick** | `run-local.sh development quick` | A fixed core, plus the tests for what changed since the last `dev-*` tag | 6 to 10 minutes | After every build reaches dev. **It is what clears a build for its `dev-*` tag** | To clear production. To look for a map that broke with no release: it only loads what changed |
+| **quick** | `run-local.sh development quick` | A fixed core, plus the tests for what changed since the last `dev-*` tag | 6 to 10 minutes | After every build reaches dev. **It is what clears a build for its `dev-*` tag** | To clear production. To look for a map that broke with no release: it only loads what changed. On a build a release run has already passed (#4100) |
 | **release** | `run-local.sh development release` (the default when no tier is named) | Every map once: every spec, with one framing route per map | about 30 minutes | Once, on the build that is going to production, before the release notes merge | On every dev build. After a change that the quick tier already covers and that is not going to production yet |
 | **full** | `run-local.sh development full`, or the scheduled workflow | Everything: every map and every framing route, on both environments | about an hour per environment on GitHub | Nightly, by the schedule. By hand when a hosted GIS service was republished or moved, or after a change to how every map frames itself | To clear a dev build or a release. Nobody waits on it; it opens and closes the health issues by itself |
+
+**A passing release run clears the `dev-*` tag as well** (#4100). Release runs **every** spec, where quick
+runs a core plus the specs for what changed, and the two check the same framing routes: `run-local.sh` defaults
+`AGGIEMAP_SMOKE_FRAMING` to `release` for both tiers, and only `full` sets `full`. Quick also needs a base tag to work
+out its scope; release needs none. So release’s set is a strict superset, and running quick after it adds
+nothing.
+
+**The reverse is false.** A passing quick run does not clear a build for production, and cannot find a map
+that broke with no release. The tiers are not simply nested by size - that asymmetry is why this is worth
+stating rather than inferring.
 
 **What the quick tier is.** `scope.ts` decides it and `scope.spec.ts` tests the decision, so it is
 never worked out by hand:

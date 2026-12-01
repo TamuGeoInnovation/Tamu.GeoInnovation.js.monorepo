@@ -545,6 +545,17 @@ must not be:
   every dev build.
 - **full** is the nightly GitHub run on both environments. Nobody waits on it and it clears nothing.
 
+**A passing release run clears the `dev-*` tag as well, so the quick tier is not run afterwards** (#4100).
+Release runs **every** spec, where quick runs a core plus the specs for what changed, and the two check the
+same framing routes - `run-local.sh` defaults `AGGIEMAP_SMOKE_FRAMING` to `release` for both, and only the full
+tier sets `full`. So release’s set is a strict superset of quick’s. Quick also needs a base tag to work out
+its scope, which release does not.
+
+**The reverse is false**: a passing quick run does not clear a build for production, and cannot find a map
+that broke without a release, because it only loads what changed. Quick is still the tier for every dev
+build - six to ten minutes against thirty is the whole reason it exists (#1717). What is settled is only
+that nothing is served by running it on a build a release run has already passed.
+
 Before a quick run, **say what it will run**: it prints its set, and the files it could not map to a
 test, before the first test starts. If the request does not say which tier and it is not obvious from
 the table, ask; do not default to a bigger one.
