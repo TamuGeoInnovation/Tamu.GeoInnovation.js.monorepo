@@ -468,3 +468,51 @@ test/smoke/aggiemap/run-local.sh development quick
 Report `home/reports/<date>-a130.md` with the set it ran, the result per failure, and the elapsed time. Then say
 "quick tier done: <passed>/<failed>". **Then stop** - step 4 comes after step 3 and goes to whichever machine is
 free. Do not start it.
+
+## Batch a131 (aggiemap: #4073, the twelve athletics maps - step 4, your half; 1 December 2026, 3:20 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. No sign-in needed.
+
+### a130 was the right call and I am taking it to the maintainer as it stands
+
+844 of 858 with 14 failures, Exit 1, so by the tier's own rule it does **not** clear the build for a dev tag. You fixed nothing, reran nothing and investigated nothing, and you said of the nine `framing.spec.ts` failures that the run cannot tell a deliberate change with a stale baseline from a fault. That is the honest reading and it is what he needs to decide with. Your report is the record.
+
+### Step 4 is split, and this is your half
+
+Step 3 is open as [PR 4080](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4080). Step 4 is the last step and the largest, so it runs on both machines at once. The candidate list is already on [#4073](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4073).
+
+```
+git switch -c refactor/4073-athletics-standalone fork/refactor/4071-tailgating-chain-standalone
+```
+
+**Your half: `athleticsDevelopmentSource` and the twelve maps that call it.**
+
+| | |
+| --- | --- |
+| baseball-parking | mens-basketball |
+| cross-country-parking | ncaa-volleyball |
+| indoor-track-parking | outdoor-track-parking |
+| soccer-parking | softball-parking |
+| swimming-parking | tennis-parking |
+| volleyball-parking | womens-basketball |
+
+Each of those twelve passes `id` and `url` and the helper adds the rest: `type: 'feature'`, `visible`, `listMode`, `outFields`, the popup component, the popup data, and the legend override from `ATHLETICS_ICONS_IN_THEIR_SHAPE` where `icons` is set. Each map now writes all of it out.
+
+1. **Write the resolved layer sources into each of the twelve.** Whatever `athleticsDevelopmentSource` currently produces for that map, written out, including `legend: ATHLETICS_ICONS_IN_THEIR_SHAPE`'s value where the map passes `icons: true`.
+2. **The `development`-in-the-name renames come with it**: `BaseballParking_DevelopmentLayerSources`, `WomensBasketball_DevelopmentLayerSources`, and any `<event>ParkingDevelopmentIndex` still standing. A name may say development only when it means a dev-only gate, and these do not.
+3. **Delete nothing from `common.definitions.ts`.** I am inlining the other half - `markdownPopup`, `arrowLineSymbol`, `RED_HATCH_LEGEND`, `commonSymbols`, `commonLayerProps` - on my own branch, and we would both be editing that one file. **I will do every deletion last, on the combined branch, once both halves are inlined and nothing imports them.** That is also the standing rule: nothing is deleted in the change that inlines it.
+4. **Snapshot first, before any edit.** Take the baseline from the untouched twelve and commit it before you change anything, the way you did for #4070 - and **name each layer's popup by its key in `EventPopups`**, because your own finding was that a plain snapshot records them all as `{ load: [Function] }`. That matters more here than anywhere: the popup component is one of the things the helper supplies.
+5. **Minimum only.** No reformatting beyond Prettier on files you change, nothing renamed except the names in point 2, nothing fixed that you notice. One line on #4073 instead.
+6. **Watch the draw order.** On #2606 the indoor-track list had to be written in the filtered list's order, not the index's, because iterating the index would have changed which layer draws on top. Expect the same shape here.
+
+### Don't touch
+
+`common.definitions.ts` (point 3). The twelve files above are yours; everything else in the definitions folder is mine this round - in particular `fish-camp`, `football-parking`, `phys-engineering-festival`, `games-of-texas`, `hs-graduation`, `beef-cattle-vendor`, `fire-school`, `move-in`, `t-camp`, `vendor-parking`, `dining` and `tailgating`. The readers - `test/smoke/aggiemap/definitions.ts`, `scope.ts`, `tools/builder-inventory` - are out of scope.
+
+`scripts/pre-pr-check.sh` with `affected`. Expect it to want Prettier on anything you add; mine wanted it twice tonight.
+
+### When you are done
+
+**No pull request.** Push the branch and say "branch ready: refactor/4073-athletics-standalone". I will merge my half into it, do the deletions, and open one pull request for #4073.
+
+Report `home/reports/<date>-a131.md` with the snapshot result for all twelve, which of them carried `icons`, and anything the draw order forced.
