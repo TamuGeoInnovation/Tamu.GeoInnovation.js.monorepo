@@ -4,7 +4,42 @@
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
-## Batch a133 (aggiemap: #4093, the last unexplained failure of the 1 December dev quick tier; 1 December 2026, 10:00 AM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a134 (aggiemap: #4089, the last of the fourteen still to fix; 1 December 2026, 10:25 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed. Read code from `origin/development`, never a checkout.
+
+### a133 is open as PR 4096, already green
+
+Your reading was right again, and the Annex was the better choice than gating it on a tag: it passes on dev outright, 5 of 5, nothing skipped. Checked here too - `tsc` Exit 0, Prettier clean.
+
+**All fourteen failures of that run are now explained, and not one was a map that broke.** Six merged changes had each moved something an older spec asserted. This is the last one still to fix.
+
+### [#4089](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4089): a CIM symbol is not "draws no picture markers"
+
+**The diagnosis is done and is in the issue** - you are picking up a specified fix, not an investigation. Read out of the running app on 1 December:
+
+| Environment | `womens-basketball-accessible-parking` renderer |
+| --- | --- |
+| production | `unique-value`, symbol `picture-marker` **25 x 25** |
+| dev | `unique-value`, symbol **`cim`** |
+
+`picture-marker-ratio.spec.ts` keeps only symbols whose type is `picture-marker` with a `url`, so on dev it finds none, the poll never rises above zero, and after 60 seconds it fails saying the layer "draws no picture markers". The layer is fine: present, loaded, visible, one class labelled "Accessible Parking".
+
+**The spec's own header already has the answer**: Baseball, Indoor Track and Men's Basketball are excluded because their icons come from portal items whose **CIM** picture markers already keep each image’s ratio. A layer drawing CIM symbols and no picture markers has nothing that can be squashed - a pass, not a failure.
+
+**The fix:** when a renderer carries CIM symbols and no picture markers, the route passes with that recorded, rather than polling for 60 seconds and failing. Keep the existing failure for a layer with **neither**, which is the real "nothing drew" case the poll was written for - do not make that case pass too.
+
+**What this must not become:** removing `/events/womens-basketball` from `ICON_LAYERS`. That entry is correct for production, where the layer draws a 25 x 25 picture marker for a taller-than-wide image - the squashing [#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492) is about, and why the spec fails 6 of 6 there today while the #3990 fix is unreleased. Dropping the route would stop checking the real fault.
+
+### What to send back
+
+One branch: the test red on the unfixed code and green after, on **both** environments if you can - dev should go from 1 failed to passing, and production should stay 6 of 6 red, because those six are the genuine unreleased squashing. **If production changes, say so loudly**: that would mean the fix hides the fault the spec exists for.
+
+Then the `no-visible-change` label, and `scripts/pre-pr-check.sh` Exit 0. Say "branch ready: <name>".
+
+**Anything else you notice goes on its issue in one line.** Do not take up other work.
+
+## Batch a133 (aggiemap: #4093, the last unexplained failure of the 1 December dev quick tier; 1 December 2026, 10:00 AM Central, from `work (aggiemap)`) (High) - **done, PR 4096**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
