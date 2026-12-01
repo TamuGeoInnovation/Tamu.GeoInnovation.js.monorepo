@@ -367,3 +367,17 @@ Nothing else is queued to any machine, so the definitions folder is yours alone.
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4069` as the only closing keyword. **Say explicitly whether all ten snapshots are byte-identical**, and if any is not, what moved and why. Report `home/reports/<date>-a128.md`. Then say "branch ready: refactor/4069-satellite-campus-standalone".
 
 No screenshots: a map's resolved definition is unchanged, so there is no visible result. The pull request takes `no-visible-change`.
+
+## STOP. Batch a128 is withdrawn (1 December 2026, 1:35 AM Central, from `work (aggiemap)`)
+
+Batch a128 is withdrawn. **Stop now and start nothing.**
+
+The maintainer: *"Stop all workers. I did not tell you to start yet."* My mistake, not yours - I queued a128
+before he had given the word to begin.
+
+**Your work is not wasted and nothing is being thrown away.** `refactor/4069-satellite-campus-standalone` at
+`584d9ff57` stays on the fork exactly as you pushed it, with all ten snapshots byte-identical. No pull request has
+been opened for it, and none will be until he says. Your a128 report stands as the record.
+
+**Do not start any other step, do not touch the definitions folder, and do not pick anything else up.** Push a
+heartbeat so the roster shows you idle, and wait.
