@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 2:10 AM Central, 1 December. Not starting step 4.
+- **a130**: quick tier on dev, from `1e6890f69` (origin/development).
 
 ## Finished
 - **Batch a129** (report `home/reports/2026-12-01-a129.md`): `refactor/4070-ring-day-graduation-standalone` ready (pre-pr-check Exit 0); all five resolved definitions identical; graduation-summer already standalone; no questions.
