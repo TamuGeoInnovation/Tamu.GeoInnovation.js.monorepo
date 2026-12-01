@@ -1,6 +1,8 @@
 import { LayerSource } from '@tamu-gisc/common/types';
-import { Connections, buildingsClickLayerNative, commonLayerProps } from '@tamu-gisc/aggiemap/ngx/common';
+import { Connections, buildingsClickLayerNative } from '@tamu-gisc/aggiemap/ngx/common';
 import { Popups } from '@tamu-gisc/aggiemap/ngx/popups';
+
+import esri = __esri;
 
 import {
   AggiemapCustomMapConfiguration,
@@ -30,6 +32,9 @@ export enum DINING_KIOSK_LAYERS {
  * Not `essential`: an essential layer is made at start-up, as soon as it loads, so its place among the kiosk's own
  * layers depended on timing. Each kiosk's `references` place it instead, below what the kiosk is for (#2552).
  */
+// The five layer properties every event layer sets, declared here rather than spread from a shared object
+// (#4073): a map's definition states its own values, so a definition UI can read the field list off the
+// definitions themselves (#4067).
 export const KioskBuildingsLayerSource: LayerSource = {
   type: 'feature',
   id: DINING_KIOSK_LAYERS.BUILDINGS,
@@ -54,7 +59,11 @@ export const DiningKioskLayerSources: LayerSource[] = [
     visible: true,
     popupComponent: Popups.DiningPopupComponent,
     native: {
-      ...commonLayerProps,
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false,
       // Overridden deliberately (#1576): this is a GeoJSON feed, which carries no symbology, so without
       // a renderer ArcGIS draws a plain default marker. The icons show open and closed, food truck or not.
       renderer: {
@@ -132,7 +141,8 @@ export const DiningKioskTs: AggiemapCustomMapConfiguration = {
   discover: {
     id: DiningKioskConfiguration.id,
     name: DiningKioskConfiguration.name,
-    description: 'Preset dining locations map with no sidebar/search UI, for embedding elsewhere (e.g., a mobile app webview).',
+    description:
+      'Preset dining locations map with no sidebar/search UI, for embedding elsewhere (e.g., a mobile app webview).',
     source: 'internal',
     type: 'kiosk',
     mapType: 'kiosk'

@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 import { SearchSource, containsSearch } from '@tamu-gisc/ui-kits/ngx/search';
-import { Connections, commonLayerProps } from '@tamu-gisc/aggiemap/ngx/common';
+import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
   AggiemapCustomMapConfiguration,
@@ -9,6 +9,8 @@ import {
 } from '../interfaces/special-event.interface';
 
 import { EventPopups } from '../modules/popups/popups';
+
+import esri = __esri;
 
 /**
  * The tailgating zones are a hosted feature layer in TAMU's ArcGIS Online organization, maintained
@@ -29,6 +31,9 @@ export enum TAILGATING_LAYERS {
   CONSTRUCTION = 'tailgating-construction'
 }
 
+// The five layer properties every event layer sets, declared here rather than spread from a shared object
+// (#4073): a map's definition states its own values, so a definition UI can read the field list off the
+// definitions themselves (#4067).
 const TAILGATE_ZONES_URL =
   'https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/TAMU_Tailgate_Zones/FeatureServer';
 
@@ -48,11 +53,13 @@ const TAILGATE_ZONES_LAYER_INDEX = {
 /**
  * The tent layers take their visible scale range from the service, so it is set in ArcGIS Pro: the
  * packed Aggie Park tents draw only once zoomed in, the scattered Simpson Drill Field tents always.
- * `commonLayerProps` fixes a range for every layer, so the tents leave its range out.
+ * So they declare the three properties that apply and no scale range. Until #4073 this copied a shared
  */
-const tentLayerProps: Partial<typeof commonLayerProps> = { ...commonLayerProps };
-delete tentLayerProps.minScale;
-delete tentLayerProps.maxScale;
+const tentLayerProps = {
+  outFields: ['*'],
+  elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+  popupEnabled: false
+};
 
 /**
  * A tent's popup offers "Directions To Here" (#2639), which, like every directions button, is shown only
@@ -107,7 +114,11 @@ export const TailgatingColdLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false
     }
   },
   {
@@ -120,7 +131,11 @@ export const TailgatingColdLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false
     }
   },
   {
@@ -186,7 +201,11 @@ export const TailgatingColdLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps,
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false,
       // The circles explain themselves; a legend entry for them would only repeat the Layers list.
       legendEnabled: false
     }

@@ -7,13 +7,16 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 
-import { markdownPopup } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 
 export enum VENDOR_PARKING_LAYERS {
   VENDOR_PARKING_LOTS = 'vendor-parking-lots',
   VENDOR_PLUS_ONLY_LOTS = 'vendor-parking-vendor-plus-only-lots'
 }
 
+// The markdown popup, declared here rather than built by a shared helper (#4073): the component itself is
+// shared - one file in ../modules/popups - and this map points at it. What the map now states is that it
+// uses that popup and which fields fill it, so a definition UI can offer the choice (#4067).
 const eventUrl = Connections.vendorParkingUrl;
 
 type FeatureNative = Extract<LayerSource, { type: 'feature' }>['native'];
@@ -33,10 +36,13 @@ export const VendorParkingDefinitions = {
   }
 };
 
-const popup = markdownPopup(
-  { field: 'GIS.TS.ParkingLots.Name', collapsed: true },
-  { field: 'GIS.TS.Lot_Notes.VendorN', collapsed: true }
-);
+const popup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: {
+    name: { field: 'GIS.TS.ParkingLots.Name', collapsed: true },
+    description: { field: 'GIS.TS.Lot_Notes.VendorN', collapsed: true }
+  }
+};
 
 // Why the lots are two layers, each drawing one of its service's classes (#1991 and #2007, as Business
 // Parking's #1981): the service's renderer keys on `GIS.TS.Lot_Use.Vendor_Lot` and `GIS.TS.ParkingLots.LotType`,

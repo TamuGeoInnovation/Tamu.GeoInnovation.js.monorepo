@@ -6,7 +6,8 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { arrowLineSymbol, markdownPopup } from './common.definitions';
+
+import { EventPopups } from '../modules/popups/popups';
 
 export enum FISH_CAMP_LAYERS {
   ARRIVAL_GROUP = 'fish-camp-arrival-group',
@@ -19,6 +20,12 @@ export enum FISH_CAMP_LAYERS {
   DEPARTURE_PARKING_LOTS = 'fish-camp-departure-parking-lots'
 }
 
+// Written out here rather than built by a shared helper (#4073): a line with an arrowhead where it ends,
+// so a route shows its direction of travel. Every route in every definition is drawn this way, and each
+// definition now states its own - #4067, a map's file is the record of what that map is.
+// The markdown popup, declared here rather than built by a shared helper (#4073): the component itself is
+// shared - one file in ../modules/popups - and this map points at it. What the map now states is that it
+// uses that popup and which fields fill it, so a definition UI can offer the choice (#4067).
 const fishCampUrl = Connections.fishCampUrl;
 
 // The published service has no session-letter field. The two Fish Camp drop-off locations are
@@ -65,7 +72,10 @@ const lotConversions = [
   { input: FishCampSessionChoices.LOT_40, expression: lotDateFilter[FishCampSessionChoices.LOT_40] }
 ];
 
-const popup = markdownPopup('name', 'description');
+const popup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: { name: { field: 'name' }, description: { field: 'description' } }
+};
 
 // Routes are directional, so render each type with an arrowhead at the end of the line to show the
 // direction of travel. Colors match the published service renderer (green = vehicle, blue = walking).
@@ -81,13 +91,24 @@ const routesNative: NonNullable<FeatureLayerSourceProperties['native']> = {
     uniqueValueInfos: [
       {
         value: 'Preferred Vehicle Route',
-        symbol: arrowLineSymbol({ color: [0, 115, 76, 255], width: 4 })
+        symbol: {
+          type: 'simple-line',
+          color: [0, 115, 76, 255],
+          width: 4,
+          marker: { type: 'line-marker', style: 'arrow', color: [0, 115, 76, 255], placement: 'end' }
+        }
       },
       {
         value: 'Preferred Walking Route',
         // Walking routes read as a dashed line (vehicle routes stay solid) to visually
         // distinguish pedestrian travel; keep the end arrowhead to show direction.
-        symbol: arrowLineSymbol({ color: [0, 92, 230, 255], width: 3, style: 'dash' })
+        symbol: {
+          type: 'simple-line',
+          color: [0, 92, 230, 255],
+          width: 3,
+          style: 'dash',
+          marker: { type: 'line-marker', style: 'arrow', color: [0, 92, 230, 255], placement: 'end' }
+        }
       }
     ]
   }

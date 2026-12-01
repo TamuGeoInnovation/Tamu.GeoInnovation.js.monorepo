@@ -6,9 +6,10 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { arrowLineSymbol, ArrowLineSymbol, commonSymbols } from './common.definitions';
 
 import { EventPopups } from '../modules/popups/popups';
+
+import esri = __esri;
 
 export enum PHYSICS_AND_ENGINEERING_FESTIVAL_LAYERS {
   GENERAL_PARKING_GROUP = 'phys-eng-festival-general-parking-group',
@@ -26,6 +27,9 @@ export enum PHYSICS_AND_ENGINEERING_FESTIVAL_LAYERS {
   WESTBOUND_PEDESTRIAN_PATH = 'phys-eng-festival-westbound-pedestrian-path'
 }
 
+// Written out here rather than built by a shared helper (#4073): a line with an arrowhead where it ends,
+// so a route shows its direction of travel. Every route in every definition is drawn this way, and each
+// definition now states its own - #4067, a map's file is the record of what that map is.
 const eventUrl = Connections.physicsFestUrl;
 
 // The three renderers below are overrides. The MapServer and its portal item publish no arrow symbol
@@ -33,15 +37,37 @@ const eventUrl = Connections.physicsFestUrl;
 // view with the arrows (#1803).
 
 /** Draws every feature of a line layer with one symbol. */
-function arrowLineNative(symbol: ArrowLineSymbol): NonNullable<FeatureLayerSourceProperties['native']> {
+/**
+ * A simple-line symbol's properties. It carried the name `ArrowLineSymbol` in `common.definitions.ts`, which
+ * described nothing it does - a plain line symbol with no arrowhead of its own - and this file was its only
+ * user, so it moves here and says what it is (#4073).
+ */
+type SimpleLineSymbol = { type: 'simple-line' } & esri.SimpleLineSymbolProperties;
+
+function arrowLineNative(symbol: SimpleLineSymbol): NonNullable<FeatureLayerSourceProperties['native']> {
   return { outFields: ['*'], renderer: { type: 'simple', symbol } };
 }
 
-const GREEN_ARROW_LINE_NATIVE = arrowLineNative(commonSymbols.GREEN_ARROW);
+const GREEN_ARROW_LINE_NATIVE = arrowLineNative({
+  type: 'simple-line',
+  color: 'rgb(56, 168, 0)',
+  width: 2,
+  marker: { type: 'line-marker', style: 'arrow', color: 'rgb(56, 168, 0)', placement: 'end' }
+});
 
-const EASTBOUND_BUS_ROUTE_LINE_NATIVE = arrowLineNative(arrowLineSymbol({ color: 'blue', width: 3.5 }));
+const EASTBOUND_BUS_ROUTE_LINE_NATIVE = arrowLineNative({
+  type: 'simple-line',
+  color: 'blue',
+  width: 3.5,
+  marker: { type: 'line-marker', style: 'arrow', color: 'blue', placement: 'end' }
+});
 
-const WESTBOUND_BUS_ROUTE_LINE_NATIVE = arrowLineNative(arrowLineSymbol({ color: 'red', width: 3.5 }));
+const WESTBOUND_BUS_ROUTE_LINE_NATIVE = arrowLineNative({
+  type: 'simple-line',
+  color: 'red',
+  width: 3.5,
+  marker: { type: 'line-marker', style: 'arrow', color: 'red', placement: 'end' }
+});
 
 export const PhysEngFestDefinitions = {
   GENERAL_PARKING_GROUP: {

@@ -7,7 +7,7 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 import { EventPopups } from '../modules/popups/popups';
-import { RED_HATCH_LEGEND } from './common.definitions';
+import { toSvgDataUri } from './common.definitions';
 
 export enum BEEF_CATTLE_LAYERS {
   ZONES = 'beef-cattle-zones',
@@ -15,6 +15,27 @@ export enum BEEF_CATTLE_LAYERS {
   ROUTES = 'beef-cattle-routes',
   ALERT = 'beef-cattle-alert'
 }
+
+/**
+ * The legend swatch for this layer's red backward-diagonal hatch fill (`esriSFSBackwardDiagonal`, #e60000),
+ * which ArcGIS emits no legend swatch for. The on-map fill stays the service's.
+ *
+ * Declared here rather than shared (#4073): a map's definition states its own values. It was shared by this
+ * map, Fire School's and Games of Texas' road closures (#2601) - and before that each carried its own copy,
+ * one of which had drifted to a heavier stroke, which is the risk the sharing was meant to remove. Keep the
+ * three in step by hand, or #4067's definition UI will.
+ */
+const RED_HATCH_LEGEND: LayerLegendOverride = {
+  mode: 'custom-src',
+  src: toSvgDataUri(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'>" +
+      "<defs><pattern id='p' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'>" +
+      "<line x1='0' y1='0' x2='0' y2='5' stroke='#e60000' stroke-width='1.2'/></pattern></defs>" +
+      "<rect x='0.5' y='0.5' width='21' height='21' fill='url(#p)' stroke='#e60000' stroke-width='1'/></svg>"
+  ),
+  width: 22,
+  height: 22
+};
 
 const beefCattleUrl = Connections.beefCattleUrl;
 

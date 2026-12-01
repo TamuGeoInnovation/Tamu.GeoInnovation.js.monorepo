@@ -6,7 +6,8 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { markdownPopup } from './common.definitions';
+
+import { EventPopups } from '../modules/popups/popups';
 
 export enum T_CAMP_LAYERS {
   CAMPUS_LOCATIONS = 't-camp-campus-locations',
@@ -15,11 +16,17 @@ export enum T_CAMP_LAYERS {
   PARKING = 't-camp-parking'
 }
 
+// The markdown popup, declared here rather than built by a shared helper (#4073): the component itself is
+// shared - one file in ../modules/popups - and this map points at it. What the map now states is that it
+// uses that popup and which fields fill it, so a definition UI can offer the choice (#4067).
 const tCampUrl = Connections.tCampUrl;
 
 // Every feature in the service carries a rich, pre-formatted HTML `description` along with a `name`,
 // so a single name/description popup works for all four layers.
-const popup = markdownPopup('name', 'description');
+const popup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: { name: { field: 'name' }, description: { field: 'description' } }
+};
 
 const campusLocationsNative: NonNullable<FeatureLayerSourceProperties['native']> = {
   outFields: ['*']
