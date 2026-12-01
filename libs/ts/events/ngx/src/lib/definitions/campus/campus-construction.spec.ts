@@ -52,7 +52,7 @@ describe.each(cases)('%s construction (#2532)', (_, sources, layerIds, basemapId
 
   it("draws the construction from the campus's feature service with the shared hatch, over the tiles", () => {
     expect(construction).toBeDefined();
-    expect(construction?.native?.renderer).toBe(CONSTRUCTION_HATCH_RENDERER);
+    expect(construction?.native?.renderer).toEqual(CONSTRUCTION_HATCH_RENDERER);
     // An event map adds its layers one at a time in the reverse of its layer ids, so the first id draws on top. Its
     // `essential` layers are made at start-up as each one loads, in no fixed order, so the construction is not one.
     // The order the sources are listed in decides nothing; nor does pinning the tiles to the bottom, which put the

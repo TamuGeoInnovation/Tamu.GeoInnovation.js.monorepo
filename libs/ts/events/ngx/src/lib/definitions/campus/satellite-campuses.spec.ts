@@ -12,7 +12,7 @@ import { MaysCityCenterTs } from './mays-city-center.definitions';
 import { McAllenTs } from './mcallen.definitions';
 
 /**
- * What each satellite campus map resolves to, kept in a file (#2600). The ten are built by one function, and lint and
+ * What each satellite campus map resolves to, kept in a file (#2600). Each is written out in its own file, and lint and
  * the other specs check that each campus is correct, not that it came out as it was: a builder that quietly changed one
  * campus's field names, layer index or popup would pass them all. This compares every campus with what it resolved to
  * before the builder, so a change to any of them shows here as a diff to read.
