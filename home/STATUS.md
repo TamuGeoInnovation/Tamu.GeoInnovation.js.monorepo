@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a135**: waiting for the new dev build (`index.html` later than 08:08:52 GMT, 1 December) before running the release tier on dev. Checked every two minutes since 10:57 AM Central.
+- **a135**: release tier on dev, build of 11:16 AM Central (17:16:10 GMT), from `f7ac310c1`, since about 11:18 AM Central, 1 December.
 
 ## Finished
 - **Batch a134** (report `home/reports/2026-12-01-a134.md`): `fix/4089-cim-symbols` at `418311fa8` ready (pre-pr-check Exit 0); dev 6 of 6 green, production still 6 of 6 red; no questions.
