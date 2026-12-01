@@ -33,6 +33,20 @@ This chat is the AggieMap **director**; what it does itself is in its own pull r
   from where he is, so nothing is queued there.
 - **work-lab-leila:** paused; the student is on it. a128 was moved off it to the laptop.
 
+### The laptop has never published its address, and the other four have
+
+The private listeners report holds `copilot-home`, `home`, `work-lab-leila` and `work`. There is no
+`laptop.md`, which is why its **Where (private)** column in the roster is empty: there is nothing to remote
+into it with if it hangs mid-batch, and it is the machine doing most of the work. It should write one.
+
+**That file is the only place an address goes.** `tools/roster.sh` reads it from the private repository on
+purpose and says so in its own comments: *"never from this branch"* - this branch is on a public repository.
+On 30 November at 7:25 PM Central I put this machine's hostname into `work/HEARTBEAT.md` and pushed it,
+which is exactly what that design exists to prevent; it was the first occurrence of that name anywhere on
+the branch or on `development`, and it is removed again at 7:52 PM. The history of a public repository keeps
+it, so it is recorded here rather than quietly fixed. Every heartbeat uses a label - `home`, `laptop`,
+*"the maintainer's home computer"* - and the address lives privately.
+
 ## home was silent fifteen hours on a86, and answered (recorded 9:08 PM, answered 8:52 PM Central, 28 November 2026)
 
 `home/STATUS.md` says a86 (#1615, #1267) started 6:03 AM Central and nothing has been pushed from `home/`
