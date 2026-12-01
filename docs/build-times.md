@@ -277,6 +277,51 @@ What it shows:
   table above), where parallelism does pay. What is heavy here is the GIS Day set: two Angular apps and two Nest apps
   building at once.
 
+### Two checks sharing one machine, at each setting (#3913)
+
+`CLAUDE.md` tells a second check on a busy machine to run at `CHECK_MEMORY=8g CHECK_PARALLEL=4` (#3363).
+**Nobody had watched that setting finish anything**, and on 25 November 2026 it failed a build on a branch that
+was green on CI minutes earlier and green here at the defaults (#3622) - so the number was one that sounded
+proportionate rather than one somebody had measured.
+
+`work`, 30 November 2026, 6:29 to 7:17 PM Central, nothing else on the machine (Docker allows 31.25 GiB and 16
+CPUs). Each row is **two checks at once**: the one being measured at the setting named, and a companion at
+`8g`/`4`, started two minutes earlier so it was into its tasks before the other began. Both branches add a
+comment to `libs/common/types/src/index.ts`, so each one's `affected` is lint and test for **34 projects** and
+build for **5 projects and 4 tasks they depend on** - `aggiemap-angular`, `gisday-angular`,
+`ues-operations-angular`, `ts-events-angular` and `geoservices-angular`, in `--configuration=production`.
+
+**Each check ran with a cold Nx cache in every row**, which its own log proves: `Cache: 0/67 hit (0%)` for the
+lint and test run and `0/9 hit (0%)` for the build. The measured check's volume was deleted before each row.
+Elapsed is the wrapper's, so it includes the sweep and the clone into the volume.
+
+| The measured check | The companion | Result     |     Elapsed | Companion  |
+| ------------------ | ------------- | ---------- | ----------: | ---------- |
+| `8g` / `2`         | `8g` / `4`    | **Exit 0** | 13 min 37 s | **Exit 0** |
+| `12g` / `4`        | `8g` / `4`    | **Exit 0** | 14 min 38 s | **Exit 0** |
+| `12g` / `3`        | `8g` / `4`    | **Exit 0** | 13 min 21 s | **Exit 0** |
+
+What it shows:
+
+- **`8g`/`4` finishes an ordinary affected set beside another check.** It is the companion in all three rows and
+  it passed all three times. In the one row where its own log survived it did the whole set in **9 min 6 s** of
+  check time, against 12 min 2 s for the `12g`/`3` check it was running beside. The prescribed setting is now a
+  measured one, and **it stands**.
+- **More memory bought nothing measurable.** `12g`/`4` was the slowest row of the three and `8g`/`2` was not the
+  fastest. A 77-second spread across three runs of the same set is run-to-run noise, not a setting effect: what
+  decides whether two checks fit is the total against Docker's 31.25 GiB, not how the slack is divided.
+- **So #3622's build failure was not this setting.** Nothing here was killed for memory, at any of the three, with
+  16 GiB of other checks running alongside. Whatever failed that build, `8g`/`4` finishing the set is no longer a
+  guess about it.
+- **The 16 GiB defaults are still a single-run setting.** Two runs at the defaults ask 32 GiB of a 31.25 GiB
+  Docker and the second is killed, which reads as a test failure rather than a resource problem (#3363). That is
+  unchanged; this measures only what to do instead.
+
+**Not measured: peak memory.** `docker stats` was not sampled during these runs, so there is no figure for how
+much of each limit was actually used - the GIS Day table above has one and this does not. #3913 asked for it "if
+it can be had cheaply"; it costs another pair of runs on an idle machine, and the question the issue was opened
+for is answered without it.
+
 ### Unit tests: the GIS Day API, Jest against Vitest (#1977)
 
 The two `data-api` libraries and `gisday-nest`, measured the same way: Jest is `development` at `9d8bf3299`,
