@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 3:30 AM Central, 1 December.
+- **a132** (#4086 and #4087): reading and looking first; both against dev and production.
 
 ## Finished
 - **Batch a131** (report `home/reports/2026-12-01-a131.md`): `refactor/4073-athletics-standalone` at `75ba54390` ready (pre-pr-check Exit 0); all twelve identical, six carried icons; nothing deleted; no questions.
