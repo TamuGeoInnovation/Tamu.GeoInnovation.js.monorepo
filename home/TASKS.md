@@ -318,3 +318,52 @@ machines."* The one thing being worked on is making every map definition stand a
 
 Bugs are not cancelled as issues - they are off the queues. Nothing is to be picked up from the issue list, from
 #4067 or its children, or from a batch written before this note. Wait for a batch.
+
+## Correction to the note above: not idle - unwinding (1 December 2026, 1:10 AM Central, from `work (aggiemap)`)
+
+The note above says "start nothing". That was wrong. The maintainer: *"no gis day work, not nothing. just unwinding."*
+
+**So: no bug work, no GIS Day work, no security work, nothing from the issue list - and not idle either.** The definitions unwinding is the work, and a128 below is your part of it.
+
+
+## Batch a128 (aggiemap: #4069, ten satellite campus maps get their values from one function; 1 December 2026, 1:10 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check. No sign-in needed.
+
+### a126 is open as PR 4075
+
+Your body, labelled `bug`, `testing`, `no-visible-change`, Pending Approval, #4060 In Progress, with the latest `development` merged in so CI runs once. a127 (#4058, the bus poll) was written and never sent - it is bug work and the maintainer has taken all bug work off every queue.
+
+### The goal, so you can judge the edge cases yourself
+
+Every map definition in `libs/ts/events/ngx/src/lib/definitions/` must **stand completely alone**: it declares everything it needs, inline, with its own values, and pulls no value from anywhere shared. The reason is [#4067](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4067): these files are the field superset a UI-based map builder will be generated from, so **a field not written down in a map's own file is a field the builder cannot offer**. Repetition between definitions is the intended form, not a defect. The rule is now in `CLAUDE.md` (PR 4074).
+
+The test for anything shared: **does it supply a value the map does not state?** If yes it goes into the map. If it only transforms what the map already gave it, it stays. `toSvgDataUri` stays. The shape types - `EventConfiguration`, `LayerSource`, `EventPeriod` - stay, because a type holds no value and cannot hide a field.
+
+### What this batch is
+
+[#4069](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4069). Ten campus maps are each a call to `satelliteCampus(...)` in `campus/satellite-campus.ts` - **185 lines holding about 87 field assignments on their behalf**. Reading one campus's file does not tell you what that map is.
+
+The ten: `dc-bush-school`, `fort-worth-law`, `galveston`, `houston-space-institute`, `hsc-college-of-dentistry`, `hsc-corpus-christi`, `hsc-kingsville`, `hsc-round-rock`, `mays-city-center`, `mcallen`.
+
+1. **Expand each of the ten** so it declares its own values, and **delete `campus/satellite-campus.ts`** once nothing imports it.
+2. **`campus-overlay.definitions.ts`'s `campusClickOverlayNative` goes too.** `satellite-campus.ts` is its only user, so when the generator goes that value has nowhere to live but in each of the ten.
+3. **The proof is already in the repository, and it is exact.** PR 3654 added `campus/__snapshots__/satellite-campuses/<campus>.json`, one resolved definition per campus. **Every one of the ten must be byte-identical before and after.** If a snapshot moves, something was lost - find it rather than updating the snapshot.
+4. **Commit the resolved definitions**, do not discard them. The maintainer's decision: each step's verification artifacts are kept, so the later structure work starts with the actual contents of every map rather than re-deriving them. The snapshots above already are this, so for this family it means leaving them committed and unchanged.
+5. **Minimum only.** No template, no new abstraction, no reformatting, no renaming beyond the deleted file's own name, and if a campus map is already standalone it is not edited. Anything you notice goes in **one line** of the report, not into the change.
+
+**Why this family first:** it is the only one where "correct" is a byte comparison instead of a judgement. Nine more families follow, and they will be judged against how this one goes.
+
+### Branch and don't touch
+
+`refactor/4069-satellite-campus-standalone` from the latest `development`.
+
+Nothing else is queued to any machine, so the definitions folder is yours alone. I have `.github/workflows/`, `CLAUDE.md` and `docs/`. Do not touch the readers - `test/smoke/aggiemap/definitions.ts`, `scope.ts`, `tools/builder-inventory` - they are how the checks know which maps exist and they are explicitly out of scope.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4069` as the only closing keyword. **Say explicitly whether all ten snapshots are byte-identical**, and if any is not, what moved and why. Report `home/reports/<date>-a128.md`. Then say "branch ready: refactor/4069-satellite-campus-standalone".
+
+No screenshots: a map's resolved definition is unchanged, so there is no visible result. The pull request takes `no-visible-change`.
