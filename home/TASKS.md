@@ -4,6 +4,47 @@
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
+## Batch a136 (aggiemap: #4102, layer-in-view on a second machine; 1 December 2026, 12:30 PM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout, and run the suite from a worktree at the commit named below. No sign-in needed.
+
+### The release run did not clear the build
+
+On `7e6811309`, the 1 December dev build: **1 failed, 12 flaky, 102 skipped, 1135 passed** in 1.1 hours. The failure and ten of the twelve flaky are one spec and one symptom - [#4102](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4102):
+
+```
+1) layer-in-view.spec.ts:141 > /events/gameday-parking/map/d?transport-type=micromobility&direction=exit
+   Error: the map ... never finished drawing
+   Timeout 60000ms exceeded. At the last reading, the map probe was ready but still drawing.
+```
+
+**This is yours from a130, worse.** You reported the same spec, same layers, same message as **4 flaky, 0 failed** on the previous build. It is now 1 failed and 10 flaky. One behaviour, more often.
+
+### What this batch is for
+
+Two candidates, and only a second machine can tell them apart:
+
+1. **Load on the machine running the suite.** For the first eleven minutes my release run shared this machine with a separate `perspective.spec.ts` run - my own doing - and that run took 10.6 minutes against its usual two, with two tests failing their first attempt on "the 3D Buildings layer never loaded". So load demonstrably affected it.
+2. **The maps take longer than 60 seconds to draw.** `CLAUDE.md` says a blank canvas for 20 to 40 seconds is Esri still drawing, so 60 is not generous, and micromobility is the repeat offender in both runs.
+
+I am running the spec alone on this machine. **You run it on yours, idle, from a worktree at `7e6811309`:**
+
+```bash
+test/smoke/aggiemap/run-local.sh development one layer-in-view.spec.ts
+```
+
+**Run it three times, and report each separately.** One run cannot tell a flake from a fault, and the whole question here is a rate. Say for each: passed, failed, flaky, and for every failure or retry which route and layer, and the elapsed time of the run.
+
+**Nothing else on your machine while it runs** - no check, no build, no second suite. The measurement is worthless under load, which is the whole point of asking you.
+
+### What would be most useful beyond the counts
+
+**How long the micromobility layers actually take**, if you can get it without changing the spec: the probe reports `drawing`, so the time from ready to not-drawing is a number, and #4102 cannot be decided without one. If that needs a change to the spec, do not make it - say so and I will take it to the maintainer.
+
+**Do not change the 60-second budget.** If the answer is that it is too short, that is a change with a measurement behind it, and the measurement comes first. Report, do not fix.
+
+**Put anything else you notice on #4102 in one line.** Do not take up other work.
+
 ## Batch a135 (aggiemap: the release tier on the new dev build, once it lands; 1 December 2026, 10:55 AM Central, from `work (aggiemap)`) (High) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. No sign-in needed.
