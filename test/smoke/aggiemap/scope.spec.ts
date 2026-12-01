@@ -240,7 +240,9 @@ test('every definition that declares a map is read', () => {
     .filter((file) => file.endsWith('.definitions.ts') && !read.has(file))
     .filter((file) => declaresEventConfiguration(fs.readFileSync(path.join(DEFINITIONS_DIR, file), 'utf8')));
 
-  expect(unread.sort(), 'definedMaps() leaves out these files, so their maps are checked by nothing that uses it').toEqual([]);
+  expect(unread.sort(), 'definedMaps() leaves out these files, so their maps are checked by nothing that uses it').toEqual(
+    []
+  );
   expect(definedMaps().map((map) => map.route)).toContain('/events/tailgating');
 });
 
