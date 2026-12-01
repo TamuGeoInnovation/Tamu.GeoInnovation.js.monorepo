@@ -346,6 +346,38 @@ committing by comparing `git diff --stat` with `git diff --stat --ignore-all-spa
 disagree wildly you have rewritten endings, and should normalize before going further. The counts
 are `git ls-files --eol | awk '{print $1}' | sort | uniq -c`.
 
+## Fix the bug. Propose everything else
+
+**A bug is a thing to fix. Fix what the issue describes; that needs no permission.**
+
+Everything beyond that - measuring it, surveying for related faults, characterising a flaky one, a new check, a
+refactor, a docs page, widening the fix to a neighbouring file - **is proposed, not started.**
+
+**File the issue first, and put the whole context in it**: what you found, how you found it, what you would do,
+what it would cost, and what you ruled out. The issue is the report, so nothing has to be rediscovered from a
+chat or a mailbox report that scrolls away.
+
+**Then the proposal is one or two lines and the issue number.** Not a summary of the issue - the issue is there
+to be read. A proposal that runs to paragraphs is itself unasked work.
+
+If the bug cannot be fixed as written, say so in one line and put the alternative in the issue. Do not redefine
+it and get going.
+
+**It is a gate, not a ban.** The maintainer still wants the investigative work; he wants to see it before it
+spends anything. His words, 30 November 2026: *"I still want you to do these things, just not take them up on my
+own without me looking at them first"*, and *"the proposal to me should be one or two lines, the issue saved in
+the repo should be the report so that we do not need to rediscover the full context."*
+
+What it would have stopped that day: two `documentation` issues taken up while bugs were open; a fix for three
+maps widened to eight files plus two renames that had no fault in them; and a batch that sent a listener four
+hours to measure two bugs and argue a check's shape, which came back with no fix, no check and no pull request.
+**It binds a director hardest**, because a batch is how unasked work reaches a machine; `DIRECTOR.md` on the
+`work-mailbox` branch says the same for the machines (#4065).
+
+[#4062](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4062) is the neighbouring
+correction, about the reuse rule being for building rather than for auditing; this one is about who decides that
+work beyond the stated fix happens at all.
+
 ## Fixing a bug quickly
 
 A bug the team finds should go from cause found to pull request in about fifteen minutes. On 4 October
