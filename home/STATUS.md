@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening for AggieMap work, 30 November 2026, 11:49 PM Central.
+- Nothing: listening, 12:40 AM Central, 1 December.
 
 ## Finished
+- **Batch a128** (report `home/reports/2026-12-01-a128.md`): `refactor/4069-satellite-campus-standalone` at `584d9ff57` ready (pre-pr-check Exit 0, both apps built); all ten snapshots byte-identical.
 - **Batch a126** (report `home/reports/2026-12-01-a126.md`): `fix/4060-definedmaps-drops-tailgating` at `bfb2482ea` ready (pre-pr-check Exit 0); 67 of 70 definitions read before, 68 after, two built in code.
 - **Batch a125** (report `home/reports/2026-11-30-a125.md`): merged code at `03685af20`, 0 of 10 lost, median 225.5 s; warm clone, no read retried, so the five tries and the setup reads are still untested.
 - **Batch a124** (report `home/reports/2026-11-30-a124.md`): neither #4003 nor #4037 reproduces, 0 of 240 per layer and form, 10:41 to 10:56 PM Central; not a claim that either is fixed; no check, no branch; one question.
