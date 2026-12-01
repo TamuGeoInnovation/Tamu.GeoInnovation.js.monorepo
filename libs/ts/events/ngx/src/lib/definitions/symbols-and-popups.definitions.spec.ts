@@ -52,8 +52,7 @@ describe.each([
   // `markdownPopup` - which supplies the component - is the thing being taken apart.
   it('opens the same popup on each layer', () => {
     const configurations = Object.values(exports).filter(
-      (value): value is AggiemapCustomMapConfiguration =>
-        typeof value === 'object' && value !== null && 'sources' in value
+      (value): value is AggiemapCustomMapConfiguration => typeof value === 'object' && value !== null && 'sources' in value
     );
 
     const popups = configurations.flatMap((configuration) =>

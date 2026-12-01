@@ -129,6 +129,27 @@ It does not replace the service's symbol; it stops a non-square picture marker b
 are fine to keep when the service's marker is not square, and they are not what [#1508][1508] is
 removing.
 
+### The athletics icons, drawn in their own shape
+
+Ten athletics maps set `legend: { preserveAspectRatio: true }` on their accessible-parking layer, and
+each says so in its own file. **Why, and when it goes** ([#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492)):
+
+The athletics services declare a **square** size for their picture markers - 25 x 25, 23 x 23, 28 x 28, 20 x 20 -
+for images that are taller than wide: 58 x 73, 60 x 73, 32 x 40. ArcGIS therefore squashed every icon by about a
+fifth. Read from each service’s `drawingInfo` on 29 November 2026, on **both** GIS servers, and reported to the
+GIS team. With the override each marker keeps its declared height and takes its width from its own image
+(`preserveAspectRatio` with no size, in `EsriMapService`), so nothing is hard-coded and an icon does not grow.
+
+**It goes when the services declare the right size**: the width each marker already has is then the one this would
+give, and `picture-marker-ratio.spec.ts` passes without it.
+
+**Baseball, Indoor Track and Men’s Basketball do not need it.** Their icons are drawn from their portal items,
+whose CIM markers already keep each image’s ratio.
+
+This lived in a comment above a shared `ATHLETICS_ICONS_IN_THEIR_SHAPE` constant until
+[#4073](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4073) gave each map its own copy of the value. The record is here so that ten maps carrying
+the setting do not outlive the reason for it.
+
 ## A marker too small to see
 
 `minimumMarkerSize` on a layer source draws every point marker the layer's renderer has at least that many points
@@ -141,6 +162,32 @@ by side, while the GIS team is asked to publish one that can be seen
 [#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995)). A marker already at the
 minimum or larger is left exactly as published, so a service that is fixed is drawn as published again before anyone
 removes the setting. `marker-size.spec.ts` checks each layer that sets it.
+
+---
+
+## The athletics maps read a marker feed, not production’s columns
+
+Each athletics map declares its own layer sources. They were built by a shared `athleticsDevelopmentSource`
+helper until [#4073](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4073); this is what that helper knew, and it is worth knowing before editing
+one of those maps or its popups ([#2209](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2209)).
+
+**The development views are the schema going forward.** The GIS team confirmed on 26 October 2026 that
+production’s services will be republished to match them. They differ from production’s in two ways every
+athletics definition has to account for.
+
+**Each view already holds one sport.** `SoccerParking_view` carries only `event = 'Soccer'`, and so on. So
+production’s per-sport filters - `baseball IN ('AnyValid','SeasonPass')`, `trackxc = 'EventParking'`,
+`wbasketball IS NOT NULL`, `event = '<Sport>'` - have nothing left to select and no column to read. They were
+dropped rather than translated. Where production splits one service layer into two map layers, `type` carries
+that distinction instead.
+
+**The attributes are a marker feed**: `name`, `description`, `type`, and `event` on the layers that carry it.
+Production’s `lotname` and `<sport>n` **do not exist here**. A popup that reads them comes up empty while the
+layer still draws - which is why feature-count checks passed maps whose popups were blank:
+`map-layers.spec.ts` counts features and cannot see an empty popup. Women’s Basketball was written this way by
+hand in [#2176](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2176) and was for a time the only athletics map whose development popups worked.
+
+Game-day refresh is the event’s own `gameDayRefresh` switch ([#2581](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2581)), not a layer setting.
 
 ---
 
