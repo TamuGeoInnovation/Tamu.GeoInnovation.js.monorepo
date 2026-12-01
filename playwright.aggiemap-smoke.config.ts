@@ -44,6 +44,9 @@ const chrome = { ...devices['Desktop Chrome'] };
  * they passed or not. `--no-deps` drops that ordering, and run-local.sh's `one` passes it, so running one
  * spec does not also run every heavy test in the suite.
  */
+/** Names the tests that passed only on a retry. */
+const FLAKY = './test/smoke/aggiemap/flaky-reporter.ts';
+
 const HEAVY_GREP = new RegExp(HEAVY.tag);
 const heavy = (testMatch?: string[]) => ({
   name: 'heavy',
@@ -71,9 +74,15 @@ export default defineConfig({
   // four. If dev's services start timing out, go back to four rather than adding retries.
   workers: process.env.CI ? 4 : 6,
 
+  // FLAKY last, so a run ends by naming the tests that passed only on a retry (#3930).
   reporter: process.env.CI
-    ? [['github'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit/playwright-aggiemap-smoke.xml' }]]
-    : [['list']],
+    ? [
+        ['github'],
+        ['html', { open: 'never' }],
+        ['junit', { outputFile: 'test-results/junit/playwright-aggiemap-smoke.xml' }],
+        [FLAKY]
+      ]
+    : [['list'], [FLAKY]],
 
   // Generous: a cold Esri load on a 60-layer map takes tens of seconds, and this suite has no
   // interest in performance -- only in whether the map works at all.

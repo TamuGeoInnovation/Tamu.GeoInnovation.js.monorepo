@@ -25,281 +25,11 @@ the November event and are already live; this file does not say which, and shoul
 the first place a built image runs, and the AggieMap smoke suite does not touch it. Check a change on the local
 stack first ([`docs/gisday-local.md`](../gisday-local.md)). That makes the checks below the only ones there are.
 
+The 30 November 2026 release took what had merged by then: [GIS Day, 30 November 2026](gisday-2026-11-30.md).
+
 ---
 
 ## Summary
-
-### The presenter and session searches' Copy link shows keyboard focus
-
-**Copy link** in the presenter and session searches showed nothing when reached with Tab, so a keyboard user could
-not tell it held focus. It now shows a maroon outline from the keyboard, and nothing extra after a click.
-([#1001](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1001))
-
-| Before                                                                                                                                         | After                                                                                                     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| ![The presenter search with Copy link focused from the keyboard and no outline](../screenshots/1001-focus-visible/before-gisday-copy-link.png) | ![The same Copy link with a maroon outline](../screenshots/1001-focus-visible/after-gisday-copy-link.png) |
-
-### The phone menu's tiles can be reached and opened with the keyboard
-
-On a phone-width screen, GIS Day's menu is a grid of tiles. A tap anywhere on a tile already opened it (#3198), but
-the keyboard skipped the tiles altogether: Tab went past the menu to the page behind it, and nothing showed where
-focus was. Each tile is now one link (or, for About, one button) that Tab reaches, Enter opens, and a maroon
-outline marks. A screen reader names it by its title alone, without the icon's name. The same tiles serve
-Geoservices' phone menu, which gets the same change.
-([#2588](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2588))
-
-| Before                                                                                                                                                                                        | After                                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![GIS Day's phone menu after Tab is pressed: no tile shows focus, and the menu has shifted because focus went to the page behind it](../screenshots/2588-tile-tap-target/menu-390-before.png) | ![The same menu after Tab is pressed three times: the Competitions tile has a maroon outline](../screenshots/2588-tile-tap-target/menu-390-after.png) |
-
-### The GEOSAT logo shows on the Light Pole Challenge page
-
-The GEOSAT logo is white on a transparent background, and its maroon backing was written as a quoted string, which
-browsers ignore, so on the white page the logo could not be seen at all. It now sits on Texas A&M maroon.
-([#3337](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3337))
-
-| Before                                                                                                                           | After                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| ![The prizes section with an empty-looking space where the logo is](../screenshots/3337-quoted-background/before-light-pole.png) | ![The white GEOSAT logo on a maroon block](../screenshots/3337-quoted-background/after-light-pole.png) |
-
-### The competition pages no longer lead into a session they cannot name
-
-On the Posters and Presentation pages, the awards announcement read "Winners will be announced at the awards
-session:" even when the page found no awards session, so the sentence ended in a colon with nothing after it but a
-pointer to the schedule. That happens when the season has not chosen an awards session in Admin and its awards
-session's name does not mention posters or presentations, for example "AWARDS: Winner Announcements". The sentence
-now shows only when there is a session to name, and the presentation sessions' sentences work the same way.
-([#3412](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3412))
-
-| Before                                                                                                                                                                                         | After                                                                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![The Posters page's Awards Announcement: "Winners will be announced at the awards session:", then only the schedule line](../screenshots/3412-awards-sentence/posters-awards-1280-before.png) | ![The same section with no sentence ending in a colon, only the schedule line](../screenshots/3412-awards-sentence/posters-awards-1280-after.png) |
-
-### GIS Day: the Paper competition's page no longer ends a sentence in a colon and nothing
-
-When the site could not find the season's awards session, the Paper competition's page still said "Winners will be
-announced at the awards session:" and went straight on to "The day, time and room are on the schedule." The sentence now
-shows only when there is a session to name, as #3415 did on the Posters and Presentation pages
-([#3412](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3412)).
-
-| | Before | After |
-| --- | --- | --- |
-| No awards session found, at 1280 | ![Before: the sentence ends in a colon, then the schedule line](../screenshots/3412-awards-sentence/papers-awards-1280-before.png) | ![After: only the schedule line](../screenshots/3412-awards-sentence/papers-awards-1280-after.png) |
-| No awards session found, at 390 | ![Before on a phone](../screenshots/3412-awards-sentence/papers-awards-390-before.png) | ![After on a phone](../screenshots/3412-awards-sentence/papers-awards-390-after.png) |
-| An awards session found, at 1280 | | ![After: the sentence leads into the session](../screenshots/3412-awards-sentence/papers-awards-1280-after-found.png) |
-| An awards session found, at 390 | | ![After on a phone](../screenshots/3412-awards-sentence/papers-awards-390-after-found.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed out, with a made-up awards session named so that it
-is not found, then so that it is.
-
-### GIS Day's dates are Central time wherever the visitor is
-
-GIS Day's pages showed dates in the visitor's own time zone. A season day is stored as midnight Central, which is the
-evening before anywhere west of Central, so a visitor in Pacific time read the home page and About as "November
-15-19" for a GIS Day held on the 16th to the 20th. Every date on the site, in 26 templates, now goes through one
-shared `centralDate` pipe and reads as it does in Central time, wherever the visitor is.
-([#3552](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3552))
-
-In Pacific time:
-
-| Before                                                                                                                                   | After                                                                                                                                   |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| ![The home page in Pacific time, reading November 15-19, 2026](../screenshots/3552-central-dates/home-before-pacific-1280.png)           | ![The home page in Pacific time, reading November 16-20, 2026](../screenshots/3552-central-dates/home-after-pacific-1280.png)           |
-| ![About in Pacific time: five event-packed days, November 15-19, 2026](../screenshots/3552-central-dates/about-before-pacific-1280.png)  | ![About in Pacific time: five event-packed days, November 16-20, 2026](../screenshots/3552-central-dates/about-after-pacific-1280.png)  |
-| ![The home page on a phone in Pacific time, reading November 15-19, 2026](../screenshots/3552-central-dates/home-before-pacific-390.png) | ![The home page on a phone in Pacific time, reading November 16-20, 2026](../screenshots/3552-central-dates/home-after-pacific-390.png) |
-
-In Central time nothing changes: both builds read November 16-20.
-
-| Before                                                                                                                         | After                                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| ![About in Central time before, reading November 16-20, 2026](../screenshots/3552-central-dates/about-before-central-1280.png) | ![About in Central time after, reading November 16-20, 2026](../screenshots/3552-central-dates/about-after-central-1280.png) |
-
-### Add season leaves only the new season active
-
-**Add season** copies the latest season into the next year and makes the copy active. It turned off the latest season
-only, so when the active season was an earlier one, both stayed active. It now turns off whichever season is active.
-Production was not affected yet: its latest season is also its active one.
-([#3571](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3571))
-
-| Before                                                                                                    | After Add season, unfixed                                                                                           |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| ![The seasons list with 2026 the only active season](../screenshots/980-season-create/before-list.png) | ![The same list after Add season: 2032 and 2026 both active](../screenshots/980-season-create/after-create.png) |
-
-The fixed behaviour is shown by a test, `season.service.clone.active.spec.ts`, rather than a capture: reproducing it
-needs a made-up later season on a local stack.
-
-### A presenter with no first name shows the initial they have, not "..."
-
-A session's presenters each have a round avatar with their initials when there is no photo. For a presenter whose first
-or last name was missing, it showed "..." instead. It now shows the initial of the name they have. Found while making GIS
-Day's shared front-end library check for missing values everywhere
-([#3611](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3611)).
-
-| Before                                                                                                                                | After                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| ![Two presenters; the one with no first name has "..." in their avatar](../screenshots/3611-presenter-initials/before-presenters.png) | ![The same two presenters; the second shows "S"](../screenshots/3611-presenter-initials/after-presenters.png) |
-
-### The competitions designer opens a form with a question saved without its options
-
-A competition form holding a question saved without its `options` stopped the admin designer as it opened: it showed
-nothing after **Fetch Schema**, with an error in the console. It now opens with that question and no options, beside
-the others. Saving a season that had no form yet also failed, and now creates one. Seasons used in practice were not
-affected. ([#3614](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3614))
-
-| Before                                                                                                       | After                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| ![The designer stopping after Fetch Schema](../screenshots/3614-designer-no-options/before-designer.png) | ![The designer with its settings, three questions and Save](../screenshots/3614-designer-no-options/after-designer.png) |
-
-### Admin pages handle a missing season, guid or name instead of failing
-
-Several GIS Day pages, mostly in Admin, failed when a record was missing a value the page assumed was there. A class with no
-professor's name could not export its attendance, and a submission saved without its acceptance could not be opened. A session
-check-in with no account, an initial-survey question saved with no options, and a homepage with no active season also failed. Each
-now does the sensible thing: the export is named without a professor, the submission shows as not accepted, and the rest load.
-Nothing renders differently where the data is complete. Where it is not, the survey shows the question it used to drop:
-
-| Before                                                                                                   | After                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| ![The survey without its option question](../screenshots/3627-admin-missing-values/before-survey-option-question.png) | ![The survey with the option question and no options](../screenshots/3627-admin-missing-values/after-survey-option-question.png) |
-
-([#3627](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3627))
-
-### The initial survey page shows one heading
-
-The survey page showed both of its headings, "Pre-Event User Impact Survey" and "Event User Impact Survey", one above the other, and
-logged an error. The second heading is meant only for a visitor who has not taken the survey yet; it now shows only then.
-([#3636](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3636))
-
-| Before                                                                                              | After                                                                                            |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| ![The survey page with both headings](../screenshots/3636-initial-survey/before-initial-survey.png) | ![The survey page with one heading](../screenshots/3636-initial-survey/after-initial-survey.png) |
-
-### UCGIS's site no longer opens Texas A&M's High School Portal by its address
-
-On [gisday.ucgis.org](https://gisday.ucgis.org), typing `/highschool` still opened the **TxGIS Day High School Portal**, which belongs
-to Texas A&M's site. Nothing linked to it, but every other page UCGIS's site leaves out already sent the visitor to the homepage. Now
-this one does too. txgisday.org's portal is unchanged.
-([#3643](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3643))
-
-| Before | After |
-| --- | --- |
-| ![UCGIS's site at /highschool, showing the TxGIS Day High School Portal](../screenshots/3643-highschool-guard/before-ucgis-highschool.png) | ![The same address now shows UCGIS's homepage](../screenshots/3643-highschool-guard/after-ucgis-highschool.png) |
-
-### The footer keeps its Past Years when no season is active
-
-Between seasons, when no GIS Day season is active, the footer's **Past Years** list disappeared and every page logged an error. The list is
-now the seasons before this year, newest first, until a season is active again; with one active it is the seasons before that one, as
-it always was.
-([#3659](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3659))
-
-| Before                                                                                          | After                                                                                                             |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| ![The footer with no Past Years](../screenshots/3659-footer-no-active-season/before-footer.png) | ![The footer listing TxGIS Day 2025, 2024 and 2023](../screenshots/3659-footer-no-active-season/after-footer.png) |
-
-### GIS Day: The admin Speakers list shows each speaker's sessions, and the speakers in none
-
-The admin Speakers list did not say which sessions a speaker was in, so an admin could not see who was speaking in
-the selected season. Speakers copied into a season are listed in it whether or not they have a session there, which
-made the season filter look broken: a speaker who did not speak that year still appeared in its list
-([#439](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/439)). The list now has a
-**Sessions** column naming each speaker's sessions that season, or "None", and an **Only speakers in no session** box,
-built as the Events list's "Only sessions with no tags" is, which lists the speakers with none so they can be given one
-or removed. The box is kept with the list's other filters when going back to it from a speaker's page.
-([#441](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/441))
-
-| | Before | After |
-| --- | --- | --- |
-| Admin, Speakers, at 1280 | ![The Speakers list: name, email, affiliation and when updated, with nothing saying who speaks](../screenshots/441-speaker-sessions/before-speakers.png) | ![The same list with a Sessions column: two sessions for the first speaker, one for the second, None for the third](../screenshots/441-speaker-sessions/after-speakers.png) |
-| Only speakers in no session | | ![With the box ticked, only the speaker whose Sessions is None](../screenshots/441-speaker-sessions/after-speakers-no-session.png) |
-| At 390 | ![The list on a phone, wider than the screen](../screenshots/441-speaker-sessions/before-speakers-phone.png) | ![The list on a phone, wider than the screen as before](../screenshots/441-speaker-sessions/after-speakers-phone.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with three
-made-up speakers: one in two sessions, one in a session hidden from the public schedule, and one in none. On a phone the
-list was already wider than the screen before this change, and the Sessions column widens it further
-([#3370](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3370)).
-
-### GIS Day: Counts by category on the VGI Submissions page
-
-The VGI competition's Submissions page now shows how many submissions there are in each category, and in all
-([#3244](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3244)). A table above the list has
-a row per category (the form's category question, as the list shows it) and a Total row, each with how many were made,
-verified, need a look or were discarded. On a phone the table scrolls sideways in its own box, as the admin dashboards' tables do, so
-the page itself stays the width of the screen. It counts every submission of the season, so the totals stay the same whichever
-of All, Needs a look and Top finishers is pressed. There is no download; the counts are on the page only.
-
-| Before | After |
-| --- | --- |
-| ![The VGI Competition Submissions page at 1280 pixels: the All, Needs a look and Top finishers buttons, then the list of 17 made-up submissions, with no counts](../screenshots/3244-vgi-submission-counts/before-submissions.png) | ![The same page with Submissions by category above the list: Made-up Bench 7 (4 verified, 2 needs a look, 1 discarded), Made-up Sign 4 (1, 1, 2), Made-up Tree 5 (2, 3, 0), No category 1 (0, 1, 0), and Total 17 (7, 7, 3)](../screenshots/3244-vgi-submission-counts/after-submissions.png) |
-| | ![The same page with Needs a look pressed: the table unchanged, and the list down to the 7 submissions that need a look](../screenshots/3244-vgi-submission-counts/after-submissions-needs-a-look.png) |
-| ![The page on a phone, 390 pixels wide, with no counts](../screenshots/3244-vgi-submission-counts/before-submissions-phone.png) | ![The same on a phone: the table in its own box, scrolled to its start, Category to Needs a look; the page 390 pixels wide](../screenshots/3244-vgi-submission-counts/after-submissions-phone.png) |
-| | ![The same box scrolled to its end: Verified, Needs a look and Discarded, the page still 390 pixels wide](../screenshots/3244-vgi-submission-counts/after-submissions-phone-scrolled.png) |
-| | ![Admin, Dashboards, Check-ins at 1024 pixels: its table in the same scroll box, moved to the shared library, behaving as before](../screenshots/3244-vgi-submission-counts/after-check-ins-dashboard-1024.png) |
-
-### GIS Day admin: the Check-ins dashboard charts check-ins by the hour across GIS Day week
-
-Check-ins happen only during GIS Day week, so the Check-ins dashboard's chart by day shows a few steps and little else.
-Under it, a second chart now counts check-ins in **each hour of the days the season's events run**, in Central time, so
-the busy sessions of each day stand out. Opening an event in the table adds that event's own line, as on the chart by
-day. The chart by day, and its comparison with earlier years, are unchanged
-([#3314](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3314)).
-
-Like the rest of the dashboard, it counts only the events the site lists. Check-ins made on any other day are left out.
-
-| | Before | After |
-| --- | --- | --- |
-| The charts, at 1280 | ![Check-ins over time: a running total by day, and nothing by the hour](../screenshots/3314-check-ins-by-hour/before-check-ins-charts.png) | ![Check-ins over time as before, and Check-ins by hour under it](../screenshots/3314-check-ins-by-hour/after-check-ins-charts.png) |
-| Check-ins by hour, at 1280 | | ![Check-ins by hour across 16 to 20 November, peaking each day around midday](../screenshots/3314-check-ins-by-hour/after-check-ins-by-hour.png) |
-| With an event opened | | ![The same chart with the opened event's own line beside All events](../screenshots/3314-check-ins-by-hour/after-check-ins-by-hour-event.png) |
-| At 390 | | ![Check-ins by hour on a phone, the page no wider than the screen](../screenshots/3314-check-ins-by-hour/after-check-ins-by-hour-phone.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with made-up
-check-ins spread across the week.
-
-### GIS Day: a session hidden from the public says it was not found, instead of a blank page
-
-Since sessions hidden from the schedule stopped being shown to the public by their link
-([#3354](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3354)), opening one signed out drew a
-blank page ([#3396](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3396)). It now shows the
-site's own not-found page, "We couldn't find that page.", with links to the Home page and Sessions, as any address the
-site does not know does. The address in the browser stays as it was, and nothing of the session is shown.
-
-| Before | After |
-| --- | --- |
-| ![A made-up hidden session's link, signed out: the site's header and footer with nothing between them](../screenshots/3396-hidden-session-not-found/before-hidden-session.png) | ![The same link: "Sorry. We couldn't find that page." with links to the Home page and Sessions](../screenshots/3396-hidden-session-not-found/after-hidden-session.png) |
-| ![The same on a phone, 390 pixels wide: a blank page under the header](../screenshots/3396-hidden-session-not-found/before-hidden-session-phone.png) | ![The same on a phone: "We couldn't find that page."](../screenshots/3396-hidden-session-not-found/after-hidden-session-phone.png) |
-
-The images were taken locally, signed out, on a made-up session hidden from the public.
-
-### GIS Day admin: the organization form's messages say Organization, as the form does
-
-The admin calls these records organizations: the menu, the form's Create Organization and Update Organization titles,
-and its Delete Organization button. Its messages were the one place that said Place, for example "Delete Place" over
-"Error deleting place: 500"
-([#3398](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3398)). They now say Organization:
-"Delete Organization", "Organization was successfully deleted." The button is unchanged.
-
-| Before | After |
-| --- | --- |
-| ![The organization form after a refused Delete Organization: the message titled "Delete Place", "Error deleting place: 500"](../screenshots/3398-place-delete-label/before-delete-toast.png) | ![The same: the message titled "Delete Organization", "Error deleting organization: 500"](../screenshots/3398-place-delete-label/after-delete-toast.png) |
-| ![The same on a phone, 390 pixels wide: "Delete Place"](../screenshots/3398-place-delete-label/before-delete-toast-phone.png) | ![The same on a phone: "Delete Organization"](../screenshots/3398-place-delete-label/after-delete-toast-phone.png) |
-
-The images were taken locally on made-up records, with a delete the database refused, so nothing was deleted.
-
-### GIS Day admin: show one organization's sessions on the Events list
-
-Several GIS Days share the site, and the admin Events list showed every organization's sessions together. It now has an
-**Organization** choice above the list, offering each organization whose venues hold the season's sessions, by name, after
-**Every organization**. Choosing one lists only its sessions
-([#434](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/434)).
-
-| | Before | After |
-| --- | --- | --- |
-| The Events list, at 1280 | ![Before: the list with no Organization choice](../screenshots/434-events-organization-filter/before-events.png) | ![After: the Organization choice, on Every organization](../screenshots/434-events-organization-filter/after-events.png) |
-| One organization chosen | | ![After: only the made-up North GIS Day's two sessions](../screenshots/434-events-organization-filter/after-events-north.png) |
-| At 390 | | ![After on a phone: the choice under the search](../screenshots/434-events-organization-filter/after-events-390.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with made-up
-sessions at two made-up organizations, the list searched for "Made-up" so only they show.
 
 ### A GIS Day venue cannot be saved without its hosting organization
 
@@ -323,42 +53,6 @@ Students wrote in that they could not find how to submit their competition work:
 | Before | After |
 | --- | --- |
 | ![Account > Submissions, with a small New submission text link in the top right](../screenshots/451-gisday-new-submission-button/before.png) | ![Account > Submissions, with a New submission button under the introduction](../screenshots/451-gisday-new-submission-button/after.png) |
-
-### GIS Day admin: download the VGI competition's submissions and photos as one zip
-
-The VGI competition's data goes back to the project's partners, and there was no way to get it out: an export had
-been built in the API (#650), but it ran in a background queue that needs a Redis server the site does not have, so it
-would never have finished, and no page offered it. The admin Submissions page now has **Download all as a zip**: one
-zip of `submissions.csv`, a row per submission with who sent it, when, where, its review status, its photos' paths and
-each of its answers, and a `medias` folder with every submission's photos. It is built while the page waits, as the
-research competition's files are
-([#545](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/545)).
-
-| | Before | After |
-| --- | --- | --- |
-| Admin, VGI Competition, Submissions | ![The Submissions page with Publish to ArcGIS and no export](../screenshots/545-vgi-export-zip/before-submissions.png) | ![The same page with Download all as a zip beside Publish to ArcGIS](../screenshots/545-vgi-export-zip/after-submissions.png) |
-| The zip it downloads | | ![The zip's listing: submissions.csv and nine photos in medias folders, and the CSV's first rows](../screenshots/545-vgi-export-zip/after-zip-listing.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with 17
-made-up submissions and nine made-up photos. The zip in the image was downloaded through the button.
-
-### GIS Day admin: the date and time picker opens on screen on a phone
-
-On a phone, the date and time picker used across GIS Day's admin forms (an event's start and end times, a season's days,
-the research competition's scoring dates) opened its field off the left edge of the screen, where only a sliver of it
-showed and it could not be used. It now opens just below the time, or above it if there is no room below, moved sideways
-as far as it takes to stay on screen. Wherever it already fitted, as on a desktop, it opens where it always has
-([#1756](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1756)).
-
-The same picker sets the time in AggieMap's trip planner, which gets the same fix.
-
-| | Before | After |
-| --- | --- | --- |
-| An event's start time, at 390 | ![The start time's field off the left edge of the screen, only a sliver showing](../screenshots/1756-picker-on-screen/before-event-start-time-390.png) | ![The start time's field just below it, wholly on screen, with its list of times above](../screenshots/1756-picker-on-screen/after-event-start-time-390.png) |
-| The same, at 1280 | ![The start time's field and its list of times, opened over its heading](../screenshots/1756-picker-on-screen/before-event-start-time-1280.png) | ![The same, in the same place as before](../screenshots/1756-picker-on-screen/after-event-start-time-1280.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin. No form was
-saved.
 
 ### An address the site does not know says the page was not found
 
@@ -488,30 +182,6 @@ same way.
 | Before | After |
 | --- | --- |
 | ![An event that has the Lunch tag, opened to edit, with every tag unticked](../screenshots/2887-event-tags-kept/before-edit-lunch-unticked.jpg) | ![The same event opened the same way, with Lunch ticked](../screenshots/2887-event-tags-kept/after-edit-lunch-ticked.jpg) |
-
-### GIS Day admin: the Check-ins dashboard shows walk-ins, the show-up rate, and check-ins outside a session's time
-
-The Check-ins dashboard (#3006) put each event's check-ins beside its RSVPs. It now also counts, for each event, its
-**walk-ins**, people who checked in without having RSVP'd to that event, and how many of the people who RSVP'd
-**showed up**, as a share of its RSVPs. The total row gives the whole season's rate, not a sum of percents
-([#2893](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2893)).
-
-An event's list of who checked in now marks anyone who checked in **outside the session's time**, which an admin
-check-in or a session that allows check-in at any time can record
-([#2635](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2635)). Its CSV has a column for
-the same.
-
-With the two new columns, the table no longer fits beside the admin menu at 1280 pixels: it scrolls sideways in its
-own box, with its scrollbar in view, as it already does on a narrower screen.
-
-| | Before | After |
-| --- | --- | --- |
-| By event, at 1280 | ![By event with Checked in, RSVPs and the classification columns](../screenshots/2893-check-ins-dashboard-rest/before-check-ins.png) | ![By event with Walk-ins and Showed up beside RSVPs: 1 walk-in and 75% for the first event, 1 and 33% for the second, 0% for the third and a dash where nobody RSVP'd](../screenshots/2893-check-ins-dashboard-rest/after-check-ins.png) |
-| An event opened | ![The first event's list of who checked in, with no outside-time mark](../screenshots/2893-check-ins-dashboard-rest/before-check-ins-row.png) | ![The first event's list of who checked in; one check-in is marked outside the session's time, in the column scrolled past the edge](../screenshots/2893-check-ins-dashboard-rest/after-check-ins-row.png) |
-| An event opened, at 390 | | ![The same list on a phone: the table scrolls sideways in its own box and the page stays the screen's width](../screenshots/2893-check-ins-dashboard-rest/after-check-ins-phone.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with made-up
-RSVPs and check-ins. The made-up accounts are not in Auth0, so their names read "Account not found".
 
 ### GIS Day admin: a VGI submissions dashboard
 
@@ -1175,31 +845,6 @@ On a local build with a made-up 2027 season, the pages before and after:
 | Posters, 1280 pixels | ![Before: 2026's day and deadline, and "(Tuesday November 17th)" for the poster session](../screenshots/3019-competition-dates/before-posters-1280.png) | ![After: 2027's day and deadline, and the poster session's own day](../screenshots/3019-competition-dates/after-posters-1280.png) |
 | Posters, 390 pixels | ![Before, on a phone](../screenshots/3019-competition-dates/before-posters-390.png) | ![After, on a phone](../screenshots/3019-competition-dates/after-posters-390.png) |
 
-### GIS Day: admins choose each competition's sessions and when its finalists hear
-
-The presentation and poster pages, and the finalists' acceptance emails, found their sessions by a naming convention an
-admin could not see: a `COMPETITION:` session naming the poster competition or a presentation level, and an `AWARDS:`
-session ([#3019](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3019)). An admin now
-chooses them for the season, in Research Competitions' **Competition settings**, under **Sessions and finalists**: the
-poster session, the undergraduate and graduate presentation sessions, and each competition's awards session. A
-competition with none chosen finds its sessions by their names, as before, so nothing changes until an admin chooses.
-
-The same panel sets when each competition's finalists hear. The poster and presentation pages show it in Central time,
-and leave the line out when it is not set. **Until an admin sets it, those pages no longer say when finalists hear**:
-the date was typed in for 2026, and would have been wrong the next year.
-
-On a local build with a made-up 2027 season, whose poster competition chose a session not named `COMPETITION:` (Poster
-Gallery Walk, on the Wednesday) and set when both competitions' finalists hear:
-
-| | Before | After |
-| --- | --- | --- |
-| Posters, 1280 pixels | ![Before: the COMPETITION: session on Tuesday, and finalists notified on Saturday November 14th, 2026](../screenshots/3019-competition-sessions-chosen/before-posters-1280.png) | ![After: Poster Gallery Walk on Wednesday, November 17, 2027, in the heading and the session, and finalists notified on Sat, Nov 13, 2027](../screenshots/3019-competition-sessions-chosen/after-posters-1280.png) |
-| Posters, 390 pixels | ![Before, on a phone](../screenshots/3019-competition-sessions-chosen/before-posters-390.png) | ![After, on a phone](../screenshots/3019-competition-sessions-chosen/after-posters-390.png) |
-| Presentation, 1280 pixels | ![Before: finalists notified on Saturday November 14th, 2026](../screenshots/3019-competition-sessions-chosen/before-presentation-1280.png) | ![After: finalists notified on Sat, Nov 13, 2027, with its sessions found by their names, none being chosen](../screenshots/3019-competition-sessions-chosen/after-presentation-1280.png) |
-| Presentation, 390 pixels | ![Before, on a phone](../screenshots/3019-competition-sessions-chosen/before-presentation-390.png) | ![After, on a phone](../screenshots/3019-competition-sessions-chosen/after-presentation-390.png) |
-
-The admin panel's images are taken separately: it needs a signed-in admin.
-
 ### GIS Day admin: the presenter profile email is read and edited before it is sent
 
 The email that brings a speaker their own link to update their presenter profile went out unseen from the Speakers
@@ -1620,22 +1265,6 @@ no space; they are now one per row.
 | Checked in: no pop-up over the page | ![You're checked in, with nothing in the corner](../screenshots/3089-checkin-polish/after-checked-in.png) |
 | The day before the session | ![Opens when it starts, on a named day](../screenshots/3089-checkin-polish/after-day-before.png) |
 | Signed out, after cancelling sign-in | ![SIGN IN above Go to the session](../screenshots/3089-checkin-polish/after-signed-out.png) |
-
-### GIS Day: The admins preview a submission's PDFs on its review page
-
-The admins reviewing a research competition submission can now look through its PDFs on the page, without downloading
-each one. A Preview beside each PDF opens it under the list, in the browser's own viewer, with Previous and Next between
-the submission's PDFs. A PowerPoint is still downloaded: no browser draws one, and converting them on the server is
-waiting on a decision about the size it would add. Only the admins see the preview; a student still downloads their own
-files.
-([#3090](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3090))
-
-| Desktop, 1280 pixels | Before | After |
-| --- | --- | --- |
-| A submission's files | ![The files, each only a download](../screenshots/3090-submission-file-preview/before-files.png) | ![A Preview beside each PDF, none beside the PowerPoint](../screenshots/3090-submission-file-preview/after-files.png) |
-| A PDF previewed | | ![The made-up poster shown under the list, with Previous, Next and Close](../screenshots/3090-submission-file-preview/after-preview-pdf.png) |
-
-The submission and its files are made up.
 
 ### A new speaker photo shows at once, instead of the old one
 
@@ -2602,170 +2231,6 @@ The boxes are drop-downs; the images show their options drawn as a list in the p
 is given a height, because an open drop-down is drawn by the system and cannot be captured. The entries and people are
 made up.
 
-### GIS Day: the Paper competition's page gives this season's dates, not 2020's
-
-The Paper competition's page still gave 2020's dates, times and rooms: a submission deadline of November 9, 2020, finalists
-told on November 16, 2020, and an awards session on "Wednesday, November 18". It now reads them from the season, as the
-Posters and Presentation pages do: the season's paper deadline in Central time, the finalists date from the Paper
-competition's settings (the line left out when there is none), and the awards session named with its day, time and room,
-or "to be announced"
-([#3321](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3321)).
-
-| | Before | After |
-| --- | --- | --- |
-| The dates, at 1280 | ![Before: 2020's deadline, finalists date, session and awards](../screenshots/3321-papers-dates/before-papers-1280.png) | ![After: the season's deadline, finalists date and awards session](../screenshots/3321-papers-dates/after-papers-1280.png) |
-| With no finalists date set | | ![After: the finalists line left out](../screenshots/3321-papers-dates/after-no-finalists-papers-1280.png) |
-| At 390 | ![Before on a phone](../screenshots/3321-papers-dates/before-papers-390.png) | ![After on a phone](../screenshots/3321-papers-dates/after-papers-390.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed out, with made-up season settings: a paper deadline,
-a Paper competition finalists date and a made-up `AWARDS:` session.
-
-### GIS Day admin: the RSVP-type and submission-type pages look like the other admin pages
-
-The admin pages for RSVP types and submission types were the last built on the old admin bases, with bare View, Add and
-Edit links above them, no title, and an "Update entity" button. They are now one set of pages on the same bases as the
-rest of the admin: each list has its title and an Add link in its toolbar, the add page says Create, and the edit page
-has Update with Delete beside it
-([#3328](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3328)).
-
-| | Before | After |
-| --- | --- | --- |
-| RSVP types, list | ![Before: RSVP types, list](../screenshots/3328-type-pages/before-rsvp-types-list.png) | ![After: RSVP types, list](../screenshots/3328-type-pages/after-rsvp-types-list.png) |
-| RSVP types, add | ![Before: RSVP types, add](../screenshots/3328-type-pages/before-rsvp-types-add.png) | ![After: RSVP types, add](../screenshots/3328-type-pages/after-rsvp-types-add.png) |
-| RSVP types, edit | ![Before: RSVP types, edit](../screenshots/3328-type-pages/before-rsvp-types-edit.png) | ![After: RSVP types, edit](../screenshots/3328-type-pages/after-rsvp-types-edit.png) |
-| Submission types, list | ![Before: Submission types, list](../screenshots/3328-type-pages/before-submission-types-list.png) | ![After: Submission types, list](../screenshots/3328-type-pages/after-submission-types-list.png) |
-| Submission types, add | ![Before: Submission types, add](../screenshots/3328-type-pages/before-submission-types-add.png) | ![After: Submission types, add](../screenshots/3328-type-pages/after-submission-types-add.png) |
-| Submission types, edit | ![Before: Submission types, edit](../screenshots/3328-type-pages/before-submission-types-edit.png) | ![After: Submission types, edit](../screenshots/3328-type-pages/after-submission-types-edit.png) |
-| RSVP types, list, at 390 | | ![After: the RSVP types list on a phone](../screenshots/3328-type-pages/after-rsvp-types-list-390.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with two
-made-up RSVP types and two made-up submission types. No form was saved.
-
-### GIS Day admin: the season an admin page shows is kept in its address, on every page
-
-Admin lists, the judging pages and the dashboards each picked their season their own way, and only some kept the choice in
-the page's address. On Rubrics, Judging results and Winners a reload, or a link sent to someone, went back to the current
-season. They now share one season picker, which keeps the season in the address, so a reload or a shared link shows the
-season that was chosen
-([#3329](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3329)).
-
-| | Before | After |
-| --- | --- | --- |
-| Rubrics, 2025 chosen | ![Before: Rubrics with 2025 chosen](../screenshots/3329-season-picker/before-rubrics-2025.png) | ![After: Rubrics with 2025 chosen](../screenshots/3329-season-picker/after-rubrics-2025.png) |
-| Rubrics, after a reload | ![Before: Rubrics after a reload](../screenshots/3329-season-picker/before-rubrics-reloaded.png) | ![After: Rubrics after a reload](../screenshots/3329-season-picker/after-rubrics-reloaded.png) |
-| Tags, 2025 chosen | ![Before: Tags with 2025 chosen](../screenshots/3329-season-picker/before-tags-2025.png) | ![After: Tags with 2025 chosen](../screenshots/3329-season-picker/after-tags-2025.png) |
-| Tags, after a reload | ![Before: Tags after a reload](../screenshots/3329-season-picker/before-tags-reloaded.png) | ![After: Tags after a reload](../screenshots/3329-season-picker/after-tags-reloaded.png) |
-| User accounts dashboard, 2025 chosen | ![Before: User accounts dashboard with 2025 chosen](../screenshots/3329-season-picker/before-accounts-2025.png) | ![After: User accounts dashboard with 2025 chosen](../screenshots/3329-season-picker/after-accounts-2025.png) |
-| User accounts dashboard, after a reload | ![Before: User accounts dashboard after a reload](../screenshots/3329-season-picker/before-accounts-reloaded.png) | ![After: User accounts dashboard after a reload](../screenshots/3329-season-picker/after-accounts-reloaded.png) |
-
-Before, Rubrics went back to 2026 on a reload, and Tags and the dashboard already kept 2025. After, all three keep it. GIS
-Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with made-up tags and
-rubrics in 2025 and 2026. No form was saved.
-
-### GIS Day: names with numbers in them sort as numbers, on every list
-
-About ten lists sorted names, each in its own way, so a list could sort one way on screen and another in an email. They now
-share one order. Where it shows: a number in a name now sorts as a number on the Presenters page, in the email composer's
-recipients, in a judge's entries, in the judging results and in the season's winners, so "Team 2" comes before "Team 10",
-where "Team 10" came first. Names without numbers keep their order
-([#3331](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3331)).
-
-| | Before | After |
-| --- | --- | --- |
-| Presenters, at 1280 | ![Before: Team 10 Zmadeup listed before Team 2 Zmadeup](../screenshots/3331-one-name-order/before-presenters.png) | ![After: Team 2 Zmadeup before Team 10 Zmadeup](../screenshots/3331-one-name-order/after-presenters.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed out, with two made-up presenters whose names differ
-only by that number.
-
-### GIS Day admin: the admin forms say the same thing when they save or delete
-
-Six admin forms (broadcasts, classes, venues, organizations, tags and universities) each wrote their own save and delete,
-and their messages had drifted apart: "Tag deleted successfully." on one, "University updated successfully" with no full
-stop on another, a lower-case "Update organization" on a third. They now share one, and each says "<Thing> was
-successfully created, updated or deleted." under a title in the same case
-([#3340](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3340)).
-
-| | Before | After |
-| --- | --- | --- |
-| Deleting a tag | ![Before: Tag deleted successfully.](../screenshots/3340-admin-entity-form/before-tag-delete.png) | ![After: Tag was successfully deleted.](../screenshots/3340-admin-entity-form/after-tag-delete.png) |
-| Saving a university | ![Before: University updated successfully](../screenshots/3340-admin-entity-form/before-university-update.png) | ![After: University was successfully updated.](../screenshots/3340-admin-entity-form/after-university-update.png) |
-| Saving an organization | ![Before: the title Update organization](../screenshots/3340-admin-entity-form/before-organization-update.png) | ![After: the title Update Organization](../screenshots/3340-admin-entity-form/after-organization-update.png) |
-
-The message is at the bottom right of each image. GIS Day has no dev site, so this was checked on the local site, signed in
-as the txgisday-dev test admin, by saving a made-up university and organization and deleting two made-up tags in a
-scratch database.
-
-### GIS Day: a session hidden from the schedule is not shown to the public by its link
-
-A session hidden from the public schedule could still be opened by anyone who had its link, signed in or not, and its
-name, time, place and abstract read. The API now answers "not found" for a hidden session unless the person asking may
-manage sessions, so the public sees nothing of it, and admins see it as before
-([#3354](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3354)).
-
-| | Before | After |
-| --- | --- | --- |
-| A hidden session's link, signed out | ![Before: the made-up hidden session's page, its name and abstract shown to a visitor](../screenshots/3354-public-event-hidden-sessions/before-signed-out.png) | ![After: nothing of the session is shown](../screenshots/3354-public-event-hidden-sessions/after-signed-out.png) |
-| The same link, signed in as an admin | ![Before: the session's page](../screenshots/3354-public-event-hidden-sessions/before-signed-in.png) | ![After: the session's page, unchanged](../screenshots/3354-public-event-hidden-sessions/after-signed-in.png) |
-
-Signed out, the page now shows nothing between the header and the footer rather than saying the session was not found.
-GIS Day has no dev site, so this was checked on the local site with a made-up hidden session, signed out and signed in as
-the txgisday-dev test admin.
-
-### GIS Day admin: the Speakers list fits a phone's screen
-
-On a phone the admin Speakers list was wider than the screen, so the whole page scrolled sideways, and the season select
-beside the heading was squeezed to a sliver too narrow to read or use. The table now scrolls sideways in its own box, as
-the admin dashboards' tables do, so the page stays the width of the screen. The season select and the two links move
-under the heading, where the select has room
-([#3370](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3370)). On a desktop nothing moves.
-
-| | Before | After |
-| --- | --- | --- |
-| At 390 | ![The list wider than the screen, the season select a sliver beside the heading](../screenshots/3370-speakers-list-phone/before-speakers-390.png) | ![The list the width of the screen, the season select and links on one line under the heading](../screenshots/3370-speakers-list-phone/after-speakers-390.png) |
-| At 1280 | ![The Speakers list on a desktop](../screenshots/3370-speakers-list-phone/before-speakers-1280.png) | ![The same, unchanged](../screenshots/3370-speakers-list-phone/after-speakers-1280.png) |
-
-GIS Day has no dev site, so this was checked on the local site, signed in as the txgisday-dev test admin, with three
-made-up speakers.
-
-### GIS Day admin: the season, session, place, speaker and sponsor forms say the same thing as the others
-
-The last five admin forms (seasons, sessions, places, speakers and sponsors) now save and delete through the same shared
-code as the six changed in #3340, so their messages match: the season's "Update season" and the session's "Delete event"
-are now "Update Season" and "Delete Event". When the site refuses to delete a place or a speaker and says why, the
-message now gives that reason
-([#3382](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3382)).
-
-| | Before | After |
-| --- | --- | --- |
-| Saving a season | ![Before: Update season](../screenshots/3382-admin-entity-form-2/before-season-update.png) | ![After: Update Season](../screenshots/3382-admin-entity-form-2/after-season-update.png) |
-| Deleting a session | ![Before: Delete event](../screenshots/3382-admin-entity-form-2/before-event-delete.png) | ![After: Delete Event](../screenshots/3382-admin-entity-form-2/after-event-delete.png) |
-| A place the site could not delete | ![Before: Error deleting place: 500](../screenshots/3382-admin-entity-form-2/before-place-delete-refused.png) | ![After: the same, as the site gave no reason](../screenshots/3382-admin-entity-form-2/after-place-delete-refused.png) |
-
-The message is at the bottom right of each image. The site gives no reason when a place or speaker cannot be deleted
-today: it answers with a server error, which is not a reason anyone can act on, so both say "Error deleting place: 500"
-as before. A refusal that gives a reason is shown as it is said. GIS Day has no dev site, so this was checked on the local
-site, signed in as the txgisday-dev test admin, by saving a made-up season, deleting two made-up sessions, and trying to
-delete a made-up place that a made-up broadcast uses, in a scratch database.
-
-### GIS Day admin: deleting an organization a broadcast still uses says why it can't
-
-Deleting an organization (a place) that a broadcast still names was refused by the database, and the admin form could
-only say "Error deleting place: 500"
-([#3397](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3397)). The site now refuses it
-first and says why, naming the broadcasts, for example "Made-up North Campus is used by 1 broadcast (Made-up stream).
-Give it another place first." Nothing is deleted. An organization no broadcast uses is deleted as before, its venues
-left without an organization, as they were.
-
-Deleting a speaker who is on a session is not refused: the site removes them from their sessions and deletes them, as it
-did before.
-
-| Before | After |
-| --- | --- |
-| ![The organization form after Delete Organization: the message "Delete Place, Error deleting place: 500"](../screenshots/3397-in-use-delete-reason/before-place-delete-refused.png) | ![The same form after Delete Organization: the message "Delete Place, Made-up North Campus is used by 1 broadcast (Made-up stream). Give it another place first."](../screenshots/3397-in-use-delete-reason/after-place-delete-refused.png) |
-| ![The same on a phone, 390 pixels wide: "Error deleting place: 500"](../screenshots/3397-in-use-delete-reason/before-place-delete-refused-phone.png) | ![The same on a phone: the message naming the broadcast](../screenshots/3397-in-use-delete-reason/after-place-delete-refused-phone.png) |
-
-The images were taken locally on made-up records: a made-up organization that a made-up broadcast names.
-
 ### GIS Day: UCGIS's Sign in goes straight to Tradewing
 
 UCGIS's members, and its organizers, sign in to gisday.ucgis.org only with their UCGIS Tradewing accounts. Its **Login/Signup** used to open a Texas A&M Geoservices page offering an email address, Google and Tradewing; it now goes straight to Tradewing's own sign-in page. Organizers who are not UCGIS members get a UCGIS Tradewing account with the admin role on it. txgisday.org and gisday.tamu.edu are unchanged ([#2575](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2575)).
@@ -3345,29 +2810,8 @@ check on the local stack before a promotion, and on these pages after one.
 
 | Change | Open this on dev | Look for |
 | --- | --- | --- |
-| Keyboard focus on Copy link ([#1001](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1001)) | GIS Day dev site: Presenters, or Sessions | Type in the search, then Tab: **Copy link** has a maroon box around it. Clicking it with the mouse draws no box |
-| The phone menu's tiles work by keyboard ([#2588](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2588)) | GIS Day dev site at phone width (390 px in the browser's device toolbar), menu open | Tab moves from tile to tile (Sessions, Presenters, Competitions, FAQs, About) with a maroon outline on the one in focus; Enter opens a linked tile's page, and Enter or Space opens About's submenu. A tap anywhere on a tile still opens it. Login works as before |
-| The GEOSAT logo on the Light Pole Challenge ([#3337](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3337)) | GIS Day dev site: `/competitions/lightpole` (linked from the VGI page's 2021 entry), the prizes section | The white GEOSAT logo on a maroon block. Before, the space looked empty, because the logo was white on a white page |
-| A sentence leading into a session shows only with the session ([#3412](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3412)) | GIS Day dev site: Competitions > Posters, *Awards Announcement*; Competitions > Presentation, *Presentation Competition Session* and *First Place Award Announcement* | With an awards session found (chosen in Admin, or named `AWARDS:` with poster or presentation), "Winners will be announced at the awards session:" and the session's name, day, time and room. With none found, no sentence ending in a colon, only "The day, time and room are on the schedule." The same for each presentation session |
-| GIS Day: the Papers page's awards sentence ([#3412](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3412)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production: Competitions, Papers, First Place Award Announcement | With an awards session on the schedule, "Winners will be announced at the awards session:" leads into its name, day, time and room. Without one, only "The day, time and room are on the schedule." shows, with no sentence ending in a colon |
-| Dates in Central time ([#3552](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3552)) | GIS Day dev site: the home page and About, with the browser's time zone set to Pacific (Chrome DevTools, More tools, Sensors, Location: a Pacific location, or the computer's time zone) | The season's days read the same as in Central time: the home page's heading and About's "five event-packed days, November …" name the same days as the Sessions page, not each one a day earlier. Admin, Seasons lists the same days too |
-| One active season after Add season ([#3571](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3571)) | GIS Day dev site: Admin, Seasons | Only with a later season that is not active (for example one added ahead of time): click **Add season**, and only the new season shows **ACTIVE**. Do not add a season on dev unless one is wanted: it copies the latest season |
-| A presenter's initials from the names they have ([#3611](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3611)) | GIS Day dev site: a session's page (`/sessions/details/<guid>`) whose presenter has no first name or no last name, and the Presenters page | The round avatar shows the initial of the name the presenter has, such as "S" for "Sample", not "..." |
-| The competitions designer with an option-less question ([#3614](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3614)) | GIS Day dev site, signed in as an admin: Admin, Competitions, the designer | Only a form with a question saved without its options shows the difference: the designer now shows its settings, every question and Save, where it stopped after Fetch Schema. Ordinary forms look as before |
-| Attendance export with no professor ([#3627](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3627)) | GIS Day dev site: Admin > Classes, a class with no professor's name | **Export as CSV** downloads `<code>-<number>-_gisday_attendance.csv` instead of doing nothing |
-| The initial survey's heading ([#3636](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3636)) | GIS Day dev site, signed in: Account, then the initial survey (`/account/initial-survey`) | **One** heading: "Pre-Event User Impact Survey" once you have taken the survey, "Event User Impact Survey" if you have not, never both; and no "templateRef.createEmbeddedViewImpl" error in the browser console |
-| The High School Portal only on Texas A&M's sites ([#3643](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3643)) | GIS Day has no dev site: `scripts/gisday-local.sh web --static --site ucgis`, then `/highschool`; and the same without `--site ucgis` | On UCGIS's site, `/highschool` goes to the homepage. On txgisday.org's, it still opens the **TxGIS Day High School Portal** |
-| The footer's Past Years with no active season ([#3659](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3659)) | GIS Day dev site, any page, while no season is active (between seasons) | The footer lists **Past Years** (the seasons before this year, newest first), and the browser console has no "Cannot read properties of null (reading 'year')". With a season active, the list is the seasons before it, as before |
-| GIS Day: each speaker's sessions on the admin Speakers list ([#441](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/441), [#439](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/439)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production, as an admin: Admin, Speakers | A Sessions column lists each speaker's sessions in the selected season, or "None"; ticking "Only speakers in no session" leaves only the "None" rows, and unticking it shows every speaker again |
-| GIS Day: VGI submission counts ([#3244](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3244)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin: Admin, VGI Competition, Submissions | Above the list, "Submissions by category" has a row per category and a Total, with Submissions, Verified, Needs a look and Discarded. Pressing Needs a look or Top finishers changes the list but not the counts |
-| GIS Day admin: check-ins by hour ([#3314](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3314)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin open Admin > Dashboards > Check-ins for 2026 | Under **Check-ins over time**, a second chart, **Check-ins by hour**, runs from midnight on the first day of the season's events to the end of the last, in Central time. Hovering an hour gives its check-ins; opening an event below adds its own line |
-| GIS Day: a hidden session's link, signed out ([#3396](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3396)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production: an admin copies the link to a session hidden from the schedule, then opens it in a private window, signed out | The page says "Sorry. We couldn't find that page." with links to the Home page and Sessions, as any address the site does not know does, and the address stays as it was; nothing of the session is shown. Signed in as an admin, the same link shows the session |
-| GIS Day admin: the organization form's messages ([#3398](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3398)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on production: open an organization (Admin, then Organizations) and choose Update | The message's title reads "Update Organization" and says the organization was updated, not "Update Place"; Delete Organization's message reads "Delete Organization" the same way |
-| GIS Day admin: the Events list's Organization choice ([#434](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/434)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, check on production as an admin: Admin, Events, then choose an organization in **Organization** | Only that organization's sessions are listed, by their venues, and **Every organization** lists them all again |
 | A venue needs its hosting organization ([#443](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/443)) | GIS Day dev site, as an admin: Admin > Venues > Add | The hosting organization is the first field; Create without one says "Select the venue's hosting organization" and saves nothing |
 | A new competition submission starts from a button ([#451](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/451)) | GIS Day dev site, signed in: Account > Submissions | A **New submission** button under "Submit your work for TX GIS Day's yearly student competitions"; it opens the submission form. The small text link in the section's top right is gone |
-| GIS Day admin: the VGI export ([#545](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/545)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin: Admin, VGI Competition, Submissions, then **Download all as a zip** | A zip downloads holding `submissions.csv`, a row per submission with its location, status and answers, and a `medias` folder with each submission's photos. A season with no submissions says so instead |
-| GIS Day admin: the date and time picker on a phone ([#1756](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1756)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on a phone, open Admin > Events, edit an event, and press its **Event start time** | The time field opens just below the start time, wholly on screen, and can be used. On a desktop it opens where it always has |
 | An unknown address says the page was not found ([#1765](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1765)) | Not on dev: GIS Day has no dev site. After release, open `https://gisday.tamu.edu/no-such-page` | The site's header and footer, "Sorry: We couldn't find that page.", links to the home page and Sessions, and the address left as typed; `/forbidden` still says to sign in or lacks the rights |
 | GIS Day: past years' Organizations filter ([#1836](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1836)) | Not on dev: GIS Day has no dev site. After release, once the migration has run, open a past year's Sessions page on txgisday.org, for example [2025](https://txgisday.org/seasons/2025/sessions) and [2023](https://txgisday.org/seasons/2023/sessions), and look at **Organizations** beside the sessions | Each lists the organizations that year's sessions were held at, and no longer says "There are no organizations." Ticking one shows only its sessions. This year's filter is unchanged. The smoke test "a past year's Sessions page offers the organizations its sessions were held at" passes |
 | GIS Day: footer My Account links ([#2024](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2024)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, sign in on [gisday.tamu.edu](https://gisday.tamu.edu), scroll to the footer and follow each link under **My Account** | The column lists My Check-ins, My Classes and Profile Details. My Check-ins opens `/account/checkins`, My Classes `/account/classes` and Profile Details `/account/details`, each the account's own page; none says "We couldn't find that page", and Registered Sessions is gone |
@@ -3376,7 +2820,6 @@ check on the local stack before a promotion, and on these pages after one.
 | GIS Day: Admin, Users ([#2574](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2574)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)), and only production's Auth0 tenant has more than 1,000 users. On production after release, signed in as an admin: [Admin, Users](https://gisday.tamu.edu/admin/users) | The list appears instead of spinning, with "Showing the first 1,000 users. Search by name or email to find anyone else." above it. Typing part of a name or email in the search box lists the people who match, including someone whose name sorts late in the alphabet |
 | GIS Day admin: VGI Competition, Form Designer ([#2582](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2582)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on gisday.tamu.edu: Admin, VGI Competition, Form Designer | Fetch Schema with `/assets/competitions/2026-monument-trail.json` says "Fetching the schema…", then "Found N fields: ..." and lists the questions. With `https://txgisday.org/assets/competitions/2026-monument-trail.json` it says it couldn't load that address and to use a file on this site. Save says "The form is saved." |
 | GIS Day admin: an event's tags when it is edited ([#2887](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2887)) | Not on dev: GIS Day has no dev site. After release, sign in as an admin, open [Admin > Events on gisday.tamu.edu](https://gisday.tamu.edu/admin/events), click an event that has a tag, change nothing and press Update, then open it again | The event's tags are ticked each time it is opened from the list, and still on the event after Update. Ticking another tag adds it beside them; unticking one removes only that one |
-| GIS Day admin: Check-ins dashboard, the rest of #2893 ([#2893](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2893)) | Not on dev: GIS Day has no dev site. After release, as an admin open Admin > Dashboards > Check-ins for 2026 | Beside **RSVPs**, each event has **Walk-ins** (people who checked in without an RSVP to it) and **Showed up** (the share of its RSVPs who checked in, or "–" for an event nobody RSVP'd to), and the total row gives the season's rate. Open an event that had check-ins before its window: those people say "Outside the session's time" under their time, and the CSV has an **Outside session time** column with "yes" for them |
 | GIS Day admin: Dashboards, VGI submissions ([#2894](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2894)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on txgisday.org or gisday.tamu.edu: Admin, Dashboards, VGI submissions, the 2026 season | A row per feature type on the season's form, with its submissions, new finds and repeats (adding up to the leaderboard's points: 2 a new find, 1 a repeat), people, and review statuses, and a total row that counts each person once. Clicking a type lists who submitted it, with their counts, and Export as CSV downloads them. The chart shows submissions by day. Not in the menu on gisday.ucgis.org, which has no competition |
 | GIS Day admin: printed badge wording ([#2912](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2912)) | Not on dev: GIS Day has no dev site. After release, open [Dashboards > Speaker badges on gisday.tamu.edu](https://gisday.tamu.edu/admin/dashboards/speaker-badges) and Show All | Each printed badge reads "Printed" with its date and an Undo link, never "Not printed"; no row has its own scroll bar |
 | GIS Day admin: search on the list pages ([#2914](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2914)) | Not on dev: GIS Day has no dev site. After release, sign in as an admin on gisday.tamu.edu and open Classes, Events, Venues, Affiliations, Organizations, Speakers, Sponsors, Users and Universities | Each opens with a search box and how many it lists; typing narrows the table to rows whose shown columns match, ignoring case and accents, and says "Showing N of M"; a search that matches nothing says so; selecting rows after searching selects only those shown |
@@ -3417,7 +2860,6 @@ check on the local stack before a promotion, and on these pages after one.
 | GIS Day: slides upload rule ([#3015](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3015)) | Not on dev: GIS Day has no dev site. After release, open [Presentation](https://gisday.tamu.edu/competitions/presentation), Competition Rules | A bold rule: finalists must upload their final presentation slides through the site by Mon, Nov 16, 2026, 12:00 PM Central (the season's presentation file deadline in Admin, Research Competitions), or they will be removed from the competition. Change that deadline and the date on the page follows |
 | GIS Day admin: the final file and the final reminder ([#3017](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3017)) | Not on dev: GIS Day has no dev site. After release, as an admin open [Research Competitions](https://txgisday.org/admin/research-competition) | A **Final file** column says Uploaded or Missing for each submission, and sorts when its heading is clicked. Select accepted submissions with and without a file, and a rejected one, choose **Send final reminder**: the window says how many are skipped and why (already has a file, or not accepted), and shows the poster and presentation reminders, editable, with the first submission's filled in. Send, and the toast says how many were reminded and skipped. Selecting only submissions that are skipped sends nothing and says why |
 | GIS Day: competition pages' dates ([#3019](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3019)) | Not on dev: GIS Day has no dev site. After release, open [Presentation Competition](https://txgisday.org/competitions/presentation) and [Poster Competition](https://txgisday.org/competitions/posters) | The day under each heading is the competition session's own day (Tuesday, November 17, 2026), and **Due** gives the season's submission deadline (Fri, Nov 13, 2026, 5:00 PM Central). In Admin, Seasons, change the poster deadline, and the Posters page's **Due** follows |
-| GIS Day: competition sessions and finalists date ([#3019](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3019)) | Not on dev: GIS Day has no dev site. After release, as an admin open Research Competitions, Competition settings, and under **Sessions and finalists** choose the poster competition's session and set its Finalists notified date; Save. Then open the [Poster Competition](https://txgisday.org/competitions/posters) page | The page names the chosen session, its day under the heading, and "Finalists will be notified on ..." with the date set. With nothing set, the page names the COMPETITION: session as before, and leaves the finalists line out |
 | GIS Day admin: the profile email, read and edited first ([#3023](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3023)) | Not on dev: GIS Day has no dev site. After release, as an admin: [Speakers](https://txgisday.org/admin/speakers), select one, **Send profile email**; an event's page, **Send profile emails to these speakers**; [Research Competitions](https://txgisday.org/admin/research-competition), select, **Send profile email** | Each opens the same window: the subject and the text, editable, with a preview for the first person in which the link reads "(their own edit link, added when it is sent)", never a real one. Edit a word and send: the email arrives as edited, with its own link. Remove {edit link} from the text and send: it is refused and nothing goes. Cancel sends nothing |
 | GIS Day admin: the dashboards' unread count by site ([#3024](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3024)) | Not on dev: GIS Day has no dev site. After release, as an admin open [Dashboards > RSVPs on gisday.tamu.edu](https://gisday.tamu.edu/admin/dashboards/rsvps), then Check-ins | The note under each table ("N accounts could not be read") is no larger than the RSVPs or check-ins shown, and covers only Texas A&M's sessions; on txgisday.org every organization's |
 | GIS Day admin: the submissions table fits ([#3026](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3026)) | Not on dev: GIS Day has no dev site. After release, as an admin open [Research Competitions](https://txgisday.org/admin/research-competition) in a window 1280 px and then 1024 px wide | No Files column beside Final file; Final file, Status, Type, Format and Classification read whole ("Pending Review", "Presentation", "Undergraduate"), never broken mid-word; each row's checkbox and the Name column are in view at the left, the checkbox clear of the title beside it; the table scrolls sideways in its own box to Final file and Status, and the page itself never scrolls sideways; the sorted column shows its arrow |
@@ -3443,7 +2885,6 @@ check on the local stack before a promotion, and on these pages after one.
 | GIS Day admin: why a speaker-edit decision failed ([#3083](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3083)) | Not on dev: GIS Day has no dev site. After release, as an admin open Admin > Speakers > edits with a pending edit open in two tabs; approve it in one, then approve it in the other | The second says "Could not save the decision" with "That edit is not waiting for review.", not "Please try again." An account without update:speakers is told which permission it lacks |
 | GIS Day: maroon search boxes on gisday.tamu.edu ([#3084](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3084)) | Not on dev: GIS Day has no dev site. After release, open [gisday.tamu.edu/sessions?search=intel](https://gisday.tamu.edu/sessions?search=intel) and click in the search box, then the same on [txgisday.org/sessions?search=intel](https://txgisday.org/sessions?search=intel) | On gisday.tamu.edu the box's outline and the words Copy link are maroon, as the header's links are; on txgisday.org both stay blue. The Presenters page's search box reads the same way |
 | The QR check-in page says it once, names the day, spaces its buttons ([#3089](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3089)) | Not on dev: GIS Day has no dev site. After release, scan a session's QR code: signed in; the day before a session; and signed out after cancelling sign-in once | Checked in: only the page says so, with no pop-up in the corner; the day before: "opens when it starts, on <weekday>, <month> <day> at <time>"; signed out: SIGN IN above Go to the session, with space between |
-| GIS Day: preview a submission's PDFs ([#3090](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3090)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin: Admin, Research Competition, a submission with files | Each PDF has a Preview beside its name; it opens under the list, with Previous, Next and Close, and pages through the submission's PDFs. A PowerPoint has no Preview and still downloads. A student's own submission page shows no Preview |
 | A new speaker photo shows at once ([#3091](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3091)) | Not on dev: GIS Day has no dev site. After release, send yourself a profile link, upload a new photo through it, approve it, and open Presenters in the same browser without clearing anything | The new photo shows on Presenters, the admin speaker page and the next edit review's "Now", with no reload |
 | GIS Day admin: the session details email, and email actions in one menu ([#3092](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3092)) | Not on dev: GIS Day has no dev site. After release, as an admin, open a hybrid session that has speakers and a broadcast under [Events](https://txgisday.org/admin/events); then [Research Competitions](https://txgisday.org/admin/research-competition) with one submission selected | The session's Speakers section has one **Email these speakers** button; it opens a menu of **Profile email** and **Session details**, and Escape or a click elsewhere closes it. Session details opens the profile email's window with the subject and text filled in from the session: its day and time in Central, its room "and online", the broadcast's link, password, dial-in number and meeting ID, the check-in QR code note and the session's requirements, with a preview for the first speaker. Cancel sends nothing. Research Competitions' bar shows Approve, Reject, **Email** and Delete; Email opens **Profile email** and **Final reminder**, each opening its window as before |
 | GIS Day: speakers upload their slides from their edit link ([#3093](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3093)) | Not on dev: GIS Day has no dev site. After release, open two test speakers' edit links for the same session (from a profile or session details email), then as an admin that session under [Events](https://txgisday.org/admin/events) | Under the profile, **Your sessions** lists each session the speaker presents this season with its day, time and room. **Upload slides** takes a PDF or PowerPoint up to 100 MB and shows its name, size and time at once, beside any already there, up to three files a session, each with its own **Remove**; with three, there is no upload. The second speaker sees none of the first's files and uploads their own. A .docx is refused in words. The session's admin page has a **Slides** section listing every speaker's files, each with who uploaded it, whose file name downloads the original; the Events list has a **Slides** column (the upload date, or None) and **Only sessions with no slides** |
@@ -3493,15 +2934,6 @@ check on the local stack before a promotion, and on these pages after one.
 | GIS Day: trail challenge winners ([#3243](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3243)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on gisday.tamu.edu: Research Competitions, Winners; in Trail challenge, pick 1st, 2nd and 3rd and Save winners; then open the homepage | Trail challenge offers the season's submitters in the leaderboard's order, each with their name and points, and keeps what was saved. The homepage's winners section shows a Trail challenge block with each place and the winner's name |
 | GIS Day admin: one repeat guard for every session email ([#3260](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3260)) | Not on dev: GIS Day has no dev site. After release, as an admin open a judged session with judges and send its Ask to judge email twice within ten minutes; then do the same with Ask for slides on a session with speakers | The second send emails no one, and each person is listed as "already asked ... in the last 10 minutes". Production runs two copies of the API, so try it several times: it must never send twice. Sending a speaker the session details just after asking them for slides still goes: each email has its own guard |
 | GIS Day: the Winners page's entries, author first ([#3292](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3292)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production, as an admin: Admin, Research Competition, Winners | Each place's box lists an entry as "Main author - Title (with Others)"; an entry with a long title still shows whose it is, and one with a single person has no "with" |
-| GIS Day: the Paper competition's dates ([#3321](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3321)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production: Competitions, Papers | The deadline is the season's paper deadline, finalists hear on the date set in Admin, Research Competitions, Competition settings (no line when none is set), and the awards session is named with its day, time and room. No 2020 date is left |
-| GIS Day admin: RSVP and submission types ([#3328](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3328)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, check on production as an admin: Admin, RSVP Types and Admin, Submission Types, then Add and one type's edit page | Each list has its title and an **Add** link in the toolbar, as the other admin lists do, in place of the bare View, Add and Edit links. Add says **Create**, and edit has **Update** with a **Delete** button beside it |
-| GIS Day admin: one season picker ([#3329](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3329)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, check on production as an admin: Admin, Research Competitions, Rubrics, choose last year's season, then reload the page | The address gains `?season=`, and after the reload the page still shows last year's rubric with last year in the Season box. Tags and Dashboards, User accounts behave as before: they kept the season already |
-| GIS Day: one name order ([#3331](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3331)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production: Presenters, and in Admin the email composer's recipients and the judging results | Where two names differ by a number, the smaller number comes first ("Team 2" before "Team 10"), on screen and in emails alike. Other names keep their order |
-| GIS Day admin: the forms' messages ([#3340](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3340)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, check on production as an admin: save a university or an organization without changing it | The message reads "University was successfully updated." or "Organization was successfully updated.", under the title "Update University" or "Update Organization". Deleting a tag says "Tag was successfully deleted." |
-| GIS Day: hidden sessions by direct link ([#3354](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3354)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, on production: an admin copies the link to a session hidden from the schedule, then opens it in a private window, signed out | Signed out, the session's name, time and abstract are not shown. Signed in as an admin, the same link shows the session as before |
-| GIS Day admin: the Speakers list on a phone ([#3370](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3370)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on a phone: Admin, Speakers | The page no longer scrolls sideways: the table scrolls in its own box. The season select, Edits to review and Add speaker sit on one line under the heading, and the season can be read and changed. On a desktop the list looks as it did |
-| GIS Day admin: the other forms' messages ([#3382](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3382)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, check on production as an admin: save a season without changing it | The message's title reads "Update Season", where it read "Update season". Deleting a session says "Delete Event" |
-| GIS Day admin: an organization in use ([#3397](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3397)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). After release, as an admin on production: open an organization (Admin, then Organizations) that a broadcast names, and choose Delete Organization | The message says the organization is used by the broadcast, names it, and says to give it another organization first; the organization is not deleted. An organization no broadcast uses deletes as before |
 | GIS Day: UCGIS signs in with Tradewing only ([#2575](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2575)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). On production after release: [gisday.ucgis.org](https://gisday.ucgis.org), then **Login/Signup** | It opens "Log in with Tradewing" on www.ucgis.org, with no email, Google or sign-up choices; signing in with a UCGIS Tradewing account comes back signed in. On [txgisday.org](https://txgisday.org) and [gisday.tamu.edu](https://gisday.tamu.edu), Login/Signup still shows the page with email, Google and sign-up |
 | GIS Day: the VGI competition map on a phone ([#2625](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2625)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). On production after release, signed in, on a phone: [txgisday.org/app/map](https://txgisday.org/app/map) | Your own submissions are solid maroon with a white edge, everyone else's grey, and a key at the bottom left says which is which. Where the site already has your location, a blue dot with a pale circle shows where you are and moves with you; the round button at the bottom right centres the map on it. Where it has not been allowed, nothing asks until you tap that button, and then only once. A ring from last year opens "Already found in 2025", its type, and how many times it was found ("Found 10 times in 2025."); one memorial no longer shows as a stack of rings |
 | GIS Day: names on the VGI ArcGIS Online layer ([#2628](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2628)) | Not on dev: GIS Day has no dev site yet ([#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525)). On production after release: submit a Monument with a name, or press **Publish to ArcGIS** in Admin > Competitions > Submissions, then open its point on the layer | `memorial_name` shows the name that was typed, for a monument and a memorial marker as well as a plaque |

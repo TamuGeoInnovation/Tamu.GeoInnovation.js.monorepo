@@ -416,8 +416,9 @@ front matter, and the collation puts it in GIS Day's file. `--check` fails an en
 and does not say which application it is ([#2835](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2835)).
 
 **Still not settled.** `scripts/tag-build.sh prod` refuses a commit with no `dev-*` tag, which GIS Day
-cannot have until it has a dev site, so the 12 October release carries no `prod-*` tag and no dated notes
-file. Which commit GIS Day production runs is recorded only as a pinned `sha-` tag in the private cluster
+cannot have until it has a dev site, so a GIS Day release carries no `prod-*` tag. Its dated notes are
+`gisday-<date>.md`, from 30 November 2026 on: what merged between the build before and the new one moves there from
+`gisday-unreleased.md`. Which commit GIS Day production runs is recorded only as a pinned `sha-` tag in the private cluster
 configuration repository. Both wait on [#1525](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1525).
 
 ## What belongs here

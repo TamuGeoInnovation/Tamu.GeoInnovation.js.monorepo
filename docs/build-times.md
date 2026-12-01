@@ -605,7 +605,13 @@ budget.
 
 Home, 30 November 2026, 9:31 AM to about 12:30 PM Central, nothing else running. `run-local.sh development one ...`, with
 `--retries=0` for the counts. **Before** is `development` at `1b664cc23`, bind-mounting the checkout. **After** is the
-#3967 branch, running from a clone in a Docker volume. The run files are in [`runs/`](build-times/runs), dated 30 November.
+#3967 branch at `18b1459bb`, running from a clone in a Docker volume. The run files are in
+[`runs/`](build-times/runs), dated 30 November.
+
+**Corrected 30 November 2026, 11 PM Central (#4061).** The "After" column was measured at `18b1459bb`, **before the
+two commits that merged**: the `--depth=1` fetch (`8672c52aa`) and the five tries for a read (`cedc19956`). So these
+numbers are evidence for the clone, not for the code on `development` today. The same ten starts are being rerun on
+merged `development`, and this table gets the result or loses the claim.
 
 | Ten starts each                                              | Before: lost at collection to ENOMEM                                      | After                                |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------ |
@@ -614,9 +620,12 @@ Home, 30 November 2026, 9:31 AM to about 12:30 PM Central, nothing else running.
 | `one "3D is a globe"` (a name, a92's command), one at a time | **5 of 10**, at `retired.ts:28`, `:54`, `:62` and `outbound-links.ts:114` | **0 of 10**                          |
 | Its elapsed time, the starts that ran                        | 250 to 290 s, median 267 s (5 runs)                                       | 197 to 242 s, median 214 s (10 runs) |
 
-- **The condition is the filter, not load.** A file filter loads one spec. A name filter loads every spec, and some read
-  the repository when they load, which is what failed through the share. Both sittings of 29 November (5 of 15 and 13
-  of 15) used name filters.
+- **A name filter fails far more often, and load is not ruled out.** A file filter loads one spec; a name filter loads
+  every spec, and some read the repository when they load, which is what failed through the share. Both sittings of
+  29 November (5 of 15 and 13 of 15) used name filters. **This bullet said "the condition is the filter, not load", and
+  that is wrong** (#4061): file-filter starts died too - `collide-before/try1-a`, and a112's first
+  `event-dates.spec.ts` rerun, which read a tsconfig from global setup. The two were never tested separately, so
+  the filter is a strong correlate and not the established cause.
 - **About 50 s faster a start**, because collection reads the clone, not the Windows drive.
 
 **Two runs at once from one checkout, three tries (#3966).** A scratch spec, never committed: it fails its first
@@ -633,6 +642,9 @@ attempt, so the retry records a trace, then holds the retry 22 s. The second run
   - From empty clones, a full fetch failed twice in a row with "bad pack header". The run now fetches only the commit it runs.
   - Two runs at once each failed to read an uncommitted file twice in a row, 5 s apart. Those reads now get five tries, 10 to 40 s apart.
 - **On the final measurement,** from empty clones, none needed a second try, so the five tries were not exercised.
+- **Two earlier collision sets did lose starts and were left out of the table** (#4061): while the runner was being
+  built it lost 1 of 6, and then three starts' first reads - one fetch, and both runs of one try. Only the clean third
+  set was reported. So "no start is lost to ENOMEM", which is PR 4004's title, is **not shown by these runs**.
 - **The scans themselves still happen.** `retired.ts` and `outbound-links.ts` read the repository at import, so every
   collection pays for them, even for specs nobody selected. The clone makes those reads cheap; it does not stop them.
 

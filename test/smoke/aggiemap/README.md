@@ -139,6 +139,10 @@ to stop at the first test that fails for good instead, when one failure already 
 test/smoke/aggiemap/run-local.sh development release -x
 ```
 
+**A run ends by naming its flaky tests** (#3930): each one that failed and then passed on a retry, with the attempts it
+needed and what it first failed with. The run stays green. A run on GitHub also says it on the run's own page. The first
+line, `[smoke] flaky: 2 tests passed only on a retry`, is there to be searched for; a run with none says nothing.
+
 `-x` is Playwright's `--max-failures=1`. A test counts once it has failed all its retries, so a flaky test
 that passes on a retry does not stop the run. `--max-failures=<n>` stops after `n`.
 

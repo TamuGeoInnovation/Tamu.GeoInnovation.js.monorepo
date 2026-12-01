@@ -140,3 +140,70 @@ test.describe('the main map in 2D', () => {
     expect(errors, 'a click in directions logged an error about its coordinates').toEqual([]);
   });
 });
+
+/**
+ * #4036: the corner that holds the help button and the coordinates is one transparent box, and it took the clicks of its
+ * whole rectangle. Empty of coordinates it is the size of the button; after the first click it is as wide as the
+ * coordinates, and the map beside the button, where nothing is drawn, answered no click for the rest of the visit. A
+ * building there could not be selected (`building-clicks.spec.ts`'s Kyle Service, ten attempts of ten).
+ *
+ * The main map and a map of the event framework, which have their own templates for that corner. A phone has neither
+ * control in it.
+ */
+test.describe('the corner beside the help button', () => {
+  for (const path of [MAP, '/campus/galveston']) {
+    test(`a click there reaches the map on ${path} once the coordinates are shown`, async ({ page }) => {
+      test.setTimeout(180_000);
+
+      await openMainMap(page, path);
+      await clickMap(page);
+
+      const box = page.locator('.map-ui.bottom.left');
+      const help = box.locator('.help');
+      const coordinates = box.locator('.point-coords');
+
+      await expect(coordinates, 'a click on the map showed no coordinates').toBeVisible({ timeout: 15_000 });
+
+      // Right of the button and above the coordinates: inside the box, where it draws nothing.
+      const [around, button, chip] = [await box.boundingBox(), await help.boundingBox(), await coordinates.boundingBox()];
+      const point = { x: around!.x + around!.width - 16, y: button!.y + button!.height / 2 };
+
+      expect(point.x, 'the box draws nothing beside the button only while it is wider than it').toBeGreaterThan(
+        button!.x + button!.width
+      );
+      expect(point.y, 'the point must be above the coordinates').toBeLessThan(chip!.y);
+
+      const under = await page.evaluate(({ x, y }) => {
+        const element = document.elementFromPoint(x, y);
+
+        return { map: !!element?.closest('arcgis-map'), name: `${element?.tagName}.${element?.className}` };
+      }, point);
+
+      expect.soft(under.map, `a click beside the help button is taken by ${under.name}, not the map (#4036)`).toBe(true);
+
+      const before = await coordinates.innerText();
+
+      await page.mouse.click(point.x, point.y);
+
+      await expect
+        .poll(() => coordinates.innerText(), {
+          message: 'a click beside the help button did not reach the map: its coordinates stayed as they were (#4036)',
+          timeout: 15_000
+        })
+        .not.toBe(before);
+
+      // What the corner does draw still answers a click of its own.
+      for (const drawn of [help, coordinates]) {
+        const at = await drawn.boundingBox();
+
+        expect(
+          await drawn.evaluate((element, { x, y }) => element.contains(document.elementFromPoint(x, y)), {
+            x: at!.x + at!.width / 2,
+            y: at!.y + at!.height / 2
+          }),
+          'the help button or the coordinates no longer answers a click'
+        ).toBe(true);
+      }
+    });
+  }
+});
