@@ -37,7 +37,7 @@ describe('Football Tailgating kiosk', () => {
     expect(configuration?.id).not.toBe(TailgatingConfiguration.id);
   });
 
-  it("draws the same layers as the tailgating map, in the same order, and the buildings", () => {
+  it('draws the same layers as the tailgating map, in the same order, and the buildings', () => {
     expect(sources).toEqual([...TailgatingColdLayerSources, KioskBuildingsLayerSource]);
 
     // By value, not by identity (#4071): the kiosk declares its own copy of each layer. Comparing each one

@@ -41,8 +41,7 @@ describe.each([
   // swapped its popup would pass unseen. Home found this on #4070; this names them instead.
   it('opens the same popup on each layer', () => {
     const configurations = Object.values(exports).filter(
-      (value): value is AggiemapCustomMapConfiguration =>
-        typeof value === 'object' && value !== null && 'sources' in value
+      (value): value is AggiemapCustomMapConfiguration => typeof value === 'object' && value !== null && 'sources' in value
     );
 
     const popups = configurations.flatMap((configuration) =>
