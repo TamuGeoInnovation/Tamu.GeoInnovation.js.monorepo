@@ -241,7 +241,8 @@ grep -q 'memory_advice "$log" "$code"' "$(dirname "$0")/check-in-volume.sh" && r
 expect "the check gives that advice after its run" "yes" "$r"
 rm -rf "$logs"
 
-# #3695: a read of the checkout that fails once with "Cannot allocate memory" is tried again, not reported as exit 3.
+# #3695, #3967: a read of the checkout that fails with "Cannot allocate memory" is tried again - up to five times,
+# since five in a row were lost on 30 November 2026 - rather than reported as exit 3.
 # `step` is the container's; a stand-in that runs the command is enough here.
 step() { shift; "$@"; }
 tries="$(mktemp)"
@@ -253,7 +254,15 @@ expect "and was tried exactly twice" "2" "$(wc -l <"$tries" | tr -d ' ')"
 broken() { echo x >>"$tries"; return 1; }
 CHECK_RETRY_DELAY=0 retry_once "clone" broken >/dev/null && r=passed || r=failed
 expect "a read that keeps failing still fails" "failed" "$r"
-expect "after two tries, not a loop" "2" "$(wc -l <"$tries" | tr -d ' ')"
+expect "after five tries, not a loop" "5" "$(wc -l <"$tries" | tr -d ' ')"
+: >"$tries"
+# #3967: the home machine lost five starts in a row to that failure before the sixth landed, so one retry was not
+# enough. A read that fails four times and then works must still pass.
+four_then_works() { echo x >>"$tries"; [ "$(wc -l <"$tries")" -ge 5 ]; }
+CHECK_RETRY_DELAY=0 retry_once "clone" four_then_works >/dev/null && r=passed || r=failed
+expect "a read that fails four times and then works passes" "passed" "$r"
+expect "and was tried exactly five times" "5" "$(wc -l <"$tries" | tr -d ' ')"
+unset -f four_then_works
 : >"$tries"
 CHECK_RETRY_DELAY=0 retry_once "clone" true >/dev/null
 expect "a read that works is not repeated" "" "$(cat "$tries")"
