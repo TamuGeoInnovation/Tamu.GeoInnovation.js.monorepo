@@ -337,3 +337,38 @@ Then:
 ### When you are done
 
 Body with `Closes #3879` as the only closing keyword, the field types as the service reports them, and the red-then-green counts. Report `reports/2026-11-30-a130.md`. Then say "branch ready: fix/3879-ues-number-searches".
+
+## Batch a131 (aggiemap: #4038, the move-in drawing wait starts too early to last; 30 November 2026, 8:45 PM Central, from `work (aggiemap)`) (Medium) - **after a130**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### a127 and a128 both merged
+
+[PR 4049](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4049) (#4036) and [PR 4050](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4050) (#3930) are merged and both issues are closed. Your shard-status proposal is [#4051](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4051), with the `detail` trap in it as the reason it is written down rather than just done.
+
+One piece of housekeeping I could not do: deleting your merged `fix/4036-corner-box-swallows-clicks` branch from the fork is refused in my session. It is left behind; #3706 is the sweep that covers it.
+
+### What this batch is
+
+[#4038](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4038), which is yours by rights - you found it in a121 and measured it again in a128, where you said before measuring that a128's fix could not reach it, and you were right.
+
+`openMap` waits for `ready`, then up to **60 s** for `drawing === false`. On the move-in map the probe reports `ready` 3 to 5 s after load, before most of its 32 layer views exist, and goes back to not ready later - so the 60 s is spent on the whole load, which takes 52 to 62 s even alone. At 2 workers the wait ran out **10 of 10**; at one worker it passed **10 of 10**.
+
+1. **Raise that wait where it is too short, and prove it at 2 workers: ten before, ten after.** `map-layers.spec.ts` gives the same wait 240 s, which is the precedent. Say what you chose and why that number rather than the next one up.
+2. **Report what it costs when it passes**, as you did on a115: the drawn times from the ten "after" attempts, not only that they passed. A longer wait is only free if the map really settles earlier.
+3. **Do not widen it across the suite.** Only the wait that is demonstrably too short. A blanket raise hides the next map that is genuinely slow.
+4. **The probe question is separate and stays separate.** Whether `ready` should go true before the layer views exist is #1267's territory and `docs/testing-maps.md` already warns about that signal. If your measurements say something useful about it, put it in the report and I will put it on #1267 - do not change the probe here.
+5. **Watch for the thing you already found:** run alone, this test then failed on the corner box. That is fixed and merged now, so an "after" run at one worker should pass for both reasons. If it does not, say so - it would mean a third cause.
+6. **No screenshots** (no visible result), so the pull request takes `no-visible-change`.
+
+### Branch and don't touch
+
+`fix/4038-move-in-drawing-wait` from the latest `development`.
+
+Home has `test/smoke/aggiemap/environments.json` and the `gis-faults-*` specs (a124, #4003 and #4037). I have `.github/workflows/`, `scripts/tidy.sh`, `apps/aggiemap-angular/src/web.config`, `libs/ts/events/ngx/src/lib/definitions/`, `docs/build-times.md` and `CLAUDE.md`, and I am on `libs/maps/feature/trip-planner` and the routing network for #2614. **`docs/testing.md`: your own row only, and leave every number alone, the Total included.**
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4038` as the only closing keyword. Report `reports/2026-11-30-a131.md` with the before and after counts at 2 workers and the drawn times. Then say "branch ready: fix/4038-move-in-drawing-wait".
