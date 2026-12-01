@@ -607,13 +607,27 @@ already discovered is discovered again (#4062).
 - **Follow the patterns already in the repository**: how definitions declare things (for example,
   the per-choice `mapView` used by the event maps), how modules are wired, how tests are written.
   A new way of doing something the repository already does needs a reason in the pull request.
-- **A behaviour copied between definition files is a one-off too.** This rule reads as being about
-  shared libraries, and a definition file is not a library - which is how **game-day refresh came to
-  be written three times**: `lotsNative()` in football's definitions, a separate `gameDayNative()` in
-  men's basketball, and `athleticsDevelopmentSource`, the shared helper, unable to express a refresh
-  at all. Nobody broke this rule knowingly. Each copy read as reasonable; only the set was wrong, and
-  it surfaced only when a fourth map was asked for the same thing. #2581 made it one switch on
-  `EventConfiguration`; #2591 is the sweep for whatever else reads like this.
+- **Map definitions are data, not code. Never consolidate them.** Each map's definition declares every field it
+  has, with its own values, and depends on **no other map** and on **no function that holds values**.
+  **Repetition between definitions is the intended form, not a defect**: these files are the field superset a
+  UI-based map builder will be generated from, so a field that is not written down in a map's own file is a field
+  the builder cannot offer.
+  - **This overrides "Reuse before building" inside `libs/ts/events/ngx/src/lib/definitions/`.** Do not propose a
+    factory, a generator, a shared base or a helper that supplies values there - not as a bug fix, not as a
+    tidy-up, not when a new map is added, and not when asked to reduce duplication. A shared **template** here
+    means a shape every file conforms to, not code they call.
+  - **A behaviour genuinely common to several maps becomes a declared field** that each map sets for itself.
+    Game-day refresh really was written three times - `lotsNative()` in football's definitions, a separate
+    `gameDayNative()` in men's basketball - and #2581 making it one switch on `EventConfiguration` was the
+    right fix, because a field is something each map states for itself. What #2587 then generalised from it,
+    that definition files should be folded together, is what this replaces, and #2591's sweep is closed
+    ([#4059](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4059)).
+  - **Why a never rather than a preference**: the plan is a database-backed definition of every map in All Maps,
+    edited through a web UI. Consolidating definitions makes the field superset unknowable, and the maps already
+    folded together are being unwound ([#4067](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4067), with #4069, #4070 and #4071 per family).
+    The maintainer, 30 November 2026: *"each map's definition needs to be standalone and not share code with any
+    other... If we make some of these share code, we cannot determine the superset of fields that we need to
+    include in the UI."*
 - **The tell: two pieces of code that would both need changing to fix one bug.** That is the fault,
   and it is worth looking for directly - more than any filename or folder pattern. If you are about
   to write a small helper at the top of a definition file, search the other definition files for one
