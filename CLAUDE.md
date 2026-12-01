@@ -153,6 +153,14 @@ project", while `laptop` had an affected check killed for memory twice the same 
 once, one of them takes `CHECK_MEMORY=8g CHECK_PARALLEL=4` - **both knobs, not just the memory**, because halving the
 memory alone leaves the same eight tasks fighting over less of it (#3363).
 
+**That pairing is measured, and it stands.** On 30 November 2026 an ordinary affected set - lint and test for 34
+projects, five Angular apps built in production configuration - ran at `8g`/`4` beside a second check three times,
+with a cold Nx cache each time, and passed all three, in about 9 minutes of check time. Nothing was killed for memory
+at any setting tried, so #3622's build failure was not this. More memory bought nothing: `12g`/`4` was the slowest of
+the three configurations measured. What decides whether two checks fit is the total against Docker's 31.25 GiB, not how
+the slack is divided -
+[`docs/build-times.md`](docs/build-times.md#two-checks-sharing-one-machine-at-each-setting-3913) has the runs (#3913).
+
 **Stopping a check does not stop its container.** Killing the wrapper leaves the container running and still holding its
 full reservation, invisible unless you look for it. Find it by its **volume**, never by name or uptime, and remove only
 your own - two checks running at once give you two anonymous containers, and guessing kills someone else's run:
