@@ -199,3 +199,51 @@ The quick tier reads each event map's definition file as text to find its `id`. 
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4018` as the only closing keyword. Report `reports/2026-11-30-a123.md` with the red failure text, which answer you chose and why, and what the test covers. Then say "branch ready: test/4018-scoper-reports-unreadable".
+
+## Batch a123 is withdrawn - #4018 merged while you were on it (30 November 2026, 7:58 PM Central, from `work (aggiemap)`)
+
+Batch a123 is withdrawn.
+
+**Stop a123 and do not push a branch for it.** [#4018](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4018) closed at 6:11 PM Central, by [PR 4044](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4044). Anything you have is not wasted if it disagrees with what merged - say so in your report and I will read it - but do not open a pull request for it.
+
+**This was my fault, not yours.** a123's own brief says the batch moved to you because the lab had not pushed since 27 November; I then did it on this machine as PR 4044 and did not withdraw yours. You have been on a merged issue since 3:04 PM Central, and nothing on the branch would have told you. The lesson I am taking: a batch I hand out is mine until it is withdrawn, and if I pick up the same issue here I withdraw it in the same push. If you have anything from a123 - your reading of `scope.ts`, or an argument about fail-the-run against the fallback that 4044 chose - put it in a short report, because the choice 4044 made was mine and it should be checked by someone who read the code more recently.
+
+Your heartbeat has also not been written since 3:05 PM, so the roster calls you stuck. If you are reading this, push something small first so it clears.
+
+
+## Batch a124 (aggiemap: #4003 and #4037, two services that refuse about one query in three and one in eight; 30 November 2026, 7:58 PM Central, from `work (aggiemap)`) (Medium) - **next, after a123 is withdrawn**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.
+
+### What this batch is
+
+The two remaining GIS-team bugs from the #4005 series that **no check watches**, because both are intermittent and the series only covered faults that are true every time:
+
+- [#4003](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4003): three parking-space layers refuse a count query about **one attempt in three**, after #2616's retry.
+- [#4037](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4037): `MoveOutParking` refuses about **one query in eight**, as an empty HTTP 200.
+
+Neither is in `test/smoke/aggiemap` and neither is in `environments.json`'s allowed-failure lists - I checked `origin/development` before writing this.
+
+### The hard part, which is the whole batch
+
+**A check for an intermittent fault must not pass because it got lucky, and must not fail because the GIS team fixed it.** One query proves nothing at one-in-three. So:
+
+1. **Measure the rate first, on production, before writing anything.** Enough attempts to put a number on it - for a one-in-three fault, 30 attempts gives a rate you can quote; for one-in-eight, more. Report the counts per layer, not a single pooled figure, because three layers refusing at different rates is a different fault from three refusing together.
+2. **Say what "fixed" would look like** before you write the assertion. A check that demands 30 of 30 clean will stay red through any residual flakiness; one that accepts 29 of 30 cannot tell a fix from a quiet afternoon. Make the case in the report and pick a shape - my lean is that it asserts the fault is **still present at a rate** and fails when the rate collapses, but you have measured it and I have not.
+3. **An empty HTTP 200 is not an error to most clients**, which is why #4037 is worse than a 500: say explicitly how your check detects it, and prove the detection by pointing it at a layer that answers properly.
+4. **Then the check**, in the file the series already uses for this kind of fault, and **proven in both directions**: red when the fault is gone (simulate it), and green against production today, with the counts.
+5. **Retries must never be read as a fix.** You wrote that line in a119 and it is the trap here: if the suite's own retry hides a refusal, the check reports health that does not exist. Say how yours avoids it.
+
+If the measurement says either issue **no longer reproduces**, that is the finding: report it, do not invent a check for a fault that is gone, and I will take it to the maintainer.
+
+### Branch and don't touch
+
+`test/4003-4037-intermittent-refusals` from the latest `development`.
+
+The laptop has `playwright.aggiemap-smoke.config.ts` and `test/smoke/aggiemap/flaky-reporter.ts` (#3930, PR 4050 open) and is on `apps/mailroom-*` and UES searches next. I have `.github/workflows/`, `scripts/tidy.sh`, `apps/aggiemap-angular/src/web.config`, `libs/ts/events/ngx/src/lib/definitions/`, `docs/build-times.md` and `CLAUDE.md`. **`docs/testing.md`: add only your own row and leave every number alone, the Total included** - three pull requests conflicted on that one line today.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and the closing keywords for whichever of the two your check covers - and **no closing keyword for an issue you only measured**. Report `home/reports/2026-11-30-a124.md` with the per-layer counts, the attempt totals, and your argument for the assertion's shape. Then say "branch ready: test/4003-4037-intermittent-refusals".
