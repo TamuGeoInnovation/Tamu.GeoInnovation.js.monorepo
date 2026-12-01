@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a125** (ten heavy starts on merged development): next.
+- **Batch a126** (#4060): red first.
 
 ## Finished
+- **Batch a125** (report `home/reports/2026-11-30-a125.md`): merged code at `03685af20`, 0 of 10 lost, median 225.5 s; warm clone, no read retried, so the five tries and the setup reads are still untested.
 - **Batch a124** (report `home/reports/2026-11-30-a124.md`): neither #4003 nor #4037 reproduces, 0 of 240 per layer and form, 10:41 to 10:56 PM Central; not a claim that either is fixed; no check, no branch; one question.
 - **Batch a123** (report `home/reports/2026-11-30-a123.md`): withdrawn, nothing pushed; agrees with PR 4044. The report also corrects seven claims in home's a108 and a112 reports.
 - **Batch a119** (report `home/reports/2026-11-30-a119.md`, 3:02 PM Central): `test/3929-3825-3995-1496-parking-faults` at `5cb029c14` ready (pre-pr-check Exit 0); none of the four already fixed; gis-faults-parking.spec.ts, 4 of 4 on production, every message proven; refusals retried, never read as a fix; closes #4017 (filed, part of #4005); no questions.
