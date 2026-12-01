@@ -434,3 +434,37 @@ Its pull request targets **`refactor/4069-satellite-campus-standalone`**, not `d
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4070` as the only closing keyword, `no-visible-change`. **Say explicitly whether every resolved definition is identical**, and what `graduation-summer` turned out to be. Report `home/reports/<date>-a129.md`. Then say "branch ready: refactor/4070-ring-day-graduation-standalone".
 
 **Then stop and wait.** Step 4 is the last one and it goes to whichever machine is free, from step 3's branch. Do not start it yourself.
+
+## Batch a130 (aggiemap: the quick tier on dev, so the maintainer can tag the new release; 1 December 2026, 2:05 AM Central, from `work (aggiemap)`) (High) - **next**
+
+a129 is open as [PR 4079](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4079), stacked behind
+PR 4078. All five resolved definitions identical, `graduation-summer` left alone, `periodDateConversions` untouched -
+exactly right, and your candidate list on #4070 first is what the guard is for.
+
+**Your snapshot finding is being acted on in step 3.** A plain `toMatchSnapshot` recording every popup as
+`{load: [Function]}` would have let a popup component change pass unseen. I am checking step 3 for the same gap.
+
+### What this batch is
+
+**The maintainer has released a new build to dev and wants it tested so he can tag it.** The tag starts the
+visual-baselines capture, which is the before-set for this whole unwinding, so this is on his critical path.
+
+```bash
+test/smoke/aggiemap/run-local.sh development quick
+```
+
+1. **The quick tier, not release.** `CLAUDE.md`: *"quick clears a build on dev for its `dev-*` tag. Six to ten
+   minutes."* The release tier is for clearing production and is not what he needs.
+2. **Say what it will run before it runs it.** The quick tier prints its set, and the files it could not map to a
+   test, before the first test starts. Report that list.
+3. **Report per failure what failed and why**, not pass or fail. Note that this build is the first on dev since
+   26 November with 158 commits behind it, so specs that have been waiting on a deploy should now pass -
+   `bus.spec.ts` (#4058 is a poll too short, not the maps), `retired.spec.ts` and `esri-runtime.spec.ts` among them.
+4. **A failing local run opens no health issue** - only a GitHub run does. Say so if you report failures.
+5. **Do not fix anything.** If something fails, report it. No branches, no issues, no investigation.
+
+### When you are done
+
+Report `home/reports/<date>-a130.md` with the set it ran, the result per failure, and the elapsed time. Then say
+"quick tier done: <passed>/<failed>". **Then stop** - step 4 comes after step 3 and goes to whichever machine is
+free. Do not start it.
