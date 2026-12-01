@@ -9,8 +9,13 @@ import { TailgatingColdLayerSources, TailgatingConfiguration, TailgatingLinkSour
 import { TAILGATING_KIOSK_LAYERS, TailgatingKioskTs } from './tailgating-kiosk.definitions';
 
 /**
- * The Football Tailgating kiosk (#1975): the tailgating map with no sidebar, drawn from the tailgating
- * map's own definitions.
+ * The Football Tailgating kiosk (#1975): the tailgating map with no sidebar.
+ *
+ * It drew from the tailgating map's own definitions until #4071, and two tests below asserted that - the same
+ * objects, not copies. It now declares its own values, so those two compare **by value** instead of by identity.
+ * The guarantee is unchanged and still proved here: the kiosk draws the same layers, in the same order, with the
+ * same links. What is no longer claimed is that they are the same objects in memory, which is the thing #4071
+ * removed.
  */
 describe('Football Tailgating kiosk', () => {
   const { configuration, sources, references, discover } = TailgatingKioskTs;
@@ -32,9 +37,12 @@ describe('Football Tailgating kiosk', () => {
     expect(configuration?.id).not.toBe(TailgatingConfiguration.id);
   });
 
-  it("draws the tailgating map's own layers, the same objects rather than copies, and the buildings", () => {
+  it("draws the same layers as the tailgating map, in the same order, and the buildings", () => {
     expect(sources).toEqual([...TailgatingColdLayerSources, KioskBuildingsLayerSource]);
-    TailgatingColdLayerSources.forEach((source, index) => expect(sources?.[index]).toBe(source));
+
+    // By value, not by identity (#4071): the kiosk declares its own copy of each layer. Comparing each one
+    // separately says which layer differs when one does, which the whole-array check above does not.
+    TailgatingColdLayerSources.forEach((source, index) => expect(sources?.[index]).toEqual(source));
   });
 
   it('has a reference for every layer it draws, and no other', () => {
@@ -49,7 +57,8 @@ describe('Football Tailgating kiosk', () => {
   });
 
   it("takes the tailgating map's ?tent= and ?zone= links", () => {
-    expect(configuration?.searchSources).toBe(TailgatingLinkSources);
+    // By value, not by identity (#4071): the kiosk declares its own link sources.
+    expect(configuration?.searchSources).toEqual(TailgatingLinkSources);
     expect(configuration?.searchSources?.map((source) => source.urlQueryParam).sort()).toEqual(['tent', 'zone']);
   });
 
