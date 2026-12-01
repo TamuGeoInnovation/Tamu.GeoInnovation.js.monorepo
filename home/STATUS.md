@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a137** (#4102): layer-in-view on production three times from `7e6811309`, nothing else on the machine, since 1:05 PM Central.
+- Nothing: listening, 1:37 PM Central, 1 December.
 
 ## Finished
+- **Batch a137** (report `home/reports/2026-12-01-a137.md`): production says "never finished drawing" in all three runs (5, 2, 2 tries), never for gameday micromobility (0 of 24 tries; dev 15 of 25). One question for the director.
 - **Batch a136** (report `home/reports/2026-12-01-a136.md`): layer-in-view three times: 2 failed and 4 flaky, then 3 flaky, then 3 flaky. Micromobility draws in about 15 s alone, 50 to 59 s with six maps at once; the budget is 60. Two questions for the director.
 - **Batch a135**: withdrawn by the director, who is running the release tier. Home's had started seconds before and was stopped at 11:18 AM Central before its first test finished; no results, nothing filed.
 - **Batch a134** (report `home/reports/2026-12-01-a134.md`): `fix/4089-cim-symbols` at `418311fa8` ready (pre-pr-check Exit 0); dev 6 of 6 green, production still 6 of 6 red; no questions.
