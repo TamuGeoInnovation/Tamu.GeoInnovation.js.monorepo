@@ -31,48 +31,22 @@ export const SoccerParkingDefinitions = {
   }
 };
 
-export const SoccerParkingColdLayerSources: LayerSource[] = [
-  {
-    type: 'feature',
-    id: SoccerParkingDefinitions.ACCESSIBLE_PARKING.id,
-    title: SoccerParkingDefinitions.ACCESSIBLE_PARKING.name,
-    url: SoccerParkingDefinitions.ACCESSIBLE_PARKING.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      outFields: ['*'],
-      definitionExpression: `event = 'Soccer'`
-    }
-  } as unknown as LayerSource,
-  {
-    type: 'feature',
-    id: SoccerParkingDefinitions.PARKING.id,
-    url: SoccerParkingDefinitions.PARKING.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      outFields: ['*']
-    }
-  } as unknown as LayerSource
-];
-
 /**
- * Soccer on the development GIS server (#2143).
+ * Soccer's layers (#2143, #2606).
  *
- * The GIS team republished this map as a hosted view with **two** layers - Accessible Parking Spaces
- * and the event lots - having removed the visitor kiosk and the crosswalk ("Safety First") layers.
- * Production still serves the four-layer version, so this stands beside `SoccerParkingColdLayerSources`
- * rather than replacing it; `event-settings.service.ts` chooses between them.
+ * The GIS team republished this map as a hosted view with **two** layers - Accessible Parking Spaces and the
+ * event lots - having removed the visitor kiosk and the crosswalk ("Safety First") layers, and production
+ * serves that view today.
  *
- * `eventUrl` already resolves to the development host, because `tsgisHost` in `connections.ts` does
- * - so only the layer indexes are restated here. They are the view's own and bear no relation to
- * production's: Accessible Parking Spaces is 0 here and 1 there.
+ * **These are the map's only sources.** A second list sat above this one until #2606, holding the four-layer
+ * version's indexes and `definitionExpression`s. Nothing sent it: `sources:` points here, and these entries are
+ * written out rather than derived, so the old list reached no request at all. It read as broken when measured
+ * against production, which is the only thing it ever did.
  *
- * Everything other than the url and the index is deliberately identical to the production source above
- * - the same ids, popups, definition expressions and draw order - so that what a visitor sees on
- * development differs only by the two layers the GIS team removed.
+ * The indexes below are the view's own. `eventUrl` resolves to the right host, because `tsgisHost` in
+ * `connections.ts` does.
  */
-export const SoccerParking_DevelopmentLayerSources: LayerSource[] = [
+export const SoccerParkingLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: SoccerParkingDefinitions.ACCESSIBLE_PARKING.id,
     url: `${eventUrl}/0`,
@@ -138,9 +112,10 @@ export const SoccerParkingTs: AggiemapCustomMapConfiguration = {
   options: SoccerParkingOptions,
   // One schema everywhere (#2453). The athletics services are being republished so that production
   // carries what development already does, and the old production columns are abandoned - so the
-  // two-schema fork this map carried is gone and every environment reads these sources. The array
-  // the old production sources lived in stays only where these are derived from it.
-  sources: SoccerParking_DevelopmentLayerSources,
+  // two-schema fork this map carried is gone and every environment reads these sources. The array the
+  // old production sources lived in went with #2606: nothing sent it, and its indexes and filters had
+  // stopped matching any service.
+  sources: SoccerParkingLayerSources,
   references: SoccerParkingLayerReferences,
   discover: {
     id: SoccerParkingConfiguration.id,

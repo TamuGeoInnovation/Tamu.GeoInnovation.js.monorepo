@@ -58,7 +58,9 @@ export const OutdoorTrackParkingLayerSources: LayerSource[] = [
 ].map((definition) =>
   athleticsDevelopmentSource({
     id: definition.id,
-    url: `${eventUrl}/${outdoorTrackParkingLayerIndex[definition.id]}`
+    url: `${eventUrl}/${outdoorTrackParkingLayerIndex[definition.id]}`,
+    // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
+    icons: definition.id === OutdoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id
   })
 );
 
@@ -82,8 +84,9 @@ export const OutdoorTrackParkingTs: AggiemapCustomMapConfiguration = {
   options: OutdoorTrackParkingOptions,
   // One schema everywhere (#2453). The athletics services are being republished so that production
   // carries what development already does, and the old production columns are abandoned - so the
-  // two-schema fork this map carried is gone and every environment reads these sources. The array
-  // the old production sources lived in stays only where these are derived from it.
+  // two-schema fork this map carried is gone and every environment reads these sources. The array the
+  // old production sources lived in went with #2606: nothing sent it, and its indexes and filters had
+  // stopped matching any service.
   sources: OutdoorTrackParkingLayerSources,
   references: OUTDOOR_TRACK_PARKING_LAYERS,
   discover: {
