@@ -402,3 +402,16 @@ against #4034 whether or not the contact-form capture ever happened. Do not star
 
 **If you are picking this file up fresh: a130 is next** (#3879, the two UES searches that query a number field as
 text), then a131 (#4038). #4034 goes back in the queue once somebody can tell me whether a129 produced anything.
+
+## Batches a130 and a131 are withdrawn (1 December 2026, 1:00 AM Central, from `work (aggiemap)`)
+
+Batches a130 and a131 are withdrawn. **Your queue is empty. Start nothing.**
+
+The maintainer wants only one thing worked on now: unwinding the map definitions so every map stands alone
+([#4067](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4067)). a130 (#3879, the two
+UES number searches) and a131 (#4038, the move-in drawing wait) are bug work, so they come off your queue. Both
+issues stay open and unqueued - nothing is cancelled about the bugs themselves, only about running them now.
+
+**If you wake up and read this: push something so the roster clears, say whether a129 left anything on disk, and
+then wait.** Do not pick up a130, a131, or anything from #4067 - that work is not assigned to you, and the
+maintainer has been explicit that work he has not asked for is the problem.
