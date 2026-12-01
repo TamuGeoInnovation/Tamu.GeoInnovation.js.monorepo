@@ -18,7 +18,8 @@ import { waitForMapReady } from './map-probe';
 
 // Baseball, Indoor Track and Men's Basketball are not here: their services declare the same square sizes, but each map
 // draws those icons from its portal item, whose CIM picture markers give a height with scaleX 1, so each image keeps its
-// ratio (read on 29 November 2026). Only these six draw the services' own picture markers.
+// ratio (read on 29 November 2026). These six draw the services' own picture markers on production. Where one draws a CIM
+// symbol of that kind instead, as Women's Basketball does on dev, it has nothing to squash and passes (#4089).
 const ICON_LAYERS: Array<{ route: string; layerId: string }> = [
   { route: '/parking/outdoor-track-parking', layerId: 'outdoor-track-parking-accessible-parking' },
   { route: '/parking/soccer-parking', layerId: 'soccer-parking-accessible-parking' },
@@ -36,6 +37,24 @@ interface Marker {
   image: string;
   drawnRatio: number;
   imageRatio: number;
+}
+
+/** How many CIM symbols the layer draws that keep their image's ratio: all their picture markers have scaleX 1. */
+async function cimSymbols(page: Page, layerId: string): Promise<number> {
+  return await page.evaluate((id) => {
+    type Symbol = { type: string; data?: { symbol?: { symbolLayers?: Array<{ type: string; scaleX?: number }> } } };
+    type Renderer = { symbol?: Symbol; defaultSymbol?: Symbol; uniqueValueInfos?: Array<{ symbol?: Symbol }> };
+    type View = { map: { allLayers: { find(fn: (l: { id: string }) => boolean): { renderer?: Renderer } | undefined } } };
+    const view = (document.querySelector('arcgis-map') as unknown as { view?: View } | null)?.view;
+    const r = view?.map.allLayers.find((l) => l.id === id)?.renderer;
+    const symbols = [r?.symbol, r?.defaultSymbol, ...(r?.uniqueValueInfos ?? []).map((i) => i.symbol)];
+
+    return symbols.filter((s) => {
+      const icons = (s?.data?.symbol?.symbolLayers ?? []).filter((l) => l.type === 'CIMPictureMarker');
+
+      return s?.type === 'cim' && icons.length > 0 && icons.every((icon) => icon.scaleX === 1);
+    }).length;
+  }, layerId);
 }
 
 /** The layer's picture markers as the map draws them, with their images' own sizes; null until it has a renderer. */
@@ -86,14 +105,23 @@ test.describe('athletics icons keep their shape (#2492)', () => {
       await waitForMapReady(page, `the map on ${route} never finished loading`);
 
       await expect
-        .poll(async () => (await markers(page, layerId))?.length ?? 0, {
-          message: `${layerId} on ${route} draws no picture markers`,
+        .poll(async () => ((await markers(page, layerId))?.length ?? 0) + (await cimSymbols(page, layerId)), {
+          message: `${layerId} on ${route} draws no picture markers, and no CIM symbol that keeps its image's ratio`,
           timeout: 60_000,
           intervals: [1_000]
         })
         .toBeGreaterThan(0);
 
-      const squashed = ((await markers(page, layerId)) ?? [])
+      const drawn = (await markers(page, layerId)) ?? [];
+
+      if (drawn.length === 0) {
+        test.info().annotations.push({
+          type: 'CIM symbols',
+          description: `${layerId} draws ${await cimSymbols(page, layerId)} CIM symbol(s) at scaleX 1 and no picture markers, so nothing to squash (#4089)`
+        });
+      }
+
+      const squashed = drawn
         .filter((m) => Math.abs(m.drawnRatio - m.imageRatio) > TOLERANCE)
         .map((m) => `drawn ${m.drawn} for a ${m.image} image`);
 
