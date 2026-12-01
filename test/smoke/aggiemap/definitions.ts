@@ -73,9 +73,10 @@ export function parseDefinition(file: string, source: string): DefinedMap | null
   // how #1427 found this - the scoped run refused to narrow rather than narrowing wrongly.
   //
   // Comment lines may come between the brace and the id: the 150th Opening Ceremony's explains why its id is
-  // `150th-kickoff`, and until #2068 retired it that comment kept the map from being read at all.
+  // `150th-kickoff`, and until #2068 retired it that comment kept the map from being read at all. They may come between
+  // the id and the name too, as Tailgating's does (#4060).
   const configuration = source.match(
-    /: EventConfiguration = \{\r?\n(?:\s*\/\/[^\n]*\r?\n)*\s+id: '([^']+)',\r?\n\s+name: (?:'([^']*)'|"([^"]*)")/
+    /: EventConfiguration = \{\r?\n(?:\s*\/\/[^\n]*\r?\n)*\s+id: '([^']+)',\r?\n(?:\s*\/\/[^\n]*\r?\n)*\s+name: (?:'([^']*)'|"([^"]*)")/
   );
 
   if (!configuration) {
