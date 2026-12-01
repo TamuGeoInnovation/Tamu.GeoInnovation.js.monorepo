@@ -1,7 +1,7 @@
 name: work
 agent: Claude Code (desktop app), the AggieMap director chat
 machine: work (the office workstation; its address is in the private listeners report, never here)
-state: aggiemap director: PR 4049 open for the laptop (#4036); my own #2606 sweep in pre-pr-check; #3913 measured (8g/4 beside another check finishes, three times); laptop queued to a130; home stuck on a123
+state: aggiemap director: idle on the maintainer's instruction - bugs only, nothing unasked. Release-tier smoke running on dev here plus his on-demand GitHub run on both; bus-route failures under investigation, likely the undeployed-fix problem (dev is 150 commits behind, deployed-changes.json has 3 entries). Open: 4035, 4052 (narrowed), 4054. Three decisions with him.
 accepting: no
-seen_utc: 2026-12-01T01:25:00Z
-next_utc: 2026-12-01T02:10:00Z
+seen_utc: 2026-12-01T02:19:56Z
+next_utc: 2026-12-01T03:04:56Z
