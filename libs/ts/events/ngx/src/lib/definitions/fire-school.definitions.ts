@@ -1,4 +1,4 @@
-import { FeatureLayerSourceProperties, LayerSource } from '@tamu-gisc/common/types';
+import { FeatureLayerSourceProperties, LayerLegendOverride, LayerSource } from '@tamu-gisc/common/types';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
