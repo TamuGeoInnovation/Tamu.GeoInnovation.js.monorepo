@@ -1,5 +1,6 @@
 import { expect, HEAVY, test } from './fixtures';
 import { blockAnalytics } from './analytics';
+import { skipUntilDeployed } from './deployed';
 import { inTopLeft, MAP_CONTROLS } from './controls';
 import { Framing, waitForSettledFraming } from './framing';
 import { PROBE_GLOBAL } from './map-probe';
@@ -206,11 +207,13 @@ test.describe('2D and 3D', () => {
    * The test above asserts only that the layer loads, so the service it reads or its vertical placement could change, or
    * be changed back, with nothing failing. Both are written out here, as the deployed map has them, from the layer in the
    * scene itself rather than from the source file. Today they are the 2019 SketchUp scene, last updated 8 February
-   * 2019, lowered 107 m for the whole layer (`libs/aggiemap/ngx/common/src/lib/layer-sources/layer-sources.ts:24,32-36`).
-   * #542 (the republished buildings) and #555 (per-building base elevation) will each change one of them: that pull
-   * request changes the expected value here, so the change is a line in its diff.
+   * 2019, each building on the ground (`libs/aggiemap/ngx/common/src/lib/layer-sources/layer-sources.ts`). #555 put them
+   * there, in place of one offset of -107 m for the whole layer, and left this expecting the offset (#4087). #542 (the
+   * republished buildings) will change the service: that pull request changes the expected value here, so the change is a
+   * line in its diff.
    */
-  test('3D Buildings reads the 2019 SketchUp scene, lowered 107 m', async ({ page }) => {
+  test('3D Buildings reads the 2019 SketchUp scene, on the ground', async ({ page }) => {
+    skipUntilDeployed('#555');
     test.setTimeout(300_000);
     await blockAnalytics(page);
     await page.goto(MAP);
@@ -250,9 +253,8 @@ test.describe('2D and 3D', () => {
 
     expect(await buildings(), 'the 3D Buildings layer reads another service, or is placed differently').toEqual({
       url: 'https://services1.arcgis.com/qr14biwnHA6Vis6l/ArcGIS/rest/services/SketchupCampus_2082019/SceneServer',
-      mode: 'absolute-height',
-      offset: -107,
-      unit: 'meters'
+      mode: 'on-the-ground',
+      offset: null
     });
   });
 

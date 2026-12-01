@@ -387,6 +387,23 @@ exports[`April Ring Day > exports AprilRingDaySpecialEventOptions as it always h
 ]
 `;
 
+exports[`April Ring Day > opens the same popup on each layer 1`] = `
+[
+  [
+    "ring-day-areas",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-routes",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-pois",
+    "MarkdownPopupComponent",
+  ],
+]
+`;
+
 exports[`Fall Commencement > exports GraduationConfiguration as it always has 1`] = `
 {
   "applicationName": "Fall Commencement Transportation Map",
@@ -638,6 +655,27 @@ exports[`Fall Commencement > exports GraduationOptions as it always has 1`] = `
     "shortDescription": "Event Day",
     "value": "date",
   },
+]
+`;
+
+exports[`Fall Commencement > opens the same popup on each layer 1`] = `
+[
+  [
+    "graduation-accessible-parking",
+    "MarkdownWDirectionsPopupComponent",
+  ],
+  [
+    "graduation-traffic-flow",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "graduation-event-parking-lots",
+    "MarkdownWDirectionsPopupComponent",
+  ],
+  [
+    "graduation-road-closed",
+    "MarkdownPopupComponent",
+  ],
 ]
 `;
 
@@ -1025,6 +1063,23 @@ exports[`November Ring Day > exports NovemberRingDaySpecialEventOptions as it al
     "shortDescription": "Event Day",
     "value": "event-day",
   },
+]
+`;
+
+exports[`November Ring Day > opens the same popup on each layer 1`] = `
+[
+  [
+    "ring-day-areas",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-routes",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-pois",
+    "MarkdownPopupComponent",
+  ],
 ]
 `;
 
@@ -1417,6 +1472,23 @@ exports[`October Ring Day > exports RingDaySpecialEventOptions as it always has 
 ]
 `;
 
+exports[`October Ring Day > opens the same popup on each layer 1`] = `
+[
+  [
+    "ring-day-areas",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-routes",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "ring-day-pois",
+    "MarkdownPopupComponent",
+  ],
+]
+`;
+
 exports[`Spring Commencement > exports GraduationConfiguration as it always has 1`] = `
 {
   "applicationName": "Spring Commencement Transportation Map",
@@ -1713,4 +1785,25 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
   ],
   "type": "special-event",
 }
+`;
+
+exports[`Spring Commencement > opens the same popup on each layer 1`] = `
+[
+  [
+    "graduation-accessible-parking",
+    "MarkdownWDirectionsPopupComponent",
+  ],
+  [
+    "graduation-traffic-flow",
+    "MarkdownPopupComponent",
+  ],
+  [
+    "graduation-event-parking-lots",
+    "MarkdownWDirectionsPopupComponent",
+  ],
+  [
+    "graduation-road-closed",
+    "MarkdownPopupComponent",
+  ],
+]
 `;

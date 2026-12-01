@@ -1,5 +1,10 @@
 [
   {
+    "change": "#555",
+    "what": "the 3D buildings stand on the ground",
+    "commit": "b259c89e0d27c8d784e5d58f3cea75f4b6f411cc"
+  },
+  {
     "change": "#2758",
     "what": "every event and parking map has the main map's side panel, with Bus Routes and the development-only sections",
     "commit": "e91a27724cc47bb2aa4a053f0d3df5f81878ca72"
@@ -13,5 +18,10 @@
     "change": "#3507",
     "what": "the phone menu offers Directions",
     "commit": "7727b2595601f2b72b567dc483c41385151eeabb"
+  },
+  {
+    "change": "#3808",
+    "what": "a motorcycle space's popup is headed by its lot",
+    "commit": "866a7482467af2d96dc0037d1d8815f56d969b5b"
   }
 ]

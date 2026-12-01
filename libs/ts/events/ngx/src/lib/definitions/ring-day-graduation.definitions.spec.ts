@@ -3,6 +3,8 @@
 // class still undefined.
 import '../services/settings/event-settings.service';
 
+import { AggiemapCustomMapConfiguration } from '../interfaces/special-event.interface';
+import { EventPopups } from '../modules/popups/popups';
 import * as AprilRingDay from './april-ring-day.definitions';
 import * as GraduationFall from './graduation-fall.definitions';
 import * as GraduationSpring from './graduation-spring.definitions';
@@ -12,9 +14,9 @@ import * as OctoberRingDay from './october-ring-day.definitions';
 /**
  * The three Ring Day maps and the fall and spring commencement maps, exactly as they resolve (#2599).
  *
- * Each is built from one factory per family, so a new filter rule or popup change is made once. The snapshot was
- * taken from the five hand-written files on `development` before they were refactored, and every export the
- * library publishes is compared with it: the configuration, the builder's options and their date filters, the
+ * Each map's file declares its own values (#4070). The snapshot was taken from the five hand-written files on
+ * `development` before #2599 folded them together and #4070 took them apart again, and every export the library
+ * publishes is compared with it: the configuration, the builder's options and their date filters, the
  * layers and their popups, and what the Campus Maps page lists. A change here is a change to a map, not a tidy-up.
  */
 describe.each([
@@ -26,5 +28,16 @@ describe.each([
 ])('%s', (_name, exports) => {
   it.each(Object.keys(exports).sort())('exports %s as it always has', (key) => {
     expect((exports as Record<string, unknown>)[key]).toMatchSnapshot();
+  });
+
+  // Every popup component is `{ load }` in the snapshots above, so they cannot tell one from another (#4070).
+  it('opens the same popup on each layer', () => {
+    const event = Object.values(exports).find((value) => 'sources' in value) as AggiemapCustomMapConfiguration;
+    const popups = event.sources.map((source) => [
+      source.id,
+      Object.entries(EventPopups).find(([, popup]) => popup === (source as { popupComponent?: unknown }).popupComponent)?.[0]
+    ]);
+
+    expect(popups).toMatchSnapshot();
   });
 });
