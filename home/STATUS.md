@@ -14,7 +14,8 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch a124** (#4003, #4037): next, starting with the measurement. The machine rebooted at 10:19 PM Central, 30 November.
+- **Batch a124** (#4003, #4037), step 1: measuring on production, 60 unretried attempts per layer and form, twice. Then a125, a126.
+- **For the director:** the "refusals alternate, on one value only" comment on #4003 rests on my a119 figures, which are from `MotorcycleParking`, not one of its three layers, and my script interleaved four queries. Being remeasured now; do not rely on it.
 
 ## Finished
 - **Batch a123** (report `home/reports/2026-11-30-a123.md`): withdrawn, nothing pushed; agrees with PR 4044. The report also corrects seven claims in home's a108 and a112 reports.
