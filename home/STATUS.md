@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 1:04 PM Central, 1 December.
+- **a137** (#4102): layer-in-view on production three times from `7e6811309`, nothing else on the machine, since 1:05 PM Central.
 
 ## Finished
 - **Batch a136** (report `home/reports/2026-12-01-a136.md`): layer-in-view three times: 2 failed and 4 flaky, then 3 flaky, then 3 flaky. Micromobility draws in about 15 s alone, 50 to 59 s with six maps at once; the budget is 60. Two questions for the director.
