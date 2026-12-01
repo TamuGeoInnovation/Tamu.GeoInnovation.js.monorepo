@@ -2,6 +2,17 @@
   "development": {
     "baseUrl": "https://dev.aggiemap.tamu.edu",
     "allowedMissingCacheHeaders": "#1600 - the caching headers are in apps/aggiemap-angular/src/web.config and this environment serves a build from before it. The check asserts they are still missing, so this allowance fails the day they arrive and has to be removed.",
+    "framingAheadOfBaseline": {
+      "/events/fire-school": "#3935",
+      "/events/gis-day": "#3960",
+      "/events/hs-graduation-2026": "#3935",
+      "/events/ms150": "#3960",
+      "/events/womens-basketball": "#3960",
+      "/operations/construction-map": "#3964",
+      "/parking/cross-country-parking": "#3935",
+      "/parking/indoor-track-parking": "#3960",
+      "/parking/soccer-parking": "#3906"
+    },
     "allowedOutboundLinkFailures": {},
     "allowedEmptyFilters": {
       "/parking/move-in": {

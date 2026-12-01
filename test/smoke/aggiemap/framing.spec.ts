@@ -44,6 +44,19 @@ import { PROBE_GLOBAL } from './map-probe';
  *
  * **The baseline must come from production**, the known-good reference: captured anywhere else it would
  * record the build under test. Update mode refuses any other environment.
+ *
+ * **A map deliberately reframed since the capture** is listed in `environments.json` as
+ * `framingAheadOfBaseline`, by route, against the issue that moved it (#4084). Because the baseline records
+ * where a map opens on production, it cannot be refreshed until the release carries the change there, so
+ * between merge and release the old entry is simply wrong - and nine of them read as nine regressions, which
+ * is how an hour went on diagnosing #4083 before the cause was found. A listed route reports its difference
+ * instead of failing, **and fails if it no longer differs**: once the release lands and the baseline is
+ * refreshed, the entry has to be removed. Same idiom, and the same self-clearing property, as
+ * `allowedMissingCacheHeaders`.
+ *
+ * It is an allowance rather than a baseline edit because the baseline's value is that it comes from the
+ * environment visitors use. Writing dev’s framing into it would make these nine green and quietly change
+ * what the file means.
  */
 
 const BASELINE_PATH = path.join(__dirname, 'framing-baseline.json');
@@ -54,6 +67,25 @@ const UPDATE = process.env.UPDATE_FRAMING_BASELINE === '1';
 
 const ZOOM_TOLERANCE = 0.05;
 const CENTER_TOLERANCE_DEGREES = 0.0001;
+
+interface EnvironmentSettings {
+  baseUrl: string;
+  framingAheadOfBaseline?: Record<string, string>;
+}
+
+/**
+ * Routes whose framing has deliberately moved since the baseline was captured, by route, each tied to the issue
+ * that moved it. From `environments.json`; see this file’s header.
+ */
+function framingAheadOfBaseline(baseUrl: string | undefined): Record<string, string> {
+  const environments: Record<string, EnvironmentSettings> = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'environments.json'), 'utf8')
+  );
+  const here = (baseUrl ?? '').replace(/\/$/, '');
+  const match = Object.values(environments).find((env) => env.baseUrl.replace(/\/$/, '') === here);
+
+  return match?.framingAheadOfBaseline ?? {};
+}
 
 interface FramingBaseline {
   capturedFrom: string;
@@ -224,6 +256,26 @@ test.describe('every map opens where it does on production', () => {
         Math.abs(framing.zoom - expected.zoom) <= ZOOM_TOLERANCE &&
         Math.abs(framing.center[0] - expected.center[0]) <= CENTER_TOLERANCE_DEGREES &&
         Math.abs(framing.center[1] - expected.center[1]) <= CENTER_TOLERANCE_DEGREES;
+
+      const movedBy = framingAheadOfBaseline(baseURL)[route];
+
+      if (movedBy !== undefined) {
+        test.info().annotations.push({
+          type: 'framing ahead of the baseline',
+          description:
+            `${route} was reframed by ${movedBy}, after the baseline was captured. It opens at ` +
+            `${framingText(framing)}; the baseline has ${framingText(expected)}.`
+        });
+
+        expect(
+          lands,
+          `${route} now opens where the baseline says, so ${movedBy} has reached ` +
+            `${baseline.capturedFrom}. Refresh framing-baseline.json and remove this route from ` +
+            'framingAheadOfBaseline in environments.json (#4084).'
+        ).toBe(false);
+
+        return;
+      }
 
       expect(
         lands,
