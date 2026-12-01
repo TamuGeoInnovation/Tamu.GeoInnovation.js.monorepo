@@ -6,7 +6,7 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 
 export enum MENS_BASKETBALL_LAYERS {
   GATES = 'mens-basketball-gates',
@@ -47,19 +47,38 @@ export const MensBasketball_ColdLayerSources: LayerSource[] = [
     native: { outFields: ['*'] }
   },
 
-  // The same marker feed as the other athletics maps, on both servers, so the shared helper builds these two (#2597).
-  // The gates have no popup, which the helper always gives, so they stay written out above.
-  athleticsDevelopmentSource({
+  // The same marker feed as the other athletics maps, on both servers (#2597). The gates above have no popup.
+  {
+    type: 'feature',
     id: MensBasketball_Definitions.SYMBOLS.id,
     url: MensBasketball_Definitions.SYMBOLS.url,
-    popupData: { name: '{attributes.type}', description: '{attributes.event}' }
-  }),
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: '{attributes.type}',
+      description: '{attributes.event}'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
 
-  athleticsDevelopmentSource({
+  {
+    type: 'feature',
     id: MensBasketball_Definitions.PARKING.id,
     url: MensBasketball_Definitions.PARKING.url,
-    popupData: { name: '{attributes.name}', description: '{attributes.description}' }
-  })
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: '{attributes.name}',
+      description: '{attributes.description}'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const MensBasketball_Configuration: EventConfiguration = {

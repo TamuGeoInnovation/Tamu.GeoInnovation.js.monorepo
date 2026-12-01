@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -33,16 +33,27 @@ export const TennisParkingDefinitions = {
  *
  * **This is the map's only source.** Until #2606 a second list sat above it, holding the lots at the old
  * index 1, and this list was derived from it by filtering. Nothing sent that list:
- * `athleticsDevelopmentSource` writes a fresh `native` block, so the old index never reached a request. With
+ * each layer was built with a fresh `native` block, so the old index never reached a request. With
  * one layer left there is nothing for an index table to hold, so the index is written here.
  *
  * `eventUrl` resolves to the right host, because `tsgisHost` in `connections.ts` does.
  */
 export const TennisParkingLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({
+  {
+    type: 'feature',
     id: TennisParkingDefinitions.PARKING.id,
-    url: `${eventUrl}/0`
-  })
+    url: `${eventUrl}/0`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const TennisParkingConfiguration: EventConfiguration = {

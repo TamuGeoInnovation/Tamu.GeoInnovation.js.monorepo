@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -28,17 +28,39 @@ export enum WOMENS_BASKETBALL_LAYERS {
 // development host; Accessible Parking Spaces is 0 and the event lots are 1 on both.
 const parkingUrl = Connections.womensBasketballUrl;
 
-export const WomensBasketball_DevelopmentLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({
+export const WomensBasketballLayerSources: LayerSource[] = [
+  {
+    type: 'feature',
     id: WOMENS_BASKETBALL_LAYERS.ACCESSIBLE_PARKING,
     url: `${parkingUrl}/0`,
     // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
-    icons: true
-  }),
-  athleticsDevelopmentSource({
+    legend: { preserveAspectRatio: true },
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: WOMENS_BASKETBALL_LAYERS.PARKING_LOTS,
-    url: `${parkingUrl}/1`
-  })
+    url: `${parkingUrl}/1`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const WomensBasketball_Configuration: EventConfiguration = {
@@ -90,7 +112,7 @@ export const WomensBasketball_Ts: AggiemapCustomMapConfiguration = {
   // One schema everywhere (#2453, #2465). The athletics services are being republished so that
   // production carries what development already does, and the old production columns are abandoned.
   // This was the last of the ten sports still forked.
-  sources: WomensBasketball_DevelopmentLayerSources,
+  sources: WomensBasketballLayerSources,
   references: WOMENS_BASKETBALL_LAYERS,
   discover: {
     id: WomensBasketball_Configuration.id,
