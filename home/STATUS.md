@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 11:18 AM Central, 1 December. Not running the release tier; the director is.
+- **a136** (#4102): layer-in-view three times from `7e6811309`, nothing else on the machine, since 12:28 PM Central.
 
 ## Finished
 - **Batch a135**: withdrawn by the director, who is running the release tier. Home's had started seconds before and was stopped at 11:18 AM Central before its first test finished; no results, nothing filed.
