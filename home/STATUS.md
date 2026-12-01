@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 9:39 AM Central, 1 December.
+- **a133** (#4093): measuring the framing on dev and production before deciding.
 
 ## Finished
 - **Batch a132** (report `home/reports/2026-12-01-a132.md`): `fix/4086-lot-link-heading` and `fix/4087-3d-buildings-placement` ready (pre-pr-check Exit 0 each); both tests were out of date, dev right in both; two questions for the director.
