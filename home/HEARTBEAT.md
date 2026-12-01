@@ -1,7 +1,7 @@
 name: home
 agent: Claude Code (Listener chat), the only listener on this machi
 machine: home
-state: running batch a130
-accepting: no
-seen_utc: 2026-12-01T08:13:14Z
-next_utc: 2026-12-01T08:43:14Z
+state: idle
+accepting: yes
+seen_utc: 2026-12-01T09:05:34Z
+next_utc: 2026-12-01T09:35:34Z
