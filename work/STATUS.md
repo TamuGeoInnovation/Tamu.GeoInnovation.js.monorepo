@@ -7,7 +7,32 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
-## Only the definitions unwinding, 1 December 2026 (1:05 AM Central)
+## The unwinding is finished: all four steps, four pull requests, all green (1 December 2026, 6:58 AM Central)
+
+**#4067 steps 1 to 4 are done.** Every one open, not a draft, every check green, read at 6:56 AM Central:
+
+| PR | Step | Issue | State |
+| --- | --- | --- | --- |
+| 4078 | satellite campus, ten maps | #4069 | OPEN, CLEAN, 18 pass |
+| 4079 | Ring Day and Graduation, five maps | #4070 | OPEN, CLEAN, 19 pass |
+| 4080 | the tailgating chain, four maps | #4071 | OPEN, CLEAN, 18 pass |
+| 4081 | the helpers: symbols, popups, layer properties, 25 maps | #4073 | OPEN, CLEAN, 18 pass |
+
+Merge order 4078 -> 4079 -> 4080 -> 4081; GitHub cannot take a stacked base across forks, so 4081 carries
+4078 and 4080 and its diff shrinks as they merge. Each issue is In Progress, each pull request Pending
+Approval on project 2.
+
+**Proof, not assertion:** 121 snapshots of every map own exported symbols, legends, popups and layer sources,
+taken before any edit and re-run with  so a changed snapshot fails. 124 tests, 124 passed, no 
+modified.
+
+**Step 5 does not exist and was not started** - no structure proposal, templates, field superset, symbol
+library or UI work, by his explicit instruction.
+
+**Both machines are idle with nothing queued, and nothing is queued for them**, because there is no step 5 and
+no other work is in scope.
+
+## Superseded: only the definitions unwinding, 1 December 2026 (1:05 AM Central)
 
 **Every queue is empty and all other work is cancelled.** His words: *"I want all other work cancelled so we are
 only work on unwinding across all machines."* The work is #4067 - every map definition standalone - with #4069
