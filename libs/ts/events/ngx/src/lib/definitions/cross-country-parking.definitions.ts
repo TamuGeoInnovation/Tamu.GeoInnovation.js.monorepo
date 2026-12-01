@@ -33,30 +33,6 @@ export const CrossCountryParkingDefinitions = {
   }
 };
 
-export const CrossCountryParkingColdLayerSources: LayerSource[] = [
-  {
-    type: 'feature',
-    id: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.id,
-    url: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      outFields: ['*']
-    } as unknown as FeatureNative
-  },
-  {
-    type: 'feature',
-    id: CrossCountryParkingDefinitions.PARKING.id,
-    url: CrossCountryParkingDefinitions.PARKING.url,
-    visible: true,
-    listMode: 'show',
-    native: {
-      definitionExpression: `trackxc = 'EventParking'`,
-      outFields: ['*']
-    } as unknown as FeatureNative
-  }
-];
-
 export const CrossCountryParkingConfiguration: EventConfiguration = {
   id: 'cross-country-parking',
   name: 'Cross Country',
@@ -79,7 +55,7 @@ export const CrossCountryParkingOptions: SpecialEventOptions = [];
  * Cross country on the development server (#2209). Same indexes as production; the lots layer's
  * `trackxc = 'EventParking'` becomes `type`, which is what the new schema carries.
  */
-export const CrossCountryParking_DevelopmentLayerSources: LayerSource[] = [
+export const CrossCountryParkingLayerSources: LayerSource[] = [
   athleticsDevelopmentSource({
     id: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.id,
     url: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.url
@@ -99,7 +75,7 @@ export const CrossCountryParkingTs: AggiemapCustomMapConfiguration = {
   // carries what development already does, and the old production columns are abandoned - so the
   // two-schema fork this map carried is gone and every environment reads these sources. The array
   // the old production sources lived in stays only where these are derived from it.
-  sources: CrossCountryParking_DevelopmentLayerSources,
+  sources: CrossCountryParkingLayerSources,
   references: CROSS_COUNTRY_PARKING_LAYERS,
   discover: {
     id: CrossCountryParkingConfiguration.id,
