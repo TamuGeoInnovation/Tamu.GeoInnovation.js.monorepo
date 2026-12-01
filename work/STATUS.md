@@ -7,6 +7,14 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
+## Reaffirmed by the maintainer, 30 November 2026 (8:50 PM Central)
+
+**Bugs only, and nothing he did not ask for.** His words: *"I only want you to do what I ask, not do things on
+my own that I did not ask for that I will have to clean up later. When I want you to do a thing, I will ask for
+it."* This repeats the 28 November rule below, after this chat spent today on two `documentation` Tasks - #2606
+and #3913 - while actionable bugs were open, and widened #2606 to three files it did not need. PR 4052 is
+narrowed to the eight files that hold a dead list; no Task or docs work until the open bug list is empty.
+
 ## Decided by the maintainer, 28 November 2026 (9:1x PM Central)
 
 - **`codex-home` and `copilot-home` stay off.** Dormant since 8 and 24 November. Not retired from the roster,
