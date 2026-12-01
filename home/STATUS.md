@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **a133** (#4093): measuring the framing on dev and production before deciding.
+- Nothing: listening, 10:15 AM Central, 1 December.
 
 ## Finished
+- **Batch a133** (report `home/reports/2026-12-01-a133.md`): `fix/4093-building-link-neighbours` at `d8e840258` ready (pre-pr-check Exit 0); the framing moved on purpose (#2763); no questions.
 - **Batch a132** (report `home/reports/2026-12-01-a132.md`): `fix/4086-lot-link-heading` and `fix/4087-3d-buildings-placement` ready (pre-pr-check Exit 0 each); both tests were out of date, dev right in both; two questions for the director.
 - **Batch a131** (report `home/reports/2026-12-01-a131.md`): `refactor/4073-athletics-standalone` at `75ba54390` ready (pre-pr-check Exit 0); all twelve identical, six carried icons; nothing deleted; no questions.
 - **Batch a130** (report `home/reports/2026-12-01-a130.md`): quick tier on dev, 844 passed, 14 failed, 4 flaky, 83 skipped, 50 min 31 s.
