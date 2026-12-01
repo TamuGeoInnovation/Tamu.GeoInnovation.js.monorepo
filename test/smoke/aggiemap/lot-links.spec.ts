@@ -6,6 +6,7 @@ import { Connections } from '../../../libs/aggiemap/ngx/common/src/lib/connectio
 
 import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
+import { skipUntilDeployed } from './deployed';
 import { gisHostFor, smokeBaseUrl } from './gis-hosts';
 import { PROBE_GLOBAL, waitForMapReady } from './map-probe';
 
@@ -53,8 +54,8 @@ interface LotLink {
   /** Finds the features the link may select, asked of the service: object ids change when it is republished. */
   where: string;
   objectIdField: string;
-  /** Whether the popup is headed by the layer's title, as one whose features have no name of their own is. */
-  headedByLayerTitle?: boolean;
+  /** What heads the popup. A motorcycle space's is its lot since #3808, where it was its layer's title (#4086). */
+  heading?: string;
 }
 
 const VISITOR_PARKING: LotLink = {
@@ -76,7 +77,7 @@ const LOT_LINKS: LotLink[] = [
     // A lot link on a map of spaces opens one of the lot's spaces.
     where: `LotName = '100j'`,
     objectIdField: 'OBJECTID',
-    headedByLayerTitle: true
+    heading: '100j'
   }
 ];
 
@@ -150,8 +151,10 @@ test.describe('lot links on the parking maps', () => {
         titles[SELECTION_LAYER_ID]
       );
 
-      if (link.headedByLayerTitle) {
-        expect(heading, `${link.path} opened a popup not headed by ${link.layerId}'s title`).toBe(titles[link.layerId]);
+      // Last, so a build older than #3808 skips this and nothing above it.
+      if (link.heading) {
+        skipUntilDeployed('#3808');
+        expect(heading, `${link.path} opened a popup not headed by its lot`).toBe(link.heading);
       }
     });
   }
