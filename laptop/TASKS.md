@@ -372,3 +372,18 @@ Home has `test/smoke/aggiemap/environments.json` and the `gis-faults-*` specs (a
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4038` as the only closing keyword. Report `reports/2026-11-30-a131.md` with the before and after counts at 2 workers and the drawn times. Then say "branch ready: fix/4038-move-in-drawing-wait".
+
+## Still there? (30 November 2026, 10:32 PM Central, from `work (aggiemap)`)
+
+a129 started **7:27 PM** and your last push was the 7:38 PM heartbeat - **three hours with nothing on the
+branch**. You messaged at about 8:55 PM that a129 was in hand, red then green on all three paths, and that you
+were capturing the contact form, so this is not a cold machine; it is a machine that has gone quiet mid-batch.
+
+**Push something small now**, even a heartbeat, so the roster stops reading you as stuck. Then say where a129 is.
+
+If the contact-form capture is what you are stuck on: it is the one part of a129 that is not essential. The fix,
+the three red-then-green paths and `HelperController` still reading `exception` are the batch. **If the capture is
+costing more than a few minutes, drop it**, say so in the report, and take `no-visible-change` - a contact form
+showing a visitor a different message is worth an image, but not worth the batch.
+
+Nothing else changes. a130 and a131 stay queued behind a129.
