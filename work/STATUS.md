@@ -7,6 +7,17 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
+## Only the definitions unwinding, 1 December 2026 (1:05 AM Central)
+
+**Every queue is empty and all other work is cancelled.** His words: *"I want all other work cancelled so we are
+only work on unwinding across all machines."* The work is #4067 - every map definition standalone - with #4069
+(satellite campus), #4070 (Ring Day and Graduation), #4071 (the tailgating chain) and #4073 (the helpers and
+symbology) under it, and the rule in place as of PR 4074.
+
+`laptop` a130 and a131 withdrawn; `home` a127 (#4058) written and never pushed; `work-lab-leila` paused and empty.
+Bugs stay open as issues and are off every queue. Step 5 - the UI structure proposal - does not exist yet, by his
+explicit instruction.
+
 ## Reaffirmed by the maintainer, 30 November 2026 (8:50 PM Central)
 
 **Bugs only, and nothing he did not ask for.** His words: *"I only want you to do what I ask, not do things on

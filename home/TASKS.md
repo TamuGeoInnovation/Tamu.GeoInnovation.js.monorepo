@@ -306,3 +306,15 @@ The laptop has `apps/mailroom-*`, the UES searches and `test/smoke/aggiemap/bus.
 ### When you are done
 
 `.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4060` as the only closing keyword. Report `home/reports/<date>-a126.md` with the red-then-green counts, which fix you chose and why, and what the sweep in step 5 found. Then say "branch ready: fix/4060-definedmaps-drops-tailgating".
+
+## All other work is cancelled: only the definitions unwinding (1 December 2026, 1:05 AM Central, from `work (aggiemap)`)
+
+**Your queue is empty. Start nothing.**
+
+The maintainer, 1 December 2026: *"I want all other work cancelled so we are only work on unwinding across all
+machines."* The one thing being worked on is making every map definition stand alone
+([#4067](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4067), with #4069, #4070,
+#4071 and #4073). **It is not assigned to you unless a batch below says so.**
+
+Bugs are not cancelled as issues - they are off the queues. Nothing is to be picked up from the issue list, from
+#4067 or its children, or from a batch written before this note. Wait for a batch.
