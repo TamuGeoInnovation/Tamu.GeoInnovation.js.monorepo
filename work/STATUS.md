@@ -22,9 +22,9 @@ Merge order 4078 -> 4079 -> 4080 -> 4081; GitHub cannot take a stacked base acro
 4078 and 4080 and its diff shrinks as they merge. Each issue is In Progress, each pull request Pending
 Approval on project 2.
 
-**Proof, not assertion:** 121 snapshots of every map own exported symbols, legends, popups and layer sources,
-taken before any edit and re-run with  so a changed snapshot fails. 124 tests, 124 passed, no 
-modified.
+**Proof, not assertion:** 121 snapshots of every map's own exported symbols, legends, popups and layer
+sources, taken before any edit and re-run with `CI=1` so a changed snapshot fails rather than being
+rewritten. 124 tests, 124 passed, no `.snap` file modified.
 
 **Step 5 does not exist and was not started** - no structure proposal, templates, field superset, symbol
 library or UI work, by his explicit instruction.
