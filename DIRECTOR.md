@@ -45,6 +45,33 @@ chat's and said so only in its own window; and a `Still there?` was up for one m
   watcher (the background task's id) and says Remote Control is on for the chat. Saying "I am a listener" without both
   is the 23 October failure. Remote Control is what lets the maintainer look in from another machine.
 
+## Fix the bug. Propose everything else (30 November 2026, the maintainer)
+
+**A bug is a thing to fix. Fix what the issue describes; that needs no permission.**
+
+Everything beyond that - measuring it, surveying for related faults, characterising a flaky one, a new check, a
+refactor, a docs page, widening the fix to a neighbouring file - **is proposed, not started.**
+
+**File the issue first, and put the whole context in it**: what you found, how you found it, what you would do,
+what it would cost, and what you ruled out. The issue is the report. Nothing should have to be rediscovered from
+a chat or a mailbox report.
+
+**Then the proposal is one or two lines and the issue number.** A listener proposes to its director, in its
+report; the director proposes to the maintainer. Not a summary of the issue - the issue is there to be read. A
+proposal that runs to paragraphs is itself unasked work.
+
+If the bug cannot be fixed as written, say so in one line and put the alternative in the issue. Do not redefine
+it and get going.
+
+**This binds the director hardest**, because a batch is how unasked work reaches a machine. A batch that asks a
+listener to measure a bug, decide what "fixed" should look like, or argue a check's shape is **investigative
+work the maintainer has not seen**, and it goes to him as two lines first. On 30 November a124 sent `home` four
+hours to measure #4003 and #4037; it came back with no fix, no check and no pull request, having been asked for
+fixes. That batch should have been one line to him.
+
+**It is a gate, not a ban.** He still wants the investigative work. He wants to see it before it spends
+anything.
+
 ## Dead code is deleted, features are parked, and neither is asked about (26 November 2026, the maintainer)
 
 The maintainer: "I do want to get rid of actual dead code, but I don't want to remove features that we probably want to
