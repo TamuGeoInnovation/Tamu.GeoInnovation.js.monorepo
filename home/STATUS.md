@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 12:40 AM Central, 1 December.
+- **a129** (#4070, step 2 of the unwinding), `refactor/4070-ring-day-graduation-standalone`, since about 1:55 AM Central, 1 December: expanded and committed locally, checks next.
 
 ## Finished
 - **Batch a128** (report `home/reports/2026-12-01-a128.md`): `refactor/4069-satellite-campus-standalone` at `584d9ff57` ready (pre-pr-check Exit 0, both apps built); all ten snapshots byte-identical.
