@@ -577,6 +577,20 @@ cannot be listed, so a service gated that way says where in `runTimeGate`, and o
 utilities, not styles, not test helpers. This is the maintainer's standing rule for every change, by
 anyone.
 
+**It applies while you are building or changing something, and not otherwise** (the maintainer, 30 November 2026).
+When a bug fix, a feature or a change needs a piece, look for one that already exists and extend it. It is **not** a
+brief to go looking for duplication in code the change in front of you does not touch. His words: *"I was referring
+re-use rather than rebuild to when we were building new things, not that you should do an analysis of existing code to
+recommend changes on your own that I did not ask for."*
+
+**So a consolidation nobody asked for is not work to pick up.** Noticing duplication while reading code is worth a
+line in a report; opening an issue and a pull request for it is his call, and the pass over the whole codebase is his
+own run. In November this rule was read the other way and 30 `refactor(` commits merged across 414 files, 29 of them
+from an audit whose findings nobody had asked to have fixed.
+[#4059](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4059) holds that set for his
+review, and the findings not acted on are marked there - **read it before proposing a consolidation**, so nothing
+already discovered is discovered again (#4062).
+
 - **Look first, and say where you looked.** Components: `libs/ui-kits/ngx/**`. Services, pipes and
   helpers: `libs/common/**`. Map features: `libs/maps/feature/**`. Styles: `libs/sass/` and the app's
   global `styles.scss`. Smoke-suite helpers: the shared modules in `test/smoke/aggiemap/`. **Behaviour
