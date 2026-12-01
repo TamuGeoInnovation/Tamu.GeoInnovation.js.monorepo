@@ -381,3 +381,56 @@ been opened for it, and none will be until he says. Your a128 report stands as t
 
 **Do not start any other step, do not touch the definitions folder, and do not pick anything else up.** Push a
 heartbeat so the roster shows you idle, and wait.
+
+## AUTHORISED. Step 1 is open as PR 4078 (1 December 2026, 1:40 AM Central, from `work (aggiemap)`)
+
+The maintainer has authorised the unwinding to run unattended through the night, across both machines. The earlier stop notes are superseded by this one.
+
+[PR 4078](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4078) is open with your a128 body — ten campus maps, `satellite-campus.ts` and `campus-overlay.definitions.ts` deleted, all ten snapshots byte-identical. It is the bottom of a stack; steps 2, 3 and 4 go on top of it.
+
+
+## Batch a129 (aggiemap: #4070, Ring Day and Graduation - step 2 of 4; 1 December 2026, 1:40 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. No sign-in needed.
+
+### Branch from step 1, not from development
+
+```
+git switch -c refactor/4070-ring-day-graduation-standalone fork/refactor/4069-satellite-campus-standalone
+```
+
+Its pull request targets **`refactor/4069-satellite-campus-standalone`**, not `development`. I am doing step 3 on this machine at the same time, on a branch from the same base — our file sets do not overlap.
+
+### What this batch is
+
+[#4070](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4070). Five maps are partly defined in two shared files:
+
+| Map | imports |
+| --- | --- |
+| `april-ring-day.definitions.ts` | `ring-day.definitions` |
+| `october-ring-day.definitions.ts` | `ring-day.definitions` |
+| `november-ring-day.definitions.ts` | `ring-day.definitions` |
+| `graduation-spring.definitions.ts` | `graduation.definitions` |
+| `graduation-fall.definitions.ts` | `graduation.definitions` |
+
+`ring-day.definitions.ts` is 207 lines and `graduation.definitions.ts` 199, holding those five maps' values between them.
+
+1. **Expand all five** so each declares its own values, and **delete both shared files** once nothing imports them.
+2. **`periodDateConversions` STAYS.** It holds nothing — every value in its output came from its arguments. The maps declare their own periods and dates and call it. It was wrongly on an earlier list; the maintainer corrected that.
+3. **Check `graduation-summer.definitions.ts` first.** It does **not** import the shared file. If it is already standalone, **leave it untouched** and say so — it is then the model to copy. If PR 3666 simply missed it, treat it like the other two.
+4. **Restore rather than re-invent.** These five were folded together by [PR 3666](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/3666) at `2cfb0bc43`, so each map's pre-sweep content is in git exactly: `git show 2cfb0bc43^:libs/ts/events/ngx/src/lib/definitions/<map>.definitions.ts`. Start from that, then bring forward anything that changed in the file after 25 November. Safer than hand-expanding.
+5. **The candidate list goes on #4070 before you edit**, naming every shared thing you intend to touch and what it holds. This is the guard that would have caught `periodDateConversions`.
+6. **Prove it:** every one of the five maps' resolved definitions compared before against after — layer sources, symbols, popups, options and their order — and commit those resolved definitions rather than discarding them.
+7. **Minimum only.** No reformatting, no renaming beyond the deleted files' own names, nothing fixed that you notice. One line on the issue instead.
+
+### Don't touch
+
+`test/smoke/aggiemap/definitions.ts`, `scope.ts`, `tools/builder-inventory` — explicitly out of scope. I have `tailgating`, `tailgating-kiosk`, `dining`, `construction-map` and `football-parking` for step 3; leave all five alone.
+
+`scripts/pre-pr-check.sh` with `affected`.
+
+### When you are done
+
+`.pr-body.md` not committed; the body in your report with its `Title:` line and `Closes #4070` as the only closing keyword, `no-visible-change`. **Say explicitly whether every resolved definition is identical**, and what `graduation-summer` turned out to be. Report `home/reports/<date>-a129.md`. Then say "branch ready: refactor/4070-ring-day-graduation-standalone".
+
+**Then stop and wait.** Step 4 is the last one and it goes to whichever machine is free, from step 3's branch. Do not start it yourself.
