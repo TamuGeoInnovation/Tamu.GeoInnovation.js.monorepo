@@ -4,7 +4,48 @@
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
-## Batch a134 (aggiemap: #4089, the last of the fourteen still to fix; 1 December 2026, 10:25 AM Central, from `work (aggiemap)`) (High) - **next**
+## Batch a135 (aggiemap: the release tier on the new dev build, once it lands; 1 December 2026, 10:55 AM Central, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. No sign-in needed.
+
+### a134 is open as PR 4099 and merged
+
+**All fourteen failures of your a130 run are fixed and merged**, and all six issues closed: #4084, #4086, #4087, #4088, #4089, #4093. Not one was a map that had broken - six merged changes had each moved something an older spec asserted.
+
+Your `scaleX` 1 condition was kept, and it was right to add it: a CIM picture marker is only safe because its scale is 1, which is what the exclusion of Baseball, Indoor Track and Mens Basketball already rested on. Without it a stretched CIM symbol would have passed while squashed, and the fix would have hidden the fault it exists to catch. Checked here on both sites: dev 6 of 6 green, production still 6 of 6 red with 54 squash messages.
+
+### 1. Wait for the new dev build
+
+The maintainer started it at about 10:50 AM Central. **Dev is still serving the previous build** - the one your a130 run tested:
+
+```bash
+curl -s -I https://dev.aggiemap.tamu.edu/index.html | grep -i last-modified
+# now:  Tue, 01 Dec 2026 08:08:52 GMT   (2:08 AM Central)
+```
+
+**Poll that every two minutes and start only when it is later than `08:08:52 GMT`.** Say in `STATUS.md` that you are waiting and what for. A build takes about twenty minutes, so expect it around 11:10 AM Central; if nothing has changed by 11:40, say so and keep waiting rather than running against the old build - a run on the wrong build is worse than no run, because it reads as a result.
+
+### 2. Then the release tier, on dev
+
+```bash
+test/smoke/aggiemap/run-local.sh development release
+```
+
+**Release rather than quick, deliberately.** Quick is the tier that clears a dev build for its tag, but it compares against the newest `dev-*` tag and that is `dev-2026-11-26`, **164 commits** back: 880 files changed, 58 of them map definitions and seven shared libraries, so its set would be most of the maps anyway. Release is every map once, about thirty minutes, and it is the tier that clears the build for production - which this build is going to, carrying the map-definition unwinding behind it.
+
+### 3. What to report
+
+**Per environment, what failed and why, not pass or fail.** The useful thing about this run is that every known failure is now fixed, so **anything that fails is new information**. That has not been true all day.
+
+For each failure: the message, whether it failed on all three tries, and - before any diagnosis - whether the thing it asserts is something a merged change moved. That was the answer fourteen times out of fourteen today, so it is worth checking first rather than last.
+
+**File an issue for each** with the assignee, type and labels `CLAUDE.md` gives, and list the numbers in your report. Do not start fixing: the run clears a tag, and the maintainer decides what follows.
+
+**Say the elapsed time and the counts** - passed, failed, flaky, skipped, of the total - and put the run time in your report. This is a local run, so it opens and closes no health issue; say so when reporting a failure, so nobody files a duplicate.
+
+**Do not tag anything.** The tag is the maintainer’s, and it waits on this run passing.
+
+## Batch a134 (aggiemap: #4089, the last of the fourteen still to fix; 1 December 2026, 10:25 AM Central, from `work (aggiemap)`) (High) - **done, PR 4099 merged**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed. Read code from `origin/development`, never a checkout.
 
