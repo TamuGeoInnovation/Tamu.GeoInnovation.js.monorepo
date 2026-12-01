@@ -1,14 +1,42 @@
 # Home machine: current tasks
 
-## OFFLINE since about 3:05 PM Central, 30 November 2026
+## That OFFLINE notice was from 30 November and is history
 
-This machine stopped reporting mid-batch on a123 and its session is unreachable; the maintainer cannot
-restart it from where he is. **a123 (#4018) was never pushed** - there is no branch for it on the fork - so
-that work is gone rather than waiting, and **#4018 has moved to the lab as a125.**
+You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
 
-If this session comes back: announce yourself in `home/STATUS.md`, **do not resume a123**, and ask for a
-batch. Everything below is history.
+## Batch a132 (aggiemap: #4086 and #4087, the last two unexplained failures of the 1 December dev quick tier; 1 December 2026, 2:20 PM Central, from `work (aggiemap)`) (High) - **next**
 
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+**Read code from `origin/development`, not from a checkout.** On this machine today the main checkout was **169 commits** behind, and reading a definition from it produced a confident, wrong, High-priority bug report (#4083, closed as wrong within the hour). Check with `git rev-list --count HEAD..origin/development` before trusting any read, and run smoke suites from a worktree at `origin/development` - `run-local.sh` runs the specs that are on disk, so a stale tree runs stale tests, or finds none at all.
+
+### Why you are getting these two
+
+`home`'s own a130 run found 14 failures. Eleven are now accounted for, and **ten of those eleven are stale tests rather than faults** - a merged change moved something and an older spec kept asserting the old world, invisibly, because these specs only ever run against a deployed environment and never in CI:
+
+- **Nine** `framing.spec.ts` failures: #3906, #3935, #3960 and #3964 deliberately recentred nine maps and each left `framing.spec.ts` asserting the old centre. Fixed in PR 4085 ([#4084](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4084)).
+- **`retired.spec.ts:79`**: its search control is `const CURRENT = 'Kickoff at Kyle'`, and #2068 retired that map, so search is right not to offer it. Being fixed on `work`.
+- **`picture-marker-ratio.spec.ts:82`**: the same layer draws a `picture-marker` on production and a `cim` symbol on dev, so the spec's filter finds nothing and reports "draws no picture markers". Being fixed on `work`.
+
+**These two are the ones nobody has looked at.** Do not assume they are stale as well. Two of the three wrong readings today came from deciding what a failure meant before looking.
+
+### 1. [#4086](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4086): a lot link shares `lot=Lot 100j`, not `lot=100j`
+
+Fails on **both** environments, so it is not an environment difference. The issue has the verbatim message and where to start. **The first question is whether the share link works**: open `/parking/motorcycle-parking/map?lot=100j`, click the lot, copy the share link, then open it. If `?lot=Lot 100j` reaches the lot, the link is fine and the expectation is what to fix; if it does not, every visitor who copies that link gets a broken one, which is a visible fault and needs before/after images.
+
+**Ask the service and the running app before renaming a field.** Four faults in one week read as a one-word field problem and not one of them was - `CLAUDE.md` has the four, and in two of them the obvious change would have looked like a fix and changed nothing a visitor sees.
+
+### 2. [#4087](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4087): 3D Buildings is `on-the-ground` on dev, `absolute-height` on production
+
+Passes on production, fails on dev. **That does not settle it**: production is 314 commits behind `development` and dev is 158 behind, so it is equally consistent with a regression merged after production's build and with a test nobody updated. The issue says where to start. The -107 m offset exists because the 2019 SketchUp scene is modelled at an absolute height, so if something now puts it on the ground the buildings sit at the wrong height in 3D - visible, and worth a screenshot either way.
+
+### What to send back
+
+**One branch per issue**, each with the test that fails on the unfixed code and passes after, the before/after images if anything visible changed, a release-notes entry or the `no-visible-change` label, and `scripts/pre-pr-check.sh` Exit 0. Say "branch ready: <names>" and this machine opens the pull requests.
+
+**If one of them turns out to be a stale test rather than a fault, that is a fine answer** - say so with the evidence and fix the test. What is not fine is deciding which it is without looking.
+
+**Put anything else you notice on its issue in one line** and carry on. Do not take up other work: the maintainer's standing rule is that a bug is a thing to fix, and everything beyond what the issue describes is proposed, not started.
 
 ## Batch a108 (aggiemap: #3967, local smoke runs lose a third of their starts to ENOMEM; 30 November 2026, 9:30 AM Central, from `work (aggiemap)`) (High) - **next**
 
