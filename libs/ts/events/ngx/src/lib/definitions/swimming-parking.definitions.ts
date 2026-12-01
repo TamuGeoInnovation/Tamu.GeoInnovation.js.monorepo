@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -40,7 +40,7 @@ export const SwimmingParkingDefinitions = {
  *
  * **These are the map's only sources.** Until #2606 a second list sat above this one, holding the four-layer
  * version's indexes and `definitionExpression`s, and this list was derived from it by filtering. Nothing sent
- * that list: `athleticsDevelopmentSource` writes a fresh `native` block, so the old filters and indexes never
+ * that list: each layer was built with a fresh `native` block, so the old filters and indexes never
  * reached a request - while the comment here claimed the two lists shared "popups, definition expressions and
  * draw order". Measured against production, the old indexes read as broken, which is how working maps came to
  * look faulty.
@@ -54,16 +54,39 @@ const swimmingParkingLayerIndex: Record<string, number> = {
 };
 
 export const SwimmingParkingLayerSources: LayerSource[] = [
-  SwimmingParkingDefinitions.ACCESSIBLE_PARKING,
-  SwimmingParkingDefinitions.PARKING
-].map((definition) =>
-  athleticsDevelopmentSource({
-    id: definition.id,
-    url: `${eventUrl}/${swimmingParkingLayerIndex[definition.id]}`,
+  {
+    type: 'feature',
+    id: SwimmingParkingDefinitions.ACCESSIBLE_PARKING.id,
+    url: `${eventUrl}/${swimmingParkingLayerIndex[SwimmingParkingDefinitions.ACCESSIBLE_PARKING.id]}`,
     // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
-    icons: definition.id === SwimmingParkingDefinitions.ACCESSIBLE_PARKING.id
-  })
-);
+    legend: { preserveAspectRatio: true },
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
+    id: SwimmingParkingDefinitions.PARKING.id,
+    url: `${eventUrl}/${swimmingParkingLayerIndex[SwimmingParkingDefinitions.PARKING.id]}`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
+];
 
 export const SwimmingParkingConfiguration: EventConfiguration = {
   id: 'swimming-parking',

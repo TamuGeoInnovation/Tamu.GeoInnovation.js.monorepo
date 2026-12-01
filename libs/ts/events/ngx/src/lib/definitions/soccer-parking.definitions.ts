@@ -7,7 +7,7 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 
 export enum SOCCER_PARKING_LAYERS {
   ACCESSIBLE_PARKING = 'soccer-parking-accessible-parking',
@@ -47,16 +47,38 @@ export const SoccerParkingDefinitions = {
  * `connections.ts` does.
  */
 export const SoccerParkingLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({
+  {
+    type: 'feature',
     id: SoccerParkingDefinitions.ACCESSIBLE_PARKING.id,
     url: `${eventUrl}/0`,
     // #2492: drawn in each icon's own shape, which the service declares square; goes when it declares the right size.
-    icons: true
-  }),
-  athleticsDevelopmentSource({
+    legend: { preserveAspectRatio: true },
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: SoccerParkingDefinitions.PARKING.id,
-    url: `${eventUrl}/1`
-  })
+    url: `${eventUrl}/1`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const SoccerParkingConfiguration: EventConfiguration = {

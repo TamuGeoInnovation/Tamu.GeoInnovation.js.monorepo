@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -63,15 +63,52 @@ const indoorTrackParkingLayerIndex: Record<string, number> = {
 };
 
 export const IndoorTrackParkingLayerSources: LayerSource[] = [
-  IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING,
-  IndoorTrackParkingDefinitions.PARKING,
-  IndoorTrackParkingDefinitions.BUILDING
-].map((definition) =>
-  athleticsDevelopmentSource({
-    id: definition.id,
-    url: `${eventUrl}/${indoorTrackParkingLayerIndex[definition.id]}`
-  })
-);
+  {
+    type: 'feature',
+    id: IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id,
+    url: `${eventUrl}/${indoorTrackParkingLayerIndex[IndoorTrackParkingDefinitions.ACCESSIBLE_PARKING.id]}`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
+    id: IndoorTrackParkingDefinitions.PARKING.id,
+    url: `${eventUrl}/${indoorTrackParkingLayerIndex[IndoorTrackParkingDefinitions.PARKING.id]}`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
+    id: IndoorTrackParkingDefinitions.BUILDING.id,
+    url: `${eventUrl}/${indoorTrackParkingLayerIndex[IndoorTrackParkingDefinitions.BUILDING.id]}`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
+];
 
 export const IndoorTrackParkingConfiguration: EventConfiguration = {
   id: 'indoor-track-parking',
