@@ -241,9 +241,10 @@ test.describe('popup', () => {
    * A link to a building opens with its popup, zoomed to that building. Its neighbours are clicked where they are on the
    * ground, not at a fixed place on screen (#2701): the link opens at zoom 19, about 190 by 110 metres, and the fixed
    * points this used to click for Harrington and Peterson landed on Evans Library's own 0468.1 instead. Each point is
-   * one measured on 23 November 2026 as at least 4 metres inside its building's footprint in the campus features
-   * service (`TAMU_CAMPUS_FEATURES_URL`, layer 0), and within 80 metres of Evans, so both are on screen at that zoom.
-   * Neither is east of Evans: the popup covers the right of the map.
+   * one measured as at least 4 metres inside its building's footprint in the campus features service
+   * (`TAMU_CAMPUS_FEATURES_URL`, layer 0), Peterson's on 23 November 2026 and the Annex's on 1 December, and each is clear
+   * of the side panel whether the link centres Evans in the whole map or in the part the panel leaves. Since #2763 it is
+   * the second, 180 pixels further left, which put Cushing, clicked here before, off the left of the map (#4093).
    */
   test(`/map/d?bldg=0468: clicking one building after another shows each one's popup in turn`, HEAVY, async ({ page }) => {
     test.setTimeout(180_000);
@@ -252,7 +253,7 @@ test.describe('popup', () => {
     const popup = page.locator('tamu-gisc-feature-popup .popup');
     const clicks: Array<{ clickAt: PopupCase['clickAt']; shows: RegExp; feature: string }> = [
       { clickAt: { longitude: -96.338844, latitude: 30.616325 }, shows: /Peterson Building/, feature: 'Peterson' },
-      { clickAt: { longitude: -96.339746, latitude: 30.616333 }, shows: /Cushing Memorial Library/, feature: 'Cushing' }
+      { clickAt: { longitude: -96.33866, latitude: 30.61645 }, shows: /Evans Library Annex/, feature: 'the Annex' }
     ];
 
     await openMap(page, mapPath);
