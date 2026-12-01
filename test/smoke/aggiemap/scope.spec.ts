@@ -231,20 +231,16 @@ test('every real definition that declares a map yields a route', () => {
 
 /**
  * `definedMaps()` leaves out a definition it cannot read, so the check above never sees one: Tailgating was missing for
- * a comment between its id and its name, and nothing said so (#4060). The two named build their maps in a function, with
- * no id in the source to read.
+ * a comment between its id and its name, and nothing said so (#4060).
  */
-test('the only definitions that declare a map and are not read are the two that build theirs in a function', () => {
+test('every definition that declares a map is read', () => {
   const read = new Set(definedMaps().map((map) => map.file));
   const unread = fs
     .readdirSync(DEFINITIONS_DIR)
     .filter((file) => file.endsWith('.definitions.ts') && !read.has(file))
     .filter((file) => declaresEventConfiguration(fs.readFileSync(path.join(DEFINITIONS_DIR, file), 'utf8')));
 
-  expect(unread.sort(), 'definedMaps() leaves out these files, so their maps are checked by nothing that uses it').toEqual([
-    'graduation.definitions.ts',
-    'ring-day.definitions.ts'
-  ]);
+  expect(unread.sort(), 'definedMaps() leaves out these files, so their maps are checked by nothing that uses it').toEqual([]);
   expect(definedMaps().map((map) => map.route)).toContain('/events/tailgating');
 });
 
