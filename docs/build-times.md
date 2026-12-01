@@ -277,6 +277,51 @@ What it shows:
   table above), where parallelism does pay. What is heavy here is the GIS Day set: two Angular apps and two Nest apps
   building at once.
 
+### Two checks sharing one machine, at each setting (#3913)
+
+`CLAUDE.md` tells a second check on a busy machine to run at `CHECK_MEMORY=8g CHECK_PARALLEL=4` (#3363).
+**Nobody had watched that setting finish anything**, and on 25 November 2026 it failed a build on a branch that
+was green on CI minutes earlier and green here at the defaults (#3622) - so the number was one that sounded
+proportionate rather than one somebody had measured.
+
+`work`, 30 November 2026, 6:29 to 7:17 PM Central, nothing else on the machine (Docker allows 31.25 GiB and 16
+CPUs). Each row is **two checks at once**: the one being measured at the setting named, and a companion at
+`8g`/`4`, started two minutes earlier so it was into its tasks before the other began. Both branches add a
+comment to `libs/common/types/src/index.ts`, so each one's `affected` is lint and test for **34 projects** and
+build for **5 projects and 4 tasks they depend on** - `aggiemap-angular`, `gisday-angular`,
+`ues-operations-angular`, `ts-events-angular` and `geoservices-angular`, in `--configuration=production`.
+
+**Each check ran with a cold Nx cache in every row**, which its own log proves: `Cache: 0/67 hit (0%)` for the
+lint and test run and `0/9 hit (0%)` for the build. The measured check's volume was deleted before each row.
+Elapsed is the wrapper's, so it includes the sweep and the clone into the volume.
+
+| The measured check | The companion | Result     |     Elapsed | Companion  |
+| ------------------ | ------------- | ---------- | ----------: | ---------- |
+| `8g` / `2`         | `8g` / `4`    | **Exit 0** | 13 min 37 s | **Exit 0** |
+| `12g` / `4`        | `8g` / `4`    | **Exit 0** | 14 min 38 s | **Exit 0** |
+| `12g` / `3`        | `8g` / `4`    | **Exit 0** | 13 min 21 s | **Exit 0** |
+
+What it shows:
+
+- **`8g`/`4` finishes an ordinary affected set beside another check.** It is the companion in all three rows and
+  it passed all three times. In the one row where its own log survived it did the whole set in **9 min 6 s** of
+  check time, against 12 min 2 s for the `12g`/`3` check it was running beside. The prescribed setting is now a
+  measured one, and **it stands**.
+- **More memory bought nothing measurable.** `12g`/`4` was the slowest row of the three and `8g`/`2` was not the
+  fastest. A 77-second spread across three runs of the same set is run-to-run noise, not a setting effect: what
+  decides whether two checks fit is the total against Docker's 31.25 GiB, not how the slack is divided.
+- **So #3622's build failure was not this setting.** Nothing here was killed for memory, at any of the three, with
+  16 GiB of other checks running alongside. Whatever failed that build, `8g`/`4` finishing the set is no longer a
+  guess about it.
+- **The 16 GiB defaults are still a single-run setting.** Two runs at the defaults ask 32 GiB of a 31.25 GiB
+  Docker and the second is killed, which reads as a test failure rather than a resource problem (#3363). That is
+  unchanged; this measures only what to do instead.
+
+**Not measured: peak memory.** `docker stats` was not sampled during these runs, so there is no figure for how
+much of each limit was actually used - the GIS Day table above has one and this does not. #3913 asked for it "if
+it can be had cheaply"; it costs another pair of runs on an idle machine, and the question the issue was opened
+for is answered without it.
+
 ### Unit tests: the GIS Day API, Jest against Vitest (#1977)
 
 The two `data-api` libraries and `gisday-nest`, measured the same way: Jest is `development` at `9d8bf3299`,
@@ -562,12 +607,12 @@ Home, 30 November 2026, 9:31 AM to about 12:30 PM Central, nothing else running.
 `--retries=0` for the counts. **Before** is `development` at `1b664cc23`, bind-mounting the checkout. **After** is the
 #3967 branch, running from a clone in a Docker volume. The run files are in [`runs/`](build-times/runs), dated 30 November.
 
-| Ten starts each | Before: lost at collection to ENOMEM | After |
-| --- | --- | --- |
-| `one esri-runtime.spec.ts` (a file), one at a time | 0 of 10 | - |
-| `one esri-runtime.spec.ts`, two at a time | 0 of 10 | - |
-| `one "3D is a globe"` (a name, a92's command), one at a time | **5 of 10**, at `retired.ts:28`, `:54`, `:62` and `outbound-links.ts:114` | **0 of 10** |
-| Its elapsed time, the starts that ran | 250 to 290 s, median 267 s (5 runs) | 197 to 242 s, median 214 s (10 runs) |
+| Ten starts each                                              | Before: lost at collection to ENOMEM                                      | After                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------ |
+| `one esri-runtime.spec.ts` (a file), one at a time           | 0 of 10                                                                   | -                                    |
+| `one esri-runtime.spec.ts`, two at a time                    | 0 of 10                                                                   | -                                    |
+| `one "3D is a globe"` (a name, a92's command), one at a time | **5 of 10**, at `retired.ts:28`, `:54`, `:62` and `outbound-links.ts:114` | **0 of 10**                          |
+| Its elapsed time, the starts that ran                        | 250 to 290 s, median 267 s (5 runs)                                       | 197 to 242 s, median 214 s (10 runs) |
 
 - **The condition is the filter, not load.** A file filter loads one spec. A name filter loads every spec, and some read
   the repository when they load, which is what failed through the share. Both sittings of 29 November (5 of 15 and 13
@@ -577,11 +622,12 @@ Home, 30 November 2026, 9:31 AM to about 12:30 PM Central, nothing else running.
 **Two runs at once from one checkout, three tries (#3966).** A scratch spec, never committed: it fails its first
 attempt, so the retry records a trace, then holds the retry 22 s. The second run starts 9 s after the first.
 
-| | Before | After |
-| --- | --- | --- |
+|                                    | Before                                                                   | After                                           |
+| ---------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
 | A run failed with the trace ENOENT | 2 of the 2 tries that got that far; the third lost a run to ENOMEM first | 0 of 3: all six runs flaky, as the spec intends |
 
 **What the clone does not remove.**
+
 - **Its setup still reads the checkout through the share:** one fetch, and each uncommitted file.
 - **What that cost while it was being built:**
   - From empty clones, a full fetch failed twice in a row with "bad pack header". The run now fetches only the commit it runs.
