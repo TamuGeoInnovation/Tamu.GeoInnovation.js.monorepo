@@ -24,7 +24,24 @@ All four steps are on `development` at `e65d3ccf7`, and all four issues closed b
 
 **Step 5 was never started** - no structure proposal, templates, field superset, symbol library or UI work, by the maintainer’s repeated instruction.
 
-### The image comparison, still to finish
+### The image comparison is done: the unwinding changed nothing a visitor sees
+
+| Proof | Result |
+| --- | --- |
+| 150 definition snapshots, taken before any edit, re-run with `CI=1` | **byte-identical** |
+| Release tier before and after the merge | **the same single failure**, 1 failed / 12 flaky / ~1136 passed both times |
+| 856-page image comparison, `dev-2026-12-01` to `dev-2026-12-01-2` | 57 changed, **every one a layer caught mid-draw** |
+
+**The 57 are [#4102](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4102), not the unwinding**, and it is worth knowing why rather than taking it on trust:
+
+1. The largest change, `parking-ts-main-parking` at 12.95%, is on a map the unwinding never touched - nothing in `main.definitions.ts` or `libs/aggiemap/ngx/common` differs between the two builds.
+2. Every difference is a whole layer **present or absent**, never altered. The parking lots are drawn in the first set and missing from the second; basemap, labels, garages and markers are all there.
+3. On the Move-In destination that changed 10%, the side panel, its text, the layer list and every control are pixel-identical; only map layers differ.
+4. The other 54 sit at 0.47 to 1.60%, just over the 0.5% noise floor, and of about 40 Move-In destinations one is at 10% and the rest near 1%. A definition change would move them together.
+
+**The finding that outlives this work:** a capture photographs a page while a layer is still drawing and saves a map with a layer missing. In a set whose purpose is answering "did a map break", that is indistinguishable from a map that did. This comparison was only diagnosed because somebody had reason to doubt it. On #4102, with the two fixes it needs; neither attempted.
+
+### Superseded: the image comparison, still to finish
 
 | | |
 | --- | --- |
