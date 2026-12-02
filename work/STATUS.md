@@ -7,7 +7,40 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
-## The unwinding is finished: all four steps, four pull requests, all green (1 December 2026, 6:58 AM Central)
+## The unwinding is MERGED: #4067 is done (1 December 2026, 6:15 PM Central)
+
+All four steps are on `development` at `e65d3ccf7`, and all four issues closed by their merges:
+
+| Step | Issue | PR |
+| --- | --- | --- |
+| 1, ten satellite campus maps | #4069 | 4078 |
+| 2, Ring Day and Graduation, five maps | #4070 | 4079 |
+| 3, the tailgating chain, four maps | #4071 | 4080 |
+| 4, the helpers, twenty-five maps | #4073 | 4081 |
+
+**Every map definition now declares everything it needs and pulls nothing from anywhere shared.** What stayed shared holds no map’s data: `toSvgDataUri`, `periodDateConversions`, `containsSearch`, the shape types, and the popup components themselves - each map points at those and states its own fields.
+
+**Proof that nothing a visitor sees changed:** 150 snapshots of every map’s own symbols, legends, popups and layer sources, taken before any edit and re-run after each step with `CI=1` so a changed snapshot fails rather than being rewritten. 4081 needed a conflict resolved after 4080 squashed; every line unique to `development`’s side was a `commonLayerProps` use step 4 replaces, and the snapshots passed again after.
+
+**Step 5 was never started** - no structure proposal, templates, field superset, symbol library or UI work, by the maintainer’s repeated instruction.
+
+### The image comparison, still to finish
+
+| | |
+| --- | --- |
+| Before set | `dev-2026-12-01` on `7e6811309`, 856 shots, 0 failed, captured 1:07 to 3:41 PM |
+| Second build | running from `e65d3ccf7`; dev still served the 17:16 GMT build at 6:15 PM |
+| Still to do | tag `e65d3ccf7`, hand-start its capture, then the poller compares dev against dev itself |
+
+**Do not deploy anything else to dev between those two captures**, or the comparison stops being a test of the unwinding alone.
+
+### The day’s other finding, for whoever reads this next
+
+A quick-tier run that morning had **14 failures. Every one was a test out of date; not one was a map that had broken.** Six merged changes had each moved something an older spec asserted, and none was catchable in CI because those specs run only against a deployed environment. All six fixed and merged: #4084, #4086, #4087, #4088, #4089, #4093. The proposals to stop it recurring are #4097 and #4098.
+
+#4102 is the one real failure found, and it is not ours in the application: maps do not finish drawing inside `layer-in-view`’s 60 s when six load at once (15 s alone, 50 to 59 s at six). It predates the build - the nightly has carried it for days. Measured, documented, fix not attempted.
+
+## Superseded: The unwinding is finished: all four steps, four pull requests, all green (1 December 2026, 6:58 AM Central)
 
 **#4067 steps 1 to 4 are done.** Every one open, not a draft, every check green, read at 6:56 AM Central:
 
