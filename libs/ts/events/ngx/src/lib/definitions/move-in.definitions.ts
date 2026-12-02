@@ -7,7 +7,8 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { markdownPopup } from './common.definitions';
+
+import { EventPopups } from '../modules/popups/popups';
 
 export enum MOVE_IN_LAYERS {
   RESIDENCE_HALL = 'Residence Hall',
@@ -33,6 +34,9 @@ export enum MOVE_IN_LAYERS {
   LOTS_CLOSURES = 'move-in-lots-closures'
 }
 
+// The markdown popup, declared here rather than built by a shared helper (#4073): the component itself is
+// shared - one file in ../modules/popups - and this map points at it. What the map now states is that it
+// uses that popup and which fields fill it, so a definition UI can offer the choice (#4067).
 const moveInServiceUrl = Connections.moveInParkingUrl;
 
 const poiUrl = `${moveInServiceUrl}/0`;
@@ -58,11 +62,20 @@ const AREA_VIEW: Record<CampusArea, { center: [number, number]; zoom: number }> 
   'White Creek': { center: [-96.35424, 30.60824], zoom: 17 }
 };
 
-const poiPopup = markdownPopup('Type', 'note');
+const poiPopup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: { name: { field: 'Type' }, description: { field: 'note' } }
+};
 
-const streetPopup = markdownPopup('Name', 'note');
+const streetPopup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: { name: { field: 'Name' }, description: { field: 'note' } }
+};
 
-const lotPopup = markdownPopup('LotName', 'note');
+const lotPopup = {
+  popupComponent: EventPopups.MarkdownPopupComponent,
+  popupData: { name: { field: 'LotName' }, description: { field: 'note' } }
+};
 
 // Several POI icons are pin-shaped (natural 32x40, ~0.8 ratio) but the published renderer forces a
 // few of them into a square (Bike/Keys 25x25, No-Roadside-Parking 20x20), which stretches them.

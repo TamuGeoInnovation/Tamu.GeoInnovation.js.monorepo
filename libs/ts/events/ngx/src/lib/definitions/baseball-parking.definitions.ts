@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -28,34 +28,89 @@ const eventUrl = Connections.baseballParkingUrl;
 
 /**
  * Baseball on the development server (#2209). Its view's layers sit at the same indexes as
- * production's, so only the filters and the popup fields change - see `athleticsDevelopmentSource`.
+ * production's, so only the filters and the popup fields change.
  *
  * Since the republish (#2453) both maps draw the whole lots layer, `Reserved` lots such as 100j
  * included, so there is no second lots layer at all: one would draw the same lots a second time. The symbols layer has nothing to split on, so each map's symbols
  * layer reads all of it; the option shows one or the other. The shuttle is declared after the lots so
  * it draws over them.
  */
-export const BaseballParking_DevelopmentLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({
+export const BaseballParkingLayerSources: LayerSource[] = [
+  {
+    type: 'feature',
     id: BASEBALL_PARKING_LAYERS.EVENT_SYMBOLS,
-    url: `${eventUrl}/0`
-  }),
-  athleticsDevelopmentSource({
+    url: `${eventUrl}/0`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: BASEBALL_PARKING_LAYERS.ACCESSIBLE_SYMBOLS,
-    url: `${eventUrl}/0`
-  }),
-  athleticsDevelopmentSource({
+    url: `${eventUrl}/0`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: BASEBALL_PARKING_LAYERS.GATE_ROAD_CLOSURE,
-    url: `${eventUrl}/2`
-  }),
-  athleticsDevelopmentSource({
+    url: `${eventUrl}/2`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: BASEBALL_PARKING_LAYERS.EVENT_LOTS,
-    url: `${eventUrl}/3`
-  }),
-  athleticsDevelopmentSource({
+    url: `${eventUrl}/3`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: BASEBALL_PARKING_LAYERS.ACCESSIBLE_SHUTTLES,
-    url: `${eventUrl}/1`
-  })
+    url: `${eventUrl}/1`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const BaseballParkingConfiguration: EventConfiguration = {
@@ -186,7 +241,7 @@ export const BaseballParkingTs: AggiemapCustomMapConfiguration = {
   // One schema everywhere (#2453, #2465). The athletics services are being republished so that
   // production carries what development already does, and the old production columns are
   // abandoned - so this map no longer keeps a production half filtering on `baseball` and `event`.
-  sources: BaseballParking_DevelopmentLayerSources,
+  sources: BaseballParkingLayerSources,
   references: BASEBALL_PARKING_LAYERS,
   type: 'general-map',
   discover: {

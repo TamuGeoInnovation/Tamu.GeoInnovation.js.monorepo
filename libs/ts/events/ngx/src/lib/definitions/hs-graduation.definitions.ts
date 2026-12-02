@@ -6,7 +6,6 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { commonSymbols } from './common.definitions';
 
 import esri = __esri;
 import { EventPopups } from '../modules/popups/popups';
@@ -24,6 +23,9 @@ export enum HS_GRADUATION_LAYERS {
   DEPARTURE_PARKING = 'hs-graduation-departure-parking'
 }
 
+// Written out here rather than built by a shared helper (#4073): a line with an arrowhead where it ends,
+// so a route shows its direction of travel. Every route in every definition is drawn this way, and each
+// definition now states its own - #4067, a map's file is the record of what that map is.
 const eventUrl = Connections.hsGraduationUrl;
 
 const HsGraduationEventDefinitions = {
@@ -121,12 +123,22 @@ export const HsGraduationColdLayerSources: LayerSource[] = [
               {
                 value: 'Fast Route',
                 label: 'Fast Route',
-                symbol: commonSymbols.GREEN_ARROW
+                symbol: {
+                  type: 'simple-line',
+                  color: 'rgb(56, 168, 0)',
+                  width: 2,
+                  marker: { type: 'line-marker', style: 'arrow', color: 'rgb(56, 168, 0)', placement: 'end' }
+                }
               },
               {
                 value: 'Expect Delays',
                 label: 'Expect Delays',
-                symbol: commonSymbols.RED_ARROW
+                symbol: {
+                  type: 'simple-line',
+                  color: 'rgb(230, 0, 0)',
+                  width: 2,
+                  marker: { type: 'line-marker', style: 'arrow', color: 'rgb(230, 0, 0)', placement: 'end' }
+                }
               }
             ]
           } as unknown as esri.UniqueValueRendererProperties
@@ -215,7 +227,12 @@ export const HsGraduationColdLayerSources: LayerSource[] = [
               {
                 value: 'Departing - Recommended Route',
                 label: 'Departing - Recommended Route',
-                symbol: commonSymbols.GREEN_ARROW
+                symbol: {
+                  type: 'simple-line',
+                  color: 'rgb(56, 168, 0)',
+                  width: 2,
+                  marker: { type: 'line-marker', style: 'arrow', color: 'rgb(56, 168, 0)', placement: 'end' }
+                }
               }
             ]
           } as unknown as esri.UniqueValueRendererProperties

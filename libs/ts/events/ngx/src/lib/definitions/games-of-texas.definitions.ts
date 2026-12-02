@@ -1,4 +1,4 @@
-import { FeatureLayerSourceProperties, LayerSource } from '@tamu-gisc/common/types';
+import { FeatureLayerSourceProperties, LayerLegendOverride, LayerSource } from '@tamu-gisc/common/types';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -6,7 +6,9 @@ import {
   EventConfiguration,
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
-import { markdownPopup, RED_HATCH_LEGEND } from './common.definitions';
+
+import { EventPopups } from '../modules/popups/popups';
+import { toSvgDataUri } from './common.definitions';
 
 // Flat display map (no builder/sessions). The published service is four feature layers, drawn
 // points-on-top: Points of Interest (0), Routes (1), Road Closures (2), Parking (3).
@@ -16,6 +18,30 @@ export enum GAMES_OF_TEXAS_LAYERS {
   ROAD_CLOSURES = 'games-of-texas-road-closures',
   PARKING = 'games-of-texas-parking'
 }
+
+/**
+ * The legend swatch for this layer's red backward-diagonal hatch fill (`esriSFSBackwardDiagonal`, #e60000),
+ * which ArcGIS emits no legend swatch for. The on-map fill stays the service's.
+ *
+ * Declared here rather than shared (#4073): a map's definition states its own values. It was shared by this
+ * map, Fire School's and Games of Texas' road closures (#2601) - and before that each carried its own copy,
+ * one of which had drifted to a heavier stroke, which is the risk the sharing was meant to remove. Keep the
+ * three in step by hand, or #4067's definition UI will.
+ */
+// The markdown popup, declared here rather than built by a shared helper (#4073): the component itself is
+// shared - one file in ../modules/popups - and this map points at it. What the map now states is that it
+// uses that popup and which fields fill it, so a definition UI can offer the choice (#4067).
+const RED_HATCH_LEGEND: LayerLegendOverride = {
+  mode: 'custom-src',
+  src: toSvgDataUri(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'>" +
+      "<defs><pattern id='p' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'>" +
+      "<line x1='0' y1='0' x2='0' y2='5' stroke='#e60000' stroke-width='1.2'/></pattern></defs>" +
+      "<rect x='0.5' y='0.5' width='21' height='21' fill='url(#p)' stroke='#e60000' stroke-width='1'/></svg>"
+  ),
+  width: 22,
+  height: 22
+};
 
 const gamesOfTexasUrl = Connections.gamesOfTexasUrl;
 
@@ -35,7 +61,10 @@ export const GamesOfTexasColdLayerSources: LayerSource[] = [
     url: `${gamesOfTexasUrl}/3`,
     visible: true,
     listMode: 'show',
-    ...markdownPopup('name', 'description'),
+    ...{
+      popupComponent: EventPopups.MarkdownPopupComponent,
+      popupData: { name: { field: 'name' }, description: { field: 'description' } }
+    },
     native: {
       outFields: ['*']
     }
@@ -47,7 +76,10 @@ export const GamesOfTexasColdLayerSources: LayerSource[] = [
     url: `${gamesOfTexasUrl}/2`,
     visible: true,
     listMode: 'show',
-    ...markdownPopup('name', 'description'),
+    ...{
+      popupComponent: EventPopups.MarkdownPopupComponent,
+      popupData: { name: { field: 'name' }, description: { field: 'description' } }
+    },
     // A red hatch, which ArcGIS draws no legend swatch for.
     legend: RED_HATCH_LEGEND,
     native: {
@@ -61,7 +93,10 @@ export const GamesOfTexasColdLayerSources: LayerSource[] = [
     url: `${gamesOfTexasUrl}/1`,
     visible: true,
     listMode: 'show',
-    ...markdownPopup('name', 'description'),
+    ...{
+      popupComponent: EventPopups.MarkdownPopupComponent,
+      popupData: { name: { field: 'name' }, description: { field: 'description' } }
+    },
     native: routesNative
   },
   {
@@ -71,7 +106,10 @@ export const GamesOfTexasColdLayerSources: LayerSource[] = [
     url: `${gamesOfTexasUrl}/0`,
     visible: true,
     listMode: 'show',
-    ...markdownPopup('edited', 'description'),
+    ...{
+      popupComponent: EventPopups.MarkdownPopupComponent,
+      popupData: { name: { field: 'edited' }, description: { field: 'description' } }
+    },
     // The published picture-marker icons are pin-shaped (~0.8 ratio) but the renderer forces them
     // into a 25x25 square, which stretches them. Re-render the legend swatches at a matching 0.8
     // ratio (24x30) to remove the distortion.

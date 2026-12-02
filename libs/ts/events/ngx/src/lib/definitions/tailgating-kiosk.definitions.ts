@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 import { SearchSource } from '@tamu-gisc/ui-kits/ngx/search';
-import { Connections, buildingsClickLayerNative, commonLayerProps } from '@tamu-gisc/aggiemap/ngx/common';
+import { Connections, buildingsClickLayerNative } from '@tamu-gisc/aggiemap/ngx/common';
 import { Popups } from '@tamu-gisc/aggiemap/ngx/popups';
 
 import {
@@ -9,6 +9,8 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 import { EventPopups } from '../modules/popups/popups';
+
+import esri = __esri;
 
 /**
  * The Football Tailgating kiosk (#1975): the tailgating map with no sidebar, for embedding or a fixed
@@ -28,6 +30,9 @@ import { EventPopups } from '../modules/popups/popups';
  * field it does not state is a field a definition UI cannot offer (#4067). The cost is that this file and
  * `tailgating.definitions.ts` must now be changed together when the tailgating map changes.
  */
+// The five layer properties every event layer sets, declared here rather than spread from a shared object
+// (#4073): a map's definition states its own values, so a definition UI can read the field list off the
+// definitions themselves (#4067).
 const TAILGATING_KIOSK_LAYER_IDS = {
   ZONE_NUMBERS: 'tailgating-zone-numbers',
   RESTROOMS: 'tailgating-restrooms',
@@ -95,9 +100,11 @@ const zonePopupData: LayerSource['popupData'] = {
   description: 'attributes.type'
 };
 
-const tentLayerProps: Partial<typeof commonLayerProps> = { ...commonLayerProps };
-delete tentLayerProps.minScale;
-delete tentLayerProps.maxScale;
+const tentLayerProps = {
+  outFields: ['*'],
+  elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+  popupEnabled: false
+};
 
 const TailgatingLayerSources: LayerSource[] = [
   {
@@ -110,7 +117,11 @@ const TailgatingLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false
     }
   },
   {
@@ -123,7 +134,11 @@ const TailgatingLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false
     }
   },
   {
@@ -189,7 +204,11 @@ const TailgatingLayerSources: LayerSource[] = [
     listMode: 'show',
     visible: true,
     native: {
-      ...commonLayerProps,
+      outFields: ['*'],
+      minScale: 100000,
+      maxScale: 0,
+      elevationInfo: { mode: 'relative-to-ground', offset: 1 } as esri.ElevationInfoProperties,
+      popupEnabled: false,
       // The circles explain themselves; a legend entry for them would only repeat the Layers list.
       legendEnabled: false
     }

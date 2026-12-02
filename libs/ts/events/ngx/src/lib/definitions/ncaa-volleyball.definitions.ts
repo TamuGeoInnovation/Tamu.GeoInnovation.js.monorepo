@@ -1,7 +1,7 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import {
   AggiemapCustomMapConfiguration,
   EventConfiguration,
@@ -15,7 +15,7 @@ import {
  * tournament has its own service. Whether A&M hosts is announced on 29 November, so the map waits on dev
  * until then.
  *
- * The service is a marker feed like the other athletics views, so each layer is an `athleticsDevelopmentSource`:
+ * The service is a marker feed like the other athletics views, so
  * `name` and `description` make the popup. Titles, symbols and drawing order are the service's own
  * (`docs/map-layers.md`). The order below is the service's, top first.
  */
@@ -27,8 +27,36 @@ export enum NCAA_VOLLEYBALL_LAYERS {
 const serviceUrl = Connections.ncaaVolleyballUrl;
 
 export const NcaaVolleyballLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({ id: NCAA_VOLLEYBALL_LAYERS.ACCESSIBLE_PARKING, url: `${serviceUrl}/0` }),
-  athleticsDevelopmentSource({ id: NCAA_VOLLEYBALL_LAYERS.PARKING_LOTS, url: `${serviceUrl}/1` })
+  {
+    type: 'feature',
+    id: NCAA_VOLLEYBALL_LAYERS.ACCESSIBLE_PARKING,
+    url: `${serviceUrl}/0`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
+    id: NCAA_VOLLEYBALL_LAYERS.PARKING_LOTS,
+    url: `${serviceUrl}/1`,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  }
 ];
 
 export const NcaaVolleyballConfiguration: EventConfiguration = {

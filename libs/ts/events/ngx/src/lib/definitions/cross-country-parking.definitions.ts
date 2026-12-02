@@ -1,6 +1,6 @@
 import { LayerSource } from '@tamu-gisc/common/types';
 
-import { athleticsDevelopmentSource } from './common.definitions';
+import { EventPopups } from '../modules/popups/popups';
 import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import {
@@ -54,15 +54,37 @@ export const CrossCountryParkingOptions: SpecialEventOptions = [];
  * `trackxc = 'EventParking'` becomes `type`, which is what the new schema carries.
  */
 export const CrossCountryParkingLayerSources: LayerSource[] = [
-  athleticsDevelopmentSource({
+  {
+    type: 'feature',
     id: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.id,
-    url: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.url
-  }),
-  athleticsDevelopmentSource({
+    url: CrossCountryParkingDefinitions.CROSS_COUNTRY_AREA.url,
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*']
+    }
+  },
+  {
+    type: 'feature',
     id: CrossCountryParkingDefinitions.PARKING.id,
     url: CrossCountryParkingDefinitions.PARKING.url,
-    onlyType: 'Event Parking'
-  })
+    popupComponent: EventPopups.MarkdownPopupComponent,
+    popupData: {
+      name: 'attributes.name',
+      description: 'attributes.description'
+    },
+    visible: true,
+    listMode: 'show',
+    native: {
+      outFields: ['*'],
+      definitionExpression: "type = 'Event Parking'"
+    }
+  }
 ];
 
 export const CrossCountryParkingTs: AggiemapCustomMapConfiguration = {

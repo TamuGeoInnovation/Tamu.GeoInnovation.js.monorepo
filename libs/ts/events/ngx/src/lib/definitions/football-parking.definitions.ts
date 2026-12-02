@@ -9,7 +9,6 @@ import {
 
 import esri = __esri;
 import { EventPopups } from '../modules/popups/popups';
-import { arrowLineSymbol } from './common.definitions';
 
 /**
  * Football gameday transportation map.
@@ -45,6 +44,9 @@ import { arrowLineSymbol } from './common.definitions';
 // Re-enable the environment-specific host when the development GIS host publishes all football layers.
 // const gisHost = getDefaultGisHost();
 // const HOSTED_ROOT = `https://${gisHost}/arcgis/rest/services/Hosted`;
+// Written out here rather than built by a shared helper (#4073): a line with an arrowhead where it ends,
+// so a route shows its direction of travel. Every route in every definition is drawn this way, and each
+// definition now states its own - #4067, a map's file is the record of what that map is.
 const HOSTED_ROOT = 'https://gis.tamu.edu/arcgis/rest/services/Hosted';
 
 /**
@@ -207,7 +209,12 @@ const ROUTE_COLORS = {
 const routeRenderer = (color: string) =>
   ({
     type: 'simple',
-    symbol: arrowLineSymbol({ color, width: 3 })
+    symbol: {
+      type: 'simple-line',
+      color: color,
+      width: 3,
+      marker: { type: 'line-marker', style: 'arrow', color: color, placement: 'end' }
+    }
   }) as unknown as FeatureRenderer;
 
 const createCimHatchPolygonSymbol = (
