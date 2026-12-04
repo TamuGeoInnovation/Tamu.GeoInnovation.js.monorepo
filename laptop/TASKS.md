@@ -1,7 +1,46 @@
 # Laptop: current tasks
 
 
-## Batch b3 (aggiemap: #4107, an ICS calendar feed of the map events; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+## Batch b4 (aggiemap: the release tier on the 4 December dev build, once it lands; 4 December 2026, from `work (aggiemap)`) (High) - **after b3**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout, and run the suite from a worktree at the commit the build came from. No sign-in needed.
+
+### 1. Wait for the build
+
+The maintainer starts it; this chat does not. **Dev currently serves the 1 December build.** Poll:
+
+```bash
+curl -s -I https://dev.aggiemap.tamu.edu/index.html | grep -i last-modified
+```
+
+**Every two minutes, and start only when it is later than the 1 December build.** Say in `STATUS.md` that you are waiting and what for. **A run against the old build is worse than no run**, because it reads as a result. If nothing has changed after an hour, say so and keep waiting rather than running.
+
+### 2. Then the release tier, on dev
+
+```bash
+test/smoke/aggiemap/run-local.sh development release
+```
+
+**Release rather than quick, deliberately.** Quick is the tier that clears a dev build for its `dev-*` tag, and it would be the cheaper choice if dev were the destination. It is not: the maintainer wants today’s work **on production**, and the 150th Anniversary retirements ([#4108](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4108)) only become visible to anybody when a production release carries them - the code has been on `development` since 30 November. **A passing release run clears the dev tag as well** ([#4100](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4100), merged as PR 4101), so this is one run rather than two.
+
+### 3. What is new in this build, and so worth watching
+
+| Change | What to watch |
+| --- | --- |
+| The phone back link ([#4113](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4113) and [#4111](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4111)) | `mobile.spec.ts`’s six-route back-link block should now be **green on dev**. It was 6 failed, 26 passed before the deploy |
+| Your calendar feed ([#4107](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4107)) | If its pull request made this build, `/events.ics` should be served as `text/calendar`. If it did not, say so rather than reporting its absence as a fault |
+
+### 4. What to report
+
+**Per environment, what failed and why, not pass or fail.** For each failure: the message, whether it failed all three tries, and - before any diagnosis - **whether the thing it asserts is something a merged change moved**. On 1 December that was the answer fourteen times out of fourteen, so it is worth checking first rather than last.
+
+**#4102 is the one known flaky**, `layer-in-view.spec.ts` on the micromobility routes: 14-17 s alone, 50-59 s against a 60 s budget with six workers, 39 of 39 passing at one worker. If it is the only failure, say so plainly - it does not block a tag, and health issues #2435 and #2075 are already open.
+
+**Say the elapsed time and the counts** - passed, failed, flaky, skipped, of the total. This is a local run, so it opens and closes no health issue; say that when reporting a failure so nobody files a duplicate.
+
+**Do not tag anything.** The tag is the maintainer’s and it waits on this run passing.
+
+## Batch b3 (aggiemap: #4107, an ICS calendar feed of the map events; 4 December 2026, from `work (aggiemap)`) (Medium) - **done, branch ready; the pull request is being opened here**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
