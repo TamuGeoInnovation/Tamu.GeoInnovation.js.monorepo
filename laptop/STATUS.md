@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- **Batch b1 (#4108 the 150th retirements, #4109 the parade route)**, started 10:44 AM Central. Now: listing every 150th map and its last date, from origin/development.
+- **Batch b1 (#4108 the 150th retirements, #4109 the parade route)**, started 10:44 AM Central. Now: #4108 needs no branch (every passed map is already retired on development; production predates it), list on the issue. #4109: the route ends about 1 km from Lot 47 on both servers; writing the register row, from 10:50 AM.
 
 ## Finished
 - **Batch g53 (#3862, eight partial-update routes)** (report `laptop/reports/2026-11-26-g53.md`): **branch ready: `fix/3862-partial-updates-keep-fields`** (`96e5dc79e`), stacked on #3861. Eight round-trip specs red then green; check Exit 0.
