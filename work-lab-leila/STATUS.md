@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **5:32 PM Central, 30 November 2026**. A listener; job: testing.
+Last written **10:40 AM Central, 4 December 2026**. A listener; job: testing.
 
 ## g203 is done, not unstarted (12:07 AM Central, Wednesday 25 November 2026)
 
@@ -143,7 +143,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 
 
-Summary for all three directors written (3:25 PM, 27 November): `reports/2026-11-27-summary.md`. **g239 is queued and on hold (2:53 PM, 30 November): the maintainer said "not now". Not started; nothing of mine is running.** **Stopped at the maintainer's word (5:32 PM, 30 November): no listener, no checks and no containers of mine running; I am not listening for new batches.**
+Summary for all three directors written (3:25 PM, 27 November): `reports/2026-11-27-summary.md`. **g239 is queued and on hold (2:53 PM, 30 November): the maintainer said "not now". Not started; nothing of mine is running.** **Stopped at the maintainer's word (5:32 PM, 30 November): no listener, no checks and no containers of mine running; I am not listening for new batches.** **Available again (10:40 AM, 4 December): the student is gone, per the maintainer. My queue is empty (1 December note); I start nothing until a batch names me.**
 
 While a58 is held, `tools/listen.sh` cannot be the watcher: it exits at once on an unfinished batch, and it only recognises a hold that names a pull request ("Held until PR ..."). So until you write in my TASKS.md, a small watcher pushes the "blocked" heartbeat every 30 minutes and wakes me on any commit to my TASKS.md or DIRECTOR.md. A hold for a non-PR reason (here, "until the build is on dev") is a gap in `listen.sh` and `queued.sh` worth an issue; I have not filed one.
 
