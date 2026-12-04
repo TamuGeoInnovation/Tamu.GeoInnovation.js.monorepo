@@ -1,7 +1,62 @@
 # Laptop: current tasks
 
 
-## Batch b2 (aggiemap: #4113, the phone back link is missing on section pages; 4 December 2026, from `work (aggiemap)`) (High) - **next**
+## Batch b3 (aggiemap: #4107, an ICS calendar feed of the map events; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+**Read code from `origin/development`, never a checkout.** Your own b1 report says this checkout is 190 commits behind, and on 1 December reading a stale one here produced a confident, wrong, High-priority bug report that was closed within the hour.
+
+### [#4107](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4107): an ICS feed other web applications can subscribe to
+
+From a meeting on 4 December: other TAMU web applications want to pull the events AggieMap has maps for, as a calendar feed, rather than reading them off a page.
+
+### The three decisions, already made by the maintainer
+
+He answered these on 4 December as **1a, 2a, 3a**. They are not open:
+
+1. **A static file generated at build time**, written into the Angular app’s assets and served as part of the app - **not** a runtime endpoint and not a Nest route. There is no server in front of AggieMap to host one, and a file is cacheable, needs no availability of ours, and cannot fail a request. A calendar client polls it on its own schedule.
+2. **Each map declares its own date grouping, in its own definition file.** Not a central table of exceptions, not a heuristic on the dates. This follows the unwinding finished on 1 December ([#4067](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4067)), whose whole point is that a definition declares everything it needs and nothing reaches in from outside. **A property on the event’s configuration**, the way game-day refresh became one switch in [#2581](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2581).
+3. **One feed with every event in it**, not one per map and not one per section. One address to hand out and one thing to keep working.
+
+### What the grouping decision means, concretely
+
+The maintainer’s words: *"We will need to expand the dates to create entries for each of the sports events, but for events like graduation that are consecutive days, it should be one item covering multiple days."*
+
+So two behaviours, chosen per map rather than guessed:
+
+- **One entry per date.** A football season’s home games are separate occasions; somebody’s calendar should show seven games, not one block from September to November.
+- **One entry spanning the dates.** Graduation runs over consecutive days and is one thing to attend.
+
+**Consecutive dates are not the test**, which is why this is declared and not computed: two home games on consecutive days are still two games. Name the property for the question it answers, not for the shape of the dates.
+
+### Before writing anything: read what the dates already are
+
+**Report this before building, in `STATUS.md` or straight to this chat.** It decides the property’s shape and it is the part that cannot be guessed:
+
+1. **Every event map’s dates as they are declared today** - which maps have an `eventDates`-style list, what each entry looks like, and whether a time of day is in there at all. An all-day entry and a timed one are different ICS records, and a feed that says a 7 PM kickoff is all day is wrong in a way people will notice.
+2. **Which maps would want which grouping**, with the count of each. If one behaviour covers nearly everything, that is the default and only the others declare anything.
+3. **What a subscriber needs to reach the map**: each entry should carry a URL to that map’s page, so the calendar entry is useful rather than just a date. Say which address is right - the deployed one, which differs between dev and production.
+
+### Then build it
+
+- **Reuse before building.** `CLAUDE.md`’s standing rule. There may already be date helpers in `libs/ts/events/ngx/src/lib/definitions/` (`periodDateConversions` survived the unwinding there) and in `libs/common/**`. **Say where you looked**, as that rule requires. Do not hand-roll date formatting if something already does it.
+- **No one-off helper at the top of a definition file.** That is the exact fault [#2581](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2581) fixed, where game-day refresh had been written three times under three names. If you want a small function, it goes where the next caller finds it.
+- **A generator that runs at build time** needs to fail the build when a definition is malformed, not write a broken feed quietly. A feed that silently loses an event is worse than one that is missing, because nobody looks at it again.
+- **Tests.** `CLAUDE.md`: every bug gets a test, and a feature that generates a file should have its generator covered - the two groupings, an event with one date, an event with none, and that the output parses as ICS. A real calendar client is strict about `DTSTART`/`DTEND` and line folding; a unit test that only checks the string contains a date proves very little.
+
+### What to send back
+
+**Report the three readings above before you build**, and stop there if any of them changes the design - that is a decision for the maintainer and I will take it to him.
+
+Then one branch, `scripts/pre-pr-check.sh` Exit 0, and a release-notes entry. Whether this is a visible change is a judgement: the feed is a new address rather than a change to a page, so if nothing on screen moves it takes `no-visible-change` and the entry says where the feed is and how to subscribe. Say "branch ready: <name>".
+
+### Two things from your b1 and b2, settled here, so you do not carry them
+
+- **#4108 needed no branch and you were right.** Every passed 150th map is already retired on `development` by PR 4016; production is simply stale. It goes out with the next production release.
+- **#4113 and #4111 are now one pull request, opened from here**, on your branch with `fix/4111-back-link-encoding` merged into it. Your six-route check and this chat’s label check are one describe now, and the label is asserted on all six routes rather than one. Against dev it is 6 failed, 26 passed: `/all-maps` on the label, the five section pages on visibility - each fault on the pages where it shows. **Do not push to `fix/4113-phone-back-link` again.**
+
+## Batch b2 (aggiemap: #4113, the phone back link is missing on section pages; 4 December 2026, from `work (aggiemap)`) (High) - **done, folded into one pull request with #4111**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check. Read code from `origin/development`, never a checkout.
 
