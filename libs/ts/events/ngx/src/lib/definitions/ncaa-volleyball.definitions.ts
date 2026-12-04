@@ -66,6 +66,7 @@ export const NcaaVolleyballConfiguration: EventConfiguration = {
   shortApplicationName: 'NCAA Volleyball Parking',
   introductionText: 'Parking for the NCAA Volleyball 1st & 2nd Round at Texas A&M.',
   eventDates: ['2026-12-04', '2026-12-05'],
+  eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://12thman.com/sports/volleyball/schedule',
   // The centre of the lots' extent (WGS84), about 600 m across.
   mapCenter: [-96.3465, 30.60562],

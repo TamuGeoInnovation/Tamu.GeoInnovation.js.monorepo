@@ -77,6 +77,7 @@ export const FourHRoundupConfiguration: EventConfiguration = {
   shortApplicationName: '4-H Roundup Map',
   introductionText: 'Get the best transportation and parking information for the 4-H Roundup event.',
   eventDates: ['2026-06-01', '2026-06-02', '2026-06-03', '2026-06-04'],
+  eventDatesAre: 'one-occasion',
   mapCenter: [-96.34458, 30.60629],
   zoom: 16
 };

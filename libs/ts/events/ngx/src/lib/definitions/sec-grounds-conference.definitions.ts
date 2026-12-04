@@ -323,6 +323,7 @@ export const SecGroundsConfiguration: EventConfiguration = {
   shortApplicationName: 'SEC Grounds Map',
   introductionText: 'Get routes and points of interest for the SEC Grounds Conference.',
   eventDates: CONFERENCE_DAYS.map(({ date }) => date),
+  eventDatesAre: 'one-occasion',
   mapCenter: [-96.3438, 30.6186],
   zoom: 14,
   defaultLayerOverrides: {

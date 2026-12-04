@@ -252,6 +252,7 @@ export const HsGraduationConfiguration: EventConfiguration = {
   shortApplicationName: 'High School Graduation Map',
   introductionText: 'Get the best transportation and parking information for the high school graduation ceremonies.',
   eventDates: ['2026-05-22', '2026-05-23'],
+  eventDatesAre: 'one-occasion',
   // Centred on the traffic advisories and the parking together (#3907), as the layers answer them on production
   // (28 November 2026: advisories -96.34849 to -96.34436, 30.597 to 30.60859; arrival and departure parking -96.34992 to
   // -96.33981, 30.60007 to 30.60992). The centre was the parking's, so the advisories ran 140 pixels off the bottom of a

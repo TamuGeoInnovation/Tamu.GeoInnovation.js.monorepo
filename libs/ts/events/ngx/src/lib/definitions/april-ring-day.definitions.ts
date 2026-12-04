@@ -113,6 +113,7 @@ export const AprilRingDayConfiguration: EventConfiguration = {
   shortApplicationName: 'April Ring Day Map',
   introductionText: 'Get the best transportation and logistics information for April Ring Day.',
   eventDates: APRIL_RING_DAY_PERIODS.flatMap(({ dates }) => dates),
+  eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://www.aggienetwork.com/ring/ringday/',
   mapCenter: [-96.33616, 30.60958],
   zoom: 16,
