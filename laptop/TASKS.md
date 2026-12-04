@@ -1,6 +1,50 @@
 # Laptop: current tasks
 
 
+## Batch b1 (aggiemap: #4108 and #4109, the 150th retirements and the parade route; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+**Read code from `origin/development`, never a checkout.** On 1 December the main checkout here was 169 commits behind and produced a confident, wrong, High-priority bug report that was closed within the hour. Check with `git rev-list --count HEAD..origin/development` before trusting any read.
+
+**Ask the service before changing a definition.** `CLAUDE.md` has four faults in one week that read like a one-word field rename and were data faults every time; in two of them the obvious edit would have looked like a fix and changed nothing a visitor sees, which is worse than leaving the bug.
+
+### Why these two are one batch
+
+**Whether the parade map is one of the maps being retired decides whether #4109 needs sending at all.** If the parade has happened and its map is retiring, nobody needs to ask the GIS team to republish a route no visitor will see. Settle that first and say so on #4109 either way.
+
+### 1. [#4108](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4108): retire the 150th maps whose dates have passed
+
+All Maps still offers 150th Anniversary maps whose events are over.
+
+**Step one, before editing anything:** list every 150th map, its last `eventDates` entry, and whether that date has passed. **Put that list on the issue.** It is the thing somebody checks later, and it is how we avoid retiring a map whose event is still to come.
+
+**Then mark each passed one `status: 'retired'`** in its own definition, with the reason beside it, as [#2068](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2068) did for Kickoff at Kyle. A retired map keeps its definition, so a link somebody already shared still resolves and shows the event-is-over notice rather than a 404. **Retiring is not deleting.**
+
+**Leave the 150 Anniversary section exactly as it is.** The maintainer, 4 December: *"there is still one that should remain in there so we will leave it for now. Once all the events are over, we will remove the section completely."* So: no hiding when empty, no removal, no change to the section or its route. At least one event is still to come.
+
+**`retired.spec.ts` is the check**, and it will notice: it asserts no listing page links a retired map. Its own search control now derives from the definitions ([#4088](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4088)), so retiring more maps will not break it the way retiring Kickoff at Kyle did.
+
+**This is visible, so it needs before/after screenshots** of All Maps - the 150 section with the retired maps listed, and without them.
+
+### 2. [#4109](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4109): the parade route ends in the wrong place
+
+The 150th website shows the parade finishing somewhere other than AggieMap draws it. **This is not ours to fix** - the route is a hosted GIS service and the fix is the GIS team republishing it. **Do not edit a definition to work around it.**
+
+What this batch does:
+
+1. **Say which service and which layer**, and what it ends at now against what the 150th website shows. Query the service; the definition only names it.
+2. **Screenshot both**, so the request shows the difference rather than describing it.
+3. **Add a row to [`docs/gis-service-differences.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/gis-service-differences.md)** - the page somebody hands to the GIS team - with the **kind** of difference, as that page requires. The maintainer asked for exactly this: *"just make the issues and add them onto the lists we have for the GIS Team to do."*
+
+Of the 27 differences recorded on that page, 11 are the GIS team’s and 16 are not, and every one had been written down as a workaround so a map would draw, with **none of them reported**. This one is to report.
+
+### What to send back
+
+One branch for #4108 with its screenshots, a release-notes entry, and `scripts/pre-pr-check.sh` Exit 0. One branch for #4109’s register row, which is documentation and takes the `no-visible-change` label. Say "branch ready: <names>" and this machine opens the pull requests.
+
+**A dev build goes out when these land**, so they are worth doing in that order: #4108 first, since it changes what visitors see.
+
 ## Batch a115 (aggiemap: #2397's remnant, the indoor-track pair's poll; 30 November 2026, 11:40 AM Central, from `work (aggiemap)`) (Medium) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. No sign-in needed.

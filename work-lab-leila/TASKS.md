@@ -1,6 +1,48 @@
 # work-lab-leila: current tasks
 
 
+## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+**Read code from `origin/development`, never a checkout.** On 1 December the main checkout here was 169 commits behind and produced a confident, wrong, High-priority bug report that was closed within the hour. Check with `git rev-list --count HEAD..origin/development` before trusting any read.
+
+**Ask the service before changing a definition.** `CLAUDE.md` has four faults in one week that read like a one-word field rename and were data faults every time; in two of them the obvious edit would have looked like a fix and changed nothing a visitor sees, which is worse than leaving the bug.
+
+### Welcome back
+
+This machine was stopped on 30 November because a student was on it. The maintainer says it is available again as of 4 December. Nothing from before is still live; start here.
+
+### [#4110](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4110): Points of Interest should be drawn by type
+
+Today POI markers are one symbol for every kind of thing. They should carry an icon that says what each one is.
+
+**Two other teams do the work, in order, and neither step is ours:** the Icon team draws the icons, then the GIS team republishes the POI service with them as its symbology. AggieMap then draws them with no change here, because **a layer’s symbology comes from its service** ([`docs/map-layers.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/map-layers.md)). **Do not hard-code icons in a definition** - that is how 95 unexplained symbol overrides accumulated ([#1028](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1028), [#1508](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1508)).
+
+### What this batch produces
+
+**The list the Icon team draws against, taken from the service rather than from anybody’s idea of what a POI is:**
+
+1. Find the POI layer and the field that holds its type.
+2. Query the distinct values of that field **with a count of each**, across the whole layer.
+3. Put that table on the issue.
+
+**Take every row and report each population separately** - do not sample. `CLAUDE.md` records two machines spending two hours proving the buildings layer could not be clicked, because each took the first features of a query, which answers in `objectid` order, and the low ids were exactly the rows the layer’s filter exists to remove.
+
+**If the type field is missing or mostly empty, that is the finding** - a data fault for the GIS team, and the Icon team has nothing to draw against until it is fixed. Say so plainly rather than choosing a different field that looks close.
+
+**Then add a row to [`docs/gis-service-differences.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/gis-service-differences.md)**, the page handed to the GIS team, recording the republish request and its kind. The maintainer: *"just make the issues and add them onto the lists we have for the GIS Team to do."*
+
+### One thing to check while the service is being looked at, because it has cost us before
+
+**Icons taller than wide get squashed when a service declares a square size.** That is [#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492): the athletics services declare 25x25, 23x23, 28x28 and 20x20 for images of 58x73, 60x73 and 32x40, so ArcGIS squashed every one by about a fifth, and ten maps now carry an override to undo it.
+
+**So say in the request that the POI markers must declare each image’s real size.** Saying it while the service is being republished costs nothing; saying it afterwards costs an eleventh override.
+
+### What to send back
+
+One branch with the register row - documentation, so the `no-visible-change` label - and `scripts/pre-pr-check.sh` Exit 0. The type table goes on the issue, not in the branch. Say "branch ready: <name>".
+
 ## STOPPED: the student is on this machine (30 November 2026, 5:35 PM Central, from `work (aggiemap)`)
 
 **Do nothing. Take nothing from this file. Start no check, no smoke run and no container.**
