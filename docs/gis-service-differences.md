@@ -19,18 +19,19 @@ that is the history of a difference that was fixed.
 
 ## Not every difference is the GIS team's
 
-Of the 28 entries, **12 are theirs and 16 are not.** Handing over the raw list would report four retired
+Of the 29 entries, **13 are theirs and 16 are not.** Handing over the raw list would report four retired
 2026 events as data faults and bury three real ones among a dozen "please publish this on development"
 requests.
 
-| Kind                                                          | Count | For the GIS team?                          |
-| ------------------------------------------------------------- | ----- | ------------------------------------------ |
-| [Schema divergence](#schema-divergence)                       | 4     | **Yes - a fault**                          |
-| [Broken or empty data](#broken-or-empty-data)                 | 3     | **Yes - a fault**                          |
-| [Out of date on both](#out-of-date-on-both)                   | 1     | **Yes - a fault**                          |
-| [Permissions](#permissions)                                   | 4     | **Yes - a request to publish or unsecure** |
-| [Not published on development](#not-published-on-development) | 12    | A request, not a fault                     |
-| [Retired](#retired)                                           | 4     | **No - not theirs at all**                 |
+| Kind                                                                | Count | For the GIS team?                          |
+| ------------------------------------------------------------------- | ----- | ------------------------------------------ |
+| [Schema divergence](#schema-divergence)                             | 4     | **Yes - a fault**                          |
+| [Broken or empty data](#broken-or-empty-data)                       | 3     | **Yes - a fault**                          |
+| [Out of date on both](#out-of-date-on-both)                         | 1     | **Yes - a fault**                          |
+| [Missing the data a change needs](#missing-the-data-a-change-needs) | 1     | **Yes - a request to publish a field**     |
+| [Permissions](#permissions)                                         | 4     | **Yes - a request to publish or unsecure** |
+| [Not published on development](#not-published-on-development)       | 12    | A request, not a fault                     |
+| [Retired](#retired)                                                 | 4     | **No - not theirs at all**                 |
 
 **Reported?** says whether the GIS team has been told. It starts at **unknown** for everything except the
 athletics views, because this page was written from the repository and the repository cannot see what was
@@ -69,6 +70,16 @@ because somebody compared the map with its source.
 | Key                    | What differs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Measured   | Issue                                                                                    | Reported?                   |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------- | --------------------------- |
 | `aggieFamilyParadeUrl` | Layer 1, Parade Route, ends near College Station City Hall, and layer 0's "Parade End" point names City Hall. The [150th website](https://150.tamu.edu/events/aggie-family-parade.html) says the parade "concludes at lot 47", and its map ends it at the Bonfire Memorial. Measured from the route's last vertex: Lot 047 1,038 m away, the Bonfire Memorial 874 m. Both servers return the same route, last edited 28 July 2026. Images: [AggieMap](screenshots/4109-parade-route/aggiemap-production.png), [the 150th website](screenshots/4109-parade-route/150th-website.png). | 4 Dec 2026 | [#4109](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4109) | no - this row is the report |
+
+## Missing the data a change needs
+
+The service answers and the map draws. What is missing is a field a planned change needs, so the change cannot start.
+
+| Key      | What differs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Measured   | Issue                                                                                    | Reported? |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------- | --------- |
+| `poiUrl` | Layer 0 is published as **Statues** and holds 45 features. Its `Type` field is filled on all 45 and carries **two values**: Statue (40) and "Point of Interest" (5). Those five are the Appelt Visitor Center, Wright Gallery, the Century Tree, The Seal and Military Walk - five kinds of thing under one label. Drawing a point of interest by what it is needs a real category per row, and no other field carries one: `name`, `keywords` and `images` are free text. **Also**: any republished markers must declare each image’s real size (see below). | 4 Dec 2026 | [#4110](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4110) | unknown   |
+
+**Declare each image’s real size when republishing.** The athletics services declare 25×25, 23×23, 28×28 and 20×20 for images of 58×73, 60×73 and 32×40, so ArcGIS squashed every one by about a fifth and ten maps now carry an override to undo it ([#2492](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2492)). Saying it while a service is being republished costs nothing; saying it afterwards costs an eleventh override.
 
 ## Permissions
 
