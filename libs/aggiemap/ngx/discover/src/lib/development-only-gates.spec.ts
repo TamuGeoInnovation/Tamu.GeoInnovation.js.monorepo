@@ -3,7 +3,7 @@ import * as path from 'path';
 
 import { LayerSource } from '@tamu-gisc/common/types';
 import { DEVELOPMENT_ONLY_LAYER_SOURCES, factory } from '@tamu-gisc/aggiemap/ngx/common';
-import { EventDefinitions } from '@tamu-gisc/ts/events/ngx';
+import { EventDefinitions, eventsCalendar } from '@tamu-gisc/ts/events/ngx';
 
 // The smoke suite's own lists, read where they are kept rather than copied: comparing them with the code is this test's
 // whole purpose, and a copy would drift as the comments this replaces did. The suite is not an Nx project and its lists
@@ -234,6 +234,17 @@ describe('development-only gates and the smoke suite agree (#2753)', () => {
     // about nothing, and the three assertions above are what keep the cross-check from being vacuous. Gate another
     // All Maps page and both sides fill again.
     expect(build.developmentOnlyPages).toEqual([]);
+  });
+
+  // The events calendar feed is one file, the same on every environment, so it leaves a development-only map out of the
+  // file itself: one listed in it, linked or not, is on production (#4107). It reads the same `developmentOnly` as the
+  // build side above, so a map gated there and still in the feed is a feed that has stopped asking.
+  it('the events calendar names no development-only map', () => {
+    const feed = eventsCalendar(EventDefinitions);
+    const maps = buildSide().developmentOnlyMaps.map((map) => map.route);
+
+    expect(maps.length).toBeGreaterThan(0);
+    expect(maps.filter((route) => feed.replace(/\r\n /g, '').includes(route))).toEqual([]);
   });
 });
 

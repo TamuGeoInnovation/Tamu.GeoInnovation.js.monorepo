@@ -85,6 +85,7 @@ exports[`April Ring Day > exports AprilRingDayConfiguration as it always has 1`]
     "2026-04-09",
     "2026-04-10",
   ],
+  "eventDatesAre": "one-occasion",
   "id": "april-ring-day",
   "introductionText": "Get the best transportation and logistics information for April Ring Day.",
   "mapCenter": [
@@ -123,6 +124,7 @@ exports[`April Ring Day > exports AprilRingDayEvent as it always has 1`] = `
       "2026-04-09",
       "2026-04-10",
     ],
+    "eventDatesAre": "one-occasion",
     "id": "april-ring-day",
     "introductionText": "Get the best transportation and logistics information for April Ring Day.",
     "mapCenter": [
@@ -411,6 +413,7 @@ exports[`Fall Commencement > exports GraduationConfiguration as it always has 1`
     "2026-12-11",
     "2026-12-12",
   ],
+  "eventDatesAre": "one-occasion",
   "id": "graduation-fall",
   "introductionText": "Get the best transportation and parking information for the fall commencement ceremonies.",
   "mapCenter": [
@@ -432,6 +435,7 @@ exports[`Fall Commencement > exports GraduationFallEventTs as it always has 1`] 
       "2026-12-11",
       "2026-12-12",
     ],
+    "eventDatesAre": "one-occasion",
     "id": "graduation-fall",
     "introductionText": "Get the best transportation and parking information for the fall commencement ceremonies.",
     "mapCenter": [
@@ -764,6 +768,7 @@ exports[`November Ring Day > exports NovemberRingDayConfiguration as it always h
     "2026-11-05",
     "2026-11-06",
   ],
+  "eventDatesAre": "one-occasion",
   "id": "november-ring-day",
   "introductionText": "Get the best transportation and logistics information for November Ring Day.",
   "mapCenter": [
@@ -802,6 +807,7 @@ exports[`November Ring Day > exports NovemberRingDayEvent as it always has 1`] =
       "2026-11-05",
       "2026-11-06",
     ],
+    "eventDatesAre": "one-occasion",
     "id": "november-ring-day",
     "introductionText": "Get the best transportation and logistics information for November Ring Day.",
     "mapCenter": [
@@ -1169,6 +1175,7 @@ exports[`October Ring Day > exports RingDayConfiguration as it always has 1`] = 
     "2026-10-09",
     "2026-10-10",
   ],
+  "eventDatesAre": "one-occasion",
   "id": "ring-day",
   "introductionText": "Get the best transportation and logistics information for October Ring Day.",
   "mapCenter": [
@@ -1208,6 +1215,7 @@ exports[`October Ring Day > exports RingDayEvent as it always has 1`] = `
       "2026-10-09",
       "2026-10-10",
     ],
+    "eventDatesAre": "one-occasion",
     "id": "ring-day",
     "introductionText": "Get the best transportation and logistics information for October Ring Day.",
     "mapCenter": [
@@ -1498,6 +1506,7 @@ exports[`Spring Commencement > exports GraduationConfiguration as it always has 
     "2026-05-08",
     "2026-05-09",
   ],
+  "eventDatesAre": "one-occasion",
   "id": "graduation-spring",
   "introductionText": "Get the best transportation and parking information for the spring commencement ceremonies.",
   "mapCenter": [
@@ -1583,6 +1592,7 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
       "2026-05-08",
       "2026-05-09",
     ],
+    "eventDatesAre": "one-occasion",
     "id": "graduation-spring",
     "introductionText": "Get the best transportation and parking information for the spring commencement ceremonies.",
     "mapCenter": [

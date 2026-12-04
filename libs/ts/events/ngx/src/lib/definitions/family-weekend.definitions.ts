@@ -104,6 +104,7 @@ export const FamilyWeekendConfiguration: EventConfiguration = {
   shortApplicationName: 'Family Weekend Map',
   introductionText: 'Get the best parking information for',
   eventDates: FAMILY_WEEKEND_DATES.map(({ eventDate }) => eventDate),
+  eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://familyweekend.tamu.edu/',
   mapCenter: [-96.3405, 30.61114],
   zoom: 16

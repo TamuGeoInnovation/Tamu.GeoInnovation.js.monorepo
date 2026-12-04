@@ -1,0 +1,2027 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Texas A&M GeoInnovation Service Center//AggieMap events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AggieMap events
+X-WR-CALDESC:Events with a map on AggieMap. Each entry links to its map. ht
+ tps://aggiemap.tamu.edu/events.ics
+BEGIN:VEVENT
+UID:aggieland-saturday-20260228@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260228
+DTEND;VALUE=DATE:20260301
+SUMMARY:Aggieland Saturday
+DESCRIPTION:Aggieland Saturday Transportation Map: https://aggiemap.tamu.ed
+ u/events/aggieland-saturday\nTransportation and parking information for Ag
+ gieland Saturday.
+URL:https://aggiemap.tamu.edu/events/aggieland-saturday
+END:VEVENT
+BEGIN:VEVENT
+UID:big-event-20260321@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+SUMMARY:Big Event
+DESCRIPTION:Big Event Transportation Map: https://aggiemap.tamu.edu/events/
+ big-event\nTransportation and parking information for Big Event.\nSchedule
+ : https://bigevent.tamu.edu/
+URL:https://aggiemap.tamu.edu/events/big-event
+END:VEVENT
+BEGIN:VEVENT
+UID:phys-eng-fest-20260328@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260329
+SUMMARY:Physics and Engineering Festival
+DESCRIPTION:Physics and Engineering Festival Transportation Map: https://ag
+ giemap.tamu.edu/events/phys-eng-fest\nTransportation and parking informati
+ on for Physics and Engineering Festival.
+URL:https://aggiemap.tamu.edu/events/phys-eng-fest
+END:VEVENT
+BEGIN:VEVENT
+UID:sec-grounds-conference-20260407@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260407
+DTEND;VALUE=DATE:20260410
+SUMMARY:SEC Grounds Conference
+DESCRIPTION:SEC Grounds Conference Map: https://aggiemap.tamu.edu/events/se
+ c-grounds-conference\nRoutes and points of interest for the SEC Grounds Co
+ nference.
+URL:https://aggiemap.tamu.edu/events/sec-grounds-conference
+END:VEVENT
+BEGIN:VEVENT
+UID:april-ring-day-20260409@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260411
+SUMMARY:April Ring Day
+DESCRIPTION:April Ring Day Transportation Map: https://aggiemap.tamu.edu/ev
+ ents/april-ring-day\nTransportation and logistics information for April Ri
+ ng Day celebrations.\nSchedule: https://www.aggienetwork.com/ring/ringday/
+URL:https://aggiemap.tamu.edu/events/april-ring-day
+END:VEVENT
+BEGIN:VEVENT
+UID:family-weekend-2026-20260410@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260413
+SUMMARY:Family Weekend
+DESCRIPTION:Family Weekend Transportation Map: https://aggiemap.tamu.edu/ev
+ ents/family-weekend-2026\nTransportation and parking information for Famil
+ y Weekend.\nSchedule: https://familyweekend.tamu.edu/
+URL:https://aggiemap.tamu.edu/events/family-weekend-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:maroon-white-game-2026-20260418@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+SUMMARY:Maroon & White Game
+DESCRIPTION:Maroon & White Game Transportation: https://aggiemap.tamu.edu/e
+ vents/maroon-white-game-2026\nTransportation and parking information for t
+ he Maroon & White Game.\nSchedule: https://12thman.com/sports/football/sch
+ edule
+URL:https://aggiemap.tamu.edu/events/maroon-white-game-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:muster-20260421@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260422
+SUMMARY:Muster
+DESCRIPTION:Muster Parking Map: https://aggiemap.tamu.edu/events/muster\nTr
+ ansportation and parking information for Muster.
+URL:https://aggiemap.tamu.edu/events/muster
+END:VEVENT
+BEGIN:VEVENT
+UID:ms150-20260426@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+SUMMARY:Bike MS 150
+DESCRIPTION:Bike MS 150 Parking Map: https://aggiemap.tamu.edu/events/ms150
+ \nTransportation and parking information for Bike MS 150.
+URL:https://aggiemap.tamu.edu/events/ms150
+END:VEVENT
+BEGIN:VEVENT
+UID:graduation-spring-20260506@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260506
+DTEND;VALUE=DATE:20260510
+SUMMARY:Spring Commencement Ceremony
+DESCRIPTION:Spring Commencement Transportation Map: https://aggiemap.tamu.e
+ du/events/graduation-spring\nTransportation and parking information for sp
+ ring graduation ceremonies.\nSchedule: https://graduation.tamu.edu/ceremon
+ y-information/index.html
+URL:https://aggiemap.tamu.edu/events/graduation-spring
+END:VEVENT
+BEGIN:VEVENT
+UID:hs-graduation-2026-20260522@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260524
+SUMMARY:High School Graduation
+DESCRIPTION:High School Graduation Transportation Map: https://aggiemap.tam
+ u.edu/events/hs-graduation-2026\nTransportation and parking information fo
+ r high school graduation ceremonies.
+URL:https://aggiemap.tamu.edu/events/hs-graduation-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:4h-roundup-2026-20260601@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260605
+SUMMARY:4-H Roundup
+DESCRIPTION:4-H Roundup Event Map: https://aggiemap.tamu.edu/events/4h-roun
+ dup-2026\nTransportation and parking information for 4-H Roundup.
+URL:https://aggiemap.tamu.edu/events/4h-roundup-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-school-20260717@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Municipal Fire School Vendor Show
+DESCRIPTION:Municipal Fire School Vendor Show Map: https://aggiemap.tamu.ed
+ u/events/fire-school\nPreferred route\, road closures\, and parking lot in
+ formation for the Municipal Fire School Vendor Show.
+URL:https://aggiemap.tamu.edu/events/fire-school
+END:VEVENT
+BEGIN:VEVENT
+UID:fire-school-20260719@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260719
+DTEND;VALUE=DATE:20260720
+SUMMARY:Municipal Fire School Vendor Show
+DESCRIPTION:Municipal Fire School Vendor Show Map: https://aggiemap.tamu.ed
+ u/events/fire-school\nPreferred route\, road closures\, and parking lot in
+ formation for the Municipal Fire School Vendor Show.
+URL:https://aggiemap.tamu.edu/events/fire-school
+END:VEVENT
+BEGIN:VEVENT
+UID:fish-camp-20260720@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260720
+DTEND;VALUE=DATE:20260721
+SUMMARY:Fish Camp
+DESCRIPTION:Fish Camp Parking & Transportation Map: https://aggiemap.tamu.e
+ du/events/fish-camp\nParking\, drop-off\, and route information for Fish C
+ amp send-off and pickup.\nSchedule: https://fishcamp.tamu.edu/
+URL:https://aggiemap.tamu.edu/events/fish-camp
+END:VEVENT
+BEGIN:VEVENT
+UID:games-of-texas-20260730@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+SUMMARY:Games of Texas
+DESCRIPTION:Games of Texas Parking & Transportation Map: https://aggiemap.t
+ amu.edu/events/games-of-texas\nParking\, routes\, and points of interest f
+ or the Games of Texas.
+URL:https://aggiemap.tamu.edu/events/games-of-texas
+END:VEVENT
+BEGIN:VEVENT
+UID:beef-cattle-vendor-20260802@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:Beef Cattle Vendor Load In
+DESCRIPTION:Beef Cattle Vendor Load In Map: https://aggiemap.tamu.edu/event
+ s/beef-cattle-vendor\nRoutes\, loading/unloading zones\, and parking restr
+ ictions for the Beef Cattle Vendor Load In.
+URL:https://aggiemap.tamu.edu/events/beef-cattle-vendor
+END:VEVENT
+BEGIN:VEVENT
+UID:games-of-texas-20260802@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:Games of Texas
+DESCRIPTION:Games of Texas Parking & Transportation Map: https://aggiemap.t
+ amu.edu/events/games-of-texas\nParking\, routes\, and points of interest f
+ or the Games of Texas.
+URL:https://aggiemap.tamu.edu/events/games-of-texas
+END:VEVENT
+BEGIN:VEVENT
+UID:beef-cattle-vendor-20260805@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260806
+SUMMARY:Beef Cattle Vendor Load In
+DESCRIPTION:Beef Cattle Vendor Load In Map: https://aggiemap.tamu.edu/event
+ s/beef-cattle-vendor\nRoutes\, loading/unloading zones\, and parking restr
+ ictions for the Beef Cattle Vendor Load In.
+URL:https://aggiemap.tamu.edu/events/beef-cattle-vendor
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260805@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260806
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:graduation-summer-20260808@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260809
+SUMMARY:Summer Commencement Ceremony
+DESCRIPTION:Summer Commencement Transportation Map: https://aggiemap.tamu.e
+ du/events/graduation-summer\nTransportation and parking information for su
+ mmer graduation ceremonies.\nSchedule: https://graduation.tamu.edu/ceremon
+ y-information/index.html
+URL:https://aggiemap.tamu.edu/events/graduation-summer
+END:VEVENT
+BEGIN:VEVENT
+UID:fish-camp-20260809@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260809
+DTEND;VALUE=DATE:20260810
+SUMMARY:Fish Camp
+DESCRIPTION:Fish Camp Parking & Transportation Map: https://aggiemap.tamu.e
+ du/events/fish-camp\nParking\, drop-off\, and route information for Fish C
+ amp send-off and pickup.\nSchedule: https://fishcamp.tamu.edu/
+URL:https://aggiemap.tamu.edu/events/fish-camp
+END:VEVENT
+BEGIN:VEVENT
+UID:t-camp-20260811@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260811
+DTEND;VALUE=DATE:20260814
+SUMMARY:T Camp
+DESCRIPTION:T Camp Parking & Transportation Map: https://aggiemap.tamu.edu/
+ events/t-camp\nParking\, entry routes\, and closures for T Camp.\nSchedule
+ : https://transport.tamu.edu/Parking/Events/camp.aspx
+URL:https://aggiemap.tamu.edu/events/t-camp
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260811@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260811
+DTEND;VALUE=DATE:20260812
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:move-in-20260818@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260818
+DTEND;VALUE=DATE:20260824
+SUMMARY:Move In
+DESCRIPTION:Move-In Parking Maps: https://aggiemap.tamu.edu/parking/move-in
+ \nTransportation and parking information for Fall Move In.\nSchedule: http
+ s://reslife.tamu.edu/movein/
+URL:https://aggiemap.tamu.edu/parking/move-in
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260822@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260823
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260827@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260828
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260828@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260829@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260903@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260903
+DTEND;VALUE=DATE:20260904
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20260905@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20260905@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260906@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260911@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20260912@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20260912@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260915@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20260919@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20260919@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260922@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260922
+DTEND;VALUE=DATE:20260923
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260924@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260925
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-parking-20260925@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+SUMMARY:Swimming
+DESCRIPTION:Swimming Parking: https://aggiemap.tamu.edu/parking/swimming-pa
+ rking\nParking and transportation information for Texas A&M swimming event
+ s.\nSchedule: https://12thman.com/sports/swimdive/schedule
+URL:https://aggiemap.tamu.edu/parking/swimming-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20260927@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20260927@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261002@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20261003@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20261003@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261004@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261005
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:ring-day-20261008@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261011
+SUMMARY:October Ring Day
+DESCRIPTION:October Ring Day Transportation Map: https://aggiemap.tamu.edu/
+ events/ring-day\nTransportation and logistics information for October Ring
+  Day celebrations.\nSchedule: https://www.aggienetwork.com/ring/ringday/
+URL:https://aggiemap.tamu.edu/events/ring-day
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-parking-20261010@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Swimming
+DESCRIPTION:Swimming Parking: https://aggiemap.tamu.edu/parking/swimming-pa
+ rking\nParking and transportation information for Texas A&M swimming event
+ s.\nSchedule: https://12thman.com/sports/swimdive/schedule
+URL:https://aggiemap.tamu.edu/parking/swimming-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20261015@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261016@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261017
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20261017@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20261017@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20261018@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261018@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20261022@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20261030@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261030@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:soccer-parking-20261101@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Soccer
+DESCRIPTION:Soccer Parking: https://aggiemap.tamu.edu/parking/soccer-parkin
+ g\nParking and transportation information for Texas A&M soccer events.\nSc
+ hedule: https://12thman.com/sports/soccer/schedule
+URL:https://aggiemap.tamu.edu/parking/soccer-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261102@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261103@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20261104@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:november-ring-day-20261105@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261107
+SUMMARY:November Ring Day
+DESCRIPTION:November Ring Day Transportation Map: https://aggiemap.tamu.edu
+ /events/november-ring-day\nTransportation and logistics information for No
+ vember Ring Day celebrations.\nSchedule: https://www.aggienetwork.com/ring
+ /ringday/
+URL:https://aggiemap.tamu.edu/events/november-ring-day
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261105@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261106@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20261106@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261107@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261109@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261112@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261113@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20261114@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20261114@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:volleyball-parking-20261115@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Volleyball
+DESCRIPTION:Volleyball Parking: https://aggiemap.tamu.edu/parking/volleybal
+ l-parking\nParking and transportation information for Texas A&M volleyball
+  events.\nSchedule: https://12thman.com/sports/volleyball/schedule
+URL:https://aggiemap.tamu.edu/parking/volleyball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:gis-day-20261116@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261121
+SUMMARY:GIS Day
+DESCRIPTION:GIS Day Event Map: https://aggiemap.tamu.edu/events/gis-day\nBu
+ ilding and parking location information for GIS Day.
+URL:https://aggiemap.tamu.edu/events/gis-day
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261116@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261116@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261118@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261121@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:gameday-parking-20261127@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Football
+DESCRIPTION:Football Transportation: https://aggiemap.tamu.edu/events/gamed
+ ay-parking\nTransportation and parking information for football game days.
+ \nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/gameday-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tailgating-20261127@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Football Tailgating
+DESCRIPTION:Football Tailgating Map: https://aggiemap.tamu.edu/events/tailg
+ ating\nTailgating zones at Aggie Park and West Campus on football game day
+ s.\nSchedule: https://12thman.com/sports/football/schedule
+URL:https://aggiemap.tamu.edu/events/tailgating
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261202@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261206@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261206@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:graduation-fall-20261211@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:Fall Commencement Ceremony
+DESCRIPTION:Fall Commencement Transportation Map: https://aggiemap.tamu.edu
+ /events/graduation-fall\nTransportation and parking information for fall g
+ raduation ceremonies.\nSchedule: https://graduation.tamu.edu/ceremony-info
+ rmation/index.html
+URL:https://aggiemap.tamu.edu/events/graduation-fall
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261215@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261217@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261217@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261221@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261222@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20261229@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20261231@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270102@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-parking-20270108@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Swimming
+DESCRIPTION:Swimming Parking: https://aggiemap.tamu.edu/parking/swimming-pa
+ rking\nParking and transportation information for Texas A&M swimming event
+ s.\nSchedule: https://12thman.com/sports/swimdive/schedule
+URL:https://aggiemap.tamu.edu/parking/swimming-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-parking-20270109@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Swimming
+DESCRIPTION:Swimming Parking: https://aggiemap.tamu.edu/parking/swimming-pa
+ rking\nParking and transportation information for Texas A&M swimming event
+ s.\nSchedule: https://12thman.com/sports/swimdive/schedule
+URL:https://aggiemap.tamu.edu/parking/swimming-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270110@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270112@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270116@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270117@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270118@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270121@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-parking-20270123@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Swimming
+DESCRIPTION:Swimming Parking: https://aggiemap.tamu.edu/parking/swimming-pa
+ rking\nParking and transportation information for Texas A&M swimming event
+ s.\nSchedule: https://12thman.com/sports/swimdive/schedule
+URL:https://aggiemap.tamu.edu/parking/swimming-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270123@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270124@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270126@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270128@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270129@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270131@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270202@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270207@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270213@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270219@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270220@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270220@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270221@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270221@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270222@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270223@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270223@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270224@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270224@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:womens-basketball-20270225@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Women's Basketball
+DESCRIPTION:Women's Basketball Parking: https://aggiemap.tamu.edu/events/wo
+ mens-basketball\nTransportation and parking information for Women's Basket
+ ball events.\nSchedule: https://12thman.com/sports/womens-basketball/sched
+ ule
+URL:https://aggiemap.tamu.edu/events/womens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270226@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270227@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270228@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270228@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270302@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270305@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:mens-basketball-20270306@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Men's Basketball
+DESCRIPTION:Men's Basketball Parking: https://aggiemap.tamu.edu/events/mens
+ -basketball\nTransportation and parking information for Men's Basketball e
+ vents.\nSchedule: https://12thman.com/sports/mens-basketball/schedule
+URL:https://aggiemap.tamu.edu/events/mens-basketball
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270307@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270309@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270311@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270312@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270312@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270313@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270313@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270314@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270314@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270316@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270318@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270320@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270323@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270325@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270325@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270326@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270327@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270327@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270402@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270403@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270404@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270404@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270406@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270409@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:aggie-family-parade-20270410@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Aggie Family Parade
+DESCRIPTION:Aggie Family Parade Map: https://aggiemap.tamu.edu/events/aggie
+ -family-parade\nParade route and points of interest for the Aggie Family P
+ arade.
+URL:https://aggiemap.tamu.edu/events/aggie-family-parade
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270410@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270411@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270411@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270413@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270416@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-parking-20270418@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Tennis
+DESCRIPTION:Tennis Parking: https://aggiemap.tamu.edu/parking/tennis-parkin
+ g\nParking and transportation information for Texas A&M tennis events.\nSc
+ hedule: https://12thman.com/sports/mens-tennis/schedule\nSchedule: https:/
+ /12thman.com/sports/womens-tennis/schedule
+URL:https://aggiemap.tamu.edu/parking/tennis-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270420@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270423@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270423@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270424@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270424@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270425@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270425@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270504@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270506@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270507@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270507@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270508@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-parking-20270508@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Softball
+DESCRIPTION:Softball Parking: https://aggiemap.tamu.edu/parking/softball-pa
+ rking\nParking and transportation information for Texas A&M softball event
+ s.\nSchedule: https://12thman.com/sports/softball/schedule
+URL:https://aggiemap.tamu.edu/parking/softball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:spring-move-out-20270508@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Spring Move Out
+DESCRIPTION:Spring Move Out Transportation Map: https://aggiemap.tamu.edu/e
+ vents/spring-move-out\nTransportation and parking information for move-out
+  at the end of the spring semester.
+URL:https://aggiemap.tamu.edu/events/spring-move-out
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270509@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270520@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270521@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:baseball-parking-20270522@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Baseball
+DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
+ rking\nBaseball event parking with optional accessibility-focused view.\nS
+ chedule: https://12thman.com/sports/baseball/schedule
+URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:summer-i-move-out-20270629@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:Summer I Move Out
+DESCRIPTION:Summer I Move Out Transportation Map: https://aggiemap.tamu.edu
+ /events/summer-i-move-out\nTransportation and parking information for move
+ -out at the end of Summer I.
+URL:https://aggiemap.tamu.edu/events/summer-i-move-out
+END:VEVENT
+BEGIN:VEVENT
+UID:summer-ii-move-out-20270807@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Summer II Move Out
+DESCRIPTION:Summer II Move Out Transportation Map: https://aggiemap.tamu.ed
+ u/events/summer-ii-move-out\nTransportation and parking information for mo
+ ve-out at the end of Summer II.
+URL:https://aggiemap.tamu.edu/events/summer-ii-move-out
+END:VEVENT
+END:VCALENDAR

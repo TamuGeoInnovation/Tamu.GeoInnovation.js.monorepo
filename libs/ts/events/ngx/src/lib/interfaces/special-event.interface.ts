@@ -52,6 +52,19 @@ export interface EventConfiguration {
   eventDates: Array<string | Date | number>;
 
   /**
+   * Whether `eventDates` are separate occasions or one occasion across several days, which decides how the events
+   * calendar feed (`/events.ics`) lists them (#4107).
+   *
+   * - `'separate-occasions'`, the default: one calendar entry per date. A season's home games are seven games, not one
+   *   block from September to November.
+   * - `'one-occasion'`: one entry from the first date to the last, as commencement over four days is one thing to
+   *   attend. The dates must then be consecutive days; a gap fails the build, because a gap means separate occasions.
+   *
+   * Declared, never worked out from the dates: baseball's weekend series are consecutive days and still three games.
+   */
+  eventDatesAre?: 'separate-occasions' | 'one-occasion';
+
+  /**
    * Optional external URL linking to the event's official schedule page.
    * When provided, the event date display in the builder is rendered as a clickable link.
    *

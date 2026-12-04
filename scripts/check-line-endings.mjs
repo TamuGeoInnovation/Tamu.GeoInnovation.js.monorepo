@@ -12,8 +12,10 @@
 
 import { execFileSync } from 'node:child_process';
 
-// Windows batch files can mishandle `goto` and labels with LF endings, so this one stays CRLF (CLAUDE.md).
-const CRLF_ALLOWED = new Set(['libs/assets/batch/startup.bat']);
+// Two files must be CRLF (CLAUDE.md). Windows batch files can mishandle `goto` and labels with LF endings. And an
+// iCalendar file's lines end in CRLF by definition (RFC 5545, 3.1): the events feed is written that way by its spec and
+// compared byte for byte, and a strict calendar client refuses LF (#4107).
+const CRLF_ALLOWED = new Set(['libs/assets/batch/startup.bat', 'apps/aggiemap-angular/src/events.ics']);
 
 const lines = execFileSync('git', ['ls-files', '--eol'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n');
 
@@ -26,8 +28,10 @@ const offending = lines
 if (offending.length) {
   console.error(`${offending.length} tracked file(s) have CRLF line endings; files here are LF (CLAUDE.md, #1025):`);
   console.error(offending.map((o) => `  ${o}`).join('\n'));
-  console.error("Convert each to LF (for example `sed -i 's/\\r$//' <file>`) and commit; check with `git diff --stat --ignore-all-space`.");
+  console.error(
+    "Convert each to LF (for example `sed -i 's/\\r$//' <file>`) and commit; check with `git diff --stat --ignore-all-space`."
+  );
   process.exit(1);
 }
 
-console.log('Every tracked text file is LF, but for the one batch file that must be CRLF.');
+console.log('Every tracked text file is LF, but for the two that must be CRLF.');
