@@ -7,6 +7,19 @@ Last written **3:35 PM Central, 26 October 2026**. **This machine directs AggieM
 maintainer at 3:35 PM; `home (aggiemap)` held it from 25 October and has been told it is a worker. GIS Day
 and security direct from here too.
 
+## Which machines are in use (4 December 2026)
+
+**The maintainer, 4 December 2026:** *"Home may not be available. Use lab, work, and laptop for now."*
+
+| Machine | Use it |
+| --- | --- |
+| `work` | yes - directs AggieMap, and takes work itself |
+| `laptop` | yes |
+| `work-lab-leila` | yes - available again since 4 December, after being stopped on 30 November for a student |
+| `home` | **no** - do not queue batches to it until the maintainer says otherwise |
+
+Its last heartbeat before this was 3 December, 10:44 AM Central. A batch queued to a machine that is not listening looks exactly like a batch in progress, so it is left unqueued rather than parked.
+
 ## The unwinding is MERGED: #4067 is done (1 December 2026, 6:15 PM Central)
 
 All four steps are on `development` at `e65d3ccf7`, and all four issues closed by their merges:
