@@ -5,7 +5,7 @@
 
 Written only by the laptop session, while it listens (see `DIRECTOR.md`).
 
-Last batch done: g53
+Last batch done: b3
 
 ## What this is
 
@@ -36,6 +36,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - Nothing. Listening.
 
 ## Finished
+- **Batch b3 (#4107, the ICS calendar feed)** (report `laptop/reports/2026-12-04-b3.md`): **branch ready: `feat/4107-events-calendar-feed`** (`c09642cb0`). One `events.ics` with 180 all-day entries, production addresses and no development-only map. Red then green; `pre-pr-check` Exit 0.
 - **Batch g53 (#3862, eight partial-update routes)** (report `laptop/reports/2026-11-26-g53.md`): **branch ready: `fix/3862-partial-updates-keep-fields`** (`96e5dc79e`), stacked on #3861. Eight round-trip specs red then green; check Exit 0.
 - **g52's withdrawn form-side hunt** (report `laptop/reports/2026-11-26-g52.md`): every admin Edit form checked; one new bug, **#3861** (Update Season ignores the year), **branch ready: `fix/3861-season-update-saves-year`** (`b8db04306`), check Exit 0.
 - **Batch g50 (#3827, an event save erases its attendance)** (report `laptop/reports/2026-11-26-g50.md`): **branch ready: `fix/3827-event-save-keeps-attendance`** (`c198b0333`). Fixed in the form; DB NULL/NULL -> 12/15 kept; check Exit 0; read-only production query in the report.
