@@ -382,3 +382,64 @@ test.describe('on a short phone screen, the sidebar', () => {
     });
   });
 });
+
+/**
+ * On a phone, every All Maps page has a way back, and it reads "‹ Back" (#4113 and #4111).
+ *
+ * The trail becomes one back crumb at phone width (`breadcrumbs-as-back-link`), and two faults in that one mixin
+ * are checked here together, because one describe is one phone viewport and one locator:
+ *
+ * - **#4113, the crumb was absent** on the five section pages. The mixin’s `display: block` names two classes,
+ *   as does the later rule hiding the crumb on wide screens, so they tied on specificity and source order decided it.
+ *   `/all-maps` was unaffected only because its own stylesheet includes the mixin one selector deeper. A media query
+ *   adds no specificity, which is what makes this read as impossible.
+ * - **#4111, the crumb was garbled**, reading "â€¹Â Back". The two intended characters were
+ *   written into `discover-shared.scss` already double-encoded - their UTF-8 bytes read as Windows-1252 and encoded
+ *   again - and the browser rendered faithfully what the file said.
+ *
+ * Neither was catchable before this. The label exists only as generated content: the anchor carries `font-size: 0`
+ * so its real text is hidden and the label is not in the link’s accessible name either, both deliberate, so a
+ * screen reader hears the destination rather than "Back". That leaves `getComputedStyle(el, '::before').content`
+ * as the only place to read it, and this is the only thing that looks.
+ */
+test.describe('on a phone, the back link', () => {
+  test.use({ viewport: { width: MOBILE_WIDTH, height: MOBILE_HEIGHT }, isMobile: true, hasTouch: true });
+
+  // Each page and where its back link goes: one level up.
+  const pages = [
+    { route: '/all-maps', back: '/map' },
+    { route: '/all-maps/parking', back: '/all-maps' },
+    { route: '/all-maps/athletics-events', back: '/all-maps' },
+    { route: '/all-maps/campus-events', back: '/all-maps' },
+    { route: '/all-maps/operations', back: '/all-maps' },
+    { route: '/all-maps/150', back: '/all-maps' }
+  ];
+
+  for (const { route, back } of pages) {
+    test(`is shown on ${route}, reads ‹ Back, and goes to ${back}`, async ({ page }) => {
+      await blockAnalytics(page);
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+
+      const crumb = page.locator('.breadcrumbs > p.breadcrumb-back').first();
+
+      await expect(crumb, `${route} has no back crumb in its trail`).toHaveCount(1, { timeout: 60_000 });
+      await expect(crumb, `${route} shows no back crumb at phone width (#4113)`).toBeVisible({ timeout: 30_000 });
+
+      const link = crumb.locator('a');
+      const box = await link.boundingBox();
+
+      expect(
+        new URL((await link.getAttribute('href')) ?? '', page.url()).pathname,
+        `${route}'s back link goes elsewhere`
+      ).toBe(back);
+      expect(box?.height ?? 0, `${route}'s back link has nothing to tap`).toBeGreaterThan(20);
+
+      // The label is generated content, so it is read from the computed style rather than from the DOM.
+      // getComputedStyle returns it quoted, and the quoting differs between browsers, so the quotes come off
+      // before comparing (#4111).
+      const label = await link.evaluate((el) => window.getComputedStyle(el, '::before').content);
+
+      expect(label.replace(/^["']|["']$/g, ''), `${route}'s back link reads ${label}`).toBe('\u2039\u00a0Back');
+    });
+  }
+});
