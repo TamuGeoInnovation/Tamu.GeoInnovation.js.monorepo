@@ -3,7 +3,7 @@ issue: 4113
 app: aggiemap
 title: On a phone, the map listings have a way back again
 testOnDev: |
-  | The phone back link on the map listings ([#4113](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4113)) | [Parking & Transportation](https://dev.aggiemap.tamu.edu/all-maps/parking), on a phone or a window narrower than 769 px | A back link sits above the page's dotted line and goes to All Maps. The same on Athletics Events, Campus Events, Operations and 150th Anniversary. On a wide screen the full trail shows instead, as before. Until #4111 is released the link's label reads as garbled characters; that is #4111, not this |
+  | The phone back link on the map listings ([#4113](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4113)) | [Parking & Transportation](https://dev.aggiemap.tamu.edu/all-maps/parking), on a phone or a window narrower than 769 px | A back link sits above the page's dotted line and goes to All Maps. The same on Athletics Events, Campus Events, Operations and 150th Anniversary. On a wide screen the full trail shows instead, as before. The link reads `‹ Back`, which is [#4111](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4111), released with this |
 ---
 
 ### On a phone, the map listings have a way back again
