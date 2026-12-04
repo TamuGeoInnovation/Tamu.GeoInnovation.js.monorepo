@@ -113,7 +113,7 @@
       &::before {
         // Literal characters rather than the Sass escapes 2039 and 00a0: passed through Sass those
         // rendered as visible text, once as a stray digit and once as "a0".
-        content: 'â€¹Â Back';
+        content: '‹ Back';
         font-size: 0.9rem;
       }
     }
