@@ -1,4 +1,11 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  ForbiddenException,
+  HttpException,
+  UnauthorizedException
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 
 import { Response } from 'express';
@@ -19,6 +26,14 @@ export class MailroomExceptionFilter implements ExceptionFilter {
   public catch(exception: HttpException, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
+
+    // A refused caller gets its 401 or 403, and is not logged: without this it would read as a sent mail, and anyone
+    // could fill the rejects table without a key (#4032).
+    if (exception instanceof UnauthorizedException || exception instanceof ForbiddenException) {
+      response.status(exception.getStatus()).json({ exception: exception.message });
+
+      return;
+    }
 
     this.repo
       .create({
