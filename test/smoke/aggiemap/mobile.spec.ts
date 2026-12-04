@@ -166,45 +166,6 @@ test.describe('the responsive route guards', () => {
  * Football Tailgating map, and a tap that missed it opened a feature's popup, which is hard to close on a phone. Read
  * from where the buttons are drawn: locate must be above Legend, in the same column, and must still be Esri's locate.
  */
-/**
- * The back link on a discover page says "‹ Back" (#4111).
- *
- * It was shipped reading "â€¹Â Back": the two intended characters, U+2039 and a non-breaking space,
- * were written into `discover-shared.scss` already double-encoded - their UTF-8 bytes read as Windows-1252 and
- * encoded again. The browser rendered faithfully what the file said.
- *
- * Nothing could have caught it. It is a CSS `content` string, so it is valid text that happens to be wrong, and
- * the anchor carries `font-size: 0` so its real text is hidden and the label is not in the link's accessible
- * name either - both deliberate, so a screen reader hears the destination rather than "Back". That leaves
- * generated content as the only place the label exists, and this is the only thing that looks at it.
- *
- * Checked on `/all-maps` only. The section pages include the same mixin, and adding one here is what found
- * [#4113](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4113): on those pages the
- * crumb is not garbled but **absent**, because the mixin’s `display: block` ties on specificity with a later
- * `display: none` and loses on source order. That route comes back here once the crumb appears.
- */
-test.describe('on a phone, the back link', () => {
-  test.use({ viewport: { width: MOBILE_WIDTH, height: MOBILE_HEIGHT }, isMobile: true, hasTouch: true });
-
-  for (const route of ['/all-maps']) {
-    test(`reads ‹ Back on ${route}`, async ({ page }) => {
-      await blockAnalytics(page);
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
-
-      const crumb = page.locator('p.breadcrumb-back a');
-
-      await expect(crumb, `${route} shows no back crumb at phone width`).toBeVisible({ timeout: 30_000 });
-
-      // The label is generated content, so it is read from the computed style rather than from the DOM.
-      // getComputedStyle returns it quoted, and quoting differs between browsers, so the quotes come off
-      // before comparing.
-      const label = await crumb.evaluate((el) => window.getComputedStyle(el, '::before').content);
-
-      expect(label.replace(/^["']|["']$/g, ''), `${route}'s back link reads ${label}`).toBe('\u2039\u00a0Back');
-    });
-  }
-});
-
 test.describe('on a phone, an event map', () => {
   test.use({ viewport: { width: MOBILE_WIDTH, height: MOBILE_HEIGHT }, isMobile: true, hasTouch: true });
 
@@ -423,9 +384,23 @@ test.describe('on a short phone screen, the sidebar', () => {
 });
 
 /**
- * On a phone, every All Maps page has a way back (#4113). The trail is turned into one back crumb at phone width
- * (`breadcrumbs-as-back-link`), and on the section pages a later rule hiding it on wide screens tied with it and won, so
- * those pages showed no way back at all. The crumb's label is generated content and is not checked here (#4111).
+ * On a phone, every All Maps page has a way back, and it reads "‹ Back" (#4113 and #4111).
+ *
+ * The trail becomes one back crumb at phone width (`breadcrumbs-as-back-link`), and two faults in that one mixin
+ * are checked here together, because one describe is one phone viewport and one locator:
+ *
+ * - **#4113, the crumb was absent** on the five section pages. The mixin’s `display: block` names two classes,
+ *   as does the later rule hiding the crumb on wide screens, so they tied on specificity and source order decided it.
+ *   `/all-maps` was unaffected only because its own stylesheet includes the mixin one selector deeper. A media query
+ *   adds no specificity, which is what makes this read as impossible.
+ * - **#4111, the crumb was garbled**, reading "â€¹Â Back". The two intended characters were
+ *   written into `discover-shared.scss` already double-encoded - their UTF-8 bytes read as Windows-1252 and encoded
+ *   again - and the browser rendered faithfully what the file said.
+ *
+ * Neither was catchable before this. The label exists only as generated content: the anchor carries `font-size: 0`
+ * so its real text is hidden and the label is not in the link’s accessible name either, both deliberate, so a
+ * screen reader hears the destination rather than "Back". That leaves `getComputedStyle(el, '::before').content`
+ * as the only place to read it, and this is the only thing that looks.
  */
 test.describe('on a phone, the back link', () => {
   test.use({ viewport: { width: MOBILE_WIDTH, height: MOBILE_HEIGHT }, isMobile: true, hasTouch: true });
@@ -441,7 +416,7 @@ test.describe('on a phone, the back link', () => {
   ];
 
   for (const { route, back } of pages) {
-    test(`is shown on ${route}, and goes to ${back}`, async ({ page }) => {
+    test(`is shown on ${route}, reads ‹ Back, and goes to ${back}`, async ({ page }) => {
       await blockAnalytics(page);
       await page.goto(route, { waitUntil: 'domcontentloaded' });
 
@@ -458,6 +433,13 @@ test.describe('on a phone, the back link', () => {
         `${route}'s back link goes elsewhere`
       ).toBe(back);
       expect(box?.height ?? 0, `${route}'s back link has nothing to tap`).toBeGreaterThan(20);
+
+      // The label is generated content, so it is read from the computed style rather than from the DOM.
+      // getComputedStyle returns it quoted, and the quoting differs between browsers, so the quotes come off
+      // before comparing (#4111).
+      const label = await link.evaluate((el) => window.getComputedStyle(el, '::before').content);
+
+      expect(label.replace(/^["']|["']$/g, ''), `${route}'s back link reads ${label}`).toBe('\u2039\u00a0Back');
     });
   }
 });
