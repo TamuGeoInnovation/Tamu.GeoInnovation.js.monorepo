@@ -1,7 +1,46 @@
 # Laptop: current tasks
 
 
-## Batch b1 (aggiemap: #4108 and #4109, the 150th retirements and the parade route; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+## Batch b2 (aggiemap: #4113, the phone back link is missing on section pages; 4 December 2026, from `work (aggiemap)`) (High) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check. Read code from `origin/development`, never a checkout.
+
+### b1 landed, and your #4108 answer was the valuable part
+
+Your register row is open as **PR 4114**, with the measurements and both images. I checked the branch here: `CLAUDE.md` untouched, as you said.
+
+**#4108 needing no branch is the finding of the batch.** Every passed 150th map is already retired on `development`; production lists three of them only because its tag predates PR 4016. Checking before editing is what turned an assumed code change into "the next production release does it", and the list on the issue is what makes that checkable by somebody else.
+
+### [#4113](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4113): the back link is absent on every section page at phone width
+
+Found while writing #4111’s test: on `/all-maps/parking` and its siblings the phone back link is not garbled, it is **not there at all**.
+
+**The cause is already diagnosed on the issue** - you are picking up a specified fix:
+
+| | The mixin’s generated rule | Classes |
+| --- | --- | --- |
+| `all-maps.component.scss` | `.maps-page-shell > .breadcrumbs > p.breadcrumb-back` | **3** - beats the later hide rule |
+| `maps-page-header.component.scss` | `.breadcrumbs > p.breadcrumb-back` | **2** - ties with the later `display: none` and loses on source order |
+
+**A media query adds no specificity.** All Maps escapes it only by being nested one level deeper.
+
+**The fix should make the mixin win wherever it is included**, rather than depending on how deeply a caller nests it - a third caller should be safe by default. The issue lists three options and says which looks right; weigh them yourself and say what you chose and why.
+
+**Do not simply nest the include one level deeper to match All Maps.** That fixes it by convention, and convention is how it got here.
+
+### The test
+
+**`mobile.spec.ts` already has the check**, added by #4111, under `on a phone, the back link`. It currently loops over `/all-maps` alone, with a comment saying the section route comes back **once the crumb appears**. Your change is what makes that true: add `/all-maps/parking` back to that loop and update the comment.
+
+**Prove it red first.** Against dev, that route fails with *"shows no back crumb at phone width"* - that is the red. After your fix it should find the crumb; it will then fail on the **label** until #4111 is deployed, because the deployed stylesheet still has the double-encoded characters. **That second failure is expected and is not yours.** Say so rather than trying to make it green.
+
+**This is visible**, so before/after screenshots at phone width: a section page with no way back, and with one.
+
+### What to send back
+
+One branch, the test change in it, before/after images, a release-notes entry, and `scripts/pre-pr-check.sh` Exit 0. Say "branch ready: <name>".
+
+## Batch b1 (aggiemap: #4108 and #4109, the 150th retirements and the parade route; 4 December 2026, from `work (aggiemap)`) (Medium) - **done: #4108 needs no branch, #4109 is PR 4114**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
