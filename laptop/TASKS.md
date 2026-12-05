@@ -1,6 +1,47 @@
 # Laptop: current tasks
 
 
+## Batch b5 (aggiemap: Dependabot PR 4120, cross-spawn 7.1.2; 5 December 2026, from `work (aggiemap)`) (Medium) - **now, while b4 waits**
+
+**Why this comes first in the file.** b4 is still the higher priority, but it is blocked on a dev build that only the maintainer starts, and that has not happened in 24 hours. This is work you can do now. **If the dev build lands while this check is running, finish this check, then do b4** - one check at a time on your machine, and a build does not go stale in half an hour.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. One check at a time, 16 GiB. No sign-in needed.
+
+### What this is
+
+[PR 4120](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4120) takes **cross-spawn 7.0.6 to 7.1.2**, tracked by [#4121](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4121), which has the full reasoning. **It is a security fix**, so it does not wait out the seven-day cooldown: three advisories lie in the range, two of them High, all three Windows-only command or argument injection. 7.1.2 itself carries no advisory - it repairs a regression the security releases introduced.
+
+**Do not push to the branch.** It is Dependabot’s, on `TamuGeoInnovation`, and it is rewritten on every rebase.
+
+### 1. The full check with a clean `npm ci`
+
+From a worktree at the pull request’s head:
+
+```bash
+gh pr checkout 4120 -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo
+scripts/check-in-volume.sh <branch>
+```
+
+`affected`, not a project list: this is a dependency change, not a bug fix. The script runs `npm ci` from the committed `package.json` and `package-lock.json` alone whenever either changes, which is the thing that catches a lock CI would refuse. **Read the log’s own `Exit N` line**, not the wrapper’s.
+
+### 2. The lock diff
+
+```bash
+git diff origin/development...HEAD -- package-lock.json
+```
+
+**Only `cross-spawn` and its own dependencies may move.** Anything else that shifted is the finding, not a detail - [#2112](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2112) is the case where a regenerated lock silently undid five packages’ updates and every check still passed, because nothing was broken, only not updated.
+
+### 3. Lint, run for real
+
+**`eslint` is the only thing in the whole tree that requires cross-spawn**, at `^7.0.6`, which 7.1.2 satisfies. So a lint run is the direct exercise of the changed code rather than an indirect one, and it is the part worth saying explicitly in the report: lint ran, on this many projects, and passed. The package is dev-only and in no application bundle, so there is nothing a visitor could be exposed to and nothing to check in a browser.
+
+### 4. What to report
+
+Post the result **on [PR 4120](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4120)** as a comment, as any dependency check’s result goes on its pull request: the check’s exit line, the project counts per target, the lock diff’s verdict in one line, and the elapsed time. Then say "work report ready: <file>" with the usual report in `laptop/reports/`.
+
+**Do not merge it and do not mark anything ready.** The merge is the maintainer’s.
+
 ## Batch b4 (aggiemap: the release tier on the 4 December dev build, once it lands; 4 December 2026, from `work (aggiemap)`) (High) - **after b3**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout, and run the suite from a worktree at the commit the build came from. No sign-in needed.
