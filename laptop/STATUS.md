@@ -33,6 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
+- **Batch b8 (prove `af397cf6d` against production's parking services)**, started 4:46 PM Central, ahead of b7 step 2, whose poll is stopped. Step 1: `npm ci` into `tamu-js-dev-nm` from `wt-b4` (`af397cf6d`).
 - **Batch b7.** **Step 1 done, 3:52 PM: production is unaffected.** All 14 TS services passed `service-metadata` on production (90 passed, 8 skipped retired): production reads them from `arc.ts.tamu.edu`, development from `gis.dev.tamu.edu`. Filed #4138 (Bug, High, Aggiemap, Todo). The register row is on `fork/docs/4138-dev-ts-parking-layers` (`314ad88b5`), ready for a pull request. **Step 2, since 3:55 PM:** polling every two minutes for the dev TS services to list their layers again; then the re-runs from `wt-b4` at `af397cf6d`.
 
 ## Finished
