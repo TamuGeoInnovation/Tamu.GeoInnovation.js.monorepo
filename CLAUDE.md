@@ -345,8 +345,10 @@ turns git's end-of-line normalization off for every file: git stores the bytes i
 `core.autocrlf` has no effect however a machine is configured. Endings are per-file and permanent
 until someone changes them deliberately.
 
-Every text file is LF except `libs/assets/batch/startup.bat`, which stays CRLF because Windows
-batch files can mishandle `goto` and labels with LF endings.
+Every text file is LF except two, which stay CRLF: `libs/assets/batch/startup.bat`, because Windows
+batch files can mishandle `goto` and labels with LF endings, and `apps/aggiemap-angular/src/events.ics`,
+because an iCalendar file's lines end in CRLF by definition and a strict calendar client refuses LF.
+The second is written by its spec, never by hand (#4107).
 
 So if you edit with a script, write LF explicitly. A script that writes CRLF turns a ten-line
 change into a thousand-line diff and the real change becomes impossible to review. Check before

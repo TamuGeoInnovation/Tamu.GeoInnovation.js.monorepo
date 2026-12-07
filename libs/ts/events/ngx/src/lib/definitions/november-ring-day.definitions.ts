@@ -113,6 +113,7 @@ export const NovemberRingDayConfiguration: EventConfiguration = {
   shortApplicationName: 'November Ring Day Map',
   introductionText: 'Get the best transportation and logistics information for November Ring Day.',
   eventDates: NOVEMBER_RING_DAY_PERIODS.flatMap(({ dates }) => dates),
+  eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://www.aggienetwork.com/ring/ringday/',
   mapCenter: [-96.33616, 30.60958],
   zoom: 16,

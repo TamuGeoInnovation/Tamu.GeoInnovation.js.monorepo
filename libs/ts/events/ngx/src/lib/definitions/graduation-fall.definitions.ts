@@ -142,6 +142,7 @@ export const GraduationConfiguration: EventConfiguration = {
   shortApplicationName: 'Fall Commencement Map',
   introductionText: 'Get the best transportation and parking information for the fall commencement ceremonies.',
   eventDates: GRADUATION_DATES.map(({ eventDate }) => eventDate),
+  eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://graduation.tamu.edu/ceremony-information/index.html',
   mapCenter: [-96.34458, 30.60629],
   zoom: 16

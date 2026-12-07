@@ -26,6 +26,7 @@
           },
           "apps/aggiemap-angular/src/assets",
           "apps/aggiemap-angular/src/Dockerfile",
+          "apps/aggiemap-angular/src/events.ics",
           "apps/aggiemap-angular/src/.dockerignore",
           "apps/aggiemap-angular/src/.nginx",
           {
