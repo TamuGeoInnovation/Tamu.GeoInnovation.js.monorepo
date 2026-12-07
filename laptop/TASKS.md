@@ -89,6 +89,64 @@ Post the result **on [PR 4120](https://github.com/TamuGeoInnovation/Tamu.GeoInno
 
 **Do not merge it and do not mark anything ready.** The merge is the maintainer’s.
 
+## Batch b8 (aggiemap: prove `af397cf6d` against **production’s** parking services, without waiting for the GIS team; 7 December 2026, from `work (aggiemap)`) (Urgent) - **next, ahead of b7 step 2**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. One thing at a time on your machine - the dev server and a check share 23.5 GB. Tag nothing.
+
+### Why this exists
+
+The GIS team have answered: **a database restore on the development server, testing an SDE upgrade, broke those services** (#4138). No ETA. So b7 step 2 waits on somebody else’s restore.
+
+**It does not have to.** [`connections.ts:102`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/libs/aggiemap/ngx/common/src/lib/connections.ts#L102) picks the TS host from the page’s own address: a host containing `dev` goes to `gis.dev.tamu.edu`, anything else to Transportation’s production host, in the `TS_Events` folder. The suite’s `local-production` environment serves at `127.0.0.1:4200`, which is not a dev host - **so it points this build at production’s services, which are healthy.**
+
+**What this proves, and what it does not.** It proves this build’s code against a working parking service, which is the one thing the 2:02 PM run could not. It does **not** prove the deployed bundle - but that is already established: dev serves `gitCommit af397cf6d1f796e8a08c7903ca83e62a0d8a6d3c`. The maintainer chose this over waiting (his 3a, 7 December).
+
+### 1. The dev server, on this build
+
+**Four of today’s seven merges changed `package-lock.json`**, so the `tamu-js-dev-nm` volume is behind it. Install first, from the `wt-b4` worktree at `af397cf6d` - **the same worktree the failing run used**, so nothing about the code differs:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -m 16g -v "C:/TAMU/wt-b4:/w" -v tamu-js-dev-nm:/w/node_modules -w /w node:24.22.3 npm ci --no-audit --no-fund
+```
+
+**Then clear the Vite optimizer cache before starting**, unless your last dev server shut itself down cleanly - which in practice it did not. A leftover `.vite-temp` hangs the next start at `[optimizer] bundling dependencies...` with no error anywhere, and one volume serves every checkout (#2650):
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v tamu-js-dev-nm:/nm node:24.22.3 sh -c "rm -rf /nm/.vite /nm/.vite-temp"
+```
+
+Then the server, exactly as `CLAUDE.md` gives it - `UV_THREADPOOL_SIZE` and `NX_WORKSPACE_DATA_DIRECTORY` are **not optional**:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run -d --name aggiemap-dev -m 8g -p 4200:4200 -v "C:/TAMU/wt-b4:/w" -v tamu-js-dev-nm:/w/node_modules -w /w -e NX_DAEMON=false -e UV_THREADPOOL_SIZE=64 -e NX_WORKSPACE_DATA_DIRECTORY=/tmp/nx-workspace-data node:24.22.3 sh -c "node node_modules/nx/dist/bin/nx.js serve aggiemap-angular --host 0.0.0.0 --port 4200 --poll=2000"
+```
+
+**Before running anything, confirm it is reaching production’s services**, not dev’s. Load a parking map at `127.0.0.1:4200` and look at the requests: they must go to Transportation’s host and the `TS_Events` folder. **If any request goes to `gis.dev.tamu.edu`, stop** - the run would be worthless and would look like a pass or a fail for the wrong reason. Say what you saw.
+
+### 2. The specs the 21 failures sat in
+
+```bash
+test/smoke/aggiemap/run-local.sh local-production one service-metadata
+```
+
+Then, one at a time, the rest of them: the night parking search, the motorcycle and service-loading parking-spaces checks, the break-summer popup, and `layer-in-view` on move-out, construction-map and hs-graduation.
+
+**Nothing else.** This is not a second release tier: 1,229 tests already passed at 2:02 PM against dev and do not need running again.
+
+### 3. What to report
+
+The before and after, plainly, and the three things that make it a fact rather than a reading:
+
+1. **Same build** - `af397cf6d`, the same worktree as the failing run.
+2. **Different service** - production’s, confirmed from the requests, not assumed from the address.
+3. **The counts**, per spec: failed all three tries at 3:45 PM against dev, and what they do now.
+
+**If anything fails here, that is a different matter entirely** - it would be a real fault in this build against a healthy service, and it stops the release. Report it at once, with the message and whether it failed all three tries, and start no fix.
+
+**Then stop the dev server properly.** `docker stop` kills it - Nx’s serve does not exit inside the ten-second grace - so whatever you do, clear `.vite` and `.vite-temp` afterwards with the command above, or you leave the next start in any checkout hanging.
+
+**b7 step 2 still stands** for whenever the GIS team finish their restore: it is the cheaper proof and worth having as well, but it is no longer what the release waits on.
+
 ## Batch b7 (aggiemap: are the TS parking services broken on production too, and then the tag proof; 7 December 2026, from `work (aggiemap)`) (Urgent) - **next**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. Keep the `wt-b4` worktree at `af397cf6d`; step 2 runs from it.
