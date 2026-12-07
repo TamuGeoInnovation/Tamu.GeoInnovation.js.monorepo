@@ -41,7 +41,9 @@ describe('a choice in a trip stop search on a phone', () => {
     // The search bar is left as an element: what is asked here is what the component does with a choice.
     TestBed.overrideComponent(OmnisearchComponent, { set: { imports: [AsyncPipe], schemas: [CUSTOM_ELEMENTS_SCHEMA] } });
 
-    const component = await (await RouterTestingHarness.create()).navigateByUrl(`/map/m/search/${stop}`, OmnisearchComponent);
+    const component = await (
+      await RouterTestingHarness.create()
+    ).navigateByUrl(`/map/m/search/${stop}`, OmnisearchComponent);
 
     component.handleResult(selection);
 
@@ -82,7 +84,9 @@ describe('a choice in a trip stop search on a phone', () => {
         attributes: { bldgname: 'Memorial Student Center', number: '0454' },
         geometry: { type: 'point', x: -96.3415, y: 30.6123, spatialReference: { wkid: 4326 } }
       } as unknown as esri.Graphic,
-      result: { breadcrumbs: { source: { source: 'building' }, value: 'msc' } } as unknown as SearchSelection<esri.Graphic>['result']
+      result: {
+        breadcrumbs: { source: { source: 'building' }, value: 'msc' }
+      } as unknown as SearchSelection<esri.Graphic>['result']
     });
 
     const point = await chooseInStopSearch(0, building);
