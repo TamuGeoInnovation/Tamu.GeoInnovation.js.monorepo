@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- Nothing. Listening.
+- **Batch b7.** **Step 1 done, 3:52 PM: production is unaffected.** All 14 TS services passed `service-metadata` on production (90 passed, 8 skipped retired): production reads them from `arc.ts.tamu.edu`, development from `gis.dev.tamu.edu`. Filed #4138 (Bug, High, Aggiemap, Todo). The register row is on `fork/docs/4138-dev-ts-parking-layers` (`314ad88b5`), ready for a pull request. **Step 2, since 3:55 PM:** polling every two minutes for the dev TS services to list their layers again; then the re-runs from `wt-b4` at `af397cf6d`.
 
 ## Finished
 - **Batch b4 (the release tier on the 7 December dev build, `af397cf6d`)** (report `laptop/reports/2026-12-07-b4.md`), finished about 3:45 PM Central, report 3:49 PM: **not a pass**. Of 1,256: 1,096 passed, 27 failed all three tries, 33 flaky, 100 skipped, 1.7 h. None of the 27 is moved by a merged change: 21 are the dev GIS server's TS parking services (layers gone or 400 since this morning's nightly), 4 are #4102's micromobility routes, and 2 are `@heavy` building clicks that also failed this morning. **The phone back link is 6 of 6 green.** `/events.ics` is served as `text/calendar`. Nothing tagged.
