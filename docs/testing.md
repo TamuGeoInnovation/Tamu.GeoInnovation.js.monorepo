@@ -75,29 +75,15 @@ with the number of maps and services.
 
 ### What it checks
 
-The counts are a snapshot: **1,139 tests, measured on 26 November 2026** in the release tier that cleared
-the [26 November release](releases/2026-11-26.md): 1,068 passed, **0 failed**, 1 flaky and 70 skipped, 3:41 PM
-to about 4:04 PM US Central, 22 minutes 44 seconds, on a machine with nothing else running.
+The counts are a snapshot: **1,256 tests, measured on 7 December 2026** in the release tier run for the [7 December release](releases/2026-12-07.md): 1,096 passed, 27 failed, 33 flaky and 100 skipped, 2:02 PM to about 3:45 PM US Central, 1.7 hours at six workers.
 
-**This is the first release tier with no failures.** The release before it had nine and the one before that
-eighteen, so the figure worth recording is not only the count but that every one of those was traced and
-closed rather than retried through. The deterministic check that kept the tier red - a basemap whose URL is a
-literal address rather than a campus constant (#3416) - is fixed and closed.
+**This run did not clear the build, and that is the fact worth recording.** None of the 27 was this build: 21 were fourteen TS parking services on the **development** GIS server, broken underneath the run by a database restore testing an SDE upgrade ([#4138](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4138)); 4 were the known flaky micromobility routes ([#4102](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4102)); and 2 had already failed that morning’s nightly on the previous build. Production’s copies of those services were checked the same afternoon and all fourteen passed first try.
 
-**The two that failed on a quiet machine passed here, and #3369 is still open.** #3513 consolidated ten
-hand-written waits into one "finished drawing" helper, which raised the popup wait from 60 seconds to 90 and
-is the likely reason the Lot 100g popups passed; the layer-order budget was already 90 seconds and is
-unchanged. So this run is evidence and not a fix: #3369 also asks for a timeout that says which condition ran
-out, so a slow draw can never read as a wrong layer order, and for an answer to why these event maps keep
-updating for 20 to 60 seconds after their data has arrived. Neither has been done.
+**What cleared the build was a second run against production’s services**, serving the same commit locally so that the TS host resolved to Transportation’s rather than the development server: the same 21 checks passed. See the [release notes](releases/2026-12-07.md#the-dev-run-that-cleared-it).
 
-The one flaky test was `service-metadata.spec.ts` fetching a basemap layer's `?f=json`, which timed out at 30
-seconds and succeeded on retry. The same layer did the same in the run before it: a slow GIS server, not the
-maps and not the suite. One expected failure is counted as a pass (`mobile.spec.ts:220`, #71).
+**The suite grew by 117 tests since 26 November** (1,139 to 1,256), over 333 pull requests and two release cycles.
 
-**The run is also an hour and a half shorter than it was two days ago** - 23 minutes against 1.4 hours - which
-is the release cadence rather than a faster suite: 156 pull requests over two days instead of 236 over three
-weeks (#3411), so far less had changed and far fewer services were being hammered at once.
+The previous snapshot, **1,139 tests on 26 November 2026**, was the first release tier with no failures at all: 1,068 passed, 0 failed, 1 flaky and 70 skipped in 22 minutes 44 seconds. That run is described in the [26 November release](releases/2026-11-26.md); the deterministic check that had kept the tier red (#3416) was fixed before it.
 
 This tier covers both environments, so it is not a dev-only figure as snapshots before 30 October were.
 Production lists fewer maps than dev, so it runs fewer; the bus routes run as one test each on dev (#1473).
