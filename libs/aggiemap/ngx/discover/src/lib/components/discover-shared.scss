@@ -78,7 +78,13 @@
   // crumb - which meant the element that became "Back" depended on how many crumbs a page had, and
   // on All Maps that was the crumb labelled "Aggie Map". One element then had to be both a named
   // destination on desktop and a relative "go back" on a phone, and those want different targets.
-  & > p.breadcrumb-back {
+  //
+  // The class is named twice on purpose (#4113). Each caller also hides this crumb on wide screens with
+  // `.breadcrumbs > p.breadcrumb-back { display: none }`, written after its include, and a media query adds no
+  // specificity: where the include sits in `.breadcrumbs` alone, the two rules tie and the hide wins on source order,
+  // so the section pages had no back link on a phone. One class more makes this rule outweigh that hide however deeply
+  // a caller nests the include, so a new caller is safe without knowing.
+  & > p.breadcrumb-back.breadcrumb-back {
     display: block;
     color: $aggie-maroon;
 
@@ -107,7 +113,7 @@
       &::before {
         // Literal characters rather than the Sass escapes 2039 and 00a0: passed through Sass those
         // rendered as visible text, once as a stray digit and once as "a0".
-        content: 'â€¹Â Back';
+        content: '‹ Back';
         font-size: 0.9rem;
       }
     }
