@@ -89,6 +89,45 @@ Post the result **on [PR 4120](https://github.com/TamuGeoInnovation/Tamu.GeoInno
 
 **Do not merge it and do not mark anything ready.** The merge is the maintainer’s.
 
+## Batch b7 (aggiemap: are the TS parking services broken on production too, and then the tag proof; 7 December 2026, from `work (aggiemap)`) (Urgent) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. Keep the `wt-b4` worktree at `af397cf6d`; step 2 runs from it.
+
+**The maintainer decided both of these on 7 December, about 4 PM Central** (1a and 2a): find out whether production is affected before anything else, and **hold the dev tag** until the services answer and the failing specs are re-run. He tags nothing until then.
+
+### 1. First, and urgently: is production affected?
+
+Your b4 report found 14 TS parking services answering `countQuery returned error 400`, two listing no layers at all, and one layer `404 Layer not found`. **If those are the services production uses, parking is broken for visitors right now**, and it has nothing to do with today’s release. Nobody has established which it is. This chat could not check by hand - `arc.ts.tamu.edu` answers an anonymous request `Token Required`.
+
+```bash
+test/smoke/aggiemap/run-local.sh production one service-metadata
+```
+
+**Report this the moment you have it**, ahead of everything else below, and say plainly which of the two it is:
+
+- **Production answers normally** - a development-server fault, the release decision is unaffected, and it is a request to the GIS team rather than an incident.
+- **Production fails the same way** - that is a live fault visitors are seeing, and it outranks the release. Say so in one line and stop; the maintainer decides what happens next.
+
+Whichever it is, **a difference between the two servers goes in the register** ([`docs/gis-service-differences.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/gis-service-differences.md)) **with its kind**, and this one is the GIS team’s rather than ours. File the issue with what you measured - the service names, the exact error, the counts, and the time in Central. Do not rename a field or edit a definition to work around it: of the four faults in one week that looked like a field rename, not one was.
+
+### 2. Then the cheap proof for the tag, once the services answer again
+
+Poll until the TS services list their layers again, then, **from the kept worktree at `af397cf6d`**:
+
+```bash
+test/smoke/aggiemap/run-local.sh development one service-metadata
+```
+
+If that passes, run the other specs the 21 failures sat in - night parking search, the parking-spaces checks, the break-summer popup, and `layer-in-view` on move-out, construction-map and hs-graduation - the same way, one at a time. **Together those are the proof that the 21 were the GIS server and not the build.** The maintainer did not ask for a second full release tier: it would re-run 1,229 tests that already passed, for another 1.7 hours.
+
+**Report the before and after plainly**: failed all three tries at 3:45 PM, passes now, same build, same worktree, only the service changed. That sentence is what the dev tag rests on.
+
+### 3. What is not in this batch
+
+- **#4102** (micromobility, 4 of the 27) is the known flaky and needs nothing here.
+- **`@heavy` building-clicks** on avp-parking and nsc-parking (2 of the 27) failed in this morning’s nightly on the **old** build, so they predate today. Worth its own issue if one is not already open - say which, do not start on it.
+- **Do not tag anything, and do not touch production.** The `dev-*` tag, the promotion and the `prod-*` tag are the maintainer’s.
+
 ## Batch b4 (aggiemap: the release tier on the 4 December dev build, once it lands; 4 December 2026, from `work (aggiemap)`) (High) - **after b3**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout, and run the suite from a worktree at the commit the build came from. No sign-in needed.
