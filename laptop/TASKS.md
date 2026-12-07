@@ -103,6 +103,10 @@ curl -s -I https://dev.aggiemap.tamu.edu/index.html | grep -i last-modified
 
 **Every two minutes, and start only when it is later than the 1 December build.** Say in `STATUS.md` that you are waiting and what for. **A run against the old build is worse than no run**, because it reads as a result. If nothing has changed after an hour, say so and keep waiting rather than running.
 
+**7 December, 1:35 PM Central: the build is on its way.** The seven pull requests are merged and `development` is now **`af397cf6d`** (4115, 4116, 4119, 4120, 4123, 4122, 4124). The maintainer has started the build, so the next poll that moves is the one to act on; take your worktree at `af397cf6d` unless something else has merged by then, in which case take whatever the build was cut from and say which.
+
+**Four of those seven changed `package-lock.json`.** Your Playwright run does not install from it, so this does not affect the smoke suite - but if you start the AggieMap dev server here afterwards, its `tamu-js-dev-nm` volume is now behind the lock and needs `npm ci` again before it is trusted.
+
 ### 2. Then the release tier, on dev
 
 ```bash
