@@ -1,7 +1,54 @@
 # Laptop: current tasks
 
 
-## Batch b5 (aggiemap: Dependabot PR 4120, cross-spawn 7.1.2; 5 December 2026, from `work (aggiemap)`) (Medium) - **now, while b4 waits**
+## Batch b6 (aggiemap: Monday’s three Dependabot pull requests; 7 December 2026, from `work (aggiemap)`) (Low) - **now, while b4 waits**
+
+**Why this comes first in the file.** b4 remains the higher priority and remains blocked on a dev build only the maintainer starts - nothing since Friday afternoon. **If the build lands mid-check, finish the check you are in, then do b4**, then come back to the rest of this. Do not abandon a running check.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. **One check at a time, 16 GiB** - these are three separate checks run one after another, never together. No sign-in needed.
+
+### The three, in this order
+
+| PR | Issue | What moves | Why this order |
+| --- | --- | --- | --- |
+| [4123](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4123) | [#4126](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4126) | `eslint` 10.15.0→10.16.0, `eslint-config-prettier` 10.1.8→10.1.9 | Smallest, and a new ESLint minor failing lint is the quickest thing to find out |
+| [4122](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4122) | [#4125](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4125) | the eight `nx` packages, 24.0.7→24.1.0 | Moves the build tool itself, so run it while you are watching |
+| [4124](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4124) | [#4127](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4127) | ten patches and minors, including `maplibre-gl` and `swiper` | Needs a look at a map as well as a check |
+
+**Every one is a patch or a minor. There is no major in this batch**, so none of them is the maintainer’s separate decision, and the seven-day cooldown is already applied by `.github/dependabot.yml`. Each issue holds the full reasoning - read it rather than inferring the risk from the version numbers.
+
+### For each one
+
+```bash
+gh pr checkout <n> -R TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo
+scripts/check-in-volume.sh <branch>
+```
+
+`affected`, not a project list: these are dependency changes, not bug fixes. The script runs `npm ci` from the committed `package.json` and `package-lock.json` alone whenever either changes, which is the thing that catches a lock CI would refuse. **Read the log’s own `Exit N` line**, not the wrapper’s.
+
+Then the **lock diff**:
+
+```bash
+git diff origin/development...HEAD -- package-lock.json
+```
+
+**Only the named packages and their own dependencies may move.** Anything else that shifted is the finding - [#2112](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2112) is the case where a regenerated lock silently undid five packages’ updates and every check still passed, because nothing was broken, only not updated. For 4122, also confirm **all eight came out at 24.1.0**: a split where the runner is one version and a plugin another produces executor errors that read as a misconfigured target.
+
+### The one extra thing, for 4124 only
+
+`maplibre-gl` draws maps and `swiper` is the GIS Day carousel. **A minor in either can move what is on screen without failing a single test** - that is the class of change `tools/visual-baselines` exists for. So after 4124’s check passes, **look at a map**: the dev server on this branch, or the deployed dev site compared against it, whichever is cheaper for you. Say plainly in the report whether you looked and what you saw, or that you could not. "The check passed" does not answer this question and must not be reported as though it did.
+
+### What to report
+
+**A comment on each pull request** with its own result: the check’s exit line, the project counts per target, the lock diff’s verdict in one line, and the elapsed time. For 4124, the map as well.
+
+**If one fails, do not stop the batch** - report it and carry on to the next. Three independent changes; one bad lock does not say anything about the other two. And if ESLint 10.16.0 fails lint on code nobody touched, **that is a finding, not a rule to disable**: send back the file and the rule name.
+
+Then one report in `laptop/reports/` covering all three, and "work report ready: <file>".
+
+**Do not merge anything and do not push to any of these branches.** They are Dependabot’s, on `TamuGeoInnovation`, and it rewrites them on every rebase. The merges are the maintainer’s.
+
+## Batch b5 (aggiemap: Dependabot PR 4120, cross-spawn 7.1.2; 5 December 2026, from `work (aggiemap)`) (Medium) - **done, result on the pull request**
 
 **Why this comes first in the file.** b4 is still the higher priority, but it is blocked on a dev build that only the maintainer starts, and that has not happened in 24 hours. This is work you can do now. **If the dev build lands while this check is running, finish this check, then do b4** - one check at a time on your machine, and a build does not go stale in half an hour.
 
