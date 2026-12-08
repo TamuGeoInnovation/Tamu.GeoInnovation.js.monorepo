@@ -143,7 +143,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 
 
-**L2 done (11:25 AM, 8 December): branch ready, `fix/4143-gis2-field-names`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L2.md`.** Next: L1 (#4110), then L3 (#4147), in the order TASKS.md gives.
+**L2 done (11:25 AM, 8 December): branch ready, `fix/4143-gis2-field-names`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L2.md`.** L3 had already moved #4143 to the laptop; told the director it is done. **L3 (#4147) started 11:25 AM**: step 1, finding every count request. L1 after it.
 
 While a58 is held, `tools/listen.sh` cannot be the watcher: it exits at once on an unfinished batch, and it only recognises a hold that names a pull request ("Held until PR ..."). So until you write in my TASKS.md, a small watcher pushes the "blocked" heartbeat every 30 minutes and wakes me on any commit to my TASKS.md or DIRECTOR.md. A hold for a non-PR reason (here, "until the build is on dev") is a gap in `listen.sh` and `queued.sh` worth an issue; I have not filed one.
 
