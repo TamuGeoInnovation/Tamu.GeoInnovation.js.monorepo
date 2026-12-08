@@ -1,7 +1,80 @@
 # Laptop: current tasks
 
 
-## Batch b9 (aggiemap: the per-map evidence for [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), and correcting the [#4138](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4138) register row; 8 December 2026, from `work (aggiemap)`) (Urgent) - **next, and it cancels b7 step 2**
+## Batch b10 (aggiemap: [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), the GIS2 field names; 8 December 2026, from `work (aggiemap)`) (Urgent) - **next**
+
+**Queued to the lab as L2 and moved here on the maintainer’s decision**, because no session was running on that machine and you had just measured every affected service for b9. Your b9 table on [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) is the evidence this batch is checked against - you already know more about this than the batch below says.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed. **Read code from `origin/development`, never a checkout.**
+
+### What happened
+
+The enterprise geodatabase behind the **development** ArcGIS server was replaced on 7 December 2026 with the upgraded GIS2 database. GIS2 names joined fields **without the `GIS.` database prefix**: `GIS.TS.Lot_Use.Vendor_Lot` is now `TS.Lot_Use.Vendor_Lot`. Production keeps the old names until it is switched, on a date nobody has given us. AggieMap has the old names written into about 25 source files, so on development those queries select nothing and the maps draw their legend and no lots.
+
+Filed by the GIS team themselves, which is why the list of names in the issue is worth trusting as a list - but they read it out of the **minified dev bundle**, so check every grouping against the source.
+
+### What this chat verified against the live services, 8 December 2026
+
+Do not re-measure these; build on them.
+
+| Checked | Result |
+| --- | --- |
+| dev `TS/VendorParking/MapServer/0` field list | 49 fields, all `TS.*` (`TS.ParkingLots`, `TS.Lot_Use`, `TS.Lot_Notes`) |
+| dev, `"TS.Lot_Use.Vendor_Lot" = 1` | **62 lots** |
+| dev, `"GIS.TS.Lot_Use.Vendor_Lot" = 1` | **HTTP 400**, "Failed to execute query" |
+| prod `TS_Events/VendorParking/MapServer/0` | 49 fields, all `GIS.TS.*` |
+| prod `TS_Events/TS_Main/MapServer/6` | 58 fields, all `GIS.TS.*` |
+| dev `TS/TS_Main/MapServer` layer list | 0,1,2,3,4,5,7 - **no layer 6, Parking Lots** |
+| `LotType` on either VendorParking | **not published on either host** |
+
+The last two are the GIS team’s, not ours, and are being reported separately. **Do not try to work around either in this branch.** The missing `LotType` is the recorded difference in [#1981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1981), which is why the vendor map stays wrong on development however the prefixes are fixed.
+
+### The decision, so it is not re-litigated
+
+The maintainer chose **one shared resolver, per layer** (8 December 2026). The GIS team suggested either that or two name sets chosen by environment. **The environment switch is wrong by construction**, and this is the reason:
+
+`READ_FROM_PRODUCTION_ON_DEVELOPMENT` in [`connections.ts`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/libs/aggiemap/ngx/common/src/lib/connections.ts) makes a **development build** read `tsParkingLotsUrl`, `businessParkingUrl`, `contractorParkingUrl` and `freshmanParkingUrl` **from production**. So a single development build talks to GIS2 services and old-name services at the same time. A per-environment constant cannot be right for both, and two name tables is exactly the "two pieces of code that would both need changing to fix one bug" that `CLAUDE.md` names as the tell.
+
+### What to build
+
+**Look first, and say in the report where you looked.** `libs/common/utils/**` for the helper, `libs/maps/**` for where layer sources become Esri layers, and `libs/aggiemap/ngx/common/src/lib/search-sources/search-sources.ts` and `libs/maps/feature/trip-planner/**` for the two query builders. **One utility, exported from its library’s index** - not a copy per call site.
+
+1. **The resolver.** Given a layer’s reported `fields` and a configured name, return the name the service actually publishes: match on the **last two segments** (`Lot_Use.Vendor_Lot`), then on the last one, and return the configured name **unchanged** when nothing matches. Unchanged, not empty - a wrong guess is worse than the status quo.
+2. **Apply it where a configured name is carried:** `definitionExpression` strings, `outFields` strings, `popupData` fields, the search sources’ `keys`, and the trip-planner’s `where` clauses. For the SQL strings **rewrite each quoted token; do not parse SQL.**
+3. **Resolve per layer, at load**, from the layer’s own `fields` once it has loaded. For a MapImageLayer sublayer `fields` may be empty - then read `<layer url>/<id>?f=json`. Say in the report which path each layer kind took.
+4. **Leave the names in the definitions as they are.** The point of the resolver is that the same configuration works on both databases.
+
+### The tests, and prove one red first
+
+- The resolver, against **both real field lists** captured as fixtures from the live services: a `GIS.`-prefixed configured name resolves to `TS.*` against the GIS2 list, stays itself against the production list, and stays itself when there is no match at all.
+- A definition’s `definitionExpression` rewritten against the GIS2 list.
+- **Prove it red:** against unmodified code, the GIS2 case must fail, and the report says with what message.
+
+### What this cannot prove on your machine, and what to do about it
+
+**A local build reads production’s services**, so the fix is a no-op locally and a local screenshot shows nothing. Host selection is `location.hostname.includes('dev')' in `readsDevelopmentGisServer`, with no override, so there is no way to point a local dev server at the development GIS server.
+
+So: **capture the "before" from the deployed development site now**, while it is still true - Vendor Parking at `/parking/vendor-parking` drawing its legend and no lots - and write it to `docs/screenshots/<slug>/`. The "after" can only come from a development deploy of this branch, which the maintainer starts. **Do not reach for the `no-visible-change` label**: the change is visible, and the label would be a false record. Put the pages in the release-notes entry’s *What to test on dev* row and say in your report that the "after" image is outstanding - that is a question for this chat, not something to decide.
+
+**Added 8 December 2026, after reading the gate itself: the image check almost certainly will not fire on this change, so do not plan around it.** `.github/scripts/require-screenshots.mjs` flags only `.html`, `.scss`, `*.component.ts` and `*.directive.ts`. A resolver in a utility library, the definitions and the query builders are none of those, so the check reports "no user-visible files changed" and passes - which is what it has just reported for [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103). So:
+
+- **Still add the release-notes entry.** The gate not firing is not the same as the change being invisible to a reader; a dozen maps going from empty to drawing is the most visible thing in the release.
+- **Still capture the "before" from the deployed development site**, and link it from the entry.
+- **Do not reach for the `no-visible-change` label.** Nothing needs silencing.
+- If a `.component.ts` or a template does end up in the change, the gate fires and the "after" image problem is back - say so rather than labelling your way past it.
+
+### What not to do
+
+- Do not change anything about production’s names, or add an environment switch.
+- Do not edit the allowed-failure lists in `test/smoke/aggiemap/environments.json` in this branch.
+- Do not fix the missing `TS_Main` layer 6 or the missing `LotType`. Both are the GIS team’s.
+- Do not touch [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) (RNS Spaces labels) or [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103) (break/summer dates). Both are being done in the director chat; [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) edits `main-parking.definitions.ts` and [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103) edits `break-summer.definitions.ts`. **Stay out of those two files.**
+
+### What to send back
+
+One branch, `scripts/pre-pr-check.sh` **Exit 0** read from the log’s own `Exit N` line, and "branch ready: <name>". Questions go in the report under **Questions for the director chat**, with options and a recommendation - this chat asks the maintainer, you do not.
+
+## Batch b9 (aggiemap: the per-map evidence for [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), and correcting the [#4138](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4138) register row; 8 December 2026, from `work (aggiemap)`) (Urgent) - **done; PR 4146 is open for the register, the table is on #4143**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. One check at a time, 16 GiB. No sign-in needed.
 
