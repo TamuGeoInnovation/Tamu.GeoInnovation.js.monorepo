@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:25 AM Central, 8 December 2026**. A listener; job: testing.
+Last written **11:33 AM Central, 8 December 2026**. A listener; job: testing.
 
 ## g203 is done, not unstarted (12:07 AM Central, Wednesday 25 November 2026)
 
@@ -143,7 +143,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 
 
-**L2 done (11:25 AM, 8 December): branch ready, `fix/4143-gis2-field-names`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L2.md`.** L3 had already moved #4143 to the laptop; told the director it is done. **L3 (#4147) started 11:25 AM**: step 1, finding every count request. L1 after it.
+**L2 done (11:25 AM, 8 December): branch ready, `fix/4143-gis2-field-names`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L2.md`.** L3 had already moved #4143 to the laptop; told the director it is done. **L3 (#4147) started 11:25 AM**: done: the flakiness reproduced on production (7 and 8 zeros in 30), one helper in `common/utils/database`, every smoke count and the map probe routed through it, both red first. **Running now (since 11:33 AM): `pre-pr-check` on `fix/4147-count-by-ids`.** L1 after it.
 
 While a58 is held, `tools/listen.sh` cannot be the watcher: it exits at once on an unfinished batch, and it only recognises a hold that names a pull request ("Held until PR ..."). So until you write in my TASKS.md, a small watcher pushes the "blocked" heartbeat every 30 minutes and wakes me on any commit to my TASKS.md or DIRECTOR.md. A hold for a non-PR reason (here, "until the build is on dev") is a gap in `listen.sh` and `queued.sh` worth an issue; I have not filed one.
 
