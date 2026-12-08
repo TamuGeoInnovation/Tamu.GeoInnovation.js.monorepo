@@ -33,9 +33,10 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- **Batch b9 (#4143's per-map field evidence, and correcting the #4138 register row), since 10:46 AM 8 December.** **Step 1 done, 10:54 AM:** the table is on #4143 (comment 7524216542). On the seven dev lot layers that exist, dropping `GIS.` returns production's rows; **ten more lot layers are not on dev at all** (plus `TS_Main/6`), filed as **#4144** (Bug, High, Aggiemap, Todo). Every reading taken six times: dev gives different answers to the same request, and production's count-only answers are `0` about one time in six. **Step 2, since 10:57 AM:** the register correction on `docs/4145-register-gis2-fields` (#4145, Task, Medium), running `scripts/pre-pr-check.sh`.
+- Nothing. Listening.
 
 ## Finished
+- **Batch b9 (#4143's per-map field evidence, and correcting the #4138 register row)** (report `laptop/reports/2026-12-08-b9.md`), 10:46 to 11:00 AM: **branch ready: `docs/4145-register-gis2-fields`** (`864933dad`, #4145), `pre-pr-check` Exit 0. The table is on #4143: on the seven dev lot layers that exist, dropping `GIS.` returns production's rows; **ten more lot layers are not on dev at all** (plus `TS_Main/6`), filed as **#4144** (Bug, High). Every reading taken six times: dev answers the same request differently, and production's count-only answers are `0` about one time in six. Three questions.
 - **Batch b7 (TS parking on production, then the tag proof).** Step 1 done 7 December, 3:52 PM: production is unaffected; filed #4138. **Step 2 cancelled 8 December 10:46 AM by b9:** the services were not being restored; the development geodatabase moved to GIS2, which drops the `GIS.` prefix (#4143). Poll stopped.
 
 ## Finished
