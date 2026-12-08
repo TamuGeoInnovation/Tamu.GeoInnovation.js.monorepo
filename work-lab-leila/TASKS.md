@@ -54,6 +54,13 @@ The maintainer chose **one shared resolver, per layer** (8 December 2026). The G
 
 So: **capture the "before" from the deployed development site now**, while it is still true - Vendor Parking at `/parking/vendor-parking` drawing its legend and no lots - and write it to `docs/screenshots/<slug>/`. The "after" can only come from a development deploy of this branch, which the maintainer starts. **Do not reach for the `no-visible-change` label**: the change is visible, and the label would be a false record. Put the pages in the release-notes entry’s *What to test on dev* row and say in your report that the "after" image is outstanding - that is a question for this chat, not something to decide.
 
+**Added 8 December 2026, after reading the gate itself: the image check almost certainly will not fire on this change, so do not plan around it.** `.github/scripts/require-screenshots.mjs` flags only `.html`, `.scss`, `*.component.ts` and `*.directive.ts`. A resolver in a utility library, the definitions and the query builders are none of those, so the check reports "no user-visible files changed" and passes - which is what it has just reported for [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103). So:
+
+- **Still add the release-notes entry.** The gate not firing is not the same as the change being invisible to a reader; a dozen maps going from empty to drawing is the most visible thing in the release.
+- **Still capture the "before" from the deployed development site**, and link it from the entry.
+- **Do not reach for the `no-visible-change` label.** Nothing needs silencing.
+- If a `.component.ts` or a template does end up in the change, the gate fires and the "after" image problem is back - say so rather than labelling your way past it.
+
 ### What not to do
 
 - Do not change anything about production’s names, or add an environment switch.
