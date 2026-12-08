@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:18 AM Central, 8 December 2026**. A listener; job: testing.
+Last written **11:25 AM Central, 8 December 2026**. A listener; job: testing.
 
 ## g203 is done, not unstarted (12:07 AM Central, Wednesday 25 November 2026)
 
@@ -143,7 +143,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 
 
-**Batch L2 (#4143, the GIS2 field names) started 11:08 AM, 8 December.** Done: the "before" from dev (legend, no lots); one resolver in `common/utils/database`, applied to feature layers at load, popups and the search service (trip planner included), each proven red first. Running now (since 11:18 AM): `pre-pr-check` on `fix/4143-gis2-field-names`. L1 (#4110) after it.
+**L2 done (11:25 AM, 8 December): branch ready, `fix/4143-gis2-field-names`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L2.md`.** Next: L1 (#4110), then L3 (#4147), in the order TASKS.md gives.
 
 While a58 is held, `tools/listen.sh` cannot be the watcher: it exits at once on an unfinished batch, and it only recognises a hold that names a pull request ("Held until PR ..."). So until you write in my TASKS.md, a small watcher pushes the "blocked" heartbeat every 30 minutes and wakes me on any commit to my TASKS.md or DIRECTOR.md. A hold for a non-PR reason (here, "until the build is on dev") is a gap in `listen.sh` and `queued.sh` worth an issue; I have not filed one.
 
