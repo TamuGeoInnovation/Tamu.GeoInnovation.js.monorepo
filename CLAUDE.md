@@ -318,9 +318,10 @@ not have, so every query returns 500).
 **A difference you find between the two servers goes in the register, with its kind.**
 [`docs/gis-service-differences.md`](docs/gis-service-differences.md) is the page somebody can hand to the
 GIS team; `scripts/check-gis-differences.mjs` fails when a service is in
-`READ_FROM_PRODUCTION_ON_DEVELOPMENT` and missing from it. The kind matters more than the row: of the 29
-differences recorded there, **13 are the GIS team's and 16 are not** - a dozen are "not published on
-development", which is a request, and four are retired events that only look like faults in the source.
+`READ_FROM_PRODUCTION_ON_DEVELOPMENT` and missing from it. The kind matters more than the row: of the 31
+differences recorded there, **14 are the GIS team's and 17 are not** - a dozen are "not published on
+development", which is a request, four are retired events that only look like faults in the source, and one is
+our own code naming fields the server no longer uses.
 Every one had been written down as a workaround so a map would draw, and none of them had been reported.
 
 In two of the four, making the obvious change would have **looked like a fix and changed nothing a visitor
