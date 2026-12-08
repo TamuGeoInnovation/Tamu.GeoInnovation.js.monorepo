@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **12:20 PM Central, 8 December 2026**. A listener; job: testing.
+Last written **12:22 PM Central, 8 December 2026**. A listener; job: testing.
 
 ## I have been asking the maintainer for approvals, which DIRECTOR.md forbids (11:39 AM Central, 8 December 2026)
 
@@ -157,7 +157,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
   - the built-in browser is not signed in to GitHub.
 
 ## Running now
-**12:20 PM Central, 8 December: working on your answers to Q-L1-1, Q-L1-2, Q-L3-1 and Q-L3-2.** **L1 register row: branch ready**, `docs/4110-poi-register`, `pre-pr-check: Exit 0`; it closes the new #4151, and #4110 stays open (see `reports/2026-12-08-L1.md`). **Q-L3-2:** (a) left as it is; (b) filed as **#4152** (Priority Medium, as you set). **Q-L3-1:** filed **#4154** (Bug, Priority High, links #4147); the fix and its before/after images are on `fix/4154-legend-count-by-ids`, stacked on #4147's branch, and its pre-PR check is running now.
+**12:22 PM Central, 8 December: done with your answers to Q-L1-1, Q-L1-2, Q-L3-1 and Q-L3-2.** **L1 register row: branch ready**, `docs/4110-poi-register`, `pre-pr-check: Exit 0`; it closes the new #4151, and #4110 stays open (see `reports/2026-12-08-L1.md`). **Q-L3-2:** (a) left as it is; (b) filed as **#4152** (Priority Medium, as you set). **Q-L3-1:** filed **#4154** (Bug, Priority High, links #4147); the fix and its before/after images are on `fix/4154-legend-count-by-ids`, stacked on #4147's branch, and its pre-PR check is running now.
 
 
 
