@@ -13,7 +13,55 @@
 
 **One thing the director chat needs from you:** your message to it is being held undelivered - the two sessions are in different permission modes, which only the maintainer can resolve. Put anything you need said into `work-lab-leila/STATUS.md` and your report instead; those are read every turn.
 
-## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+## Batch L3 (aggiemap: [#4147](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4147), the half that is ours - ask for ids, not counts; 8 December 2026, from `work (aggiemap)`) (High) - **next, ahead of L1**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check. Read code from `origin/development`, never a checkout. One check at a time on your machine, 16 GiB. No sign-in needed.
+
+### What is wrong
+
+**Transportation's production services answer `returnCountOnly` with `0` about one request in seven**, with no error, while the data is fine. Two machines measured it independently on 8 December 2026:
+
+| Production service | `returnCountOnly=true&where=1=1` | `returnIdsOnly=true&where=1=1` |
+| --- | --- | --- |
+| `TS_Events/RetireeParking/MapServer/0` | `44` 21 of 24, **`0` 3 of 24** | 44 ids, 12 of 12 |
+| `TS_Events/VendorParking/MapServer/0` | `62` 21 of 24, **`0` 3 of 24** | 62 ids, 12 of 12 |
+| `TS_Events/TS_Main/MapServer/6` | `244` **24 of 24** | 244 ids, 12 of 12 |
+
+A separate 80-request run on `RetireeParking/0` gave `44` 67 times and `0` 13 times, with the same query returning 44 **features** 40 of 40 times.
+
+**So it is not the server and not the data.** `TS_Main/6` is clean, and `returnIdsOnly` was right **76 of 76** times across both machines. It is the count-only path on the joined single-layer services, and it returns `0` rather than an error - the worst possible answer, because nothing downstream can tell it from an empty layer. This is **production**, on the old geodatabase; it has nothing to do with the GIS2 move and has probably been true for a long time.
+
+### Your half, and it does not wait for the GIS team
+
+The maintainer decided on 8 December 2026 that this is filed as one issue with two halves. The GIS team get the report. **You change our side so our own checks stop being flaky**: anything of ours that needs a feature count from these services asks for **`returnIdsOnly` and takes the length**, not `returnCountOnly`.
+
+1. **Find every place we ask for a count.** Start with the smoke suite (`test/smoke/aggiemap/`, where `countQuery` and the parking-spaces checks live) and then the application - a definition or service doing the same counts as much as a test does. **Say in the report where you looked and what you found**, including places you decided to leave alone and why.
+2. **Route them through one helper**, not a change per call site. Look first in the smoke suite’s own shared modules and in `libs/common/utils/**`; if the application has call sites too, the helper belongs somewhere both can reach. `CLAUDE.md`’s standing rule: no one-offs, and the tell is two pieces of code that would both need changing to fix one bug.
+3. **Leave the behaviour identical apart from the request.** Same numbers, same assertions. A check that counted 44 still counts 44; it just gets there by asking for ids.
+
+### Prove it, and this one is provable
+
+**Prove the flakiness first, before the change**, against production, and put the numbers in the pull request: a loop of 24 or more `returnCountOnly` requests on `RetireeParking/0` and `VendorParking/0` showing zeros, and the same loop with `returnIdsOnly` showing none. That is the regression test’s evidence, and it is the sort of fault that is easy to assert away rather than demonstrate.
+
+**Then a unit test on the helper**, so it cannot quietly go back: a fake answering `0` for a count and the real ids for the same query, and the helper returning the true number. Prove it red against the unfixed code first and say with what message.
+
+**Do not add a retry.** Retrying a wrong `0` hides it and makes the suite slower; asking a different question that is right every time is the fix.
+
+### Stay out of these
+
+| File or area | Who | For |
+| --- | --- | --- |
+| the field-name resolver, the definitions, `SearchService`, `resolvePopupData` | the laptop, batch b10 | [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) |
+| `docs/gis-service-differences.md` | PR 4146, open | [#4145](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4145) |
+| `main-parking.definitions.ts` | the director chat | [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) |
+
+**[#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) is not yours.** You started it as L2 this morning; it moved to the laptop. If you have notes on where configured field names are carried, put them in your report - the laptop will be pointed at them - but write no code for it.
+
+### What to send back
+
+One branch, `scripts/pre-pr-check.sh` **Exit 0** read from the log’s own `Exit N` line, and "branch ready: <name>". The before-and-after request numbers go in the pull request body. Questions go in the report under **Questions for the director chat**, with options and a recommendation - this chat asks the maintainer, you do not.
+
+## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **after L3**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
