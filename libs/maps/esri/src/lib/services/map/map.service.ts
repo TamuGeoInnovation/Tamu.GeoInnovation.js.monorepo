@@ -35,6 +35,7 @@ import {
   serviceClassRenderer
 } from './portal-symbology';
 import { rendererWithMinimumMarkerSize } from './minimum-marker-size';
+import { FieldNamedLayer, resolveLayerFieldNames } from './layer-field-names';
 import { sizePictureMarker } from './picture-marker-size';
 import { applyStyleLayerChanges, BaseLayerConstructors, makeBaseLayer, StyleLayerChanges } from './basemap-layers';
 
@@ -420,6 +421,7 @@ export class EsriMapService {
         this.applyPortalItemSymbology(layer, source);
         this.applyMinimumMarkerSize(layer, (source as LayerSource).minimumMarkerSize);
         this.applyServiceLayerName(layer, (props as { title?: unknown }).title);
+        this.applyServiceFieldNames(layer);
         return layer;
       });
     } else if (source.type === 'map-image') {
@@ -790,6 +792,22 @@ export class EsriMapService {
       })
       .catch(() => {
         // Nothing loaded, so there is no name to take; the load failure is reported where it happens.
+      });
+  }
+
+  /**
+   * The field names the definition gave the layer, resolved against the fields its service reports, once it has
+   * loaded (#4143). A feature layer reports its own `fields` on load, so no further request is made. A layer that fails
+   * to load keeps the names it was given.
+   */
+  private applyServiceFieldNames(layer: esri.FeatureLayer): void {
+    layer
+      .when()
+      .then(() => {
+        resolveLayerFieldNames(layer as unknown as FieldNamedLayer);
+      })
+      .catch(() => {
+        // Nothing loaded, so there are no fields to resolve against; the load failure is reported where it happens.
       });
   }
 

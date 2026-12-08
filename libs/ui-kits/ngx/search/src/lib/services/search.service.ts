@@ -1,11 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ReplaySubject, Observable, BehaviorSubject, forkJoin, of, from } from 'rxjs';
-import { toArray, concatMap, switchMap, catchError, map } from 'rxjs/operators';
+import { toArray, concatMap, switchMap, catchError, map, shareReplay } from 'rxjs/operators';
 
 import { EnvironmentService } from '@tamu-gisc/common/ngx/environment';
 import { getPropertyValue } from '@tamu-gisc/common/utils/object';
-import { CompoundOperator, makeWhere } from '@tamu-gisc/common/utils/database';
+import {
+  CompoundOperator,
+  makeWhere,
+  resolveFieldName,
+  resolveFieldNameList,
+  resolveQuotedFieldNames
+} from '@tamu-gisc/common/utils/database';
 import { makeUrlParams } from '@tamu-gisc/common/utils/routing';
 
 @Injectable({ providedIn: 'root' })
@@ -19,6 +25,9 @@ export class SearchService {
   private _store: ReplaySubject<SearchResult<any>> = new ReplaySubject(1);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public store: Observable<SearchResult<any>> = this._store.asObservable();
+
+  // Each service's published field names, asked once and shared (#4143).
+  private _fields = new Map<string, Observable<ReadonlyArray<string> | undefined>>();
 
   private _searching: BehaviorSubject<boolean> = new BehaviorSubject(false);
   public searching: Observable<boolean> = this._searching.asObservable();
@@ -86,10 +95,17 @@ export class SearchService {
 
     // Generate an array of http get observables
     const requests = sources.map((source, index) => {
-      // Render query with appropriate value.
+      // Render query with appropriate value. Rendered here first, as before, so a source that cannot be queried still
+      // throws at once; and again with the service's own field names when the source names a joined field (#4143).
       const query = this._getUrlQueryParams(options, source, index);
 
-      return this._safeRequest(`${source.url}/${query}`, source.source);
+      return this._fieldsFor(source).pipe(
+        switchMap((fields) => {
+          const resolved = fields ? this._getUrlQueryParams(options, source, index, fields) : query;
+
+          return this._safeRequest(`${source.url}/${resolved}`, source.source);
+        })
+      );
     });
 
     // Create an array of http get observables for those search sources
@@ -129,7 +145,13 @@ export class SearchService {
 
         const query = this._getUrlQueryParams(modifiedOptions, modifiedScoringSource, index);
 
-        return this._safeRequest(`${source.url}/${query}`, `${source.source} (scoring)`);
+        return this._fieldsFor(source).pipe(
+          switchMap((fields) => {
+            const resolved = fields ? this._getUrlQueryParams(modifiedOptions, modifiedScoringSource, index, fields) : query;
+
+            return this._safeRequest(`${source.url}/${resolved}`, `${source.source} (scoring)`);
+          })
+        );
       });
 
     if (options.stateful !== false) {
@@ -339,6 +361,37 @@ export class SearchService {
   }
 
   /**
+   * The fields a source's service publishes, when the source names a joined field and so needs them; otherwise
+   * `undefined`, at once, and nothing is requested (#4143).
+   *
+   * Since 7 December 2026 the development server names a joined field without the database part (`TS.ParkingLots.LotType`)
+   * where production still has it (`GIS.TS.ParkingLots.LotType`), and the search sources and the trip planner's parking
+   * queries name the production form. One development build reads both servers, so the names are resolved against the
+   * service each query is sent to. Asked once per service and shared; a service that does not answer leaves every name
+   * as it was configured, which is how it failed before.
+   */
+  private _fieldsFor(source: SearchSource): Observable<ReadonlyArray<string> | undefined> {
+    if (!namesJoinedField(source.queryParams)) {
+      return of(undefined);
+    }
+
+    const url = source.url.replace(/\/+$/, '');
+    let fields = this._fields.get(url);
+
+    if (!fields) {
+      fields = this.http.get<{ fields?: Array<{ name: string }> }>(`${url}?f=json`).pipe(
+        map((response) => (Array.isArray(response?.fields) ? response.fields.map((field) => field.name) : undefined)),
+        catchError(() => of(undefined)),
+        shareReplay(1)
+      );
+
+      this._fields.set(url, fields);
+    }
+
+    return fields;
+  }
+
+  /**
    * Generates a URL query params string from the supplied search properties and values,
    * as well as a valid search source.
    *
@@ -352,9 +405,16 @@ export class SearchService {
    * @param {SearchSource} source A valid search source.
    * @param {number} indexOverride Optional index override that determines which source and
    * which values from the collection are used.
+   * @param fields The fields the source's service publishes, when known: its keys, `outFields` and the quoted names in its
+   * `fixedWhere` are resolved against them (#4143). Without them every name is sent as configured.
    * @returns {string} Query string, or `undefined` for a source with no `queryParams`, as it always has been (#3495).
    */
-  private _getUrlQueryParams(options: SearchProperties, source: SearchSource, indexOverride?: number): string | undefined {
+  private _getUrlQueryParams(
+    options: SearchProperties,
+    source: SearchSource,
+    indexOverride?: number,
+    fields?: ReadonlyArray<string>
+  ): string | undefined {
     // If an index value is provided, use it instead of attempting to determine index.
     //
     // Reference Github Issue: https://github.tamu.edu/AggieMap/dev.aggiemap.tamu.edu/issues/93
@@ -373,8 +433,8 @@ export class SearchService {
       }
 
       //
-      // Uses keys from source config
-      const keys = whereConfig.keys;
+      // Uses keys from source config, each as the service names it (#4143).
+      const keys = whereConfig.keys.map((key) => resolveFieldName(fields, key));
       //
       // Uses operators from source config
       const operators = whereConfig.operators;
@@ -406,12 +466,19 @@ export class SearchService {
       const typed = makeWhere(keys, values, operators, wildcards, transformations);
 
       // The generated clause is an OR across keys, so it is parenthesised before the fixed condition is ANDed on.
-      const where = source.queryParams.fixedWhere ? `(${typed}) AND (${source.queryParams.fixedWhere})` : typed;
+      const fixedWhere = source.queryParams.fixedWhere
+        ? resolveQuotedFieldNames(source.queryParams.fixedWhere, fields)
+        : undefined;
+      const where = fixedWhere ? `(${typed}) AND (${fixedWhere})` : typed;
 
       // Make shallow copy of the source query params object and set the where value to be the stringified result
       // from `makeWhere`. `fixedWhere` is already inside it, so it is not a service parameter of its own.
       const { fixedWhere: _fixedWhere, ...rest } = source.queryParams;
-      const config = { ...rest, where: where };
+      const config = {
+        ...rest,
+        ...(typeof rest.outFields === 'string' ? { outFields: resolveFieldNameList(rest.outFields, fields) } : {}),
+        where: where
+      };
 
       // Make URL param query from the config copy.
       const query = makeUrlParams(config, true, '/query');
@@ -993,4 +1060,23 @@ export interface SearchResultBreadcrumbSummary {
 
 export interface SearchResultFeature {
   [key: string]: string | number | boolean | object;
+}
+
+/**
+ * Whether a source's query names a joined field - a name of more than one part, such as `GIS.TS.ParkingLots.LotName` - in
+ * its keys, its `outFields` or its `fixedWhere`, and so needs its service's field names to be sent correctly (#4143).
+ * Most sources name plain fields, and are sent as they always were, without asking the service anything first.
+ */
+function namesJoinedField(queryParams: SearchSourceQueryParamsProperties | undefined): boolean {
+  if (!queryParams) {
+    return false;
+  }
+
+  const qualified = (name: string) => name.trim().split('.').length > 1;
+
+  const keys = [...(queryParams.where?.keys ?? []), ...(queryParams.scoringWhere?.keys ?? [])];
+  const outFields = typeof queryParams.outFields === 'string' ? queryParams.outFields.split(',') : [];
+  const quoted = [...(queryParams.fixedWhere ?? '').matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+  return [...keys, ...outFields, ...quoted].some(qualified);
 }
