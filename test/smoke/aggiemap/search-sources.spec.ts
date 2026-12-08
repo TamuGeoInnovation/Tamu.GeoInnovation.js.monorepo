@@ -2,8 +2,14 @@ import { Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
 
-// connections.ts has no imports, so it loads without the Angular dependency graph (see services.spec.ts).
+// connections.ts has no imports, so it loads without the Angular dependency graph (see services.spec.ts). The same
+// holds for field-names.ts, which is the application's own resolver rather than a second copy of it (#4158).
 import { Connections } from '../../../libs/aggiemap/ngx/common/src/lib/connections';
+import { resolveFieldName, resolveFieldNameList } from '../../../libs/common/utils/database/src/lib/field-names';
+import {
+  DEVELOPMENT_VENDOR_PARKING_FIELDS,
+  PRODUCTION_VENDOR_PARKING_FIELDS
+} from '../../../libs/common/utils/database/src/lib/vendor-parking-fields.fixture';
 import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
 import { developmentSectionsVisible } from './development-only';
@@ -453,15 +459,25 @@ async function sourceProblems(
     problems.push(`the layer is "${name}", not one matching ${layerName}`);
   }
 
-  const missing = fieldsUsed.filter((field) => !hasField(layerFields, field));
+  // Named as the application names them: since #4143 `SearchService` resolves a source's joined field names against
+  // the fields the layer it is querying publishes, because the two servers name one differently - production
+  // `GIS.TS.Lot_Use.Night_Lot`, development `TS.Lot_Use.Night_Lot`. Sending the configured names instead asked
+  // development a question the application never asks, and got a 400 for it (#4158). The same resolver the
+  // application uses, so the check cannot drift from it; a production name sent to production is unchanged.
+  const sent = (field: string) => resolveFieldName(layerFields, field);
+  const missing = fieldsUsed.filter((field) => !hasField(layerFields, sent(field)));
 
   if (missing.length > 0) {
-    problems.push(`the layer has no field ${missing.map((field) => `"${field}"`).join(', ')}`);
+    problems.push(
+      `the layer has no field ${missing
+        .map((field) => (sent(field) === field ? `"${field}"` : `"${field}" (resolved to "${sent(field)}")`))
+        .join(', ')}`
+    );
   }
 
   const query = await getJson(request, `${url}/query`, {
     where: '1=1',
-    outFields: outFields.join(','),
+    outFields: resolveFieldNameList(outFields.join(','), layerFields),
     returnGeometry: 'false',
     // As the source sends it: some layers refuse a count they cannot page, and the app never sends one.
     resultRecordCount
@@ -491,6 +507,21 @@ test.describe('search sources on the main map', () => {
       'all-parking should read its four outFields and display field'
     ).toHaveLength(5);
     expect(sourceQuery('night-parking').fieldsUsed, 'night-parking should read its where key').toContain('Night_Lot');
+
+    // The names the service rows send are the application's resolved ones, not the configured ones (#4158). Asserted
+    // against both servers' field lists, so a check that went back to sending the configured names fails here rather
+    // than only on the one environment that rejects them. Vendor Parking's captured lists are used because they carry
+    // both of night-parking's joined fields under each server's spelling.
+    const nightParkingOutFields = sourceQuery('night-parking').outFields.join(',');
+
+    expect(
+      resolveFieldNameList(nightParkingOutFields, DEVELOPMENT_VENDOR_PARKING_FIELDS),
+      "night-parking's query should be sent in the development server's names"
+    ).toBe('TS.ParkingLots.LotName,TS.Lot_Use.Night_Lot');
+    expect(
+      resolveFieldNameList(nightParkingOutFields, PRODUCTION_VENDOR_PARKING_FIELDS),
+      "night-parking's query should be sent in the production server's names"
+    ).toBe('GIS.TS.ParkingLots.LotName,GIS.TS.Lot_Use.Night_Lot');
     expect(sourceQuery('bike-racks').fieldsUsed, 'bike-racks should read its display field').toEqual(['Type']);
     expect(tripPlannerColumns('night-parking'), "night-parking should read the trip planner's column").toEqual([
       'Night_Lot'
