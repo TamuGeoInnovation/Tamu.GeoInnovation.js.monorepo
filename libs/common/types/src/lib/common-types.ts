@@ -446,6 +446,21 @@ export type LayerSource = LayerSourceType & {
   layerIndex?: number;
 
   /**
+   * If provided, keeps this layer drawn above the layer with this id, whatever order the two finish
+   * loading in.
+   *
+   * `layerIndex` cannot do this. A map's layers are added one at a time as each is made, so the order
+   * they end up in is the order their promises settle, and `Map.add()` clamps an index to the
+   * collection's current length - a layer that settles first goes to the bottom of the group however
+   * high an index it asks for (#1805, #4105).
+   *
+   * Needed when a layer's labels have to sit above a filled layer. A feature layer's labels are drawn
+   * in the view's own label pass, above everything, so it can sit anywhere; a map image layer's labels
+   * are part of the image the server draws, so they obey layer order like any other pixels.
+   */
+  drawAbove?: string;
+
+  /**
    * String used to categorize layers in like groups.
    *
    * @deprecated Categorization is now done through group layers

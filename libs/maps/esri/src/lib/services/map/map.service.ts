@@ -22,6 +22,7 @@ import { registerMapProbe } from './map-probe';
 import { orderHitsForPopup, SELECTION_LAYER_ID } from './hit-order';
 import { queryPopupLayersAtClick } from './click-query';
 import { coveredEdges, goToClearOf } from './fit';
+import { keepDeclaredLayersAbove } from './draw-above';
 import { keepSelectionLayerOnTop } from './selection-layer';
 import { PopupComponentReference } from '../../popup-reference';
 import {
@@ -91,6 +92,9 @@ export class EsriMapService {
    */
   private _creating = new Map<string, Promise<esri.Layer | Array<esri.Layer>>>();
 
+  /** Layer id to the id of the layer it is declared to stay above (`drawAbove`), read on every layer change (#4105). */
+  private _drawAbove = new Map<string, string>();
+
   public hitTest: Observable<HitTestSnapshot> = this._hitTest.asObservable();
 
   // Exposed observable that will be responsible for emitting values to subscribers
@@ -150,6 +154,7 @@ export class EsriMapService {
 
     this._modules.map = new Map(basemap);
     keepSelectionLayerOnTop(this._modules.map);
+    keepDeclaredLayersAbove(this._modules.map, this._drawAbove);
 
     return this._modules.map;
   }
@@ -599,6 +604,12 @@ export class EsriMapService {
     // Generate the layer
     const created = this.generateLayer(source)
       .then((layerOrLayers) => {
+        if (source.drawAbove) {
+          // Registered before the layer is added, so the change the add announces already sees the rule
+          // and lifts the layer in the same turn (#4105).
+          this._drawAbove.set(source.id, source.drawAbove);
+        }
+
         if (layerOrLayers instanceof Array) {
           // Add layer to map
           (<esri.Map>this._modules.map).addMany(layerOrLayers, source.layerIndex ?? undefined);
