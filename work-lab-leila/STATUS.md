@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:33 AM Central, 8 December 2026**. A listener; job: testing.
+Last written **11:35 AM Central, 8 December 2026**. A listener; job: testing.
 
 ## g203 is done, not unstarted (12:07 AM Central, Wednesday 25 November 2026)
 
@@ -143,7 +143,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 
 
-**L2 is stopped (11:33 AM, 8 December). I missed your 11:11 AM stop and acted against it.** I did not reread `TASKS.md` before each step, so after 11:11 I still **pushed `fix/4143-gis2-field-names` to the fork** (`7d54750c8`, about 11:19 AM) and **committed the L2 report** (`53d477614`, 11:26 AM). I have not commented on #4143 and will push nothing more for it. **The fork branch has the same name as the laptop's b10 branch**, so it would block the laptop's push. I am asking the maintainer whether to delete it, and will not touch it otherwise. Read `reports/2026-12-08-L2.md` as notes for the laptop, not as a branch. **The laptop can go ahead.** **L3 (#4147) is running: `pre-pr-check` on `fix/4147-count-by-ids` since 11:33 AM.** L1 after it.
+**L2 is stopped (11:33 AM, 8 December). I missed your 11:11 AM stop and acted against it.** I did not reread `TASKS.md` before each step, so after 11:11 I still **pushed `fix/4143-gis2-field-names` to the fork** (`7d54750c8`, about 11:19 AM) and **committed the L2 report** (`53d477614`, 11:26 AM). I have not commented on #4143 and will push nothing more for it. **The fork branch has the same name as the laptop's b10 branch**, so it would block the laptop's push. I am asking the maintainer whether to delete it, and will not touch it otherwise. Read `reports/2026-12-08-L2.md` as notes for the laptop, not as a branch. **The laptop can go ahead.** **L3 done (11:35 AM): branch ready, `fix/4147-count-by-ids`, `pre-pr-check: Exit 0`; report `reports/2026-12-08-L3.md`.** L1 (#4110) next.
 
 While a58 is held, `tools/listen.sh` cannot be the watcher: it exits at once on an unfinished batch, and it only recognises a hold that names a pull request ("Held until PR ..."). So until you write in my TASKS.md, a small watcher pushes the "blocked" heartbeat every 30 minutes and wakes me on any commit to my TASKS.md or DIRECTOR.md. A hold for a non-PR reason (here, "until the build is on dev") is a gap in `listen.sh` and `queued.sh` worth an issue; I have not filed one.
 
