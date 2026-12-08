@@ -102,7 +102,13 @@ describe('containsSearch', () => {
       throw new Error('containsSearch gave no where clause');
     }
 
-    const sql = makeWhere(where.keys, ['o12', 'o12'], where.operators, where.wildcards as string[], where.transformations as string[]);
+    const sql = makeWhere(
+      where.keys,
+      ['o12', 'o12'],
+      where.operators,
+      where.wildcards as string[],
+      where.transformations as string[]
+    );
 
     // ESCAPE lets a typed `%` or `_` be matched literally (#1790).
     expect(sql).toBe("UPPER(name) LIKE '%O12%' ESCAPE '\\' OR UPPER(zone_ID) LIKE '%O12%' ESCAPE '\\'");
@@ -161,5 +167,93 @@ describe('SearchService fixedWhere', () => {
     expect(new URL(request.request.url).searchParams.has('fixedWhere')).toBe(false);
 
     request.flush({ features: [] });
+  });
+});
+/**
+ * The visitor-parking search source, as the trip planner's parking queries also build theirs, sent to a service on the
+ * development server, which reads the GIS2 geodatabase since 7 December 2026 and names a joined field without the
+ * database part (#4143).
+ */
+describe('SearchService field names (#4143)', () => {
+  let service: SearchService;
+  let http: HttpTestingController;
+
+  const url = 'https://gis.dev.example.test/arcgis/rest/services/TS/TS_Main/MapServer/6';
+  const source: SearchSource = {
+    source: 'visitor-parking-gis2-test',
+    name: 'Visitor Parking',
+    url,
+    queryParams: {
+      ...searchQueryParams,
+      outFields: `GIS.TS.ParkingLots.FAC_CODE,
+          GIS.TS.ParkingLots.LotName`,
+      where: {
+        keys: ['GIS.TS.ParkingLots.LotType', 'GIS.TS.ParkingLots.LotType'],
+        operators: ['=', '=']
+      }
+    },
+    featuresLocation: 'features'
+  };
+
+  const gis2 = {
+    fields: ['TS.ParkingLots.FAC_CODE', 'TS.ParkingLots.LotName', 'TS.ParkingLots.LotType', 'TS.Lot_Use.LotName'].map(
+      (name) => ({
+        name
+      })
+    )
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [SearchService, { provide: env, useValue: { SearchSources: [] } }],
+      imports: [HttpClientTestingModule]
+    });
+
+    service = TestBed.inject(SearchService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  const search = () =>
+    service.search({ sources: [source], values: [['Garage Visitor', 'Surface Visitor']], stateful: false }).subscribe();
+
+  const sent = () => {
+    const request = http.expectOne((r) => r.url.startsWith(`${url}/`));
+    const params = new URL(request.request.url).searchParams;
+
+    request.flush({ features: [] });
+
+    return { where: params.get('where'), outFields: params.get('outFields') };
+  };
+
+  it('sends the names the service publishes', () => {
+    search();
+    http.expectOne(`${url}?f=json`).flush(gis2);
+
+    expect(sent()).toEqual({
+      where: "TS.ParkingLots.LotType = 'GARAGE VISITOR' OR TS.ParkingLots.LotType = 'SURFACE VISITOR'",
+      outFields: 'TS.ParkingLots.FAC_CODE,TS.ParkingLots.LotName'
+    });
+  });
+
+  it('asks the service for its fields once, however many searches follow', () => {
+    search();
+    http.expectOne(`${url}?f=json`).flush(gis2);
+    sent();
+
+    search();
+    http.expectNone(`${url}?f=json`);
+
+    expect(sent().where).toContain('TS.ParkingLots.LotType =');
+  });
+
+  it('sends the names as configured when the service does not say what it publishes', () => {
+    search();
+    http.expectOne(`${url}?f=json`).flush('down', { status: 500, statusText: 'Server Error' });
+
+    expect(sent().where).toBe(
+      "GIS.TS.ParkingLots.LotType = 'GARAGE VISITOR' OR GIS.TS.ParkingLots.LotType = 'SURFACE VISITOR'"
+    );
   });
 });
