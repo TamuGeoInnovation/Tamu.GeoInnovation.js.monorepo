@@ -145,10 +145,6 @@
       "name": "Break / Summer",
       "layers": [
         {
-          "id": "break-summer-parking-lots-draw",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/TS_Events/SummerBreakParking/MapServer"
-        },
-        {
           "id": "Break-Summer Parking Lots",
           "url": "https://arc.ts.tamu.edu/arcgis/rest/services/TS_Events/SummerBreakParking/MapServer/0"
         }
@@ -926,10 +922,6 @@
     "nsc-parking": {
       "name": "New Student Conference Parking",
       "layers": [
-        {
-          "id": "nsc-parking-lots-draw",
-          "url": "https://arc.ts.tamu.edu/arcgis/rest/services/TS_Events/NewStudentConferenceParking/MapServer"
-        },
         {
           "id": "NSC Parking Lots",
           "url": "https://arc.ts.tamu.edu/arcgis/rest/services/TS_Events/NewStudentConferenceParking/MapServer/0"

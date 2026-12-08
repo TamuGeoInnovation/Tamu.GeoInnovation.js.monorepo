@@ -8,6 +8,8 @@ import {
   SpecialEventOptions
 } from '../interfaces/special-event.interface';
 
+import esri = __esri;
+
 import { EventPopups } from '../modules/popups/popups';
 
 export enum TS_MAIN_PARKING_LAYERS {
@@ -192,273 +194,65 @@ export const TsMainParkingColdLayerSources: LayerSource[] = [
     } as unknown as FeatureNative
   },
 
+  // RNS Spaces is drawn by the service, not by a FeatureLayer, so its labels are the ones Transportation
+  // Services maintain in ArcGIS Pro (#4105).
+  //
+  // The layer was a FeatureLayer carrying 268 lines of hand-written `labelingInfo`, and every one of its
+  // faults followed from that. A label symbol has one `angle`, so the classes picked between four fixed
+  // angles on `Rotation < 180` instead of using each stall’s own rotation; `deconflictionStrategy:
+  // 'none' was set on most of them, so the labels overlapped; the catch-all classes labelled any feature
+  // with a space number populated, which includes about 1,060 garage spaces drawn on top of one another,
+  // because there was no `Spc_Type2 <> 'Garage'` filter; and several designations the service labels
+  // - visitor numbers, 30 minute, University Business, Police, RV - had no class at all.
+  //
+  // None of that could be fixed by editing the classes, because the service’s labels are Maplex labels
+  // with Python label expressions: the REST layer returns `labelingInfo: null`, so a FeatureLayer has
+  // nothing to inherit and the only way to draw them was to re-write them. A MapImageLayer asks the server
+  // to draw the layer, which draws its labels too - rotated per stall, deconflicted, and filtered to the
+  // designations the service labels. Verified against the service’s own `export` at lot 104 before the
+  // change (the images are on the pull request).
+  //
+  // Two things follow from it that are worth knowing rather than rediscovering:
+  //
+  // - **Label changes Transportation make in Pro now appear when they republish**, with no change here.
+  //   That is the point of it; a hard-coded symbol with no reason beside it is indistinguishable from an
+  //   oversight, which is how 95 of them accumulated (#1028, #1508). See `docs/map-layers.md`.
+  // - **The ~45,000-point FeatureLayer is gone from this map.** It had no `minScale`, so the view held
+  //   every point at every scale. On ArcGIS 5.1 a FeatureLayer view over about 30,000 features never stops
+  //   `updating` (#1867, #909), which is why the main map keeps its own copy off. A MapImageLayer holds no
+  //   features at all.
+  //
+  // The scale gate comes from the service as well: layer 7 declares `minScale: 1200`, so the server draws
+  // nothing above 1:1200 and the hand-written `minScale` on each label class is not needed either.
+  //
+  // Nothing queries or opens a popup on this layer - it had no `popupComponent` - so there is no
+  // FeatureLayer kept alongside for that, as Break-Summer and NSC keep one. If one is ever needed, it goes
+  // back with `labelsVisible: false` and a `minScale`, never with labels of its own.
   {
-    type: 'feature',
+    type: 'map-image',
     id: TsMainParkingDefinitions.RNS_SPACES.id,
-    url: TsMainParkingDefinitions.RNS_SPACES.url,
+    title: TsMainParkingDefinitions.RNS_SPACES.name,
+    url: eventUrl,
     visible: true,
     listMode: 'show',
+    // A map image layer's labels are part of the image the server draws, so they sit wherever the layer
+    // sits. A feature layer's are drawn in the view's own label pass, above everything, which is why the
+    // hand-written ones showed from the bottom of the group. Without this the service's labels came back
+    // correct and were invisible underneath the opaque Parking Lots fill. `layerIndex` cannot do it: the
+    // map image layer is the cheapest of the seven to make, so it settles first and `Map.add()` clamps
+    // its index to the bottom of the group every time (#1805, #4105).
+    drawAbove: TsMainParkingDefinitions.PARKING_LOTS.id,
     native: {
-      outFields: ['*'],
-      labelsVisible: true,
-      labelingInfo: [
+      sublayers: [
         {
-          where: `Anno_Type = 'Serv' AND Rotation < 180`,
-          labelExpressionInfo: {
-            expression: `
-              return 'SERVICE';
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 42.428047,
-            color: [255, 255, 255, 255],
-            haloColor: [38, 38, 38, 255],
-            haloSize: 1.5,
-            font: {
-              family: 'Arial',
-              size: 10,
-              weight: 'normal'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = 'Serv' AND Rotation >= 180`,
-          labelExpressionInfo: {
-            expression: `
-              return 'SERVICE';
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 311.18826944,
-            color: [255, 255, 255, 255],
-            haloColor: [38, 38, 38, 255],
-            haloSize: 1.5,
-            font: {
-              size: 10,
-              family: 'Arial',
-              weight: 'normal'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = 'M/C' AND Rotation < 180`,
-          labelExpressionInfo: {
-            expression: `
-              return 'Motorcycle';
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 42.35101,
-            color: [255, 255, 255, 255],
-            haloColor: [38, 38, 38, 255],
-            haloSize: 1.5,
-            font: {
-              size: 7,
-              family: 'Arial',
-              weight: 'normal'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = 'M/C' AND Rotation >= 180`,
-          labelExpressionInfo: {
-            expression: `
-              return 'Motorcycle';
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 310.998628,
-            color: [255, 255, 255, 255],
-            haloColor: [38, 38, 38, 255],
-            haloSize: 1.5,
-            font: {
-              size: 7,
-              family: 'Arial',
-              weight: 'normal'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = '2HR Timed' AND Rotation < 180`,
-          labelExpressionInfo: {
-            expression: `return '2 HOUR PARKING';`
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 40,
-            color: [27, 94, 32, 255],
-            haloColor: [255, 255, 255, 255],
-            haloSize: 1.5,
-            font: {
-              size: 6,
-              family: 'Arial',
-              weight: 'bold'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = '2HR Timed' AND Rotation >= 180`,
-          labelExpressionInfo: {
-            expression: `return '2 HOUR PARKING';`
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 310,
-            color: [27, 94, 32, 255],
-            haloColor: [255, 255, 255, 255],
-            haloSize: 1.5,
-            font: {
-              size: 6,
-              family: 'Arial',
-              weight: 'bold'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type = 'Loading' AND Rotation < 180`,
-          labelExpressionInfo: {
-            expression: `return 'LOADING ZONE';`
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 40,
-            color: [230, 115, 0, 255],
-            haloColor: [255, 255, 255, 255],
-            haloSize: 1.5,
-            font: {
-              size: 10,
-              family: 'Arial',
-              weight: 'bold'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'static'
-        },
-        {
-          where: `Anno_Type = 'Loading' AND Rotation >= 180`,
-          labelExpressionInfo: {
-            expression: `return 'LOADING ZONE';`
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            angle: 310,
-            color: [230, 115, 0, 255],
-            haloColor: [255, 255, 255, 255],
-            haloSize: 1.5,
-            font: {
-              size: 10,
-              family: 'Arial',
-              weight: 'bold'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'static'
-        },
-        {
-          where: `Anno_Type IS NULL OR Anno_Type NOT IN ('Serv', 'M/C', 'H/C', '2HR Timed', 'Loading')`,
-          labelExpressionInfo: {
-            expression: `
-              if ($feature.DeptSpc_YN != 1) { return ''; }
-              // RNS_Num is the authoritative reserved-space number (e.g. '9640'); Spc_ID_Num
-              // is only a fallback since it is empty in many lots.
-              var num = Trim(Text($feature.RNS_Num));
-              if (num == null || num == '' || num == 'null') { num = Trim(Text($feature.Spc_ID_Num)); }
-              if (num == null || num == '' || num == 'null') { return 'DEPT. RESERVED'; }
-              return 'DEPT. RESERVED' + TextFormatting.NewLine + num;
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            color: [80, 0, 0, 255],
-            haloColor: [255, 255, 255, 255],
-            haloSize: 1.5,
-            font: {
-              size: 8,
-              family: 'Arial',
-              weight: 'bold'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        },
-        {
-          where: `Anno_Type IS NULL OR Anno_Type NOT IN ('Serv', 'M/C', '2HR Timed', 'Loading')`,
-          labelExpressionInfo: {
-            expression: `
-              if ($feature.Anno_Type == 'H/C') { return ''; }
-              if ($feature.DeptSpc_YN == 1) { return ''; }
-              // Show whichever space-number field is populated, in priority order. RNS_Num is
-              // the reserved-numbered-space value and must win (it is the only populated field
-              // for reserved spaces in many lots, e.g. Lot 96 '9608'/Lot 97 '97024'). VisSpcNum
-              // is the visitor-space number, RV_SpcNum the RV number, and Spc_ID_Num a fallback.
-              var rnsNum = Trim(Text($feature.RNS_Num));
-              if (rnsNum != null && rnsNum != '' && rnsNum != 'null') { return rnsNum; }
-              var visNum = Trim(Text($feature.VisSpcNum));
-              if (visNum != null && visNum != '' && visNum != 'null') { return visNum; }
-              // RV_SpcNum is only trustworthy on true RV spaces (Anno_Type = 'RV'). Some lots
-              // (e.g. 100e) have stray values in this field on regular (Reg) spaces, which
-              // showed up as bogus space numbers across lots that have no RV parking at all.
-              if ($feature.Anno_Type == 'RV') {
-                var rvNum = Trim(Text($feature.RV_SpcNum));
-                if (rvNum != null && rvNum != '' && rvNum != 'null') { return rvNum; }
-              }
-              var spcId = Trim(Text($feature.Spc_ID_Num));
-              if (spcId != null && spcId != '' && spcId != 'null') { return spcId; }
-              return '';
-            `
-          },
-          labelPlacement: 'center-center',
-          symbol: {
-            type: 'text',
-            color: [255, 255, 255, 255],
-            haloColor: [38, 38, 38, 255],
-            haloSize: 1.5,
-            font: {
-              size: 9,
-              family: 'Arial',
-              weight: 'normal'
-            }
-          },
-          minScale: 1200,
-          maxScale: 0,
-          deconflictionStrategy: 'none'
-        }
+          id: 7,
+          title: TsMainParkingDefinitions.RNS_SPACES.name,
+          visible: true,
+          popupEnabled: false,
+          listMode: 'hide'
+        } as unknown as esri.SublayerProperties
       ]
-    } as unknown as FeatureNative
+    } as unknown as esri.MapImageLayerProperties
   }
 ];
 
