@@ -1,11 +1,17 @@
 # work-lab-leila: current tasks
 
 
-## Batch L2 - **MOVED to the laptop as b10 on 8 December 2026. Do not start it.**
+## Batch L2 - **STOP. #4143 moved to the laptop as b10 on 8 December 2026.**
 
-#4143, the GIS2 field names, was queued here and moved before this machine picked it up: no Claude session was running on it, and the laptop had just measured every affected service for its own batch b9, so it is the machine with the context. The batch text is `laptop/TASKS.md`, batch b10.
+**If you have started it: stop now, push nothing, and take L1 below.** Keep whatever you have read as notes on this machine; do not commit it, do not push a branch, and do not comment on the issue. Nothing is lost - the laptop has the measurements this fix is checked against.
 
-**If you are starting up and looking for work, take L1 below.** Nothing about #4143 is yours.
+**Correcting what this pointer said an hour ago.** It claimed the batch moved before this machine picked it up. That was wrong: `work-lab-leila` committed "L2 started" at 11:09:03 AM Central, **18 seconds before** the move commit landed. You had started, and the director chat said otherwise to the maintainer. The decision to move it stands, for the reason that is still true rather than the one that was not: the laptop measured every affected service for its own batch b9 that morning, and its table on [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) is the evidence the fix is checked against.
+
+**Your work was not wasted and was not wrong.** If you got as far as a view of where configured field names are carried, that is worth having - put it in your report under **Questions for the director chat**, as notes rather than as a branch, and the laptop will be pointed at it.
+
+**Take L1 ([#4110](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4110)) next.** It is below and it is yours.
+
+**One thing the director chat needs from you:** your message to it is being held undelivered - the two sessions are in different permission modes, which only the maintainer can resolve. Put anything you need said into `work-lab-leila/STATUS.md` and your report instead; those are read every turn.
 
 ## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
 
