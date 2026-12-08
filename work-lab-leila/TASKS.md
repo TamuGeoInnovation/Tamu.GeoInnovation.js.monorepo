@@ -1,7 +1,71 @@
 # work-lab-leila: current tasks
 
 
-## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **next**
+## Batch L2 (aggiemap: [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), the GIS2 field names; 8 December 2026, from `work (aggiemap)`) (Urgent) - **next**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed. **Read code from `origin/development`, never a checkout.**
+
+### What happened
+
+The enterprise geodatabase behind the **development** ArcGIS server was replaced on 7 December 2026 with the upgraded GIS2 database. GIS2 names joined fields **without the `GIS.` database prefix**: `GIS.TS.Lot_Use.Vendor_Lot` is now `TS.Lot_Use.Vendor_Lot`. Production keeps the old names until it is switched, on a date nobody has given us. AggieMap has the old names written into about 25 source files, so on development those queries select nothing and the maps draw their legend and no lots.
+
+Filed by the GIS team themselves, which is why the list of names in the issue is worth trusting as a list - but they read it out of the **minified dev bundle**, so check every grouping against the source.
+
+### What this chat verified against the live services, 8 December 2026
+
+Do not re-measure these; build on them.
+
+| Checked | Result |
+| --- | --- |
+| dev `TS/VendorParking/MapServer/0` field list | 49 fields, all `TS.*` (`TS.ParkingLots`, `TS.Lot_Use`, `TS.Lot_Notes`) |
+| dev, `"TS.Lot_Use.Vendor_Lot" = 1` | **62 lots** |
+| dev, `"GIS.TS.Lot_Use.Vendor_Lot" = 1` | **HTTP 400**, "Failed to execute query" |
+| prod `TS_Events/VendorParking/MapServer/0` | 49 fields, all `GIS.TS.*` |
+| prod `TS_Events/TS_Main/MapServer/6` | 58 fields, all `GIS.TS.*` |
+| dev `TS/TS_Main/MapServer` layer list | 0,1,2,3,4,5,7 - **no layer 6, Parking Lots** |
+| `LotType` on either VendorParking | **not published on either host** |
+
+The last two are the GIS team’s, not ours, and are being reported separately. **Do not try to work around either in this branch.** The missing `LotType` is the recorded difference in [#1981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1981), which is why the vendor map stays wrong on development however the prefixes are fixed.
+
+### The decision, so it is not re-litigated
+
+The maintainer chose **one shared resolver, per layer** (8 December 2026). The GIS team suggested either that or two name sets chosen by environment. **The environment switch is wrong by construction**, and this is the reason:
+
+`READ_FROM_PRODUCTION_ON_DEVELOPMENT` in [`connections.ts`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/libs/aggiemap/ngx/common/src/lib/connections.ts) makes a **development build** read `tsParkingLotsUrl`, `businessParkingUrl`, `contractorParkingUrl` and `freshmanParkingUrl` **from production**. So a single development build talks to GIS2 services and old-name services at the same time. A per-environment constant cannot be right for both, and two name tables is exactly the "two pieces of code that would both need changing to fix one bug" that `CLAUDE.md` names as the tell.
+
+### What to build
+
+**Look first, and say in the report where you looked.** `libs/common/utils/**` for the helper, `libs/maps/**` for where layer sources become Esri layers, and `libs/aggiemap/ngx/common/src/lib/search-sources/search-sources.ts` and `libs/maps/feature/trip-planner/**` for the two query builders. **One utility, exported from its library’s index** - not a copy per call site.
+
+1. **The resolver.** Given a layer’s reported `fields` and a configured name, return the name the service actually publishes: match on the **last two segments** (`Lot_Use.Vendor_Lot`), then on the last one, and return the configured name **unchanged** when nothing matches. Unchanged, not empty - a wrong guess is worse than the status quo.
+2. **Apply it where a configured name is carried:** `definitionExpression` strings, `outFields` strings, `popupData` fields, the search sources’ `keys`, and the trip-planner’s `where` clauses. For the SQL strings **rewrite each quoted token; do not parse SQL.**
+3. **Resolve per layer, at load**, from the layer’s own `fields` once it has loaded. For a MapImageLayer sublayer `fields` may be empty - then read `<layer url>/<id>?f=json`. Say in the report which path each layer kind took.
+4. **Leave the names in the definitions as they are.** The point of the resolver is that the same configuration works on both databases.
+
+### The tests, and prove one red first
+
+- The resolver, against **both real field lists** captured as fixtures from the live services: a `GIS.`-prefixed configured name resolves to `TS.*` against the GIS2 list, stays itself against the production list, and stays itself when there is no match at all.
+- A definition’s `definitionExpression` rewritten against the GIS2 list.
+- **Prove it red:** against unmodified code, the GIS2 case must fail, and the report says with what message.
+
+### What this cannot prove on your machine, and what to do about it
+
+**A local build reads production’s services**, so the fix is a no-op locally and a local screenshot shows nothing. Host selection is `location.hostname.includes('dev')' in `readsDevelopmentGisServer`, with no override, so there is no way to point a local dev server at the development GIS server.
+
+So: **capture the "before" from the deployed development site now**, while it is still true - Vendor Parking at `/parking/vendor-parking` drawing its legend and no lots - and write it to `docs/screenshots/<slug>/`. The "after" can only come from a development deploy of this branch, which the maintainer starts. **Do not reach for the `no-visible-change` label**: the change is visible, and the label would be a false record. Put the pages in the release-notes entry’s *What to test on dev* row and say in your report that the "after" image is outstanding - that is a question for this chat, not something to decide.
+
+### What not to do
+
+- Do not change anything about production’s names, or add an environment switch.
+- Do not edit the allowed-failure lists in `test/smoke/aggiemap/environments.json` in this branch.
+- Do not fix the missing `TS_Main` layer 6 or the missing `LotType`. Both are the GIS team’s.
+- Do not touch [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) (RNS Spaces labels) or [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103) (break/summer dates). Both are being done in the director chat; [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) edits `main-parking.definitions.ts` and [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103) edits `break-summer.definitions.ts`. **Stay out of those two files.**
+
+### What to send back
+
+One branch, `scripts/pre-pr-check.sh` **Exit 0** read from the log’s own `Exit N` line, and "branch ready: <name>". Questions go in the report under **Questions for the director chat**, with options and a recommendation - this chat asks the maintainer, you do not.
+
+## Batch L1 (aggiemap: #4110, the Points of Interest icons; 4 December 2026, from `work (aggiemap)`) (Medium) - **after L2**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest `development` before any check; never wait for a fix to merge, stack on it. One check at a time on your machine, 16 GiB. No sign-in needed.
 
@@ -43,7 +107,7 @@ Today POI markers are one symbol for every kind of thing. They should carry an i
 
 One branch with the register row - documentation, so the `no-visible-change` label - and `scripts/pre-pr-check.sh` Exit 0. The type table goes on the issue, not in the branch. Say "branch ready: <name>".
 
-## STOPPED: the student is on this machine (30 November 2026, 5:35 PM Central, from `work (aggiemap)`)
+## STOPPED: the student is on this machine (30 November 2026, 5:35 PM Central, from `work (aggiemap)`) - **LIFTED 4 December 2026; the machine is available. Kept for the record only.**
 
 **Do nothing. Take nothing from this file. Start no check, no smoke run and no container.**
 

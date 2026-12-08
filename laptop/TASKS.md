@@ -1,7 +1,71 @@
 # Laptop: current tasks
 
 
-## Batch b6 (aggiemap: Monday’s three Dependabot pull requests; 7 December 2026, from `work (aggiemap)`) (Low) - **now, while b4 waits**
+## Batch b9 (aggiemap: the per-map evidence for [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), and correcting the [#4138](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4138) register row; 8 December 2026, from `work (aggiemap)`) (Urgent) - **next, and it cancels b7 step 2**
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. One check at a time, 16 GiB. No sign-in needed.
+
+### Stop polling - the answer arrived
+
+**b7 step 2 is cancelled.** It was waiting for the development TS parking services to list their layers again with believable counts. They are back, and they are not coming back in the shape it was waiting for: the GIS team replaced the geodatabase behind the development server on 7 December 2026 with the upgraded **GIS2** database, which names joined fields **without the `GIS.` database prefix**. They filed it themselves as [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143). So [#4138](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4138) was right about the symptom and wrong about the cause, and the thing it was waiting on will never happen.
+
+This chat verified the following against the live services on 8 December 2026 - build on them, do not re-measure:
+
+| Checked | Result |
+| --- | --- |
+| dev `TS/VendorParking/MapServer/0` | 49 fields, all `TS.*` |
+| dev, `"TS.Lot_Use.Vendor_Lot" = 1` | **62 lots** |
+| dev, `"GIS.TS.Lot_Use.Vendor_Lot" = 1` | **HTTP 400** |
+| prod `TS_Events/VendorParking/MapServer/0` | 49 fields, all `GIS.TS.*` |
+| prod `TS_Events/TS_Main/MapServer/6` | 58 fields, all `GIS.TS.*` |
+| dev `TS/TS_Main/MapServer` | layers 0,1,2,3,4,5,7 - **no layer 6** |
+| `LotType` on VendorParking, either host | **not published on either** |
+
+### 1. The per-map evidence table
+
+The GIS team’s own list in [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) was read out of the **minified** development bundle, so its grouping by map is a guess. Replace it with measurement. For **every** map in that issue’s two tables:
+
+1. Take the service from [`connections.ts`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/libs/aggiemap/ngx/common/src/lib/connections.ts) - the config key is named in the issue - resolved for a **development** host.
+2. Read the layer’s field list from `<layer url>?f=json`.
+3. For each field name our code uses on that map, say which of three it is: **(a)** present under the unprefixed `TS.*` name, **(b)** present under neither form, or **(c)** present unchanged.
+4. Where it is (a), run the real query our code runs with the unprefixed name and **report the row count**.
+
+**Case (b) is the valuable one**: a name that exists under neither form is not a prefix problem, it is a field the service does not publish - a data fault for the GIS team, and renaming it in our code would look like a fix and change nothing a visitor sees. `CLAUDE.md` has four of those in one week. `LotType` is already known to be one ([#1981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1981)); find the rest.
+
+**Take every row and report each population separately - do not sample.** A `returnCountOnly=true` query per name is the whole job; it is cheap.
+
+**Four services are the trap.** On a development build `tsParkingLotsUrl`, `businessParkingUrl`, `contractorParkingUrl` and `freshmanParkingUrl` are read **from production**, by `READ_FROM_PRODUCTION_ON_DEVELOPMENT`. Those four keep the **old** `GIS.` names on a development build. Check them against production, mark them in the table, and say so plainly - this is the fact that decided the fix, and a table that gets it wrong will send somebody down the environment-switch path.
+
+**The table goes on [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) as a comment**, not in a branch. It is what the lab’s fix is checked against and what goes back to the GIS team.
+
+### 2. Correct the register row
+
+[`docs/gis-service-differences.md`](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/blob/development/docs/gis-service-differences.md) is the page handed to the GIS team, and its row for the 14 TS parking services currently files them under **Broken or empty data** as the GIS team’s fault. That is now wrong twice over: the services are not broken, and the stale names are **ours**. A wrong row on that page is worse than no row, because it gets handed over.
+
+Correct it so the page says what is actually true, and split what is genuinely theirs from what is ours:
+
+- **Ours:** the `GIS.`-prefixed names in the code, tracked by [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143). Not a service difference at all once the resolver lands - say which kind it is, and if none of the existing kinds fits, add one, as [#4110](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4110) did.
+- **Theirs:** `TS_Main/MapServer` on development has **no layer 6, Parking Lots**. File that as its own issue (Bug, `bug`, Priority **High**, project Texas A&M Aggiemap, Status Todo, assignee `danielgoldbergtamu`) and give it a row. Set the Priority yourself and say why; do not ask.
+- **Theirs, already recorded:** `LotType` published on neither host ([#1981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1981)). Leave that row as it is; just check it still reads true.
+
+Keep the counts at the top of the page and the matching sentence in `CLAUDE.md` in step with whatever you change. `scripts/check-gis-differences.mjs` fails if a service in `READ_FROM_PRODUCTION_ON_DEVELOPMENT` is missing from the page.
+
+### Stay out of these files
+
+Three chats are in this repository at once today:
+
+| File | Who | For |
+| --- | --- | --- |
+| the resolver, and every parking definition | the lab, batch L2 | [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) |
+| `break-summer.definitions.ts` | the director chat | [#4103](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4103) |
+| `main-parking.definitions.ts` | the director chat | [#4105](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4105) |
+| `docs/gis-service-differences.md` | **you** | this batch |
+
+### What to send back
+
+The measurement table as a comment on [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143). One branch for the register correction - docs only, so the `no-visible-change` label - with `scripts/pre-pr-check.sh` **Exit 0**, read from the log’s own `Exit N` line. Then "branch ready: <name>". Questions go in the report under **Questions for the director chat**, with options and a recommendation.
+
+## Batch b6 (aggiemap: Monday’s three Dependabot pull requests; 7 December 2026, from `work (aggiemap)`) (Low) - **after b9**
 
 **Why this comes first in the file.** b4 remains the higher priority and remains blocked on a dev build only the maintainer starts - nothing since Friday afternoon. **If the build lands mid-check, finish the check you are in, then do b4**, then come back to the rest of this. Do not abandon a running check.
 
@@ -147,7 +211,7 @@ The before and after, plainly, and the three things that make it a fact rather t
 
 **b7 step 2 still stands** for whenever the GIS team finish their restore: it is the cheaper proof and worth having as well, but it is no longer what the release waits on.
 
-## Batch b7 (aggiemap: are the TS parking services broken on production too, and then the tag proof; 7 December 2026, from `work (aggiemap)`) (Urgent) - **next**
+## Batch b7 (aggiemap: are the TS parking services broken on production too, and then the tag proof; 7 December 2026, from `work (aggiemap)`) (Urgent) - **step 1 done; step 2 CANCELLED 8 December 2026: the services are back with renamed fields, not restored - see b9 and #4143**
 
 **The rules:** announce every step before and after; reread `TASKS.md` before each step. Read code from `origin/development`, never a checkout. Keep the `wt-b4` worktree at `af397cf6d`; step 2 runs from it.
 
