@@ -80,13 +80,18 @@ const MAIN_MAP_LAYERS = ['Visitor Parking', 'Construction Zones'];
  */
 const DRAW_ORDER_LISTS: Record<string, string[]> = {
   '/events/mens-basketball': ['Basketball Icons', 'Basketball Closures', 'Basketball Parking'],
+  // RNS Spaces is above Parking Lots on purpose since #4156, and this list has to say so: RNS Spaces is a
+  // map image layer, so its labels are pixels in the image its service draws and obey layer order like
+  // any other pixels. Underneath the opaque Parking Lots fill they were invisible, which is #4105. The
+  // map keeps the two in this order with `drawAbove: 'Parking Lots'` on the source, whatever order they
+  // finish loading in.
   '/parking/ts-main-parking': [
     'Route Stop/Start Points',
     'Campus Stops',
     'Construction',
     'Visitor Kiosks',
-    'Parking Lots',
-    'RNS Spaces'
+    'RNS Spaces',
+    'Parking Lots'
   ],
   '/parking/service-loading': ['Service Parking Spaces', 'Service Parking Lots']
 };
