@@ -43,11 +43,17 @@ const popupLayer = (id: string, { fails = false }: { fails?: boolean } = {}) => 
 
 /** A layer with no `popupComponent`: never asked, however the view and its layer view are doing. */
 const plainLayer = (id: string) => {
-  const layer = { id, visible: true, geometryType: 'polygon', asked: 0, queryFeatures: () => {
-    layer.asked += 1;
+  const layer = {
+    id,
+    visible: true,
+    geometryType: 'polygon',
+    asked: 0,
+    queryFeatures: () => {
+      layer.asked += 1;
 
-    return Promise.resolve({ features: [feature(id)] });
-  } };
+      return Promise.resolve({ features: [feature(id)] });
+    }
+  };
 
   return layer;
 };
@@ -89,10 +95,7 @@ describe('the layers a click asks when the hit test found nothing (#2707)', () =
 
   it('asks nothing once the map has finished drawing, so a click on bare ground makes no request', async () => {
     const buildings = popupLayer('buildings');
-    const settled = view(
-      [buildings],
-      [{ layer: buildings, suspended: false, updating: false, hasAllFeaturesInView: true }]
-    );
+    const settled = view([buildings], [{ layer: buildings, suspended: false, updating: false, hasAllFeaturesInView: true }]);
 
     expect(await queryPopupLayersAtClick(settled, point)).toEqual([]);
     expect(buildings.asked).toBe(0);
@@ -129,7 +132,7 @@ describe('the layers a click asks when the hit test found nothing (#2707)', () =
     expect(names(await queryPopupLayersAtClick(settled, point, { drawn: true }))).toEqual(['nature-rx', 'buildings']);
   });
 
-  it('keeps the other layers\' features when one layer\'s query fails', async () => {
+  it("keeps the other layers' features when one layer's query fails", async () => {
     const buildings = popupLayer('buildings');
     const broken = popupLayer('broken', { fails: true });
     const drawing = view(
