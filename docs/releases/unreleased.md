@@ -1,12 +1,22 @@
 # Unreleased
 
-Nothing yet. The thirty-eight AggieMap entries of this cycle moved into [7 December 2026](2026-12-07.md); two geoservices entries went to [geoservices, unreleased](geoservices-unreleased.md), and GIS Day’s collect in [GIS Day, unreleased](gisday-unreleased.md).
+Nothing yet. The three AggieMap entries of this cycle moved into [8 December 2026](2026-12-08.md); geoservices'
+collect in [geoservices, unreleased](geoservices-unreleased.md), and GIS Day's in
+[GIS Day, unreleased](gisday-unreleased.md).
 
-**The latest release notes are [7 December 2026](2026-12-07.md)**, built from `af397cf6d` and carrying 333 pull requests - two cycles at once, because [26 November 2026](2026-11-26.md) (`57efe8b6b`) was cleared by a green release tier and never promoted. Before those: [24 November 2026 (second release)](2026-11-24-2.md) from `50b125bf5`, carrying the remote campuses’ new names; [24 November 2026](2026-11-24.md) from `61dc13b89`, three weeks of work; and [13 November 2026](2026-11-13.md) from `68d7b974c`, promoted at the marketing team’s request **before its release tier ran**.
+**The latest release notes are [8 December 2026](2026-12-08.md)**, built from `768913bd1` and carrying six pull
+requests - the three faults Transportation Services raised on 7 December, and the documentation that went with
+them. Before that: [7 December 2026](2026-12-07.md) from `af397cf6d`, 333 pull requests over two cycles;
+[24 November 2026 (second release)](2026-11-24-2.md) from `50b125bf5`, carrying the remote campuses' new names;
+and [24 November 2026](2026-11-24.md) from `61dc13b89`, three weeks of work.
 
-**This file is AggieMap’s.** GIS Day is released on its own path and its changes collect in [GIS Day, unreleased](gisday-unreleased.md), not here. See [Releasing GIS Day](README.md#releasing-gis-day).
+**This file is AggieMap's.** GIS Day is released on its own path and its changes collect in
+[GIS Day, unreleased](gisday-unreleased.md), not here. See [Releasing GIS Day](README.md#releasing-gis-day).
 
-This file collects what merges from here until the next release. **A pull request with a user-visible result adds its own file to [`unreleased/`](unreleased/README.md), in that pull request**, with its before/after screenshots linked from `docs/screenshots/<slug>/` and its row for *What to test on dev*; the files are collated here at release ([#2037](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2037)). Nobody writes these later. See [README.md](README.md#cutting-a-release).
+This file collects what merges from here until the next release. **A pull request with a user-visible result adds
+its own file to [`unreleased/`](unreleased/README.md), in that pull request**, with its before/after screenshots
+linked from `docs/screenshots/<slug>/` and its row for *What to test on dev*; the files are collated here at
+release ([#2037](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2037)). Nobody writes these later. See [README.md](README.md#cutting-a-release).
 
 ---
 
@@ -16,9 +26,12 @@ Nothing yet.
 
 ## What to test on dev
 
-**The team tests these on dev before a release goes to production.** Dev is [dev.aggiemap.tamu.edu](https://dev.aggiemap.tamu.edu). Each row is a change on dev and not yet on production. A pull request with a visible result adds its own row; at release, the rows move into the dated notes as what was tested, and this table empties.
+**The team tests these on dev before a release goes to production.** Dev is
+[dev.aggiemap.tamu.edu](https://dev.aggiemap.tamu.edu). Each row is a change on dev and not yet on production. A
+pull request with a visible result adds its own row; at release, the rows move into the dated notes as what was
+tested, and this table empties.
 
-**Nothing waiting:** the rows moved into the [7 December notes](2026-12-07.md).
+**Nothing waiting:** the rows moved into the [8 December notes](2026-12-08.md).
 
 ---
 
