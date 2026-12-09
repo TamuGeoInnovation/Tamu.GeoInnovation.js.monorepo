@@ -14,7 +14,7 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 1:37 PM Central, 1 December.
+- Nothing: listening again, 9:10 PM Central, 8 December. Home was silent from 10:44 AM Central on 3 December; the machine rebooted at 7:42 AM on 4 December and the session was not resumed until now. Nothing was running, nothing was lost, nothing is queued.
 
 ## Finished
 - **Batch a137** (report `home/reports/2026-12-01-a137.md`): production says "never finished drawing" in all three runs (5, 2, 2 tries), never for gameday micromobility (0 of 24 tries; dev 15 of 25). One question for the director.
