@@ -67,7 +67,7 @@ export const AccessibleParkingTs: AggiemapCustomMapConfiguration = {
     type: 'parking',
     parkingCategory: 'general',
     showInQuickLinks: true,
-    quickLinkOrder: 3,
+    quickLinkOrder: 4,
     keywords: ['accessible', 'parking', 'handicap', 'ada']
   }
 };

@@ -201,6 +201,51 @@ describe('DiscoveryService', () => {
       expect(listed.map((app) => app.id)).not.toContain(id);
     });
   });
+
+  /**
+   * The order the Quick Links block renders in, read from the real definitions.
+   *
+   * Nothing asserted it until #4167. The tests above fabricate applications, and
+   * `event-maps.component.spec.ts` asserts a stub's two entries, so the numbers in the seven definition
+   * files that declare one had never been read by a check. That is the quietest way for this to break:
+   * `resolveQuickLinkOrder` answers a duplicate or a negative with a `console.warn` and sends the entry to
+   * the end of the list, so the page still renders and nothing fails.
+   *
+   * Micromobility is first on purpose (#4167). It is the one map in the block about getting around campus
+   * rather than leaving a car somewhere, and until now it could be reached only three pages deep: All Maps,
+   * the Parking & Transportation tile, then the Transportation section above the parking columns.
+   */
+  describe('the quick links block', () => {
+    const declaredOrder = [
+      'Micromobility',
+      'Campus Main Parking',
+      'Visitor Parking',
+      'Accessible Parking',
+      'Timed Parking',
+      'Night / Weekend',
+      'Break / Summer'
+    ];
+
+    it('lists every quick link in its declared order, Micromobility first', () => {
+      expect(service.getQuickLinkApplications().map((app) => app.name)).toEqual(declaredOrder);
+    });
+
+    /**
+     * The numbers themselves, not just the result: an entry with no `quickLinkOrder`, or one sharing a
+     * number with another, lands in the fallback group at the end of the list. With seven entries that is
+     * invisible in the order above whenever the clash happens to sort the same way.
+     */
+    it('gives each quick link a number of its own, so none falls back to the end of the list', () => {
+      const orders = service
+        .getVisibleInternalDiscoverApplications()
+        .filter((app) => app.showInQuickLinks === true)
+        .map((app) => app.quickLinkOrder);
+
+      // Sorted, because this list is in definition order: what is asserted is that the seven numbers are
+      // 1 to 7 with none missing, shared or absent, not which definition file comes first.
+      expect([...orders].sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    });
+  });
 });
 
 function createDiscoverApplication(overrides: Partial<InternalDiscoverApplication> = {}): InternalDiscoverApplication {
