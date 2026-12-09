@@ -24,13 +24,15 @@ export const DEVELOPMENT_ONLY_LAYER_SOURCES: Array<{
   searchSources: Array<keyof ComposedSearchSourcesKeyMap>;
   reason: string;
 }> = [
-  {
-    definition: 'NATURE_RX',
-    searchSources: ['NATURE_RX', 'NATURE_RX_EXACT'],
-    reason: '#2673: Nature Rx is on the map but not ready for production'
-  }
-  // Micromobility was the second entry here from #2739 until #2895, when its map went to production and its group
-  // came off the main map altogether.
+  // Empty today, and that is the finished state rather than a gap: nothing is held back from production.
+  //
+  // Micromobility was here from #2739 until #2895, when its map went to production and its group came off the main
+  // map altogether. Nature Rx was here from #2673 until #4174, when the GIS team confirmed its photographs were good
+  // enough and the maintainer released it.
+  //
+  // The mechanism is kept with nothing in it on purpose. It is read on every build, `nature-rx.spec.ts` asserts the
+  // list is empty, and `development-only-gates.spec.ts` still cross-checks it against the smoke suite - so the next
+  // layer that is not ready is one entry away, and an entry added by mistake is caught rather than silently shipping.
 ];
 
 /** The definition keys a production build excludes from its layer sources. */

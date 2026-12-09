@@ -221,12 +221,16 @@ describe('development-only gates and the smoke suite agree (#2753)', () => {
   });
 
   // #2895 sent Micromobility and Sustainable Transportation to production and took the Transportation tile and its
-  // listing page with them, so each of these lists is shorter by one or two. Each must still be non-empty, which is
-  // the whole point of this test: an agreement between two empty lists agrees about nothing.
+  // listing page with them; #4174 sent Nature Rx, which was the last excluded layer. The agreement above still has
+  // to be about something - an agreement between two empty lists agrees about nothing - so the maps and the tiles
+  // carry it, and each of those must still be non-empty.
   it('reads both kinds of build-time gate, so the agreement above is not empty', () => {
     const build = buildSide();
 
-    expect(build.excludedLayers.map((layer) => layer.name)).toEqual(['NATURE_RX']);
+    // Empty since #4174, and honestly so: no layer source is held back today. The layer gate is still read, so an
+    // entry added tomorrow is checked against the suite's list the same way; what it cannot do while empty is prove
+    // the reading works, which is why the two below are asserted by name.
+    expect(build.excludedLayers.map((layer) => layer.name)).toEqual([]);
     expect(build.developmentOnlyMaps.map((map) => map.route)).toEqual(['/parking/ncaa-volleyball']);
     expect(build.developmentOnlyTiles).toEqual(['Code Maroon']);
     // Empty on both sides since #2895, and honestly so: the suite's list counts `/all-maps/` pages only, and the
