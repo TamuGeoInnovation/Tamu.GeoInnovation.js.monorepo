@@ -17,11 +17,14 @@ export function mailroomTimeout(): number {
 }
 
 /**
- * got's options for every mailroom call: the timeout on the whole request. got never retries a POST, so a mail is not
- * sent twice.
+ * got's options for every mailroom call: the timeout on the whole request, and this application's key when
+ * `MAILROOM_API_KEY` is set (#4032). got never retries a POST, so a mail is not sent twice, and it drops an
+ * `authorization` header when redirected to another host.
  */
 export function mailroomRequestOptions() {
-  return { timeout: { request: mailroomTimeout() } };
+  const key = process.env.MAILROOM_API_KEY;
+
+  return { timeout: { request: mailroomTimeout() }, ...(key ? { headers: { authorization: `Bearer ${key}` } } : {}) };
 }
 
 /** Whether a failed mailroom call gave up waiting (got's `TimeoutError`, code `ETIMEDOUT`). */
