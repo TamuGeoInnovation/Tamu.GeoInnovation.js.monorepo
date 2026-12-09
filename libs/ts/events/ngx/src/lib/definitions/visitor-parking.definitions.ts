@@ -91,7 +91,7 @@ export const VisitorParkingTs: AggiemapCustomMapConfiguration = {
     type: 'parking',
     parkingCategory: 'general',
     showInQuickLinks: true,
-    quickLinkOrder: 2,
+    quickLinkOrder: 3,
     keywords: ['visitor', 'parking', 'kiosk', 'hourly']
   }
 };

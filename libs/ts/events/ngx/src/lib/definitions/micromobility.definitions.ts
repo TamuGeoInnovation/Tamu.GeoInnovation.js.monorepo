@@ -81,6 +81,13 @@ export const MicromobilityTs: AggiemapCustomMapConfiguration = {
     // neither a visitor nor the smoke suite's crawl could reach it.
     mapType: 'transportation',
     parkingCategory: 'general',
+    // First in the Quick Links block, ahead of the parking maps (#4167). That block is the only listing that
+    // names individual maps on the page a visitor is already looking at - All Maps and every category page -
+    // so an entry in it is one click from anywhere in the Maps section. This map has been listed in the
+    // Transportation section since #2895 and still read as hidden, because reaching it meant opening All Maps,
+    // then the Parking & Transportation tile, then reading the section above the parking columns.
+    showInQuickLinks: true,
+    quickLinkOrder: 1,
     keywords: [
       'micromobility',
       'scooter',
