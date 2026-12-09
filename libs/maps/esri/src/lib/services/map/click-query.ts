@@ -32,6 +32,25 @@ export const CLICK_TOLERANCE_PIXELS = 8;
  * has drawn. The trip planner names a stop after the feature clicked, so it needs that feature on every click, not only
  * where a hit test could not have found it. It asked the buildings layer alone, so a click on a Nature Rx marker set a
  * stop named by its coordinates.
+ *
+ * **A layer view says it has drawn before its graphics can be hit-tested** (#4171), so its own state is not enough to
+ * decide that an empty hit test is the truth. Measured on production on 9 December 2026, at a fixed point over a
+ * building, sampled every 400 ms:
+ *
+ * ```
+ *  2125 ms  viewUpdating=true   hitTestFindsPopupLayer=false   layer view drawing -> asked
+ *  3332 ms  viewUpdating=true   hitTestFindsPopupLayer=false   layer view settled -> asked nothing   <-- lost click
+ *  6196 ms  viewUpdating=true   hitTestFindsPopupLayer=true    hit test works again
+ *  7076 ms  viewUpdating=false  hitTestFindsPopupLayer=true
+ * ```
+ *
+ * For about three seconds the buildings layer view reported `updating: false` and `hasAllFeaturesInView: true` while
+ * the hit test still could not see the building under the click, and the click was thrown away in silence: no popup,
+ * no request, no error. That is the whole of the fault Tad reported - "first clicks hardly ever work, later clicks
+ * sometimes work" is people clicking inside that window. So the **view's own `updating`** is read as well: while the
+ * map is still settling an empty hit test is never taken as the truth. It is true across the whole window and goes
+ * false only after the hit test recovers, and once the map has finished drawing it costs nothing - a click on bare
+ * ground still asks no layer, which is what this guard exists for.
  */
 export async function queryPopupLayersAtClick(
   view: esri.MapView | esri.SceneView,
@@ -50,7 +69,7 @@ export async function queryPopupLayersAtClick(
         return layer.visible;
       }
 
-      return !layerView.suspended && (drawn || layerView.updating || isMissingFeatures(view, layerView));
+      return !layerView.suspended && (drawn || view.updating || layerView.updating || isMissingFeatures(view, layerView));
     })
     .reverse() as esri.FeatureLayer[];
 
