@@ -52,8 +52,8 @@ export const AggielandSaturdayEventColdLayerSources: LayerSource[] = [
     url: AggielandSaturdayEventDefinitions.EVENT_PARKING.url,
     popupComponent: EventPopups.MarkdownPopupComponent,
     popupData: {
-      name: '{attributes.Event} Parking',
-      description: 'Type: {attributes.Type}\nLot Name: {attributes.name}\nNotes: {attributes.Notes}'
+      name: '{attributes.event} Parking',
+      description: 'Type: {attributes.type}\nLot Name: {attributes.name}\nNotes: {attributes.notes}'
     },
     visible: true,
     listMode: 'show',
@@ -67,8 +67,8 @@ export const AggielandSaturdayEventColdLayerSources: LayerSource[] = [
     url: AggielandSaturdayEventDefinitions.EVENT_BUS_STOPS.url,
     popupComponent: EventPopups.MarkdownWDirectionsPopupComponent,
     popupData: {
-      name: 'Aggieland Saturday Bus Stop ({attributes.StopType})',
-      description: 'Stop Name: {attributes.StopName}\nRoute Number: {attributes.Route}'
+      name: 'Aggieland Saturday Bus Stop ({attributes.stoptype})',
+      description: 'Stop Name: {attributes.stopname}\nRoute Number: {attributes.route}'
     },
     visible: true,
     listMode: 'show',
@@ -93,7 +93,7 @@ export const AggielandSaturdayEventColdLayerSources: LayerSource[] = [
     popupComponent: EventPopups.MarkdownWDirectionsPopupComponent,
     popupData: {
       name: 'Aggieland Saturday Points of Interest',
-      description: 'Type: {attributes.Type}'
+      description: 'Type: {attributes.type}'
     },
     visible: true,
     listMode: 'show',
