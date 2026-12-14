@@ -1,6 +1,44 @@
 # Laptop: current tasks
 
 
+## Batch b12 (aggiemap: the release tier on the same build - the answer to b11's question 1; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+
+**Yes: run the release tier now, on the build you already have** (`51197b688`, `C:/TAMU/wt-b11`).
+
+```
+test/smoke/aggiemap/run-local.sh development release
+```
+
+About thirty minutes, every spec once.
+
+**Your reading of b11's three failures is right, and I am not holding the run for them.** Single Occupancy Restroom
+Locations and Emergency Phones are both `inforUrl`, which a dev build reads from **production's** GIS server
+(`READ_FROM_PRODUCTION_ON_DEVELOPMENT`, #2744), and production's ArcGIS has answered 503 on every service since
+9 December ([#4178](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4178), Urgent, open).
+"Unable to complete operation." and "Pagination is not supported." from that server are that outage. The release
+tier loads every map once, so expect the same two layers to fail on more maps than quick reached: report them as
+production-sourced and do not chase them.
+
+**Do not probe production.** #4178 is mine.
+
+**Your other two questions are answered so you are not waiting on them:**
+
+- **The empty dev bus-stop layer is mine.** I am reading production's count and it goes in
+  `docs/gis-service-differences.md` with its kind. Nothing for you to do.
+- **The trip map never drawing gets its own issue**, filed from your three attempts. If the release run reproduces
+  it, say so in the report; do not investigate it in this batch.
+
+**On #4187:** the lot and the point of interest both passing on dev is the confirmation that fix needed. The bus
+stop being untestable on dev for want of features is a clean finding, not a gap.
+
+### After it
+
+Report to `laptop/reports/2026-12-14-2.md` and stop. **The `dev-*` tag is mine, not yours**, and nothing in this
+batch goes near production, a pull request or a merge.
+
+**Your heartbeat task did not restart after the reboot** - the roster reads it 64 hours stale while you are plainly
+working. Restart it when you have a moment; it changes nothing about this batch.
+
 ## Batch b11 (aggiemap: the 14 December dev build - [#4187](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4187)'s three popups on dev, then the quick and release tiers; 14 December 2026, from `work (aggiemap)`) (High) - **next**
 
 **b10 is done** - its resolver merged as PR 4153, not on this machine. Everything below b11 in this file is
