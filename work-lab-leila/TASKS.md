@@ -1,6 +1,99 @@
 # work-lab-leila: current tasks
 
 
+## Batch L5 (aggiemap: [#4179](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4179) - picking a search result does nothing on every parking and event map; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+
+**L4 is done and its three pull requests are open: 4190, 4191 and 4192.** Thank you - all three went in on your
+check results, unchanged.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; merge the latest
+`development` before any check; one check at a time at the default 16 GiB. Read code from `origin/development`,
+never a checkout.
+
+### What is wrong
+
+A customer-service ticket, confirmed on production. On every map built from the `tamu-gisc-map` component - Main
+Campus Parking (`/parking/ts-main-parking`), Visitor, Accessible, EV Chargers, Aggie Family Parade - typing a
+building into "Find Building or Parking" and clicking a result **does nothing**, with
+
+```
+ERROR Error: Map instances does not exist.
+    at layerExists / findLayerOrCreateFromSource / selectFeatures
+```
+
+in the console. The main map (`/map`) works. The search queries themselves answer 200 with the same results on
+both, so the fault is after a result is picked.
+
+**The issue already names the cause**, read from the deployed bundle: `tamu-gisc-map` lists `MapService` in its
+own component `providers`, and that component instance is the one `makeMap`/`useView` give the map to - while the
+service that handles a picked result is `providedIn: 'root'` and calls `selectFeatures` on the **root**
+`MapService`, which on those pages never got a map. `/map` uses `tamu-gisc-aggiemap-map`, which uses the root
+service, so there the handler and the map are the same instance.
+
+**Confirm that against the source before you change anything** - the reading was taken from a bundle, not the
+repository, and `CLAUDE.md`'s standing warning is that four faults in one week looked like a one-word change and
+none of them were. Say in the report what the source actually shows.
+
+### The fix, and which of the two
+
+The issue offers two. Decide from what the code shows and **say why in the report**:
+
+1. **Add the result handler to `tamu-gisc-map`'s `providers`**, so it resolves the component's `MapService`.
+2. **Stop providing a separate `MapService` in `tamu-gisc-map`**, if nothing depends on it being per-component.
+
+The second is the smaller surface if it holds, but it is the one that can break a second map silently - check every
+component that injects `MapService` under that tree before choosing it. Whichever you pick, this is one fault with
+one fix: do not widen it into neighbouring components, and do not rename anything that has no fault in it.
+
+### Prove it
+
+**A regression test that fails on the unfixed code first**, and say with what message. The natural shape is a unit
+test on the injector wiring: a `TestBed` that mirrors `tamu-gisc-map`'s providers, where the handler and the
+component both resolve `MapService` and the test asserts they are the **same** instance - which fails today.
+
+If a smoke check is the better place, the issue notes there is already a headless check that runs the search and
+reports whether the map moved, so extend that rather than write a second one. **Do not add a new check of your own
+design beyond the regression** - that is a proposal, not this batch.
+
+### Screenshots
+
+This is a visible fault, so it needs before and after images, taken by you on this machine: the search panel with
+`Evans` typed and the result list showing, then the state after clicking "Evans Library (0468.1)" - nothing
+happening before, the building selected and the map zoomed after. Write them into
+`docs/screenshots/4179-parking-map-search-result/` on the branch as you take them, and add the release-notes entry
+under `docs/releases/unreleased/4179-<slug>.md` with its *What to test on dev* row.
+
+**Take the "before" first**, against unmodified code, before the fix is on disk.
+
+### Then
+
+Branch `fix/4179-parking-map-search-result` on the fork, `scripts/pre-pr-check.sh` with `affected`, and report the
+check's own last line. You open no pull request; I open it from your report.
+
+## Batch L6 (aggiemap: [#4176](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4176) - the Fall Commencement quick link is now in the past; 14 December 2026, from `work (aggiemap)`) (Medium) - **after L5; the maintainer may redirect it**
+
+**Fall 2026 ceremonies were 11 and 12 December**, so the Quick Links block has carried a prominent link to a
+finished event since Sunday 13 December, on All Maps and every category page. #4176 is the dated reminder for
+exactly this, and it is now due.
+
+**Build option 1: move the quick link to spring.** Take `showInQuickLinks` and `quickLinkOrder: 8` off
+`graduation-fall.definitions.ts` and put them on `graduation-spring.definitions.ts`. The block stays at eight
+entries and stays balanced, which is what #4175 existed to achieve.
+
+**This is my recommendation and it is with the maintainer now**, because #4176 offers three options and the choice
+is his: the other two are removing it (seven entries, unbalanced again) and listing all three seasons at 8, 9 and
+10. **Build option 1 as the branch.** If he picks another, the edit is a few lines in the same files and the branch
+is cheap to redo - nothing is wasted.
+
+**It is a data edit in definition files, and that is the whole fix.** `CLAUDE.md` is explicit that map definitions
+are data: do not factor anything out, do not add a helper, and do not touch any other definition file.
+`discovery.service.spec.ts`'s quick-links block already asserts the whole order and that the numbers run 1..N with
+none missing, shared or absent, so a half-made edit names itself - run it red first if your edit is meant to change
+what it asserts.
+
+Before and after images of the Quick Links block, on All Maps and one category page, plus the release-notes entry.
+Branch `fix/4176-graduation-quick-link`, `pre-pr-check.sh`, report the last line, open nothing.
+
 ## Batch L4 (aggiemap: the three branches you have ready - bring each up to date and re-check so their pull requests can open; 14 December 2026, from `work (aggiemap)`) (High) - **next; L1, L2 and L3 are all reported and done**
 
 **L1, L2 and L3 are finished.** Nothing below this batch is waiting for you. L2 moved to the laptop on 8 December and
