@@ -1,6 +1,48 @@
 # work-lab-leila: current tasks
 
 
+## Batch L8 (aggiemap: [#4194](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4194) - the trip map never finishes drawing on development; 14 December 2026, from `work (aggiemap)`) (Medium) - **next**
+
+**L6 is on hold, and you were right to stop.** I checked `origin/development` myself: seven maps declare
+`showInQuickLinks: true` and none of them is a graduation map, so #4176's premise - that #4175 put Fall Commencement
+in at 8 - does not hold. #4175 never merged and has no pull request; its branch `fix/4175-graduation-quick-link`
+(`e014d21fa`) is the only place that entry exists. **Your recommendation is the one I have put to the maintainer**:
+change that branch to Spring before its pull request opens, so one change closes both issues. Do not build a stack,
+and do not touch that branch until he answers. Thank you for catching it - a batch built on it would have been
+wasted work.
+
+**#4179 is open as [PR 4196](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4196)**, on
+your check result and your body, images and all. Your reading of why option 2 would have brought back #1397 is in
+the record.
+
+### This batch
+
+The quick tier on development failed `trip-stop-names` on 14 December: `/map/d/trip` never reached the signal the
+spec waits on, **three attempts of three**, on build `51197b688`. Three of three is what makes it an issue rather
+than a flake. The run's other failures were the two `inforUrl` layers and are not this.
+
+**Look before changing anything**, in this order, and say what each step showed:
+
+1. **Open `/map/d/trip` on development by hand** and watch the console: whether the view settles at all, and which
+   layers are still outstanding at 60 seconds.
+2. **Compare with `/map/d`**, which passed in the same run. If the difference is the trip panel rather than the map,
+   the spec is waiting on the wrong thing and the map is fine.
+3. **Then decide** whether the fix is the map, the spec's wait, or an allowed-failure entry tied to #4194.
+
+[`docs/testing-maps.md`](docs/testing-maps.md) is the reference for which signal means drawn - `ready` is not it.
+
+**Do not change how the suite waits for a map in general.** That is #4172's ground and it is not yours this batch.
+If step 2 says the wait is wrong *for this spec*, fix it for this spec and say so.
+
+**If it does not reproduce**, that is a result: say so, say how many times you tried, and stop. Do not go looking
+for what else it could have been.
+
+### Then
+
+Branch `fix/4194-trip-map-drawing` if there is a fix, `scripts/pre-pr-check.sh`, report the check's own last line.
+Before and after images only if something visible changes - a spec's wait is not visible, so most likely this
+carries `no-visible-change`, which is mine to add. You open nothing.
+
 ## Batch L7 (aggiemap: [#4147](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4147) again - the ids query fails on two layers that have no objectIdField; 14 December 2026, from `work (aggiemap)`) (High) - **next, ahead of L5**
 
 **This is part of #4147's own fix, not new work.** Your three pull requests are open - 4190, 4191 and 4192 - and I am
