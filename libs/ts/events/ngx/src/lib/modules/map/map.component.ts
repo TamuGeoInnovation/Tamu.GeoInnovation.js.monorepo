@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit, Provider, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Subject, ReplaySubject, Observable, of } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -15,7 +15,7 @@ import {
 import { ResponsiveService } from '@tamu-gisc/dev-tools/responsive';
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
 import { NotificationService } from '@tamu-gisc/common/ngx/ui/notification';
-import { BusService, TripPlannerService } from '@tamu-gisc/maps/feature/trip-planner';
+import { BusService, SearchResultSelectionService, TripPlannerService } from '@tamu-gisc/maps/feature/trip-planner';
 import { LegendService } from '@tamu-gisc/maps/feature/legend';
 import { LayerListService } from '@tamu-gisc/maps/feature/layer-list';
 import {
@@ -47,6 +47,28 @@ import { MapViewfinderComponent } from '@tamu-gisc/maps/feature/accessibility';
 
 import esri = __esri;
 
+/**
+ * What `tamu-gisc-map` provides for itself, exported so a test can resolve exactly these.
+ *
+ * `LayerSourcesService` holds this map's `defaultLayerOverrides`. Provided here, so they live and die
+ * with this map; from the application's shared instance they reached every map opened after it in
+ * the same tab, the main map included (#1397). `BusService` likewise: the application's instance draws on the
+ * application's map, which an event map is not, so the Bus Routes tab this map now offers chose a route and
+ * drew nothing (#2758). `SearchResultSelectionService` too: from the root it drew a picked search result on the root
+ * `EsriMapService`, which has no map on these pages, so picking a result did nothing (#4179).
+ */
+export const EVENT_MAP_PROVIDERS: Provider[] = [
+  EventService,
+  EsriMapService,
+  LayerSourcesService,
+  LayerListService,
+  LegendService,
+  TripPlannerService,
+  BusService,
+  SearchResultSelectionService,
+  BasemapGalleryService
+];
+
 /** Full days after an event's last date before its map says the event has passed (#1298). */
 const EVENT_PASSED_GRACE_DAYS = 1;
 
@@ -56,21 +78,7 @@ const EVENT_PASSED_GRACE_DAYS = 1;
   styleUrls: ['./map.component.scss'],
   // Esri's locate button, `<arcgis-track>`, sits in the map's slots (#1949).
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  // `LayerSourcesService` holds this map's `defaultLayerOverrides`. Provided here, so they live and die
-  // with this map; from the application's shared instance they reached every map opened after it in
-  // the same tab, the main map included (#1397). `BusService` likewise: the application's instance draws on the
-  // application's map, which an event map is not, so the Bus Routes tab this map now offers chose a route and
-  // drew nothing (#2758).
-  providers: [
-    EventService,
-    EsriMapService,
-    LayerSourcesService,
-    LayerListService,
-    LegendService,
-    TripPlannerService,
-    BusService,
-    BasemapGalleryService
-  ],
+  providers: EVENT_MAP_PROVIDERS,
   imports: [
     ReveilleConsoleLogComponent,
     RouterLink,
