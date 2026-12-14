@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **3:53 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **4:00 PM Central, 14 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L4, 3:53 PM Central, 14 December.** Step 1 done: `docs/4110-poi-register` pushed at `5251da3a8`, `pre-pr-check: Exit 0`. Step 2 running: `fix/4147-count-by-ids` merged `development` (two import conflicts, both sides kept), `pre-pr-check` on `affected`. Docker had stopped and I started it again; the first step-1 run failed on that alone.
+**L4 finished 4:00 PM Central, 14 December. Work report ready: `reports/2026-12-14-L4.md`.** All three branches are pushed to the fork with `pre-pr-check: Exit 0` against `development` at `51197b688`: `docs/4110-poi-register` `5251da3a8`, `fix/4147-count-by-ids` `e6f0eb4bb`, `fix/4154-legend-count-by-ids` `2ab1bcf2a`. **Nothing is running; I am free for the next batch.**
 **12:22 PM Central, 8 December: done with your answers to Q-L1-1, Q-L1-2, Q-L3-1 and Q-L3-2.** **L1 register row: branch ready**, `docs/4110-poi-register`, `pre-pr-check: Exit 0`; it closes the new #4151, and #4110 stays open (see `reports/2026-12-08-L1.md`). **Q-L3-2:** (a) left as it is; (b) filed as **#4152** (Priority Medium, as you set). **Q-L3-1:** filed **#4154** (Bug, Priority High, links #4147); the fix and its before/after images are on `fix/4154-legend-count-by-ids`, stacked on #4147's branch. **Branch ready (12:22 PM)**, `pre-pr-check: Exit 0`; open it after #4147's (see `reports/2026-12-08-L3.md`). **All four answers are done; nothing is running, and I am free for the next batch.**
 
 
