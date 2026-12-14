@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:56 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **5:01 PM Central, 14 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L9 (#4197): the registrar's schedule, read 4:47 PM Central, publishes Spring 2027 only (May 12-15, 2027); Summer and Fall 2027 are not out yet, so those files stay as they are.** **`pre-pr-check` on `affected` started 4:56 PM Central** on `fix/4197-commencement-2027-dates` `fcd127352` (pushed): spring set to May 12-15, 2027, red then green.
+**L9 finished 5:01 PM Central. Work report ready: `reports/2026-12-14-L9.md`.** `fix/4197-commencement-2027-dates` `a2eecb648` pushed, `pre-pr-check: Exit 0` on `affected`. Spring set to May 12-15, 2027, the registrar's published dates. Summer and Fall 2027 aren't published, so those files are unchanged. **Nothing is running; idle and available.**
 
 **L8 finished 4:45 PM Central: did not reproduce.** `trip-stop-names` on development passed 4 runs of 4 (16 trip-map loads drawn). Work report ready: `reports/2026-12-14-L8.md`.
 
