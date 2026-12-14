@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:23 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **4:24 PM Central, 14 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -171,6 +171,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
   - the built-in browser is not signed in to GitHub.
 
 ## Running now
+
+**L5 started 4:24 PM Central, 14 December** (#4179, a picked search result does nothing on the parking and event maps): reading the source to confirm the cause first, then the before image, the fix, the regression test, the after image and `pre-pr-check`.
 
 **L7 finished 4:23 PM Central, 14 December. Work report ready: `reports/2026-12-14-L7.md`.** `fix/4147-count-by-ids` `9233ca59e` and `fix/4154-legend-count-by-ids` `678811654` are pushed, both `pre-pr-check: Exit 0` on `affected`. **Nothing is running.** L5 and L6 are next, as TASKS.md orders them.
 
