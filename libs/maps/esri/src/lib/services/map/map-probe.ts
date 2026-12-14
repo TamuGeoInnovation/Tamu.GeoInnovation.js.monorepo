@@ -4,7 +4,7 @@ import esri = __esri;
 // a runtime cycle between the two modules.
 import type { MapServiceInstance } from './map.service';
 import { publishesDefaultSymbology, symbologySourceOf } from './portal-symbology';
-import { countObjectIds } from '@tamu-gisc/common/utils/database';
+import { countFeatures as countLayerFeatures } from '@tamu-gisc/common/utils/database';
 
 /**
  * Read-only view of one layer's health, as reported to automated tests.
@@ -542,18 +542,44 @@ function readLoadError(layer: esri.Layer): string | null {
  */
 async function countFeatures(layer: esri.Layer): Promise<{ count: number | null; error: string | null }> {
   // By ids, not `queryFeatureCount`: that sends `returnCountOnly`, which some of Transportation's production services
-  // answer with a wrong 0 about one time in seven, and the smoke suite read that as a layer with no data (#4147).
-  const queryable = layer as unknown as { queryObjectIds?: () => Promise<number[] | null> };
+  // answer with a wrong 0 about one time in seven, and the smoke suite read that as a layer with no data (#4147). A
+  // layer that publishes no `objectIdField` has no ids to give, and is counted instead; the shared helper decides.
+  const queryable = layer as unknown as {
+    objectIdField?: string | null;
+    queryObjectIds?: () => Promise<number[] | null>;
+    queryFeatureCount?: () => Promise<number>;
+  };
 
   if (typeof queryable.queryObjectIds !== 'function') {
     return { count: null, error: null };
   }
 
-  try {
-    return { count: countObjectIds(await queryable.queryObjectIds()), error: null };
-  } catch (error) {
-    // Still not reported as `error`, which stays reserved for load failures: the layer did load. But
-    // it is reported, rather than becoming an indistinguishable `null` -- see `featureCountError`.
-    return { count: null, error: String((error as Error)?.message ?? error) };
-  }
+  const queryObjectIds = queryable.queryObjectIds.bind(queryable);
+  let idsError: { error: { message: string } } | null = null;
+
+  const answer = (await countLayerFeatures(
+    async (params) => {
+      try {
+        if (params['returnCountOnly'] !== 'true') {
+          return { objectIds: await queryObjectIds() };
+        }
+
+        // A layer that cannot be counted either keeps the ids query's own error.
+        return typeof queryable.queryFeatureCount === 'function' ? { count: await queryable.queryFeatureCount() } : idsError;
+      } catch (error) {
+        const failure = { error: { message: String((error as Error)?.message ?? error) } };
+
+        idsError ??= failure;
+
+        return failure;
+      }
+    },
+    async () => queryable.objectIdField
+  )) as { count?: number; error?: { message: string } };
+
+  // Still not reported as `error`, which stays reserved for load failures: the layer did load. But
+  // it is reported, rather than becoming an indistinguishable `null` -- see `featureCountError`.
+  return typeof answer.count === 'number'
+    ? { count: answer.count, error: null }
+    : { count: null, error: answer.error?.message ?? 'no count' };
 }

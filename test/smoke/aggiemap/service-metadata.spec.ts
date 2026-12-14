@@ -122,7 +122,7 @@ test.describe(`a service describes itself consistently (${GIS_HOST})`, () => {
         const label = `"${entry.metadata.name ?? entry.id}"`;
         const problems = metadataProblems(entry.metadata);
         // Asked again once when the server refuses it at random (#2616).
-        const count = countQueryProblem(await askCount(request, entry.url));
+        const count = countQueryProblem(await askCount(request, entry.url, undefined, entry.metadata));
 
         for (const problem of count ? [...problems, count] : problems) {
           found.push({ ...problem, key: `${name}/${entry.id}/${problem.check}`, layer: label });
@@ -161,6 +161,8 @@ test.describe(`a service describes itself consistently (${GIS_HOST})`, () => {
  */
 test.describe('askCount', () => {
   const refusal = { error: { code: 400, message: 'Unable to complete operation.', details: [] } };
+  /** A layer that publishes an objectIdField, as most do: its refusals are refusals, never counted past (#4147). */
+  const WITH_IDS = { objectIdField: 'OBJECTID' };
   const server = (...answers: Array<unknown>) => {
     const asked: Array<string> = [];
 
@@ -177,7 +179,7 @@ test.describe('askCount', () => {
 
   test('asks again once after a refusal, and takes the second answer', async () => {
     const fake = server(refusal, { objectIds: Array.from({ length: 61 }, (_, i) => i + 1) });
-    const answer = await askCount(fake, 'https://gis.example/MapServer/48', async () => undefined);
+    const answer = await askCount(fake, 'https://gis.example/MapServer/48', async () => undefined, WITH_IDS);
 
     expect(answer.body).toEqual({ count: 61 });
     expect(countQueryProblem(answer)).toBeNull();
@@ -186,7 +188,7 @@ test.describe('askCount', () => {
 
   test('reports a layer that refuses twice', async () => {
     const fake = server(refusal, refusal);
-    const answer = await askCount(fake, 'https://gis.example/MapServer/48', async () => undefined);
+    const answer = await askCount(fake, 'https://gis.example/MapServer/48', async () => undefined, WITH_IDS);
 
     expect(countQueryProblem(answer)?.message).toContain('Unable to complete operation');
     expect(fake.asked).toHaveLength(2);
@@ -244,10 +246,38 @@ test.describe('askCount', () => {
     expect(asked.map((params) => params['returnCountOnly'])).not.toContain('true');
   });
 
+  test('counts a layer that publishes no objectIdField by returnCountOnly, once, not as a refusal (#4147)', async () => {
+    // FCOR/MapInfo_20190529/MapServer/4, Emergency Phone, on 14 December 2026: no objectIdField, ids refused with 400
+    // "Unable to complete operation." every time - the random refusal's own words - and returnCountOnly 242.
+    const asked: Array<string> = [];
+    const phones = {
+      get: async (url: string, options?: { params?: Record<string, string> }) => {
+        const params = options?.params ?? {};
+        const kind = !url.endsWith('/query') ? 'metadata' : params['returnCountOnly'] === 'true' ? 'count' : 'ids';
+        asked.push(kind);
+
+        const body =
+          kind === 'metadata'
+            ? { name: 'Emergency Phone', fields: [{ name: 'Name' }] }
+            : kind === 'count'
+              ? { count: 242 }
+              : refusal;
+
+        return { ok: () => true, status: () => 200, json: async () => body };
+      }
+    } as unknown as Parameters<typeof askCount>[0];
+
+    const answer = await askCount(phones, 'https://gis.example/FCOR/MapInfo_20190529/MapServer/4', async () => undefined);
+
+    expect(answer.body).toEqual({ count: 242 });
+    expect(countQueryProblem(answer)).toBeNull();
+    expect(asked).toEqual(['ids', 'metadata', 'count']);
+  });
+
   test('does not ask again for any other answer', async () => {
     const fake = server({ error: { code: 400, message: 'Invalid or missing input parameters.' } });
 
-    await askCount(fake, 'https://gis.example/MapServer/2', async () => undefined);
+    await askCount(fake, 'https://gis.example/MapServer/2', async () => undefined, WITH_IDS);
     expect(fake.asked).toHaveLength(1);
   });
 });
