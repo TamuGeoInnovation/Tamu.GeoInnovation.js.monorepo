@@ -1,0 +1,75 @@
+{
+ "url": "https://dev.aggiemap.tamu.edu/events/aggieland-saturday/map/d",
+ "results": {
+  "lot": {
+   "inView": 34,
+   "geometryType": "polygon",
+   "sampled": 5,
+   "topHits": 5,
+   "tries": [
+    {
+     "at": [
+      594,
+      519
+     ],
+     "attributes": {
+      "objectid": 4,
+      "event": "Aggieland Saturday",
+      "type": "Paid Parking",
+      "startdate": 1772236800000,
+      "enddate": 1772323200000,
+      "notes": "$5 Event Parking",
+      "mrkid": null,
+      "author": null,
+      "weight": null,
+      "edited": null,
+      "name": "WCG",
+      "private": null,
+      "changed": null,
+      "description": "ParkMobile $10 Event Parking",
+      "feed_description": null,
+      "keywords": null,
+      "labels": null,
+      "marker_feed": null,
+      "popup": null,
+      "popup_url": null,
+      "reference": null,
+      "custom_data": null,
+      "schedule": null,
+      "zoom": null,
+      "visible": null,
+      "icon_size": null,
+      "level_": null,
+      "location_open": null,
+      "custom_props": null,
+      "altitude": null,
+      "category_type": null,
+      "catiid": null,
+      "catid": null,
+      "feed": null,
+      "createdat": null,
+      "updatedat": null,
+      "publishedat": null,
+      "SHAPE__Length": 679.0633423627846,
+      "SHAPE__Area": 21316.369411888812
+     },
+     "opened": true,
+     "text": "close\nAggieland Saturday Parking\n\nType: Paid Parking\nLot Name: WCG\nNotes: $5 Event Parking\n\nhttps://dev.aggiemap.tamu.edu/events/aggieland-saturday/map/d?feature=aggieland-saturday-parking%3A4\nCopy"
+    }
+   ]
+  },
+  "bus-stop": {
+   "inView": 0,
+   "geometryType": "point",
+   "sampled": 0,
+   "topHits": 0,
+   "tries": []
+  },
+  "poi": {
+   "error": "no layer titled Special Points of Interest",
+   "sampled": 0,
+   "topHits": 0,
+   "tries": []
+  }
+ }
+}
