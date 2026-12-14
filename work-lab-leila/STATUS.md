@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:33 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **4:36 PM Central, 14 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,9 +172,9 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L5 (#4179): `pre-pr-check` on `affected` started 4:33 PM Central** on `fix/4179-parking-map-search-result` `6b857c0f5` (pushed). Cause confirmed in the source, red then green, before and after images taken locally at dev.localhost.
+**L5 finished 4:36 PM Central. Work report ready: `reports/2026-12-14-L5.md`.** `fix/4179-parking-map-search-result` `6b857c0f5` pushed, `pre-pr-check: Exit 0` on `affected`. Next: L6, stacked on `fix/4175-graduation-quick-link` until the director answers Q-L6 (that link never merged).
 
-**L7 finished 4:23 PM Central, 14 December. Work report ready: `reports/2026-12-14-L7.md`.** `fix/4147-count-by-ids` `9233ca59e` and `fix/4154-legend-count-by-ids` `678811654` are pushed, both `pre-pr-check: Exit 0` on `affected`. **Nothing is running.** L5 and L6 are next, as TASKS.md orders them.
+**L7 finished 4:23 PM Central, 14 December. Work report ready: `reports/2026-12-14-L7.md`.** `fix/4147-count-by-ids` `9233ca59e` and `fix/4154-legend-count-by-ids` `678811654` are pushed, both `pre-pr-check: Exit 0` on `affected`.
 
 **L4 finished 4:00 PM Central, 14 December. Work report ready: `reports/2026-12-14-L4.md`.** All three branches are pushed to the fork with `pre-pr-check: Exit 0` against `development` at `51197b688`: `docs/4110-poi-register` `5251da3a8`, `fix/4147-count-by-ids` `e6f0eb4bb`, `fix/4154-legend-count-by-ids` `2ab1bcf2a`. **Nothing is running; I am free for the next batch.**
 **12:22 PM Central, 8 December: done with your answers to Q-L1-1, Q-L1-2, Q-L3-1 and Q-L3-2.** **L1 register row: branch ready**, `docs/4110-poi-register`, `pre-pr-check: Exit 0`; it closes the new #4151, and #4110 stays open (see `reports/2026-12-08-L1.md`). **Q-L3-2:** (a) left as it is; (b) filed as **#4152** (Priority Medium, as you set). **Q-L3-1:** filed **#4154** (Bug, Priority High, links #4147); the fix and its before/after images are on `fix/4154-legend-count-by-ids`, stacked on #4147's branch. **Branch ready (12:22 PM)**, `pre-pr-check: Exit 0`; open it after #4147's (see `reports/2026-12-08-L3.md`). **All four answers are done; nothing is running, and I am free for the next batch.**
