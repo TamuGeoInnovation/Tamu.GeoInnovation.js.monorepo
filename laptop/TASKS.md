@@ -1,7 +1,7 @@
 # Laptop: current tasks
 
 
-## Batch b11 (aggiemap: the 14 December dev build - [#4187](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4187)'s three popups on dev, then the quick tier; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+## Batch b11 (aggiemap: the 14 December dev build - [#4187](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4187)'s three popups on dev, then the quick and release tiers; 14 December 2026, from `work (aggiemap)`) (High) - **next**
 
 **b10 is done** - its resolver merged as PR 4153, not on this machine. Everything below b11 in this file is
 older than that and none of it is next; b11 is the only live batch.
@@ -55,8 +55,28 @@ specs it should pick up is `popup-template-fields.spec.ts`, new in PR 4189: it a
 against dev - the Aggieland Saturday service publishes the same lower-case names on both - so a failure there
 is real, not an environment gap.
 
-Report per environment what failed and why, not pass or fail alone. A manual run opens no health issue, so if
-something fails, say so in the report rather than assuming a run has recorded it anywhere.
+**Step 4. Then the release tier on dev, on the same build.** Only once Step 3 has passed:
+
+```bash
+test/smoke/aggiemap/run-local.sh development release
+```
+
+About thirty minutes, every spec once. **Running both tiers is deliberate, decided by the maintainer on
+14 December 2026 - do not skip one as redundant.** Quick answers in six to ten minutes whether the build is
+sane; release is what clears the one build that is going to production, and this build is going. The rule it
+could be confused with, [#4100](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4100), says only that quick is not run *after* a
+release run has already passed - the other direction is fine, and is what is being asked for here.
+
+**If Step 3 fails, stop and report. Do not start Step 4** - thirty minutes against a build that has already
+failed its six-minute tier buys nothing, and the director needs the failure sooner than that.
+
+Report per environment what failed and why, not pass or fail alone - for both tiers, separately. A manual run
+opens no health issue, so if something fails, say so in the report rather than assuming a run has recorded it
+anywhere.
+
+**Production is not in this batch.** Its ArcGIS server returned 503 on every service on 9 December
+([#4178](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4178), Urgent, still open), which voided that day's production release run.
+Do not run any tier against production, and do not treat #4178 as something to check: the director is handling it.
 
 ### Don't touch
 
