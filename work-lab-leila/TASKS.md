@@ -1,6 +1,100 @@
 # work-lab-leila: current tasks
 
 
+## Batch L4 (aggiemap: the three branches you have ready - bring each up to date and re-check so their pull requests can open; 14 December 2026, from `work (aggiemap)`) (High) - **next; L1, L2 and L3 are all reported and done**
+
+**L1, L2 and L3 are finished.** Nothing below this batch is waiting for you. L2 moved to the laptop on 8 December and
+merged there as PR 4153; L1 and L3 are reported.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; one check at a time on your
+machine at the default 16 GiB. Read code from `origin/development`, never a checkout. No sign-in needed.
+
+### What this is
+
+Your three branches each passed `pre-pr-check.sh` on **8 December**, and `development` has moved a long way since -
+it is at `7773ef07c` today, and several of the commits in between touch the same files
+(`d4b35a50b` changed `common-utils-database`, `7773ef07c` changed the smoke suite's search-source check). A check
+from six days ago does not clear a branch against today's trunk, and `CLAUDE.md` says a pull request opens only on
+a run that exits 0. So each branch needs the latest `development` merged into it and the check run again, and then
+**the director opens the pull requests** - you open none.
+
+**None of them needs a screenshot from you.** `fix/4154-legend-count-by-ids` already carries its release-notes entry
+and its before and after images; the other two change no pixels and will go out with the `no-visible-change` label,
+which is the director's to add.
+
+### Step 1. `docs/4110-poi-register` first, because it is docs-only and finishes in minutes
+
+Branch `docs/4110-poi-register` on the fork, head `6cde716f2`, closes [#4151](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4151). One file:
+`docs/gis-service-differences.md`.
+
+In its own worktree: merge `origin/development`, resolve any conflict in that file by keeping both the register's
+existing rows and your new Points of Interest republish row, then
+
+```bash
+scripts/pre-pr-check.sh docs/4110-poi-register '<the title from your L1 report>' .pr-body.md
+```
+
+Push the updated branch to the fork. **Do not commit `.pr-body.md`** - it drafts the body and never belongs on a
+branch that merges; keep the body text in your report, refreshed if the merge changed anything.
+
+### Step 2. `fix/4147-count-by-ids`
+
+Branch `fix/4147-count-by-ids`, head `336e1b6b7`, closes [#4147](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4147). It adds
+`libs/common/utils/database/src/lib/feature-count.ts` and changes eight smoke specs plus `map-probe.ts`.
+
+**Expect a conflict here and read it carefully.** `d4b35a50b` on `development` changed how qualified field names
+resolve in `common-utils-database`, and `7773ef07c` changed `search-sources.spec.ts`, which your branch also
+touches. A merge that looks clean can still leave the same thing declared twice - that happened on 15 November and
+failed to compile - so read the check's result rather than the merge's.
+
+```bash
+scripts/pre-pr-check.sh fix/4147-count-by-ids '<the title from your L3 report>' .pr-body.md
+```
+
+**Projects:** this edits a library and the smoke suite, so let `pre-pr-check.sh` run `affected` - do not scope it to
+a project list.
+
+### Step 3. `fix/4154-legend-count-by-ids`, which is stacked on Step 2
+
+Branch `fix/4154-legend-count-by-ids`, head `a224654c8`, closes [#4154](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4154). It carries
+`336e1b6b7` (Step 2's commit) underneath its own two.
+
+So after Step 2 has passed and been pushed: merge **the updated `fix/4147-count-by-ids`** into this branch, then
+`origin/development`, then run the check. If you resolved a conflict in Step 2, the same resolution has to come
+through here rather than be made again differently.
+
+```bash
+scripts/pre-pr-check.sh fix/4154-legend-count-by-ids '<the title from your L3 report>' .pr-body.md
+```
+
+Check that its release-notes entry still validates after the merge - `node scripts/collate-release-notes.mjs --check`
+inside the check's own container, or let `pre-pr-check.sh` report it - and that the four image paths in the entry
+still resolve.
+
+### What to report
+
+`work-lab-leila/reports/2026-12-14-L4.md`, and say "work report ready: <file>".
+
+For each of the three branches: the commit you pushed, **the check's own last line verbatim** (`pre-pr-check: Exit 0`,
+or the failure), what the merge conflicted on and how you resolved it, and the pull request title and body ready for
+the director to use. If a check fails, say what failed and stop that branch - do not fix something the batch did not
+ask for, and do not widen a fix into a neighbouring file.
+
+**A note on reading your own check:** the task notification that tells you a backgrounded run finished reports the
+wrapper's exit code, not the run's. It said "exit code 0" twice on 14 December for runs that exited 1. Tail the log
+for its own `pre-pr-check: Exit N` line before you believe anything.
+
+### Don't touch
+
+- Anything with an open pull request: `fix/4136-phone-current-location-stop` (4140),
+  `fix/4133-phone-trip-stop-search` (4137), `feat/4032-mailroom-callers` (4035), and every Dependabot branch.
+- `docs/4110-poi-type-register` on the fork - the earlier branch this one replaced. Leave it; the director will
+  delete it.
+- **Production.** [#4178](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4178) is open
+  and production's ArcGIS is answering 503 on every service; nothing in this batch goes near it. The counts in
+  #4147's evidence were taken on 8 December and are not to be re-taken now.
+- Tags, pull requests and merges: none of them are yours.
+
 ## Batch L2 - **STOP. #4143 moved to the laptop as b10 on 8 December 2026.**
 
 **If you have started it: stop now, push nothing, and take L1 below.** Keep whatever you have read as notes on this machine; do not commit it, do not push a branch, and do not comment on the issue. Nothing is lost - the laptop has the measurements this fix is checked against.
