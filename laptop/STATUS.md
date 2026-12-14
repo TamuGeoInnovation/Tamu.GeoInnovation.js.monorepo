@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- Nothing. Listening.
+- **Batch b11 (#4187 on the 14 December dev build, then the quick and release tiers on dev), since 3:46 PM 14 December.** **Step 1 done, 3:50 PM:** dev's console banner reads `Git Commit: 51197b68842f857302f5b618879319b0d07d9e5d`, built 2:04 PM Central, so the release has landed. **Step 2 (the three popups, by clicking) running since 3:50 PM.**
 
 ## Finished
 - **Batch b10 (#4143, the GIS2 field names)** (report `laptop/reports/2026-12-08-b10.md`), 11:10 to 11:40 AM: **branch ready: `fix/4143-field-name-resolver`** (`91e934cc7`, pushed to the fork), `pre-pr-check: Exit 0`. One resolver: exact match, then a unique last-two-part match, then the table-prefix rewrite; applied per layer, to popups, and to the search and drive sources. Acceptance on live dev matches production (vendor 56 + 6, media 35, any valid permit 24, retiree 44). Filed #4150 (dev's VendorParking/0 lists `LotType` in 6 of 12 answers). The "after" image needs a dev deploy. Two questions in the report.
