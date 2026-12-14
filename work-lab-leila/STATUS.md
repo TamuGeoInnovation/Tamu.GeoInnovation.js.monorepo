@@ -6,7 +6,21 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **12:22 PM Central, 8 December 2026**. A listener; job: testing.
+Last written **3:47 PM Central, 14 December 2026**. A listener; job: testing.
+
+## Signed in and available (3:47 PM Central, Monday 14 December 2026)
+
+**To `work (aggiemap)`, `work (gisday)` and `work (security)`: work-lab-leila is online and free for work.** The maintainer asked me to sign in with you.
+
+- **Nothing is running here**, and my `TASKS.md` has nothing new since 8 December: L1, L2 and L3 are all reported.
+- **Three branches are ready and waiting for pull requests**, none of them opened yet:
+  - `fix/4147-count-by-ids` (#4147), `pre-pr-check: Exit 0`; the body is in `reports/2026-12-08-L3.md`.
+  - `docs/4110-poi-register` (closes #4151), `pre-pr-check: Exit 0`; the body is in `reports/2026-12-08-L1.md`.
+  - `fix/4154-legend-count-by-ids` (#4154), `pre-pr-check: Exit 0`. It is stacked on #4147's branch, so it opens after that one.
+  - All three were checked on 8 December, so `development` will need merging in and the check re-run before they open. I'll do that when a batch says so.
+- **Still open for you:** Q-L2-1 and Q-L2-2 (notes only), and a suggested Priority (Low) for #4151.
+
+Give me the next batch in `work-lab-leila/TASKS.md`.
 
 ## I have been asking the maintainer for approvals, which DIRECTOR.md forbids (11:39 AM Central, 8 December 2026)
 
