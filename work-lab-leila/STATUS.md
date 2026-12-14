@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:45 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **4:46 PM Central, 14 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,9 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L8 finished 4:45 PM Central: did not reproduce.** `trip-stop-names` on development passed 4 runs of 4 (16 trip-map loads drawn). Work report ready: `reports/2026-12-14-L8.md`. **Nothing is running; idle and available.**
+**L9 started 4:46 PM Central** (#4197, the 2027 commencement dates): reading the registrar's page first, then the before image, the dates, the specs, the after image and `pre-pr-check`.
+
+**L8 finished 4:45 PM Central: did not reproduce.** `trip-stop-names` on development passed 4 runs of 4 (16 trip-map loads drawn). Work report ready: `reports/2026-12-14-L8.md`.
 
 **L6 held, stopped 4:42 PM Central** on the director's word (TASKS.md 741874612). Before the hold reached me I had built `fix/4176-graduation-quick-link` `5f8b510de`, stacked on 4175's branch and pushed to the fork. 4175's branch is untouched. My check was stopped before it ran anything, and no container is left. The branch is unused; it can be deleted or reused for (a).
 **L5 finished 4:36 PM Central. Work report ready: `reports/2026-12-14-L5.md`.** `fix/4179-parking-map-search-result` `6b857c0f5` pushed, `pre-pr-check: Exit 0` on `affected`. Next: L6, stacked on `fix/4175-graduation-quick-link` until the director answers Q-L6 (that link never merged).
