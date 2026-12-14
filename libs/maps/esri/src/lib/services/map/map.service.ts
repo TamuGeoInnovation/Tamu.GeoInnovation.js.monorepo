@@ -22,6 +22,7 @@ import { registerMapProbe } from './map-probe';
 import { orderHitsForPopup, SELECTION_LAYER_ID } from './hit-order';
 import { queryPopupLayersAtClick } from './click-query';
 import { coveredEdges, goToClearOf } from './fit';
+import { keepDeclaredLayersAbove } from './draw-above';
 import { keepSelectionLayerOnTop } from './selection-layer';
 import { PopupComponentReference } from '../../popup-reference';
 import {
@@ -35,6 +36,7 @@ import {
   serviceClassRenderer
 } from './portal-symbology';
 import { rendererWithMinimumMarkerSize } from './minimum-marker-size';
+import { FieldNamedLayer, resolveLayerFieldNames } from './layer-field-names';
 import { sizePictureMarker } from './picture-marker-size';
 import { applyStyleLayerChanges, BaseLayerConstructors, makeBaseLayer, StyleLayerChanges } from './basemap-layers';
 
@@ -90,6 +92,9 @@ export class EsriMapService {
    * layer at once get one layer rather than two (#1849). See `findLayerOrCreateFromSource`.
    */
   private _creating = new Map<string, Promise<esri.Layer | Array<esri.Layer>>>();
+
+  /** Layer id to the id of the layer it is declared to stay above (`drawAbove`), read on every layer change (#4105). */
+  private _drawAbove = new Map<string, string>();
 
   public hitTest: Observable<HitTestSnapshot> = this._hitTest.asObservable();
 
@@ -150,6 +155,7 @@ export class EsriMapService {
 
     this._modules.map = new Map(basemap);
     keepSelectionLayerOnTop(this._modules.map);
+    keepDeclaredLayersAbove(this._modules.map, this._drawAbove);
 
     return this._modules.map;
   }
@@ -420,6 +426,7 @@ export class EsriMapService {
         this.applyPortalItemSymbology(layer, source);
         this.applyMinimumMarkerSize(layer, (source as LayerSource).minimumMarkerSize);
         this.applyServiceLayerName(layer, (props as { title?: unknown }).title);
+        this.applyServiceFieldNames(layer);
         return layer;
       });
     } else if (source.type === 'map-image') {
@@ -599,6 +606,12 @@ export class EsriMapService {
     // Generate the layer
     const created = this.generateLayer(source)
       .then((layerOrLayers) => {
+        if (source.drawAbove) {
+          // Registered before the layer is added, so the change the add announces already sees the rule
+          // and lifts the layer in the same turn (#4105).
+          this._drawAbove.set(source.id, source.drawAbove);
+        }
+
         if (layerOrLayers instanceof Array) {
           // Add layer to map
           (<esri.Map>this._modules.map).addMany(layerOrLayers, source.layerIndex ?? undefined);
@@ -790,6 +803,22 @@ export class EsriMapService {
       })
       .catch(() => {
         // Nothing loaded, so there is no name to take; the load failure is reported where it happens.
+      });
+  }
+
+  /**
+   * The field names the definition gave the layer, resolved against the fields its service reports, once it has
+   * loaded (#4143). A feature layer reports its own `fields` on load, so no further request is made. A layer that fails
+   * to load keeps the names it was given.
+   */
+  private applyServiceFieldNames(layer: esri.FeatureLayer): void {
+    layer
+      .when()
+      .then(() => {
+        resolveLayerFieldNames(layer as unknown as FieldNamedLayer);
+      })
+      .catch(() => {
+        // Nothing loaded, so there are no fields to resolve against; the load failure is reported where it happens.
       });
   }
 

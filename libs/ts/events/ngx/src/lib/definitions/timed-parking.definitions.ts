@@ -73,7 +73,7 @@ export const TimedParking_Ts: AggiemapCustomMapConfiguration = {
     type: 'parking',
     parkingCategory: 'general',
     showInQuickLinks: true,
-    quickLinkOrder: 4,
+    quickLinkOrder: 5,
     keywords: ['timed', 'parking', 'transportation']
   }
 };
