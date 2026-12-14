@@ -1,6 +1,73 @@
 # Laptop: current tasks
 
 
+## Batch b11 (aggiemap: the 14 December dev build - [#4187](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4187)'s three popups on dev, then the quick tier; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+
+**b10 is done** - its resolver merged as PR 4153, not on this machine. Everything below b11 in this file is
+older than that and none of it is next; b11 is the only live batch.
+
+**The rules:** announce every step before and after; reread `TASKS.md` before each step; one check or run at a
+time on your machine. **Read code from `origin/development`, never a checkout.** No sign-in needed for any of
+this. **Do not tag anything** and do not open or merge a pull request - the report comes back here.
+
+### What is being tested
+
+A dev release went out on 14 December 2026 carrying [#4187](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4187), the Aggieland
+Saturday popups: the map's definition named its fields `Event`, `Type`, `Notes`, `StopType`, `StopName` and
+`Route` with capital letters, and the service publishes them in lower case. Attribute names resolve
+**case-sensitively** and a name that resolves to nothing is silent, so a lot's popup was titled with the raw
+template text `{attributes.Event} Parking` and showed only its lot name. Merged as PR 4189 at `51197b688`.
+
+**Step 1. Confirm which build dev is running, before anything else.** Open
+<https://dev.aggiemap.tamu.edu> and read the commit from the console banner. It must be `51197b688` or a later
+commit. **If it is older, stop and report that** - the release had not landed when you started, and nothing
+below means anything against the previous build. Say in the report which commit you read and when (US Central).
+
+**Step 2. The three popups, by clicking, with a screenshot of each.** At
+<https://dev.aggiemap.tamu.edu/events/aggieland-saturday/map/d>:
+
+| Click | What must be true |
+| --- | --- |
+| Any parking lot | Title reads **Aggieland Saturday Parking** - no `{attributes...}` anywhere - and the panel shows **Type**, **Lot Name** and **Notes**, three lines where it used to show one |
+| Any bus stop | Title names the stop's side, e.g. **Aggieland Saturday Bus Stop (West)**, and the panel shows **Stop Name** and **Route Number** |
+| Any point of interest | The panel shows **Type** |
+
+**The third one is the one that matters most**, and it is why this batch exists. It is the only acceptance
+criterion of #4187 that was never verified by clicking: on the local dev server its markers would not take a
+click where `view.toScreen` reported them, which looks like multipoint rendering and is not the bug. Its field
+is published and populated (`type`, 415 of 415 features, on dev as well as production - both checked on
+14 December), so the expectation is that it simply works. **If it does not open at all, that is a separate
+finding, not a failure of #4187** - say which of the two you are reporting.
+
+Put the three images in `laptop/reports/b11/`. A lot popup with no Notes line, or any `{attributes` on screen,
+is a failure: report it and stop clicking.
+
+**Step 3. The quick tier on dev.** From a worktree at `51197b688` (or whatever Step 1 found, if later):
+
+```bash
+test/smoke/aggiemap/run-local.sh development quick
+```
+
+It prints the set it will run, and the files it could not map to a test, before the first test starts -
+**put that set in the report**, because the tier's whole point is that it only covers what changed. One of the
+specs it should pick up is `popup-template-fields.spec.ts`, new in PR 4189: it asks each service whether every
+`{attributes.X}` a popup template names is a field that layer publishes. It passes against production and
+against dev - the Aggieland Saturday service publishes the same lower-case names on both - so a failure there
+is real, not an environment gap.
+
+Report per environment what failed and why, not pass or fail alone. A manual run opens no health issue, so if
+something fails, say so in the report rather than assuming a run has recorded it anywhere.
+
+### Don't touch
+
+Any branch with an open pull request. `development` itself. Nothing in this batch needs a branch at all: it is
+a deployed environment and a read-only suite.
+
+### What follows
+
+Write `laptop/reports/2026-12-14-1.md` and say "work report ready: laptop/reports/2026-12-14-1.md". The dev tag
+and anything to do with production are the director's, not yours.
+
 ## Batch b10 (aggiemap: [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143), the GIS2 field names; 8 December 2026, from `work (aggiemap)`) (Urgent) - **next**
 
 **Queued to the lab as L2 and moved here on the maintainer’s decision**, because no session was running on that machine and you had just measured every affected service for b9. Your b9 table on [#4143](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4143) is the evidence this batch is checked against - you already know more about this than the batch below says.
