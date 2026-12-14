@@ -1501,10 +1501,10 @@ exports[`Spring Commencement > exports GraduationConfiguration as it always has 
 {
   "applicationName": "Spring Commencement Transportation Map",
   "eventDates": [
-    "2026-05-06",
-    "2026-05-07",
-    "2026-05-08",
-    "2026-05-09",
+    "2027-05-12",
+    "2027-05-13",
+    "2027-05-14",
+    "2027-05-15",
   ],
   "eventDatesAre": "one-occasion",
   "id": "graduation-spring",
@@ -1525,20 +1525,20 @@ exports[`Spring Commencement > exports GraduationOptions as it always has 1`] = 
   {
     "choices": [
       {
-        "label": "Wednesday, May 6th",
-        "value": "2026-05-06T05:00:00.000Z",
+        "label": "Wednesday, May 12th",
+        "value": "2027-05-12T05:00:00.000Z",
       },
       {
-        "label": "Thursday, May 7th",
-        "value": "2026-05-07T05:00:00.000Z",
+        "label": "Thursday, May 13th",
+        "value": "2027-05-13T05:00:00.000Z",
       },
       {
-        "label": "Friday, May 8th",
-        "value": "2026-05-08T05:00:00.000Z",
+        "label": "Friday, May 14th",
+        "value": "2027-05-14T05:00:00.000Z",
       },
       {
-        "label": "Saturday, May 9th",
-        "value": "2026-05-09T05:00:00.000Z",
+        "label": "Saturday, May 15th",
+        "value": "2027-05-15T05:00:00.000Z",
       },
     ],
     "description": "Please select the day of your commencement or commissioning ceremony to provide the most accurate transportation and parking information.",
@@ -1547,25 +1547,25 @@ exports[`Spring Commencement > exports GraduationOptions as it always has 1`] = 
         {
           "conversions": [
             {
-              "input": "2026-05-06T05:00:00.000Z",
+              "input": "2027-05-12T05:00:00.000Z",
               "propOverrides": {
                 "visible": true,
               },
             },
             {
-              "input": "2026-05-07T05:00:00.000Z",
+              "input": "2027-05-13T05:00:00.000Z",
               "propOverrides": {
                 "visible": true,
               },
             },
             {
-              "input": "2026-05-08T05:00:00.000Z",
+              "input": "2027-05-14T05:00:00.000Z",
               "propOverrides": {
                 "visible": true,
               },
             },
             {
-              "input": "2026-05-09T05:00:00.000Z",
+              "input": "2027-05-15T05:00:00.000Z",
               "propOverrides": {
                 "visible": true,
               },
@@ -1587,10 +1587,10 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
   "configuration": {
     "applicationName": "Spring Commencement Transportation Map",
     "eventDates": [
-      "2026-05-06",
-      "2026-05-07",
-      "2026-05-08",
-      "2026-05-09",
+      "2027-05-12",
+      "2027-05-13",
+      "2027-05-14",
+      "2027-05-15",
     ],
     "eventDatesAre": "one-occasion",
     "id": "graduation-spring",
@@ -1622,20 +1622,20 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
     {
       "choices": [
         {
-          "label": "Wednesday, May 6th",
-          "value": "2026-05-06T05:00:00.000Z",
+          "label": "Wednesday, May 12th",
+          "value": "2027-05-12T05:00:00.000Z",
         },
         {
-          "label": "Thursday, May 7th",
-          "value": "2026-05-07T05:00:00.000Z",
+          "label": "Thursday, May 13th",
+          "value": "2027-05-13T05:00:00.000Z",
         },
         {
-          "label": "Friday, May 8th",
-          "value": "2026-05-08T05:00:00.000Z",
+          "label": "Friday, May 14th",
+          "value": "2027-05-14T05:00:00.000Z",
         },
         {
-          "label": "Saturday, May 9th",
-          "value": "2026-05-09T05:00:00.000Z",
+          "label": "Saturday, May 15th",
+          "value": "2027-05-15T05:00:00.000Z",
         },
       ],
       "description": "Please select the day of your commencement or commissioning ceremony to provide the most accurate transportation and parking information.",
@@ -1644,25 +1644,25 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
           {
             "conversions": [
               {
-                "input": "2026-05-06T05:00:00.000Z",
+                "input": "2027-05-12T05:00:00.000Z",
                 "propOverrides": {
                   "visible": true,
                 },
               },
               {
-                "input": "2026-05-07T05:00:00.000Z",
+                "input": "2027-05-13T05:00:00.000Z",
                 "propOverrides": {
                   "visible": true,
                 },
               },
               {
-                "input": "2026-05-08T05:00:00.000Z",
+                "input": "2027-05-14T05:00:00.000Z",
                 "propOverrides": {
                   "visible": true,
                 },
               },
               {
-                "input": "2026-05-09T05:00:00.000Z",
+                "input": "2027-05-15T05:00:00.000Z",
                 "propOverrides": {
                   "visible": true,
                 },

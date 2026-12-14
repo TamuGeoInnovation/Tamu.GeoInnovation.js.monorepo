@@ -83,10 +83,10 @@ each step, so a renamed or removed option shows up as a diff rather than as a si
 
 | Selection | Share URL | Layers | With features | Failures |
 | --- | --- | --- | --- | --- |
-| date: Friday, May 8th | `/events/graduation-spring/map/d?date=2026-05-08T05%3A00%3A00.000Z` | 33 | 27 | - |
-| date: Wednesday, May 6th | `/events/graduation-spring/map/d?date=2026-05-06T05%3A00%3A00.000Z` | 33 | 27 | - |
-| date: Saturday, May 9th | `/events/graduation-spring/map/d?date=2026-05-09T05%3A00%3A00.000Z` | 33 | 27 | - |
-| date: Thursday, May 7th | `/events/graduation-spring/map/d?date=2026-05-07T05%3A00%3A00.000Z` | 33 | 27 | - |
+| date: Friday, May 14th | `/events/graduation-spring/map/d?date=2027-05-14T05%3A00%3A00.000Z` | 33 | 27 | - |
+| date: Wednesday, May 12th | `/events/graduation-spring/map/d?date=2027-05-12T05%3A00%3A00.000Z` | 33 | 27 | - |
+| date: Saturday, May 15th | `/events/graduation-spring/map/d?date=2027-05-15T05%3A00%3A00.000Z` | 33 | 27 | - |
+| date: Thursday, May 13th | `/events/graduation-spring/map/d?date=2027-05-13T05%3A00%3A00.000Z` | 33 | 27 | - |
 
 ## `/events/graduation-summer`
 
