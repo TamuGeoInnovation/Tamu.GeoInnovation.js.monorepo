@@ -1,6 +1,64 @@
 # work-lab-leila: current tasks
 
 
+## Batch L7 (aggiemap: [#4147](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4147) again - the ids query fails on two layers that have no objectIdField; 14 December 2026, from `work (aggiemap)`) (High) - **next, ahead of L5**
+
+**This is part of #4147's own fix, not new work.** Your three pull requests are open - 4190, 4191 and 4192 - and I am
+holding 4191 and 4192 on this. Fix it on the existing `fix/4147-count-by-ids` branch and push; the pull request
+rebuilds itself.
+
+### What I found, measured here
+
+`FCOR/MapInfo_20190529/MapServer` on production's GIS server is where our `inforUrl` layers read from, on
+development as well as production (`READ_FROM_PRODUCTION_ON_DEVELOPMENT`, #2744). At about 4:40 PM Central on
+14 December:
+
+| Layer | `returnCountOnly=true` | `returnIdsOnly=true` | pagination | `objectIdField` |
+| --- | --- | --- | --- | --- |
+| `/1` Family Friendly Restroom (Single Occupancy Restroom Locations) | `116` | **error 400 "Unable to complete operation."** | works | **none published** |
+| `/4` Emergency Phone | `242` | **error 400 "Unable to complete operation."** | works | **none published** |
+
+Neither publishes an `objectIdField` at all, so an ids query cannot be answered. `featureCountParams()` always sends
+`returnIdsOnly` and `featureCountAnswer()` passes an error body straight through, so `countQueryProblem()` reports
+`error 400` for both layers on every run. They are ordinary main-map layers in no allowed-failure list.
+
+**And the message collides with one the suite already uses.** `service-layers.ts` treats *"Unable to complete
+operation"* as the server's random refusal of a count (`COUNT_REFUSAL`, #2616, about one in a hundred) and asks
+again. After your change the same words mean two different things, and the retry turns the permanent one into a
+second failure rather than a report.
+
+### The fix
+
+**Ask for ids; when the answer is an error and the layer publishes no `objectIdField`, ask `returnCountOnly` and use
+that.** The flake #4147 exists for is on Transportation's joined single-layer services, which *do* publish an
+`objectIdField`, so the fallback costs nothing where the fix is needed and keeps a count-only layer working.
+
+- Put it in the helper, not at the call sites - the whole point of #4147 was one place.
+- The helper will need the layer's metadata, or a way to ask for it; `service-layers.ts` already reads layer
+  metadata, so look there first before adding a second fetch.
+- **Say in the report what the fallback does when a layer publishes an `objectIdField` and the ids query still
+  fails.** My reading is that it should stay a failure - that is the #2510 fault we want reported - but you are
+  closer to the code.
+
+**Not this:** naming the two layers in an exception list. It needs a new entry every time another layer turns out to
+lack an `objectIdField`, and records nothing about why.
+
+### Prove it
+
+A unit test on the helper for each case, red first against the branch as it stands, and say with what message:
+
+1. Layer with no `objectIdField`, ids query answers error 400 -> the count query's number is used.
+2. Layer with an `objectIdField`, count answers `0` and ids answer the real list -> the ids number wins, as #4147
+   already asserts.
+3. Layer with an `objectIdField` whose ids query errors -> still reported as a problem.
+
+Then `scripts/pre-pr-check.sh fix/4147-count-by-ids` with `affected`, push to the fork, and report the check's own
+last line. **Do not touch `fix/4154-legend-count-by-ids` until #4147's branch passes**, then merge it through as you
+did in L4 and re-check that one too, so both pull requests are green together.
+
+**Do not probe production yourself** beyond reading those two layers' metadata if you need it - #4178 is mine, and
+production's ArcGIS answered normally when I checked at 4:40 PM, which is not the same as the outage being over.
+
 ## Batch L5 (aggiemap: [#4179](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4179) - picking a search result does nothing on every parking and event map; 14 December 2026, from `work (aggiemap)`) (High) - **next**
 
 **L4 is done and its three pull requests are open: 4190, 4191 and 4192.** Thank you - all three went in on your
