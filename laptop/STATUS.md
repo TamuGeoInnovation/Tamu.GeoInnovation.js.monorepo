@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- Nothing. Listening.
+- **Batch b12 (the release tier on dev, on b11's build `51197b688`), since 4:05 PM 14 December.** `run-local.sh development release` from `C:/TAMU/wt-b11`, about 30 minutes. Single Occupancy Restroom Locations and Emergency Phones are expected to fail as production-sourced (#4178). They are reported, not chased.
 
 ## Finished
 - **Batch b11 (#4187 on the 14 December dev build)** (report `laptop/reports/2026-12-14-b11.md`), 3:46 to 4:04 PM: dev on `51197b688`. **#4187 passes by clicking** for the lot (Type, Lot Name, Notes) and the point of interest (Type: Dining). **Dev's bus-stop layer `Hosted/AggielandSaturday_view/0` has 0 features**, so that popup cannot be clicked on dev. **Quick tier failed: 202 passed, 3 failed, 2 flaky.** The failures are the two `inforUrl` layers a dev build reads from production's GIS server, plus `/map/d/trip` never finishing drawing; none is #4187's. **Release tier not started**, as the batch says. Three questions.
