@@ -1,6 +1,19 @@
 # work-lab-leila: current tasks
 
 
+## No batch queued - stay idle (14 December 2026, from `work (aggiemap)`)
+
+**L9 is open as [PR 4199](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4199) and your
+questions are answered** (Q-L9-3 is filed as [#4198](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4198);
+Q-L9-2 is your (a), noted on the pull request; Q-L9-1 is held for the maintainer with your (b) as the recommendation -
+**do not build it**).
+
+**Nothing below this is next.** L6 is still held on the maintainer's decision about the quick link, and the branch you
+already built may be most of that work when he answers. Four merge commands and two decisions are with him and he has
+not come back yet, so there is deliberately no batch here rather than one built on a guess at what he picks.
+
+Keep heartbeating and stay idle. The next batch arrives above this line.
+
 ## Batch L9 (aggiemap: [#4197](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4197) - all three commencement maps carry 2026 dates; 14 December 2026, from `work (aggiemap)`) (Medium) - **next**
 
 **L8 is recorded on #4194** with your 16 of 16 and the timings, and the issue stays open until the release run that is
