@@ -1,6 +1,51 @@
 # work-lab-leila: current tasks
 
 
+## Batch L9 (aggiemap: [#4197](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4197) - all three commencement maps carry 2026 dates; 14 December 2026, from `work (aggiemap)`) (Medium) - **next**
+
+**L8 is recorded on #4194** with your 16 of 16 and the timings, and the issue stays open until the release run that is
+going now has had the same spec at it. Stopping at a non-reproduction was exactly right.
+
+**This batch is the one that unblocks #4176.** I filed #4197 from your finding: spring's dates are 6-9 May 2026,
+summer's is 8 August 2026, fall's are 11-12 December 2026. Every commencement map points at an event that is over,
+which is why "move the quick link to spring" is not the clean answer it looked like. It is a filed bug, so fixing it
+needs no decision - the quick link itself still waits on the maintainer.
+
+**The rules:** announce every step before and after; merge the latest `development` before any check; read code from
+`origin/development`; one check at a time at 16 GiB.
+
+### What to do
+
+1. **Get the 2027 dates from the registrar**, `https://graduation.tamu.edu/ceremony-information/index.html`, which
+   each configuration already links as its `scheduleUrl`. **Put what the page says, and the date you read it, in the
+   report** - the dates are a fact about an outside source and the next person needs to see where they came from.
+   If the page does not yet publish 2027 ceremonies for a season, **say so and leave that file alone**: a guessed
+   date is worse than a stale one, because it looks current.
+2. **Enter them** in `graduation-spring.definitions.ts`, `graduation-summer.definitions.ts` and
+   `graduation-fall.definitions.ts`: `GRADUATION_DATES` / `SUMMER_COMMENCEMENT_DATES`, each entry's `eventDate`,
+   `value` and `label`, and nothing else.
+   - **Mind the `value` offsets.** Spring and summer use `T05:00:00.000Z` and fall uses `T06:00:00.000Z` - that is
+     CDT against CST, and it is correct as it stands. Keep each season's own offset; do not make them uniform.
+   - **The labels are not uniform either** - spring reads `Wednesday, May 6th`, summer reads `August 8, 2026`. Follow
+     each file's own form rather than one you prefer. These are map definitions: standalone data, no helper, no
+     factory, nothing shared between them (`CLAUDE.md`).
+3. **Check the dates are the weekdays the labels claim** before committing. #2754 went unnoticed for eleven months
+   because 17 December really was a Wednesday in 2025, so a label that happens to agree proves nothing and one that
+   disagrees is the whole fault.
+
+### Prove it
+
+`graduation.definitions.spec.ts` and the snapshots under `__snapshots__/` already cover these configurations. Run
+them red first if your edit changes what they assert, and say with what message. **If nothing asserts that a map's
+newest date is not in the past, do not add such a check in this batch** - it is the right idea and it is the
+maintainer's to approve; put it in the report under **Questions for the director** and I will take it to him.
+
+### Then
+
+Branch `fix/4197-commencement-2027-dates`, `scripts/pre-pr-check.sh`, report the check's own last line. The date
+picker is visible, so before and after images of one map's date list, plus the release-notes entry with its *What to
+test on dev* row. You open nothing.
+
 ## Batch L8 (aggiemap: [#4194](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4194) - the trip map never finishes drawing on development; 14 December 2026, from `work (aggiemap)`) (Medium) - **next**
 
 **L6 is on hold, and you were right to stop.** I checked `origin/development` myself: seven maps declare
