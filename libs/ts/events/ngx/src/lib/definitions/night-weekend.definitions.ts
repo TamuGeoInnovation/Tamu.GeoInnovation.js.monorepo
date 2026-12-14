@@ -107,7 +107,7 @@ export const NightWeekendTs: AggiemapCustomMapConfiguration = {
     type: 'parking',
     parkingCategory: 'permit',
     showInQuickLinks: true,
-    quickLinkOrder: 5,
+    quickLinkOrder: 6,
     keywords: ['night', 'weekend', 'parking', 'permit']
   }
 };

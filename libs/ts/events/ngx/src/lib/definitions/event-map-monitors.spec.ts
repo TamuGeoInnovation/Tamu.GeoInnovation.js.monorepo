@@ -60,13 +60,33 @@ function developmentOnlyUrls(): Map<string, string> {
   );
 }
 
+/**
+ * A map image source's url is its service, not a layer, so monitoring it would only say the service answered.
+ * The layer it actually draws is the sublayer, so each sublayer is monitored at its own url (#4105).
+ */
+function sublayerUrls(source: LayerSource): MonitoredLayer[] {
+  if (source.type !== 'map-image' || !('url' in source) || !source.url) {
+    return [];
+  }
+
+  const sublayers = (source.native as { sublayers?: Array<{ id?: number }> } | undefined)?.sublayers ?? [];
+
+  return sublayers.flatMap((sublayer) =>
+    sublayer?.id === undefined ? [] : [{ id: source.id, url: `${String(source.url)}/${sublayer.id}` }]
+  );
+}
+
 /** Every layer with a URL that a map draws: the sources its `references` name, with a drawn group's children. */
 function drawnLayers(definition: AggiemapCustomMapConfiguration): MonitoredLayer[] {
   const drawn = new Set(Object.values(definition.references ?? {}));
-  const withUrl = (source: LayerSource): MonitoredLayer[] => [
-    ...('url' in source && source.url ? [{ id: source.id, url: String(source.url) }] : []),
-    ...((source as { sources?: LayerSource[] }).sources ?? []).flatMap(withUrl)
-  ];
+  const withUrl = (source: LayerSource): MonitoredLayer[] => {
+    const sublayers = sublayerUrls(source);
+
+    return [
+      ...(sublayers.length ? sublayers : 'url' in source && source.url ? [{ id: source.id, url: String(source.url) }] : []),
+      ...((source as { sources?: LayerSource[] }).sources ?? []).flatMap(withUrl)
+    ];
+  };
 
   const layers = (definition.sources ?? []).filter((source) => drawn.has(source.id)).flatMap(withUrl);
 

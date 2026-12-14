@@ -148,16 +148,12 @@ export const DEVELOPMENT_ONLY_SERVICES: Record<
     pages: ['/map', '/parking/visitor-parking', '/events/tailgating'],
     runTimeGate: 'isTesting in CodeMaroonAlertComponent (libs/aggiemap/ngx/core)'
   },
-  // Nature Rx, which is on the map but not finished (#2673). Unlike everything else here, the service is
-  // production's own and public - what is not ready is the feature, so a production build leaves the layer
-  // and its two search sources out of the bundle altogether (`development-only-sources.ts`) rather than
-  // hiding them. It lists no pages because the layer is off until a visitor turns it on, so nothing requests
-  // it unprompted; the check that production never requests it still applies, and the layer's own unit spec
-  // covers both sides of the gate.
-  'Hosted/NatureRx_view/FeatureServer': {
-    reason: '#2673: Nature Rx is on the map but not ready for production',
-    pages: []
-  },
+  // Hosted/NatureRx_view/FeatureServer was listed here for #2673, from 6 November 2026 until #4174 sent Nature Rx
+  // to production on 9 December. Unlike everything else here its service was always production's own and public -
+  // what was not ready was the feature - so the gate was the layer being left out of a production bundle, and
+  // lifting it meant taking this entry out in the same change (#2789: removing a thing from one list alone only
+  // stops checking it). Production may request it now, and the ordinary layer and search-source checks cover it
+  // there like any other layer.
   // The NCAA Volleyball 1st & 2nd Round map (#2713), published on the development GIS server only and kept off
   // production by `developmentOnly` until Texas A&M is announced as a host on 29 November. Named on that server
   // outright, so localhost requests it too and `developmentGisServer` does not apply.
