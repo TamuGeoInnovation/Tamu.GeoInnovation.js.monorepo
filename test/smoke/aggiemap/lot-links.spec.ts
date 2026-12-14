@@ -1,8 +1,14 @@
 import { APIRequestContext, Page } from '@playwright/test';
 
 // connections.ts loads here without the Angular dependency graph, as in services.spec.ts, so the
-// layer asked about below is the one the app requests.
+// layer asked about below is the one the app requests. The same holds for field-names.ts, which is the
+// application's own resolver rather than a second copy of it (#4162, as #4158 before it).
 import { Connections } from '../../../libs/aggiemap/ngx/common/src/lib/connections';
+import { resolveFieldName, resolveQuotedFieldNames } from '../../../libs/common/utils/database/src/lib/field-names';
+import {
+  DEVELOPMENT_VENDOR_PARKING_FIELDS,
+  PRODUCTION_VENDOR_PARKING_FIELDS
+} from '../../../libs/common/utils/database/src/lib/vendor-parking-fields.fixture';
 
 import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
@@ -63,7 +69,7 @@ const VISITOR_PARKING: LotLink = {
   path: '/parking/visitor-parking/map?lot=100j',
   layerId: 'Visitor Parking Lots',
   url: `${connections.visitorParkingUrl}/1`,
-  where: `GIS.TS.ParkingLots.Name = '100j'`,
+  where: `"GIS.TS.ParkingLots.Name" = '100j'`,
   objectIdField: 'GIS.TS.ParkingLots.OBJECTID'
 };
 
@@ -120,17 +126,45 @@ async function openedPopup(page: Page, path: string): Promise<OpenedPopup> {
   return { link: new URL((await shareLink.textContent())?.trim() ?? ''), heading, titles };
 }
 
-/** The object ids of the features `link` may select, asked of its layer. */
+/** The field names a layer publishes, read from its own description. */
+async function layerFields(request: APIRequestContext, url: string): Promise<string[]> {
+  const response = await request.get(url, { params: { f: 'json' }, timeout: 30_000 });
+  const fields: Array<{ name: string }> = (await response.json()).fields ?? [];
+
+  return fields.map((field) => field.name);
+}
+
+/**
+ * The object ids of the features `link` may select, asked of its layer **in the names the layer publishes**.
+ *
+ * The names below are production's, and the two servers spell a joined field differently: production
+ * `GIS.TS.ParkingLots.OBJECTID`, development `TS.ParkingLots.OBJECTID` since its geodatabase upgrade. Sending
+ * production's spelling to development asked a question the application never asks - since #4143 it resolves a
+ * source's names against the fields of the layer it is querying - and got `Failed to execute query.` for it, so five
+ * checks failed in under a second on a correct application (#4162). The `where` was tolerated and the `outFields` was
+ * not, which is why nothing here looked like a field-name problem.
+ *
+ * Resolved with the application's own resolver, so the check cannot drift from it, and read back under the resolved
+ * name because that is the key the service answers with. A production name sent to production resolves unchanged.
+ */
 async function expectedObjectIds(request: APIRequestContext, link: LotLink): Promise<number[]> {
+  const fields = await layerFields(request, link.url);
+  const where = resolveQuotedFieldNames(link.where, fields);
+  const objectIdField = resolveFieldName(fields, link.objectIdField);
+
   const response = await request.get(`${link.url}/query`, {
-    params: { where: link.where, outFields: link.objectIdField, returnGeometry: 'false', f: 'json' },
+    params: { where, outFields: objectIdField, returnGeometry: 'false', f: 'json' },
     timeout: 30_000
   });
-  const features: Array<{ attributes: Record<string, number> }> = (await response.json()).features ?? [];
+  const body = await response.json();
+  const features: Array<{ attributes: Record<string, number> }> = body.features ?? [];
 
-  expect(features.length, `${link.url} has no feature where ${link.where}`).toBeGreaterThan(0);
+  expect(
+    features.length,
+    `${link.url} has no feature where ${where}${body.error ? `: ${body.error.message}` : ''}`
+  ).toBeGreaterThan(0);
 
-  return features.map((feature) => feature.attributes[link.objectIdField]);
+  return features.map((feature) => feature.attributes[objectIdField]);
 }
 
 test.describe('lot links on the parking maps', () => {
@@ -239,7 +273,7 @@ const NO_GEOMETRY_LOT_LINKS: Array<Omit<LotLink, 'path'> & { mapPath: string }> 
     mapPath: '/parking/break-summer/map/d',
     layerId: 'Break-Summer Parking Lots',
     url: `${connections.breakSummerParkingUrl}/0`,
-    where: `GIS.TS.ParkingLots.Name = '100g'`,
+    where: `"GIS.TS.ParkingLots.Name" = '100g'`,
     objectIdField: 'GIS.TS.ParkingLots.OBJECTID'
   },
   {
@@ -247,7 +281,7 @@ const NO_GEOMETRY_LOT_LINKS: Array<Omit<LotLink, 'path'> & { mapPath: string }> 
     mapPath: '/events/nsc-parking/map/d',
     layerId: 'NSC Parking Lots',
     url: `${connections.nscParkingUrl}/0`,
-    where: `GIS.TS.ParkingLots.Name = '100g'`,
+    where: `"GIS.TS.ParkingLots.Name" = '100g'`,
     objectIdField: 'GIS.TS.ParkingLots.OBJECTID'
   }
 ];
@@ -261,6 +295,30 @@ test.describe('copied lot links on the event parking maps', () => {
       const { link: opened } = await openedPopup(page, `${link.mapPath}?feature=${encodeURIComponent(feature)}`);
 
       expect(opened.searchParams.get('feature'), `${link.mapPath} opened a popup for another feature`).toBe(feature);
+    });
+  }
+});
+
+/**
+ * The names these links send, asserted against both servers' field lists without touching a service, so a check that
+ * went back to sending production's spelling fails here rather than only on the one environment that rejects it
+ * (#4162). Vendor Parking's captured lists are used because they carry `ParkingLots.Name` and `ParkingLots.OBJECTID`
+ * under each server's spelling, which is what these links ask for.
+ */
+test.describe('the names a lot link sends', () => {
+  const joined = [VISITOR_PARKING, ...NO_GEOMETRY_LOT_LINKS];
+
+  for (const link of joined) {
+    test(`${link.name} is asked in the development server's names`, () => {
+      expect(resolveQuotedFieldNames(link.where, DEVELOPMENT_VENDOR_PARKING_FIELDS)).toBe(
+        link.where.replace('"GIS.TS.ParkingLots.Name"', '"TS.ParkingLots.Name"')
+      );
+      expect(resolveFieldName(DEVELOPMENT_VENDOR_PARKING_FIELDS, link.objectIdField)).toBe('TS.ParkingLots.OBJECTID');
+    });
+
+    test(`${link.name} is asked in the production server's names unchanged`, () => {
+      expect(resolveQuotedFieldNames(link.where, PRODUCTION_VENDOR_PARKING_FIELDS)).toBe(link.where);
+      expect(resolveFieldName(PRODUCTION_VENDOR_PARKING_FIELDS, link.objectIdField)).toBe(link.objectIdField);
     });
   }
 });

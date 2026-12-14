@@ -1,6 +1,7 @@
 import { formatDate } from '@angular/common';
 
 import { LayerSource } from '@tamu-gisc/common/types';
+import { resolveFieldName } from '@tamu-gisc/common/utils/database';
 import { calendarDate } from '@tamu-gisc/common/utils/date';
 import { getPropertyValue } from '@tamu-gisc/common/utils/object';
 import { hasTemplateExpression, renderTemplateRows } from '@tamu-gisc/common/utils/string';
@@ -64,7 +65,13 @@ function resolvePopupDataEntry(
   strategy: PopupDataResolutionStrategy
 ): unknown {
   if (typeof definition !== 'string') {
-    const value = getPropertyValue(graphic.attributes, definition.field, definition.collapsed);
+    // A flat name is a joined field's whole name, which the two servers spell differently since development moved to
+    // GIS2 (#4143), so it is resolved against the feature's own attributes. Here rather than on the layer, so a popup
+    // opened by a `?feature=` link, which reads the source's popupData, gets it too.
+    const field = definition.collapsed
+      ? resolveFieldName(Object.keys(graphic.attributes ?? {}), definition.field)
+      : definition.field;
+    const value = getPropertyValue(graphic.attributes, field, definition.collapsed);
 
     return definition.format === 'date' ? formatDateValue(value) : value;
   }

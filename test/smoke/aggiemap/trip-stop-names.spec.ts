@@ -2,7 +2,6 @@ import { Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
-import { developmentSectionsVisible } from './development-only';
 import { waitForMapDrawn, waitForMapReady } from './map-probe';
 
 /**
@@ -15,8 +14,8 @@ import { waitForMapDrawn, waitForMapReady } from './map-probe';
  * bare ground. So three cases, each asserting the stop's name:
  *
  * - **A Nature Rx marker** names the stop after the space. Over `LOADS` loads, since the lab saw it right once in 24
- *   and one passing load proves nothing. Nature Rx is development-only (#2673), so it is clicked only where
- *   development-only features are shown.
+ *   and one passing load proves nothing. Clicked on every environment since #4174 sent Nature Rx to production; from
+ *   #2673 until then it was clicked only where development-only features are shown.
  * - **A building** is still the building, on the same loads: the measurement named 110 buildings of 110, and that stays.
  * - **Bare ground** is still its coordinates.
  *
@@ -185,7 +184,6 @@ async function clickForStop(page: Page, spot: Spot, box: number): Promise<string
 test.describe('a stop set by a map click is named after what was clicked (#2723)', () => {
   for (let load = 1; load <= LOADS; load++) {
     test(`${SPACE}'s Nature Rx marker, then a building (load ${load} of ${LOADS})`, async ({ page }) => {
-      test.skip(!developmentSectionsVisible(), 'Nature Rx is development-only (#2673): a production build leaves it out');
       test.setTimeout(180_000);
 
       await openPlanner(page);

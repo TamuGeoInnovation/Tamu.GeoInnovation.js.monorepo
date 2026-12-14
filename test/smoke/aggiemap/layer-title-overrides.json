@@ -1086,6 +1086,12 @@
     "reason": "unreviewed (#1523)"
   },
   {
+    "map": "ts-main-parking",
+    "layer": "RNS Spaces",
+    "title": "RNS Spaces",
+    "reason": "A map image layer is named by its service, which is TS_Main. The sublayer it draws is layer 7, whose own name is RNS Spaces, and that is what the map, the legend and the smoke suite use (#4105)."
+  },
+  {
     "map": "vendor-parking",
     "layer": "vendor-parking-lots",
     "title": "Vendor Permit and Vendor+ Permit Authorized",
