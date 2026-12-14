@@ -142,7 +142,9 @@ test.describe('popup templates name fields their layer publishes (#4187)', () =>
     expect(templated.length).toBeGreaterThan(0);
 
     for (const file of COVERED) {
-      expect(templated.filter((layer) => layer.file === file).length, `${file} declares no popup templates`).toBeGreaterThan(0);
+      expect(templated.filter((layer) => layer.file === file).length, `${file} declares no popup templates`).toBeGreaterThan(
+        0
+      );
     }
   });
 
