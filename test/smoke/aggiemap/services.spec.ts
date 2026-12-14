@@ -113,7 +113,11 @@ async function layerIdsOf(request: import('@playwright/test').APIRequestContext,
     return null;
   }
 
-  const root = await (await request.get(`${url}?f=json`, { timeout: 30_000, failOnStatusCode: false })).json().catch(() => null);
+  const root = await (
+    await request.get(`${url}?f=json`, { timeout: 30_000, failOnStatusCode: false })
+  )
+    .json()
+    .catch(() => null);
 
   return Array.isArray(root?.layers) ? (root.layers as Array<{ id: number }>).map((layer) => layer.id) : null;
 }
@@ -137,7 +141,13 @@ test.describe(`GIS services (${GIS_HOST})`, () => {
       // like that. So no allow-list entry covers it (#2744).
       const productionUrl = production[name];
 
-      if (GIS_HOST !== PRODUCTION_GIS_HOST && problem && UNREADABLE.test(problem) && typeof productionUrl === 'string' && productionUrl !== url) {
+      if (
+        GIS_HOST !== PRODUCTION_GIS_HOST &&
+        problem &&
+        UNREADABLE.test(problem) &&
+        typeof productionUrl === 'string' &&
+        productionUrl !== url
+      ) {
         const productionProblem = await problemWith(request, productionUrl);
 
         expect(
@@ -239,7 +249,10 @@ async function layersOf(request: import('@playwright/test').APIRequestContext, u
 }
 
 /** Asks `layer` for its total, its cap and, where the total is over the cap, the first record past it. */
-async function holdingsOf(request: import('@playwright/test').APIRequestContext, layer: string): Promise<LayerHoldings | string> {
+async function holdingsOf(
+  request: import('@playwright/test').APIRequestContext,
+  layer: string
+): Promise<LayerHoldings | string> {
   const metadata = await (await request.get(`${layer}?f=json`, { timeout: 30_000 })).json();
 
   if (metadata.error) {
@@ -252,7 +265,10 @@ async function holdingsOf(request: import('@playwright/test').APIRequestContext,
   }
 
   // Asked again once when the server refuses it at random (#2616).
-  const count = ((await askCount(request, layer)).body ?? {}) as { count?: unknown; error?: { message?: string } };
+  const count = ((await askCount(request, layer, undefined, metadata)).body ?? {}) as {
+    count?: unknown;
+    error?: { message?: string };
+  };
 
   if (count.error || typeof count.count !== 'number') {
     return `its features could not be counted: ${count.error?.message ?? 'no count'}`;
@@ -290,8 +306,14 @@ async function holdingsOf(request: import('@playwright/test').APIRequestContext,
 test.describe(`GIS layers hand over every feature they hold (${GIS_HOST})`, () => {
   test('a layer over its cap that refuses the records past it is a problem', () => {
     expect(
-      completenessProblem({ total: 1524, maxRecordCount: 1000, pastCap: { error: { message: 'Pagination is not supported.' } } })
-    ).toBe('holds 1524 features, more than its maxRecordCount of 1000, and refused the records past it: Pagination is not supported.');
+      completenessProblem({
+        total: 1524,
+        maxRecordCount: 1000,
+        pastCap: { error: { message: 'Pagination is not supported.' } }
+      })
+    ).toBe(
+      'holds 1524 features, more than its maxRecordCount of 1000, and refused the records past it: Pagination is not supported.'
+    );
   });
 
   test('a layer over its cap that answers nothing past it is a problem', () => {
@@ -332,7 +354,8 @@ test.describe(`GIS layers hand over every feature they hold (${GIS_HOST})`, () =
         }
 
         const problem = completenessProblem(holdings);
-        const paged = holdings.pastCap === null ? 'within its cap' : problem ? 'paging past the cap failed' : 'paged past the cap';
+        const paged =
+          holdings.pastCap === null ? 'within its cap' : problem ? 'paging past the cap failed' : 'paged past the cap';
 
         // The numbers are the useful output even when nothing fails: they show which layers are near their cap.
         const line = `${layer}: ${holdings.total} of maxRecordCount ${holdings.maxRecordCount}, ${paged}`;
@@ -363,7 +386,20 @@ test.describe(`GIS layers hand over every feature they hold (${GIS_HOST})`, () =
  * file deliberately pulls in nothing from the Angular graph.
  */
 const BASEMAP_DEFINITION = fs.readFileSync(
-  path.join(__dirname, '..', '..', '..', 'libs', 'maps', 'feature', 'basemap', 'src', 'lib', 'shared', 'basemaps.definition.ts'),
+  path.join(
+    __dirname,
+    '..',
+    '..',
+    '..',
+    'libs',
+    'maps',
+    'feature',
+    'basemap',
+    'src',
+    'lib',
+    'shared',
+    'basemaps.definition.ts'
+  ),
   'utf8'
 );
 
@@ -378,7 +414,20 @@ const BASEMAP_DEFINITION = fs.readFileSync(
  */
 const CAMPUS_URLS: Record<string, string> = (() => {
   const source = fs.readFileSync(
-    path.join(__dirname, '..', '..', '..', 'libs', 'common', 'datasets', 'geographic', 'src', 'lib', 'campus', 'campus-basemap.ts'),
+    path.join(
+      __dirname,
+      '..',
+      '..',
+      '..',
+      'libs',
+      'common',
+      'datasets',
+      'geographic',
+      'src',
+      'lib',
+      'campus',
+      'campus-basemap.ts'
+    ),
     'utf8'
   );
   const urls: Record<string, string> = {};
@@ -425,7 +474,9 @@ function basemapServices(): Array<[string, string]> {
   const found: Array<[string, string]> = [];
 
   // A basemap is declared as `BaseMapProperties`, or as `BaseMapProperties & { id: string }` when it is typed with its id.
-  for (const match of BASEMAP_DEFINITION.matchAll(/export const (\w+): BaseMapProperties(?: & \{[^}]*\})? = \{([\s\S]*?)\n\};/g)) {
+  for (const match of BASEMAP_DEFINITION.matchAll(
+    /export const (\w+): BaseMapProperties(?: & \{[^}]*\})? = \{([\s\S]*?)\n\};/g
+  )) {
     const [, constant, block] = match;
     let namedOne = false;
 
@@ -468,7 +519,9 @@ const basemapRoots = [...new Map(basemaps.map(([constant, url]) => [serviceRoot(
  * The pictures the basemap panel shows, which ship with the application (#1730). They used to be
  * named on the services themselves and were checked there.
  */
-const basemapThumbnails = [...new Set([...BASEMAP_DEFINITION.matchAll(/'(\/assets\/images\/basemap_thumbnails\/[^']+)'/g)].map((match) => match[1]))];
+const basemapThumbnails = [
+  ...new Set([...BASEMAP_DEFINITION.matchAll(/'(\/assets\/images\/basemap_thumbnails\/[^']+)'/g)].map((match) => match[1]))
+];
 
 test.describe('campus basemap services', () => {
   test('the basemap definitions yield services to check', () => {
