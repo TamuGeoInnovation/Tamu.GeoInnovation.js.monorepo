@@ -119,11 +119,15 @@ const GraduationColdLayerSources: LayerSource[] = [
 ];
 
 // May is Central Daylight Time, so each value is 05:00Z, not December's 06:00Z (#2759).
+//
+// Spring 2027, from the registrar's schedule (graduation.tamu.edu/ceremony-information/schedule/) as read on 14 December
+// 2026: "May 12-15, 2027", times "TBD", Reed Arena, for both the bachelor's and the graduate ceremonies. One choice per
+// day of that range, Wednesday to Saturday, as 2026's were (#4197).
 const GRADUATION_DATES = [
-  { eventDate: '2026-05-06', value: '2026-05-06T05:00:00.000Z', label: 'Wednesday, May 6th' },
-  { eventDate: '2026-05-07', value: '2026-05-07T05:00:00.000Z', label: 'Thursday, May 7th' },
-  { eventDate: '2026-05-08', value: '2026-05-08T05:00:00.000Z', label: 'Friday, May 8th' },
-  { eventDate: '2026-05-09', value: '2026-05-09T05:00:00.000Z', label: 'Saturday, May 9th' }
+  { eventDate: '2027-05-12', value: '2027-05-12T05:00:00.000Z', label: 'Wednesday, May 12th' },
+  { eventDate: '2027-05-13', value: '2027-05-13T05:00:00.000Z', label: 'Thursday, May 13th' },
+  { eventDate: '2027-05-14', value: '2027-05-14T05:00:00.000Z', label: 'Friday, May 14th' },
+  { eventDate: '2027-05-15', value: '2027-05-15T05:00:00.000Z', label: 'Saturday, May 15th' }
 ] as const;
 
 export const GraduationConfiguration: EventConfiguration = {
@@ -174,6 +178,16 @@ export const GraduationSpringEventTs: AggiemapCustomMapConfiguration = {
     source: 'internal',
     type: 'event',
     columnKey: 'spring',
-    keywords: ['graduation', 'commencement', 'parking', 'transportation']
+    keywords: ['graduation', 'commencement', 'parking', 'transportation'],
+
+    // Eighth in the Quick Links block, which renders in two columns filling row by row, so eight is four to a column
+    // (#4175). Spring rather than Fall because Fall 2026's ceremonies, 11 and 12 December, had passed by the time it
+    // was decided, and this is the next university ceremony (#4176).
+    //
+    // THIS ONE IS SEASONAL, AND IT IS THE ONLY SEASONAL ENTRY IN THAT BLOCK. Once `GRADUATION_DATES` above have passed
+    // it is a prominent link, on All Maps and on every category page, to an event that has happened, and nothing in the
+    // repository notices a commencement date passing (#2754). Move it to the next ceremony after the spring ones.
+    showInQuickLinks: true,
+    quickLinkOrder: 8
   }
 };

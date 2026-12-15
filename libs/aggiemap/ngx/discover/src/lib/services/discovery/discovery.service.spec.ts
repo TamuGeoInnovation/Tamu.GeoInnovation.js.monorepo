@@ -223,7 +223,10 @@ describe('DiscoveryService', () => {
       'Accessible Parking',
       'Timed Parking',
       'Night / Weekend',
-      'Break / Summer'
+      'Break / Summer',
+      // Eighth so the block's two columns balance at four each (#4175). Seasonal, unlike every other entry: it is the
+      // next university ceremony, and #4176 is why it went straight on Spring rather than on Fall first.
+      'Spring Commencement Ceremony'
     ];
 
     it('lists every quick link in its declared order, Micromobility first', () => {
@@ -232,7 +235,7 @@ describe('DiscoveryService', () => {
 
     /**
      * The numbers themselves, not just the result: an entry with no `quickLinkOrder`, or one sharing a
-     * number with another, lands in the fallback group at the end of the list. With seven entries that is
+     * number with another, lands in the fallback group at the end of the list. With eight entries that is
      * invisible in the order above whenever the clash happens to sort the same way.
      */
     it('gives each quick link a number of its own, so none falls back to the end of the list', () => {
@@ -241,9 +244,9 @@ describe('DiscoveryService', () => {
         .filter((app) => app.showInQuickLinks === true)
         .map((app) => app.quickLinkOrder);
 
-      // Sorted, because this list is in definition order: what is asserted is that the seven numbers are
-      // 1 to 7 with none missing, shared or absent, not which definition file comes first.
-      expect([...orders].sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([1, 2, 3, 4, 5, 6, 7]);
+      // Sorted, because this list is in definition order: what is asserted is that the eight numbers are
+      // 1 to 8 with none missing, shared or absent, not which definition file comes first.
+      expect([...orders].sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     });
   });
 });
