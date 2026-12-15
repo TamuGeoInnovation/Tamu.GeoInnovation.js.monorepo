@@ -1,5 +1,75 @@
 # work-lab-leila: current tasks
 
+## Batch L10 (aggiemap: the graduation quick link goes on Spring Commencement; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+
+**Decided by the maintainer, 14 December 2026: option 1 of
+[#4176](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4176) - the quick link goes
+straight on Spring Commencement.** Not on Fall first and then moved. So this is **one branch off the current
+`development`**, not the pair you built on 9 December.
+
+**Abandon** `fix/4175-graduation-quick-link` (`e014d21fa`) and `fix/4176-graduation-quick-link` (`5f8b510de`). Their
+work is right; their shape is not, because Fall never goes in. Do not push to them again.
+
+### What to build
+
+Branch `fix/4175-graduation-quick-link-spring` from the latest `origin/development`, which now carries
+[PR 4199](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4199) (`533d2a88c`), so Spring
+Commencement already offers the **May 2027** ceremonies.
+
+One data edit in one file: `graduation-spring.definitions.ts` gains `showInQuickLinks: true` and
+`quickLinkOrder: 8` in its own `discover` block. Nothing else - map definitions are data, and nothing is shared
+between them (CLAUDE.md).
+
+The block then reads, four to a column:
+
+| Order | Map |
+| --- | --- |
+| 1 | Micromobility |
+| 2 | Campus Main Parking |
+| 3 | Visitor Parking |
+| 4 | Accessible Parking |
+| 5 | Timed Parking |
+| 6 | Night / Weekend |
+| 7 | Break / Summer |
+| **8** | **Spring Commencement Ceremony** |
+
+### The check
+
+`discovery.service.spec.ts`'s quick-links block reads the real definitions and asserts the whole order and that the
+numbers run 1..N with none missing, shared or absent. **Prove it red first**: it must fail on seven entries and pass
+on eight. Say in the report what the failure said.
+
+### The pull request body
+
+It closes **both** issues - pass `--closes 4175,4176` to `pre-pr-check.sh`, and write exactly one
+`Closes #4175, closes #4176` line, nothing else that reads as a closing keyword. #4175 is the unbalanced block;
+#4176 is the dated reminder to move it off Fall, and putting it on Spring answers both at once. Say in the body
+that Fall was never added, so there is nothing to remove.
+
+This has a visible result, so **take the before and after screenshots of the Quick Links block on the branch and
+commit them** to `docs/screenshots/4175-graduation-quick-link/` before opening anything, and add the release-notes
+entry `docs/releases/unreleased/4175-graduation-quick-link.md` with its *What to test on dev* row. Do not open the
+pull request: say "branch ready" and I will.
+
+### Then
+
+```
+scripts/pre-pr-check.sh fix/4175-graduation-quick-link-spring 'feat(ts-events-ngx): The Quick Links block carries Spring Commencement, so its columns balance' .pr-body.md --closes 4175,4176
+```
+
+Report its last line.
+
+### Also worth knowing
+
+Today's release tier on dev failed 34 tests, and every one traces to `FCOR/MapInfo_20190529` refusing about one
+count query in three ([#4003](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4003)).
+Measured from the work computer at 6:10 PM Central: layer 1 refused 7 of 20, layer 0 6 of 20. If a check of yours
+reports a layer that "could not be counted (Unable to complete operation.)", that is this and not your change.
+[#4200](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4200) lists what still reads
+FCOR.
+
+**Q-L9-1 stays unbuilt.** The maintainer has not been asked about it yet.
+
 
 ## No batch queued - stay idle (14 December 2026, from `work (aggiemap)`)
 
