@@ -2,6 +2,7 @@ import { Component, OnChanges, SimpleChanges, inject, input } from '@angular/cor
 
 import { EsriModuleProviderService, LayerSourcesService } from '@tamu-gisc/maps/esri';
 import { LayerLegendOverride } from '@tamu-gisc/common/types';
+import { countObjectIds } from '@tamu-gisc/common/utils/database';
 import {
   catchError,
   concatMap,
@@ -30,7 +31,8 @@ import esri = __esri;
  * expressions, moving beyond simple string parsing.
  *
  * Key improvements:
- * - Uses layer.queryFeatureCount() to test if legend values would return features
+ * - Asks layer.queryObjectIds() whether legend values would return features, and counts the ids: a
+ *   production count can come back a wrong 0 (#4147, #4154)
  * - Properly handles complex T-SQL expressions with joins, functions, and nested conditions
  * - Escapes SQL values properly to prevent injection issues
  * - Falls back to original simple parsing if API queries fail
@@ -398,14 +400,16 @@ export class LegendElementComponent implements OnChanges {
         ? `(${layer.definitionExpression}) AND (${legendWhereClause})`
         : legendWhereClause;
 
+      // Asked for ids, not a count: Transportation's joined services on production answer a count with a wrong
+      // 0, as a success, about one time in seven, which dropped a real row at random (#4147, #4154).
       return from(
-        layer.queryFeatureCount({
+        layer.queryObjectIds({
           where: combinedWhere
         })
       ).pipe(
-        map((count) => {
-          // If count is greater than 0, the legend item is valid
-          if (count > 0) {
+        map((ids) => {
+          // If any feature matches, the legend item is valid
+          if (countObjectIds(ids) > 0) {
             return info;
           } else {
             // If count is 0, the legend item is not valid

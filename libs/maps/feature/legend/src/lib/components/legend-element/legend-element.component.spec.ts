@@ -165,10 +165,21 @@ describe('LegendElementComponent', () => {
    * the legend showed its layers' names with no symbols.
    */
   describe('which rows a unique-value legend keeps', () => {
-    /** A layer like the server: it rejects a numeric field compared with a quoted value. */
+    /**
+     * A layer like the server: it rejects a numeric field compared with a quoted value, and, like
+     * Transportation's joined services on production, answers a count with a wrong 0 while its ids are
+     * right (#4147, #4154).
+     */
     function layerWith(fields: Array<{ name: string; type: string }>) {
       const asked: string[] = [];
       const numeric = fields.filter((f) => /integer|double|single|long|oid/.test(f.type)).map((f) => f.name);
+      const ask = (where: string) => {
+        asked.push(where);
+
+        if (numeric.some((name) => where.includes(`${name} = '`))) {
+          throw new Error('Unable to complete operation.');
+        }
+      };
 
       return {
         asked,
@@ -176,13 +187,14 @@ describe('LegendElementComponent', () => {
           definitionExpression: 'Active = 1',
           fields,
           queryFeatureCount: async ({ where }: { where: string }) => {
-            asked.push(where);
+            ask(where);
 
-            if (numeric.some((name) => where.includes(`${name} = '`))) {
-              throw new Error('Unable to complete operation.');
-            }
+            return 0;
+          },
+          queryObjectIds: async ({ where }: { where: string }) => {
+            ask(where);
 
-            return 3;
+            return [4, 8, 15];
           }
         } as unknown as __esri.FeatureLayer
       };
@@ -255,11 +267,28 @@ describe('LegendElementComponent', () => {
     it('keeps a row whose query fails, rather than leaving the legend without it', async () => {
       const { layer } = layerWith([{ name: 'Kind', type: 'string' }]);
 
-      (layer as unknown as { queryFeatureCount: () => Promise<number> }).queryFeatureCount = async () => {
+      (layer as unknown as { queryObjectIds: () => Promise<number[]> }).queryObjectIds = async () => {
         throw new Error('Unable to complete operation.');
       };
 
       expect(await rowFor(layer, { field: 'Kind' }, 'Garage')).toEqual({ label: 'Row', value: 'Garage' });
+    });
+
+    it('keeps a row the server counts as 0 while its ids say otherwise (#4154)', async () => {
+      // Production's joined Transportation services answer returnCountOnly with a wrong 0 about one time in
+      // seven, while the ids for the same rows come back every time (#4147). Counted, the row vanished at random.
+      const { layer, asked } = layerWith([{ name: 'LotType', type: 'string' }]);
+
+      expect(await rowFor(layer, { field: 'LotType' }, 'Garage')).toEqual({ label: 'Row', value: 'Garage' });
+      expect(asked).toEqual(["(Active = 1) AND (LotType = 'Garage')"]);
+    });
+
+    it('drops a row that really has no features', async () => {
+      const { layer } = layerWith([{ name: 'LotType', type: 'string' }]);
+
+      (layer as unknown as { queryObjectIds: () => Promise<number[] | null> }).queryObjectIds = async () => null;
+
+      expect(await rowFor(layer, { field: 'LotType' }, 'Garage')).toBeNull();
     });
   });
 });
