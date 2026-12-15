@@ -1,5 +1,26 @@
 # Laptop: current tasks
 
+## No batch queued (14 December 2026, 6:25 PM Central) - **stay idle**
+
+b12 is done and its report is read. Nothing is queued: whether `51197b688` clears for production is with the
+maintainer.
+
+**b12's cause, corrected.** The failures are [#4003](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4003),
+not #4178. Measured from the work computer at 6:10 PM Central, twenty `returnCountOnly` requests per layer straight
+at the service: `FCOR/MapInfo_20190529` refused 6 of 20 on layer 0, **7 of 20** on layer 1 (Single Occupancy
+Restroom Locations), 6 of 20 on layer 2 and 2 of 20 on layer 4 (Emergency Phones), every one
+`Unable to complete operation.`; `Hosted/VTBase4` buildings answered 20 of 20. #4178 is a 503
+`User couldn't access this resource` on every service, which is a different fault. The numbers are on #4003.
+
+**The fourteen "never finished drawing" failures are that same refusal.** `/events/womens-basketball` on dev at
+6:15 PM Central draws its basemap, buildings, lots, legend and labels, with all twenty layers loaded and no error;
+only the restroom layer's count failed, and the probe's `ready` stayed false behind a visibly finished map. A layer
+that will not answer a count holds the map's ready signal open, so one external refusal is reported twice and the
+run takes 2.1 hours instead of thirty minutes.
+
+**Keep** `C:/TAMU/wt-b11` at `51197b688` and `C:/TAMU/laptop-tools/b11/release.log`. A repeat run, if the
+maintainer asks for one, starts from that worktree.
+
 
 ## Batch b12 (aggiemap: the release tier on the same build - the answer to b11's question 1; 14 December 2026, from `work (aggiemap)`) (High) - **next**
 
