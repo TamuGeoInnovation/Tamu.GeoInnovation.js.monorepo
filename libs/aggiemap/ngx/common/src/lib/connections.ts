@@ -15,7 +15,8 @@ const PRODUCTION_GIS_HOST = 'gis.it.tamu.edu';
 const NO_HOSTED_VIEW_ON_DEVELOPMENT =
   "the development server has only the older MapServer the hosted view replaced, which lacks objectid (the search sources and share links are built on it) and the view's other fields";
 const RETIRED = 'a retired 150th-anniversary event, with no counterpart on the development server';
-const TOKEN_REQUIRED = 'the development server has this service but answers 499 "Token Required", so a development build cannot read it';
+const TOKEN_REQUIRED =
+  'the development server has this service but answers 499 "Token Required", so a development build cannot read it';
 
 const SPLIT_BY_CATEGORY_ON_DEVELOPMENT =
   "the development server publishes it split by category, one layer each, where production's single layer is what the definitions filter (#3358)";
@@ -62,7 +63,8 @@ export const READ_FROM_PRODUCTION_ON_DEVELOPMENT: Partial<Record<keyof IComposed
   tCampUrl: NO_HOSTED_VIEW_ON_DEVELOPMENT,
   fourHRoundupUrl: `${TOKEN_REQUIRED} (#2695)`,
   inforUrl: 'the development server has FCOR/MapInfo_20190529 with no layers, so every layer of it answers 404 (#2744)',
-  accessibleUrl: 'the development server has FCOR/ADA_120717 with no layers, so layer 0 answers 404 "Layer not found" (#2744)',
+  accessibleUrl:
+    'the development server has FCOR/ADA_120717 with no layers, so layer 0 answers 404 "Layer not found" (#2744)',
   bikeMapUrl: `${TOKEN_REQUIRED} (#2744)`,
   bikeRacksUrl: `${TOKEN_REQUIRED} (#2744)`,
   // Named on gis.tamu.edu outright below, so these read production everywhere already; listed so the Layers list marks them.
@@ -138,7 +140,12 @@ function servicesOn(gisHost: string): IComposedConnections {
     // from production without the rest of TS_Main (#2756).
     tsParkingLotsUrl: `${tsEvents}/TS_Main/MapServer/6`,
     // Night-privilege lots, used by drive directions. Moved from the `TS` folder to `TS_Events` (#1162).
-    nightParkingUrl: `${tsEvents}/AVPVisBSUBVenNWRetNSCMed/MapServer/6`,
+    // Night Parking reads `NightWeekendParking`, not layer 6 of the combined `AVPVisBSUBVenNWRetNSCMed`, which
+    // holds the same 91 lots. The combined service is one the GIS team no longer maintain - they republished it
+    // only so this search would keep working - and on production it refused 6 of 10 queries on 15 December 2026,
+    // answering `Failed to execute query.`, where this one answered 10 of 10. Both fields this source asks for are
+    // published on both servers (#4205, #4144).
+    nightParkingUrl: `${tsEvents}/NightWeekendParking/MapServer/0`,
     // TS/TS_Bicycles no longer exists on the production GIS server, and on dev its layer 3 is bike lanes.
     // Bike racks are layer 1 of TS/BikeMap, which the main map's Bike Racks layer already uses (#1122).
     bikeRacksUrl: `https://${gisHost}/arcgis/rest/services/TS/BikeMap/MapServer/1`,
