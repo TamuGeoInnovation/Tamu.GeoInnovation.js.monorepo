@@ -105,18 +105,6 @@ DESCRIPTION:Bike MS 150 Parking Map: https://aggiemap.tamu.edu/events/ms150
 URL:https://aggiemap.tamu.edu/events/ms150
 END:VEVENT
 BEGIN:VEVENT
-UID:graduation-spring-20260506@aggiemap.tamu.edu
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20260506
-DTEND;VALUE=DATE:20260510
-SUMMARY:Spring Commencement Ceremony
-DESCRIPTION:Spring Commencement Transportation Map: https://aggiemap.tamu.e
- du/events/graduation-spring\nTransportation and parking information for sp
- ring graduation ceremonies.\nSchedule: https://graduation.tamu.edu/ceremon
- y-information/index.html
-URL:https://aggiemap.tamu.edu/events/graduation-spring
-END:VEVENT
-BEGIN:VEVENT
 UID:hs-graduation-2026-20260522@aggiemap.tamu.edu
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20260522
@@ -1968,6 +1956,18 @@ DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
  rking\nBaseball event parking with optional accessibility-focused view.\nS
  chedule: https://12thman.com/sports/baseball/schedule
 URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:graduation-spring-20270512@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270516
+SUMMARY:Spring Commencement Ceremony
+DESCRIPTION:Spring Commencement Transportation Map: https://aggiemap.tamu.e
+ du/events/graduation-spring\nTransportation and parking information for sp
+ ring graduation ceremonies.\nSchedule: https://graduation.tamu.edu/ceremon
+ y-information/index.html
+URL:https://aggiemap.tamu.edu/events/graduation-spring
 END:VEVENT
 BEGIN:VEVENT
 UID:baseball-parking-20270520@aggiemap.tamu.edu
