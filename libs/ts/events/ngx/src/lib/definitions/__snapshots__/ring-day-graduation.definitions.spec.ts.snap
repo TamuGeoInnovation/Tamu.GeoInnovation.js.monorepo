@@ -1615,6 +1615,8 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
       "transportation",
     ],
     "name": "Spring Commencement Ceremony",
+    "quickLinkOrder": 8,
+    "showInQuickLinks": true,
     "source": "internal",
     "type": "event",
   },
