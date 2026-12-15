@@ -138,7 +138,12 @@ function servicesOn(gisHost: string): IComposedConnections {
     // from production without the rest of TS_Main (#2756).
     tsParkingLotsUrl: `${tsEvents}/TS_Main/MapServer/6`,
     // Night-privilege lots, used by drive directions. Moved from the `TS` folder to `TS_Events` (#1162).
-    nightParkingUrl: `${tsEvents}/AVPVisBSUBVenNWRetNSCMed/MapServer/6`,
+    // Night Parking reads `NightWeekendParking`, not layer 6 of the combined `AVPVisBSUBVenNWRetNSCMed`, which
+    // holds the same 91 lots. The combined service is one the GIS team no longer maintain - they republished it
+    // only so this search would keep working - and on production it refused 6 of 10 queries on 15 December 2026,
+    // answering `Failed to execute query.`, where this one answered 10 of 10. Both fields this source asks for are
+    // published on both servers (#4205, #4144).
+    nightParkingUrl: `${tsEvents}/NightWeekendParking/MapServer/0`,
     // TS/TS_Bicycles no longer exists on the production GIS server, and on dev its layer 3 is bike lanes.
     // Bike racks are layer 1 of TS/BikeMap, which the main map's Bike Racks layer already uses (#1122).
     bikeRacksUrl: `https://${gisHost}/arcgis/rest/services/TS/BikeMap/MapServer/1`,

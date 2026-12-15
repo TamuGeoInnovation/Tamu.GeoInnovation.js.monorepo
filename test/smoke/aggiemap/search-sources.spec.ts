@@ -173,7 +173,10 @@ const SOURCE_CASES: Record<string, SourceCase> = {
     kind: 'service',
     url: connections.nightParkingUrl,
     usedBy: 'Directions, drive mode',
-    layerName: /^Night Privileges/
+    // The same 91 lots under two titles: development calls the layer "Night Privileges 5:00pm - 6:00am" and
+    // production "Night & Weekend Lots" (#4205). Nothing displays either - the source carries its own name - so
+    // this accepts both rather than pinning one and failing on the other server.
+    layerName: /^(Night Privileges|Night & Weekend Lots)/
   },
   'bike-racks': {
     kind: 'service',
@@ -540,6 +543,28 @@ test.describe('search sources on the main map', () => {
     expect(tripPlannerColumns('visitor-parking'), "visitor-parking should read the trip planner's column").toContain(
       'GIS.TS.ParkingLots.LotType'
     );
+  });
+
+  // #4205: Night Parking read layer 6 of the combined `AVPVisBSUBVenNWRetNSCMed`, a service the GIS team no
+  // longer maintain - they republished it only so this search would keep working, and asked us to move off it.
+  // On production on 15 December 2026 it answered 4 of 10 reads and refused 6 with `Failed to execute query.`,
+  // so the search silently returned nothing to most visitors who asked for night parking.
+  //
+  // This is asserted against the configuration rather than by sampling the service, and the reason is measured.
+  // The refusals come in windows lasting hours, not on a cycle within one sample: the same layer refused 6 of 10
+  // and 7 of 10 that morning, then answered 10 of 10 on a retry minutes later and 20 of 20 an hour after that.
+  // A sampling check therefore passes against the broken service whenever it is asked in a good window, which is
+  // worse than no check - it reads as proof. The live checks above still exercise the layer this source reads.
+  test('night-parking reads a service the GIS team maintain (#4205)', () => {
+    expect(
+      connections.nightParkingUrl,
+      'Night Parking must read NightWeekendParking, which holds the same 91 lots and answered every read'
+    ).toContain('/NightWeekendParking/');
+
+    expect(
+      connections.nightParkingUrl,
+      'AVPVisBSUBVenNWRetNSCMed is unmaintained and refuses queries for hours at a time (#4205)'
+    ).not.toContain('AVPVisBSUBVenNWRetNSCMed');
   });
 
   test('every source in search-sources.ts has a case', () => {
