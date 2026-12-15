@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L10 open as PR 4201; worktree `wt-4175s` and its `.pr-body.md` removed 7:00 PM Central.** L10 finished 6:55 PM Central. Work report ready: `reports/2026-12-14-L10.md`. Branch ready: `fix/4175-graduation-quick-link-spring` `65d619f75`**, `pre-pr-check: Exit 0` on `affected` with `--closes 4175,4176`. Spring Commencement is the eighth quick link, four to a column; red on seven, green on eight; images and release entry on the branch. The 9 December pair is abandoned. **Nothing is running; idle and available.**
+**L10 open as PR 4201; worktree `wt-4175s` and its `.pr-body.md` removed 7:00 PM Central.** L10 finished 6:55 PM Central. Work report ready: `reports/2026-12-14-L10.md`. Branch `fix/4175-graduation-quick-link-spring` `65d619f75`, `pre-pr-check: Exit 0` on `affected` with `--closes 4175,4176`. Spring Commencement is the eighth quick link, four to a column; red on seven, green on eight; images and release entry on the branch. The 9 December pair is abandoned. **Nothing is running; idle and available.**
 
 **L9 finished 5:01 PM Central. Work report ready: `reports/2026-12-14-L9.md`.** `fix/4197-commencement-2027-dates` `a2eecb648` pushed, `pre-pr-check: Exit 0` on `affected`. Spring set to May 12-15, 2027, the registrar's published dates. Summer and Fall 2027 aren't published, so those files are unchanged. **Nothing is running; idle and available.**
 
