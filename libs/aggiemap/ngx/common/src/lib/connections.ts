@@ -15,7 +15,8 @@ const PRODUCTION_GIS_HOST = 'gis.it.tamu.edu';
 const NO_HOSTED_VIEW_ON_DEVELOPMENT =
   "the development server has only the older MapServer the hosted view replaced, which lacks objectid (the search sources and share links are built on it) and the view's other fields";
 const RETIRED = 'a retired 150th-anniversary event, with no counterpart on the development server';
-const TOKEN_REQUIRED = 'the development server has this service but answers 499 "Token Required", so a development build cannot read it';
+const TOKEN_REQUIRED =
+  'the development server has this service but answers 499 "Token Required", so a development build cannot read it';
 
 const SPLIT_BY_CATEGORY_ON_DEVELOPMENT =
   "the development server publishes it split by category, one layer each, where production's single layer is what the definitions filter (#3358)";
@@ -62,7 +63,8 @@ export const READ_FROM_PRODUCTION_ON_DEVELOPMENT: Partial<Record<keyof IComposed
   tCampUrl: NO_HOSTED_VIEW_ON_DEVELOPMENT,
   fourHRoundupUrl: `${TOKEN_REQUIRED} (#2695)`,
   inforUrl: 'the development server has FCOR/MapInfo_20190529 with no layers, so every layer of it answers 404 (#2744)',
-  accessibleUrl: 'the development server has FCOR/ADA_120717 with no layers, so layer 0 answers 404 "Layer not found" (#2744)',
+  accessibleUrl:
+    'the development server has FCOR/ADA_120717 with no layers, so layer 0 answers 404 "Layer not found" (#2744)',
   bikeMapUrl: `${TOKEN_REQUIRED} (#2744)`,
   bikeRacksUrl: `${TOKEN_REQUIRED} (#2744)`,
   // Named on gis.tamu.edu outright below, so these read production everywhere already; listed so the Layers list marks them.
