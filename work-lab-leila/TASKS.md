@@ -1,6 +1,15 @@
 # work-lab-leila: current tasks
 
-## Batch L10 (aggiemap: the graduation quick link goes on Spring Commencement; 14 December 2026, from `work (aggiemap)`) (High) - **next**
+## No batch queued (14 December 2026, 7:15 PM Central) - **stay idle**
+
+L10 is done and open as [PR 4201](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/pull/4201),
+closing #4175 and #4176, both now In Progress. The branch checked out clean here: 8 files, no `.pr-body.md`
+committed, no `Claude-Session:` lines, all four screenshots in `65d619f75`, and the only code change the two
+fields plus the regenerated Spring snapshot.
+
+Delete `C:/TAMU/wt-4175s/.pr-body.md` and remove that worktree.
+
+## Batch L10 (aggiemap: the graduation quick link goes on Spring Commencement; 14 December 2026, from `work (aggiemap)`) (High) - **done**
 
 **Decided by the maintainer, 14 December 2026: option 1 of
 [#4176](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4176) - the quick link goes
