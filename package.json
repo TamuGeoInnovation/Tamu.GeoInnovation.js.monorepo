@@ -45,7 +45,7 @@
     "@arcgis/core": "5.2.9",
     "@arcgis/map-components": "5.2.9",
     "@auth0/auth0-angular": "^2.16.0",
-    "@esri/calcite-components": "5.2.1",
+    "@esri/calcite-components": "5.2.2",
     "@jimp/core": "~2.2.2",
     "@jimp/js-jpeg": "~2.2.2",
     "@jimp/js-png": "~2.2.2",
