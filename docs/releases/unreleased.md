@@ -1,14 +1,19 @@
 # Unreleased
 
-Nothing yet. The three AggieMap entries of this cycle moved into [8 December 2026](2026-12-08.md); geoservices'
-collect in [geoservices, unreleased](geoservices-unreleased.md), and GIS Day's in
-[GIS Day, unreleased](gisday-unreleased.md).
+Nothing collated yet. The four AggieMap entries of this cycle moved into
+[15 December 2026](2026-12-15.md); geoservices' collect in [geoservices, unreleased](geoservices-unreleased.md),
+and GIS Day's in [GIS Day, unreleased](gisday-unreleased.md).
 
-**The latest release notes are [8 December 2026](2026-12-08.md)**, built from `768913bd1` and carrying six pull
-requests - the three faults Transportation Services raised on 7 December, and the documentation that went with
-them. Before that: [7 December 2026](2026-12-07.md) from `af397cf6d`, 333 pull requests over two cycles;
-[24 November 2026 (second release)](2026-11-24-2.md) from `50b125bf5`, carrying the remote campuses' new names;
-and [24 November 2026](2026-11-24.md) from `61dc13b89`, three weeks of work.
+**One entry is already waiting** and will be collated into the next release's notes: the Spring Commencement
+map's May 2027 ceremonies ([#4197](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4197)),
+merged after `51197b688` was tagged, in [`unreleased/`](unreleased/README.md).
+
+**The latest release notes are [15 December 2026](2026-12-15.md)**, built from `51197b688` and carrying nine pull
+requests - four visible changes, the previous release's notes, and three smoke checks that release's own runs
+found stale. Before that: [8 December 2026](2026-12-08.md) from `768913bd1`, the three faults Transportation
+Services raised on 7 December; [7 December 2026](2026-12-07.md) from `af397cf6d`, 333 pull requests over two
+cycles; and [24 November 2026 (second release)](2026-11-24-2.md) from `50b125bf5`, carrying the remote campuses'
+new names.
 
 **This file is AggieMap's.** GIS Day is released on its own path and its changes collect in
 [GIS Day, unreleased](gisday-unreleased.md), not here. See [Releasing GIS Day](README.md#releasing-gis-day).
@@ -31,7 +36,7 @@ Nothing yet.
 pull request with a visible result adds its own row; at release, the rows move into the dated notes as what was
 tested, and this table empties.
 
-**Nothing waiting:** the rows moved into the [8 December notes](2026-12-08.md).
+**Nothing waiting:** the rows moved into the [15 December notes](2026-12-15.md).
 
 ---
 
