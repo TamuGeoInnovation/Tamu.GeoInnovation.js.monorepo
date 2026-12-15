@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { smokeBaseUrl } from './gis-hosts';
+import { featureCountAnswer, featureCountParams } from '../../../libs/common/utils/database/src/lib/feature-count';
 
 /**
  * The GIS team's open data faults in Campus Structures and the satellite-campus layers, each asserted as it
@@ -33,8 +34,9 @@ async function count(
   layer: string,
   where: string
 ): Promise<number> {
-  const url = `${layer}/query?where=${encodeURIComponent(where)}&returnCountOnly=true&f=json`;
-  const body = (await (await request.get(url)).json()) as { count?: number; error?: { message?: string } };
+  // Counted by ids, not `returnCountOnly`, which some services answer with a wrong 0 (#4147).
+  const url = `${layer}/query?${new URLSearchParams(featureCountParams(where))}`;
+  const body = featureCountAnswer(await (await request.get(url)).json()) as { count?: number; error?: { message?: string } };
 
   if (typeof body.count !== 'number') {
     throw new Error(`${layer} would not count ${where}: ${body.error?.message ?? JSON.stringify(body)}`);

@@ -1,4 +1,5 @@
 import type { APIRequestContext } from '@playwright/test';
+import { countFeatures } from '../../../libs/common/utils/database/src/lib/feature-count';
 
 /** What a layer's own metadata says, the part the consistency checks read. */
 export interface LayerMetadata {
@@ -55,7 +56,11 @@ export function serviceLayers(request: APIRequestContext, url: string): Promise<
           layerUrls.map(async (layerUrl) => ({
             url: layerUrl,
             id: Number(layerUrl.split('/').pop()),
-            metadata: (await (await request.get(`${layerUrl}?f=json`, { timeout: 30_000 })).json().catch(() => null)) as LayerMetadata | null
+            metadata: (await (
+              await request.get(`${layerUrl}?f=json`, { timeout: 30_000 })
+            )
+              .json()
+              .catch(() => null)) as LayerMetadata | null
           }))
         );
       })()
@@ -99,15 +104,18 @@ export function countQueryProblem(response: { ok: boolean; status: number; body:
   const body = response.body as { count?: unknown; error?: { code?: number; message?: string } } | null;
 
   if (body?.error) {
-    return { check: 'countQuery', message: `where=1=1&returnCountOnly=true returned error ${body.error.code}: ${body.error.message}` };
+    return {
+      check: 'countQuery',
+      message: `the where=1=1 count returned error ${body.error.code}: ${body.error.message}`
+    };
   }
 
   if (!response.ok) {
-    return { check: 'countQuery', message: `where=1=1&returnCountOnly=true returned HTTP ${response.status}` };
+    return { check: 'countQuery', message: `the where=1=1 count returned HTTP ${response.status}` };
   }
 
   if (typeof body?.count !== 'number') {
-    return { check: 'countQuery', message: 'where=1=1&returnCountOnly=true returned no count' };
+    return { check: 'countQuery', message: 'the where=1=1 count returned no count' };
   }
 
   return null;
@@ -115,6 +123,31 @@ export function countQueryProblem(response: { ok: boolean; status: number; body:
 
 /** The GIS server's own refusals of a count, which it gives about one count query in a hundred, at random (#2616). */
 const COUNT_REFUSAL = /Unable to complete operation|Error performing query operation/i;
+
+/**
+ * The `objectIdField` a layer publishes, read from its metadata when a caller has not already read it. Only asked for
+ * after an ids count fails (`countFeatures`), so it costs nothing on a layer that answers.
+ */
+function objectIdFieldOf(
+  request: Pick<APIRequestContext, 'get'>,
+  layer: string,
+  metadata?: Pick<LayerMetadata, 'objectIdField'> | null
+): () => Promise<string | undefined> {
+  return async () => {
+    if (metadata) {
+      return metadata.objectIdField;
+    }
+
+    try {
+      const body = await (await request.get(`${layer}?f=json`, { timeout: 30_000 })).json();
+
+      // A layer whose metadata cannot be read is treated as one that has ids, so its count error is still reported.
+      return typeof body?.objectIdField === 'string' ? body.objectIdField : body?.error ? 'unknown' : undefined;
+    } catch {
+      return 'unknown';
+    }
+  };
+}
 
 /**
  * Asks `layer` for its count, `where=1=1`, and asks once more, two seconds later, when the server refuses it or does
@@ -125,21 +158,32 @@ const COUNT_REFUSAL = /Unable to complete operation|Error performing query opera
  * counts failed most nights on that alone, two of the release tier's 18 failures on 23 November among them (#3355). The
  * same night a count of layer 19 simply went unanswered for 30 seconds, and answered at once when asked again. A layer
  * that is really broken refuses, or does not answer, twice, and is still reported.
+ *
+ * Counted by ids, or by `returnCountOnly` on a layer that publishes no `objectIdField` (`countFeatures`, #4147). Such a
+ * layer refuses every ids query with the same words as the random refusal, so without that it would be asked twice
+ * and reported every run. Pass the layer's `metadata` when it has already been read.
  */
 export async function askCount(
   request: Pick<APIRequestContext, 'get'>,
   layer: string,
-  pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+  pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
+  metadata?: Pick<LayerMetadata, 'objectIdField'> | null
 ): Promise<{ ok: boolean; status: number; body: unknown }> {
   for (let attempt = 1; ; attempt++) {
-    let response: Awaited<ReturnType<APIRequestContext['get']>>;
+    let last = { ok: false, status: 0 };
+    let body: unknown;
 
     try {
-      response = await request.get(`${layer}/query`, {
-        params: { where: '1=1', returnCountOnly: 'true', f: 'json' },
-        timeout: 30_000,
-        failOnStatusCode: false
-      });
+      body = await countFeatures(
+        async (params) => {
+          const response = await request.get(`${layer}/query`, { params, timeout: 30_000, failOnStatusCode: false });
+
+          last = { ok: response.ok(), status: response.status() };
+
+          return response.json().catch(() => null);
+        },
+        objectIdFieldOf(request, layer, metadata)
+      );
     } catch (error) {
       if (attempt >= 2 || !/Timeout/i.test(String((error as Error)?.message ?? error))) {
         throw error;
@@ -149,13 +193,37 @@ export async function askCount(
       continue;
     }
 
-    const answer = { ok: response.ok(), status: response.status(), body: await response.json().catch(() => null) };
-    const message = (answer.body as { error?: { message?: string } } | null)?.error?.message ?? '';
+    const answer = { ...last, body };
+    const message = (body as { error?: { message?: string } } | null)?.error?.message ?? '';
 
     if (attempt >= 2 || !COUNT_REFUSAL.test(message)) {
       return answer;
     }
 
     await pause(2_000);
+  }
+}
+
+/**
+ * How many of `layer`'s features match `where`, or null when the service will not say. Counted by ids, as every count
+ * in this suite is: `returnCountOnly` is answered with a wrong 0 about one time in seven by some of Transportation's
+ * production services, which nothing downstream could tell from an empty layer (#4147). A layer that publishes no
+ * `objectIdField` has no ids to give, and is counted with `returnCountOnly` (`countFeatures`).
+ */
+export async function countWhere(
+  request: Pick<APIRequestContext, 'get'>,
+  layer: string,
+  where: string
+): Promise<number | null> {
+  try {
+    const answer = (await countFeatures(
+      async (params) => (await request.get(`${layer}/query`, { params, timeout: 30_000 })).json(),
+      objectIdFieldOf(request, layer),
+      where
+    )) as { count?: unknown } | null;
+
+    return typeof answer?.count === 'number' ? answer.count : null;
+  } catch {
+    return null;
   }
 }

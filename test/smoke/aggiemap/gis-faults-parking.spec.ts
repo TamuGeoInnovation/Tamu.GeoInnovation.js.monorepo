@@ -2,6 +2,7 @@ import { APIRequestContext } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 import { Connections } from '../../../libs/aggiemap/ngx/common/src/lib/connections';
+import { countObjectIds, featureCountParams } from '../../../libs/common/utils/database/src/lib/feature-count';
 import { gisHostFor, isDevelopmentUrl, smokeBaseUrl } from './gis-hosts';
 
 /**
@@ -53,7 +54,10 @@ async function ask<T>(request: APIRequestContext, url: string, params: Record<st
 }
 
 async function count(request: APIRequestContext, where: string): Promise<number> {
-  return (await ask<{ count: number }>(request, `${SPACES}/query`, { where, returnCountOnly: 'true' })).count;
+  // Counted by ids, not `returnCountOnly`, which some services answer with a wrong 0 (#4147).
+  return countObjectIds(
+    (await ask<{ objectIds: number[] | null }>(request, `${SPACES}/query`, featureCountParams(where))).objectIds
+  );
 }
 
 test.describe("the GIS team's parking and symbology faults, each failing once it is fixed", () => {

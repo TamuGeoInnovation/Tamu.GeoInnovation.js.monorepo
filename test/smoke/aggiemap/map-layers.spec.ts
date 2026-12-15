@@ -7,6 +7,7 @@ import { blockAnalytics } from './analytics';
 import { loadBuilderTargets } from './builder-destinations';
 import { isDevelopmentUrl } from './gis-hosts';
 import { PROBE_GLOBAL } from './map-probe';
+import { countWhere } from './service-layers';
 
 /**
  * Every map lists, draws and keys the layers its definition says it has (#1986).
@@ -143,7 +144,7 @@ interface MapLayer {
   /** Why the renderer could not be asked, where it could not. */
   queryError: string | null;
   /** For a layer with a filter: how many features its service layer holds, and how many the filter selects. */
-  filtered: { filter: string; all: number | null; selected: number | null } | null;
+  filtered: { filter: string; all: number | null; selected: number | null; layer: string } | null;
 }
 
 /**
@@ -206,451 +207,461 @@ const cases = manifest.maps
   });
 
 for (const { mapPath, loadPath, title, borrowedFrom } of cases) {
-  test(`${title} lists, draws and keys every layer it shows`, HEAVY_MAPS.has(mapPath) ? HEAVY : {}, async ({ page }) => {
-    test.setTimeout(330_000);
-    await blockAnalytics(page);
-    await page.goto(loadPath, { waitUntil: 'domcontentloaded' });
+  test(
+    `${title} lists, draws and keys every layer it shows`,
+    HEAVY_MAPS.has(mapPath) ? HEAVY : {},
+    async ({ page, request }) => {
+      test.setTimeout(330_000);
+      await blockAnalytics(page);
+      await page.goto(loadPath, { waitUntil: 'domcontentloaded' });
 
-    // A builder-gated map never draws until a choice is made, so one with no recorded destination is skipped. Its own
-    // wait rather than waitForMapDrawn's (#3473): it also ends on the builder, and a map that never finishes becomes the
-    // diagnostic below rather than a failed poll.
-    const settled = await page
-      .waitForFunction(
-        (name) => {
+      // A builder-gated map never draws until a choice is made, so one with no recorded destination is skipped. Its own
+      // wait rather than waitForMapDrawn's (#3473): it also ends on the builder, and a map that never finishes becomes the
+      // diagnostic below rather than a failed poll.
+      const settled = await page
+        .waitForFunction(
+          (name) => {
+            const probe = (window as unknown as Record<string, { ready?: boolean; drawing?: boolean } | undefined>)[name];
+
+            return (
+              location.pathname.includes('/builder/') ||
+              (probe?.ready === true && probe.drawing === false && document.querySelector('arcgis-map') !== null)
+            );
+          },
+          PROBE_GLOBAL,
+          // Maintenance and Service Parking load every parking space on campus, and finished drawing after
+          // 134 and 147 seconds with five other maps loading beside them on 20 October.
+          { timeout: 240_000, polling: 1_000 }
+        )
+        .then(() => true)
+        .catch(() => false);
+
+      test.skip(
+        page.url().includes('/builder/') && loadPath === mapPath,
+        `${mapPath} is behind a builder and the inventory has no destination for it here, so none of its layers ` +
+          `can be checked. Re-run tools/builder-inventory against this environment.`
+      );
+      if (borrowedFrom !== undefined) {
+        test
+          .info()
+          .annotations.push({ type: 'builder inventory', description: `destination recorded on ${borrowedFrom} (#1134)` });
+      }
+      // A borrowed destination that does not land here is a difference between environments, not a fault.
+      test.skip(
+        borrowedFrom !== undefined && page.url().includes('/builder/'),
+        `${loadPath} was recorded on ${borrowedFrom} and does not reach the map here; skipped rather than failed (#1134)`
+      );
+      expect(
+        page.url().includes('/builder/'),
+        `${loadPath} went back to the builder, so its recorded destination no longer reaches the map`
+      ).toBe(false);
+      if (!settled) {
+        const state = await page.evaluate((name) => {
           const probe = (window as unknown as Record<string, { ready?: boolean; drawing?: boolean } | undefined>)[name];
 
-          return (
-            location.pathname.includes('/builder/') ||
-            (probe?.ready === true && probe.drawing === false && document.querySelector('arcgis-map') !== null)
-          );
-        },
-        PROBE_GLOBAL,
-        // Maintenance and Service Parking load every parking space on campus, and finished drawing after
-        // 134 and 147 seconds with five other maps loading beside them on 20 October.
-        { timeout: 240_000, polling: 1_000 }
-      )
-      .then(() => true)
-      .catch(() => false);
+          return `ready=${probe?.ready} drawing=${probe?.drawing} map=${document.querySelector('arcgis-map') !== null}`;
+        }, PROBE_GLOBAL);
 
-    test.skip(
-      page.url().includes('/builder/') && loadPath === mapPath,
-      `${mapPath} is behind a builder and the inventory has no destination for it here, so none of its layers ` +
-        `can be checked. Re-run tools/builder-inventory against this environment.`
-    );
-    if (borrowedFrom !== undefined) {
-      test
-        .info()
-        .annotations.push({ type: 'builder inventory', description: `destination recorded on ${borrowedFrom} (#1134)` });
-    }
-    // A borrowed destination that does not land here is a difference between environments, not a fault.
-    test.skip(
-      borrowedFrom !== undefined && page.url().includes('/builder/'),
-      `${loadPath} was recorded on ${borrowedFrom} and does not reach the map here; skipped rather than failed (#1134)`
-    );
-    expect(
-      page.url().includes('/builder/'),
-      `${loadPath} went back to the builder, so its recorded destination no longer reaches the map`
-    ).toBe(false);
-    if (!settled) {
-      const state = await page.evaluate((name) => {
-        const probe = (window as unknown as Record<string, { ready?: boolean; drawing?: boolean } | undefined>)[name];
+        expect(
+          settled,
+          `${mapPath} never finished drawing within 240 seconds (${state}), so none of its layers was checked`
+        ).toBe(true);
+      }
 
-        return `ready=${probe?.ready} drawing=${probe?.drawing} map=${document.querySelector('arcgis-map') !== null}`;
-      }, PROBE_GLOBAL);
-
-      expect(
-        settled,
-        `${mapPath} never finished drawing within 240 seconds (${state}), so none of its layers was checked`
-      ).toBe(true);
-    }
-
-    const layers: MapLayer[] = await page.evaluate(
-      async ({ pageSize, most }) => {
-        // The few ArcGIS members read here, declared rather than imported: the SDK's types are not
-        // part of this suite (tsconfig.json).
-        interface Graphic {
-          attributes: Record<string, unknown>;
-        }
-        interface Renderer {
-          getSymbolAsync?(graphic: Graphic, options: object): Promise<unknown>;
-        }
-        interface Layer {
-          id: string;
-          title?: string;
-          type: string;
-          url?: string | null;
-          layerId?: number | null;
-          definitionExpression?: string | null;
-          visible: boolean;
-          listMode: string;
-          legendEnabled?: boolean;
-          loadError?: { message?: string } | null;
-          renderer?: Renderer;
-          layers?: { toArray(): Layer[] };
-          queryFeatures?(query: object): Promise<{ features: Graphic[] }>;
-        }
-        interface View {
-          scale: number;
-          extent: unknown;
-          spatialReference: unknown;
-          map: { layers: { toArray(): Layer[] } };
-          whenLayerView(layer: Layer): Promise<{
-            queryFeatures(query: object): Promise<{ features: Graphic[] }>;
-          }>;
-        }
-
-        const view = (document.querySelector('arcgis-map') as unknown as { view: View }).view;
-        const out: MapLayer[] = [];
-
-        const walk = async (collection: { toArray(): Layer[] }, parentOn: boolean, topLevel: boolean): Promise<void> => {
-          for (const layer of collection.toArray()) {
-            const on = parentOn && layer.visible;
-            const renderer = layer.renderer;
-            const entry: MapLayer = {
-              title: layer.title ?? '',
-              id: layer.id,
-              type: layer.type,
-              on,
-              topLevel,
-              listMode: layer.listMode,
-              legendEnabled: layer.legendEnabled !== false,
-              error: layer.loadError ? String(layer.loadError.message ?? layer.loadError) : null,
-              checked: null,
-              drawn: null,
-              queryError: null,
-              filtered: null
-            };
-
-            // A filter and the service layer it filters, both counted by the service.
-            const filter = layer.definitionExpression;
-
-            if (!entry.error && filter && layer.url && layer.layerId != null) {
-              const count = async (where: string): Promise<number | null> => {
-                try {
-                  const query = `${layer.url}/${layer.layerId}/query?where=${encodeURIComponent(where)}&returnCountOnly=true&f=json`;
-                  const answer = (await (await fetch(query)).json()) as { count?: number };
-
-                  return typeof answer.count === 'number' ? answer.count : null;
-                } catch {
-                  return null;
-                }
-              };
-
-              entry.filtered = { filter, all: await count('1=1'), selected: await count(filter) };
-            }
-
-            // On, what its layer view holds; off, what its service holds in the same extent.
-            const source = on ? null : layer.queryFeatures ? layer : undefined;
-
-            if (!entry.error && renderer?.getSymbolAsync && source !== undefined) {
-              try {
-                const holder = source ?? (await view.whenLayerView(layer));
-                const extent = source ? { geometry: view.extent } : {};
-                let checked = 0;
-                let drawn = 0;
-
-                // A page at a time, until a symbol has been found in a full page or there is nothing left.
-                for (let start = 0; start < most && !(drawn > 0 && checked >= pageSize); start += pageSize) {
-                  const { features } = await holder.queryFeatures!({
-                    ...extent,
-                    where: '1=1',
-                    outFields: ['*'],
-                    start,
-                    num: pageSize
-                  });
-
-                  for (const graphic of features) {
-                    const symbol = await renderer.getSymbolAsync(graphic, {
-                      scale: view.scale,
-                      spatialReference: view.spatialReference
-                    });
-
-                    checked++;
-                    drawn += symbol ? 1 : 0;
-                  }
-
-                  if (features.length < pageSize) {
-                    break;
-                  }
-                }
-
-                entry.checked = checked;
-                entry.drawn = drawn;
-              } catch (error) {
-                entry.queryError = String((error as Error)?.message ?? error);
-              }
-            }
-
-            out.push(entry);
-
-            if (layer.layers) {
-              await walk(layer.layers, on, false);
-            }
+      const layers: MapLayer[] = await page.evaluate(
+        async ({ pageSize, most }) => {
+          // The few ArcGIS members read here, declared rather than imported: the SDK's types are not
+          // part of this suite (tsconfig.json).
+          interface Graphic {
+            attributes: Record<string, unknown>;
           }
-        };
-
-        await walk(view.map.layers, true, true);
-
-        return out;
-      },
-      { pageSize: PAGE, most: MOST }
-    );
-
-    const counted: Record<string, { count: number | null; error: string | null }> = await page.evaluate(async (name) => {
-      const probe = (
-        window as unknown as Record<
-          string,
-          {
-            snapshot(): Promise<{
-              layers: Array<{ id: string; featureCount: number | null; featureCountError: string | null }>;
+          interface Renderer {
+            getSymbolAsync?(graphic: Graphic, options: object): Promise<unknown>;
+          }
+          interface Layer {
+            id: string;
+            title?: string;
+            type: string;
+            url?: string | null;
+            layerId?: number | null;
+            definitionExpression?: string | null;
+            visible: boolean;
+            listMode: string;
+            legendEnabled?: boolean;
+            loadError?: { message?: string } | null;
+            renderer?: Renderer;
+            layers?: { toArray(): Layer[] };
+            queryFeatures?(query: object): Promise<{ features: Graphic[] }>;
+          }
+          interface View {
+            scale: number;
+            extent: unknown;
+            spatialReference: unknown;
+            map: { layers: { toArray(): Layer[] } };
+            whenLayerView(layer: Layer): Promise<{
+              queryFeatures(query: object): Promise<{ features: Graphic[] }>;
             }>;
           }
-        >
-      )[name];
 
-      return Object.fromEntries(
-        (await probe.snapshot()).layers.map((layer) => [
-          layer.id,
-          { count: layer.featureCount, error: layer.featureCountError ?? null }
-        ])
-      );
-    }, PROBE_GLOBAL);
+          const view = (document.querySelector('arcgis-map') as unknown as { view: View }).view;
+          const out: MapLayer[] = [];
 
-    const featureCounts: Record<string, number | null> = Object.fromEntries(
-      Object.entries(counted).map(([id, c]) => [id, c.count])
-    );
+          const walk = async (collection: { toArray(): Layer[] }, parentOn: boolean, topLevel: boolean): Promise<void> => {
+            for (const layer of collection.toArray()) {
+              const on = parentOn && layer.visible;
+              const renderer = layer.renderer;
+              const entry: MapLayer = {
+                title: layer.title ?? '',
+                id: layer.id,
+                type: layer.type,
+                on,
+                topLevel,
+                listMode: layer.listMode,
+                legendEnabled: layer.legendEnabled !== false,
+                error: layer.loadError ? String(layer.loadError.message ?? layer.loadError) : null,
+                checked: null,
+                drawn: null,
+                queryError: null,
+                filtered: null
+              };
 
-    test.info().annotations.push({
-      type: 'layers',
-      description: layers
-        .map(
-          (l) =>
-            `${l.title || l.id} [${l.type}] on=${l.on} list=${l.listMode} count=${
-              counted[l.id]?.error != null ? `FAILED (${counted[l.id]?.error})` : (featureCounts[l.id] ?? 'n/a')
-            }` +
-            (l.checked === null ? '' : ` drawn=${l.drawn}/${l.checked}`) +
-            (l.error ? ` error=${l.error}` : '') +
-            (l.queryError ? ` queryError=${l.queryError}` : '') +
-            (l.filtered
-              ? ` filter="${l.filtered.filter}" selects ${l.filtered.selected ?? '?'}/${l.filtered.all ?? '?'}`
-              : '')
-        )
-        .join('\n')
-    });
+              // A filter and the service layer it filters, both counted by the service.
+              const filter = layer.definitionExpression;
 
-    const knownHere = ALLOWED_MAP_LAYER_FAILURES[mapPath] ?? {};
-    const knownOnThisMap = (l: MapLayer) => knownHere[l.title] ?? knownHere[l.id];
-    const tolerated = (l: MapLayer) =>
-      ALLOWED_LAYER_FAILURES.includes(l.title) || ALLOWED_LAYER_FAILURES.includes(l.id) || knownOnThisMap(l) !== undefined;
+              // Counted below, outside the page, by the suite's one counting helper (#4147).
+              if (!entry.error && filter && layer.url && layer.layerId != null) {
+                entry.filtered = { filter, all: null, selected: null, layer: `${layer.url}/${layer.layerId}` };
+              }
 
-    // A failure known on this map is suppressed, not hidden: recorded, and flagged once it stops failing.
-    for (const l of layers.filter((layer) => knownOnThisMap(layer) !== undefined)) {
-      const failing =
-        l.error !== null || l.queryError !== null || counted[l.id]?.error != null || ((l.checked ?? 0) > 0 && l.drawn === 0);
+              // On, what its layer view holds; off, what its service holds in the same extent.
+              const source = on ? null : layer.queryFeatures ? layer : undefined;
 
-      test.info().annotations.push({
-        type: failing ? 'known failure' : 'known failure passes',
-        description: failing
-          ? `${l.title || l.id}: ${knownOnThisMap(l)}`
-          : `${l.title || l.id} passes again on ${mapPath}; remove it from allowedMapLayerFailures (${knownOnThisMap(l)})`
-      });
-    }
+              if (!entry.error && renderer?.getSymbolAsync && source !== undefined) {
+                try {
+                  const holder = source ?? (await view.whenLayerView(layer));
+                  const extent = source ? { geometry: view.extent } : {};
+                  let checked = 0;
+                  let drawn = 0;
 
-    expect(layers.length, `${mapPath} has no layers at all: it is not a map this suite can check`).toBeGreaterThan(0);
+                  // A page at a time, until a symbol has been found in a full page or there is nothing left.
+                  for (let start = 0; start < most && !(drawn > 0 && checked >= pageSize); start += pageSize) {
+                    const { features } = await holder.queryFeatures!({
+                      ...extent,
+                      where: '1=1',
+                      outFields: ['*'],
+                      start,
+                      num: pageSize
+                    });
 
-    // 1. Listed: every layer the definition lists is in the Layers list; on a map with no definition (the
-    // main map), every top-level layer its view holds that is not hidden from the list.
-    const definition = declared[mapPath.split(/[/?#]/)[2] ?? ''];
-    const layerList = definition?.layerList ?? true;
+                    for (const graphic of features) {
+                      const symbol = await renderer.getSymbolAsync(graphic, {
+                        scale: view.scale,
+                        spatialReference: view.spatialReference
+                      });
 
-    if (layerList) {
-      const listed = (await page.locator('tamu-gisc-layer-list-item .layer-item > p').allTextContents()).map((text) =>
-        text.trim()
-      );
-      const development = DEVELOPMENT_GIS ? definition?.developmentLayers : undefined;
-      // Not at a builder destination, where nothing says what the list should hold: the declared lists hold
-      // every choice's layers (Gameday's) or none of the ones a choice switches (Baseball's are `[]`), and the
-      // view also holds the main map's layers, which an event map leaves out of its list by design.
-      const ids =
-        loadPath !== mapPath
-          ? []
-          : (development ??
-            definition?.layers ??
-            layers.filter((l) => l.topLevel && l.listMode !== 'hide').map((l) => l.id));
-      const missing = ids
-        .filter((id) => !ALLOWED_LAYER_FAILURES.includes(id))
-        .map((id) => ({ id, layer: layers.find((l) => l.id === id) }))
-        .filter(
-          ({ layer }) => layer === undefined || (!tolerated(layer) && !listed.some((item) => isListItemFor(item, layer)))
-        )
-        .map(({ id, layer }) => (layer === undefined ? `${id}: never reached the map` : `${layer.title || id}: not listed`));
+                      checked++;
+                      drawn += symbol ? 1 : 0;
+                    }
 
-      expect
-        .soft(
-          missing,
-          `${mapPath}: layers ${definition ? 'its definition lists' : 'the map holds'} that the Layers list does not`
-        )
-        .toEqual([]);
+                    if (features.length < pageSize) {
+                      break;
+                    }
+                  }
 
-      // Each listed once among its siblings: two of one title is one service layer added twice, which draws
-      // it twice. The Accessible Baseball Map listed "Baseball Event Parking Lots" twice after its service was
-      // republished (#2453), with every other check here passing. Not across groups: Move-In lists "No
-      // Roadside Parking" under both its streets and its points of interest, two layers by design.
-      const repeated = await page.evaluate(() =>
-        Array.from(
-          new Set(Array.from(document.querySelectorAll('tamu-gisc-layer-list-item')).map((i) => i.parentElement))
-        ).flatMap((parent) => {
-          const titles = Array.from(parent?.children ?? [])
-            .filter((child) => child.matches('tamu-gisc-layer-list-item'))
-            .map((child) => child.querySelector(':scope > .layer-item > p')?.textContent?.trim() ?? '');
+                  entry.checked = checked;
+                  entry.drawn = drawn;
+                } catch (error) {
+                  entry.queryError = String((error as Error)?.message ?? error);
+                }
+              }
 
-          return titles.filter((title, index) => title !== '' && titles.indexOf(title) !== index);
-        })
+              out.push(entry);
+
+              if (layer.layers) {
+                await walk(layer.layers, on, false);
+              }
+            }
+          };
+
+          await walk(view.map.layers, true, true);
+
+          return out;
+        },
+        { pageSize: PAGE, most: MOST }
       );
 
-      expect.soft(repeated, `${mapPath}: layers the Layers list shows more than once`).toEqual([]);
-
-      // Not at a builder destination: the declared lists leave out every layer a choice switches, which on a
-      // builder map can be all of them (Baseball's are `[]`), so there they are a floor, not the whole list.
-      if (development && loadPath === mapPath) {
-        const kept = layers.filter((l) => development.includes(l.id));
-
-        expect
-          .soft(
-            listed.filter((item) => !kept.some((layer) => isListItemFor(item, layer))),
-            `${mapPath}: layers in the Layers list that its development version does not have`
-          )
-          .toEqual([]);
+      // A filter and the service layer it filters, both counted by the service - by ids, since some services answer
+      // `returnCountOnly` with a wrong 0, which read here as a filter that selects nothing (#4147).
+      for (const layer of layers) {
+        if (layer.filtered) {
+          layer.filtered.all = await countWhere(request, layer.filtered.layer, '1=1');
+          layer.filtered.selected = await countWhere(request, layer.filtered.layer, layer.filtered.filter);
+        }
       }
-    }
 
-    // 2. Drawn: every layer that holds features in this extent, on or off, draws at least one of them.
-    const undrawn = layers
-      .filter((l) => !tolerated(l) && (l.queryError !== null || ((l.checked ?? 0) > 0 && l.drawn === 0)))
-      .map((l) =>
-        l.queryError !== null
-          ? `${l.title || l.id}: its features could not be asked (${l.queryError})`
-          : `${l.title || l.id}: none of the ${l.checked} features it holds${l.on ? '' : ' (off; asked of its service)'} has a symbol`
-      );
+      const counted: Record<string, { count: number | null; error: string | null }> = await page.evaluate(async (name) => {
+        const probe = (
+          window as unknown as Record<
+            string,
+            {
+              snapshot(): Promise<{
+                layers: Array<{ id: string; featureCount: number | null; featureCountError: string | null }>;
+              }>;
+            }
+          >
+        )[name];
 
-    expect.soft(undrawn, `${mapPath}: layers that hold features their renderer draws nothing for`).toEqual([]);
-
-    // 2a. Not filtered to nothing: a filter that selects none of what its service layer holds (#2530).
-    const allowedEmpty = ALLOWED_EMPTY_FILTERS[mapPath] ?? {};
-    const emptyAllowed = (l: MapLayer) => allowedEmpty[l.title] ?? allowedEmpty[l.id];
-
-    for (const l of layers.filter((layer) => emptyAllowed(layer) !== undefined)) {
-      test.info().annotations.push({
-        type: filteredToNothing(l) ? 'known failure' : 'known failure passes',
-        description: filteredToNothing(l)
-          ? `${l.title || l.id}: ${emptyAllowed(l)}`
-          : `${l.title || l.id}'s filter selects features again on ${mapPath}; remove it from allowedEmptyFilters (${emptyAllowed(l)})`
-      });
-    }
-
-    const filteredAway = layers
-      .filter((l) => !tolerated(l) && emptyAllowed(l) === undefined && filteredToNothing(l))
-      .map(
-        (l) =>
-          `${l.title || l.id}: its filter "${l.filtered?.filter}" selects none of the ${l.filtered?.all} features its ` +
-          `service layer holds`
-      );
-
-    expect.soft(filteredAway, `${mapPath}: layers whose filter selects nothing their service holds`).toEqual([]);
-
-    // 2b. Counted: a layer whose count query failed may be drawing short, and must not pass as "n/a".
-    //
-    // This is the check that was missing on 22 October 2026, when the accessible entrances service
-    // failed about half the queries the map made (#2080). The map drew a third of its markers short,
-    // every count came back null, the annotation said "n/a", and the suite passed. The maintainer
-    // found it by looking at the map, which is the thing this suite exists to do instead.
-    //
-    // Soft, like the checks around it, so one failing layer still reports the rest of the map.
-    const uncounted = layers
-      .filter((l) => !tolerated(l) && counted[l.id]?.error != null)
-      .map((l) => `${l.title || l.id}: its features could not be counted (${counted[l.id]?.error})`);
-
-    expect.soft(uncounted, `${mapPath}: layers whose feature count failed, so they may be drawing short`).toEqual([]);
-
-    // 3. Keyed: every layer on in the Layers list has a legend entry with a symbol in it.
-    if ((await page.locator('tamu-gisc-legend').count()) > 0) {
-      const onInList = (await page.locator('tamu-gisc-layer-list-item .layer-item.visible > p').allTextContents()).map(
-        (text) => text.trim()
-      );
-      const expected = onInList.filter((item) => {
-        const layer = layers.find((l) => isListItemFor(item, l));
-
-        // A list item with no map layer behind it is a group heading or similar; nothing to key.
-        return (
-          layer !== undefined &&
-          !(layer.title in UNTITLED_IN_LEGEND) &&
-          layer.legendEnabled &&
-          layer.error === null &&
-          featureCounts[layer.id] !== 0 &&
-          !tolerated(layer)
+        return Object.fromEntries(
+          (await probe.snapshot()).layers.map((layer) => [
+            layer.id,
+            { count: layer.featureCount, error: layer.featureCountError ?? null }
+          ])
         );
-      });
+      }, PROBE_GLOBAL);
 
-      // Each layer's entry is a top-level collection: its title, its rows' labels where it has no title,
-      // and every row under it, its child layers' included.
-      const scanLegend = async (): Promise<LegendEntry[]> =>
-        await page.evaluate(() => {
-          const holdsSymbol = (row: Element): boolean =>
-            row.querySelector('img, canvas, svg') !== null ||
-            [row, ...Array.from(row.querySelectorAll('*'))].some((el) => {
-              const image = getComputedStyle(el).backgroundImage;
-
-              return image !== '' && image !== 'none';
-            });
-          const text = (el: Element | null) => el?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
-
-          // Every collection, a group's nested ones included: a layer in a group (Move-In's) has its entry
-          // inside the group's, under its own title.
-          return Array.from(
-            document.querySelectorAll('tamu-gisc-legend .sidebar-component-content-container tamu-gisc-legend-collection')
-          ).map((collection) => {
-            const title = text(
-              collection.querySelector(':scope > .legend-collection > .collection-group-title .collection-group-title-text')
-            );
-            const rows = Array.from(collection.querySelectorAll('.collection-group-content .legend-info'));
-            const labels = title
-              ? []
-              : Array.from(
-                  collection.querySelectorAll('.legend-info .label, .legend-info .group-title, .element-parent-name')
-                ).map((label) => text(label).replace(/^(expand_more|chevron_right) /, ''));
-
-            return { title, labels, rows: rows.length, symbols: rows.filter(holdsSymbol).length };
-          });
-        });
-
-      const entryFor = (entries: LegendEntry[], title: string): LegendEntry | undefined =>
-        entries.find((entry) => entry.title === title) ??
-        entries.find((entry) => entry.title === '' && entry.labels.includes(title));
-
-      const unkeyed = (entries: LegendEntry[]): string[] =>
-        expected
-          .filter((title) => (entryFor(entries, title)?.symbols ?? 0) === 0)
-          .map((title) => {
-            const entry = entryFor(entries, title);
-
-            return entry ? `${title}: listed with ${entry.rows} rows and no symbol` : `${title}: not in the legend`;
-          });
-
-      let entries = await scanLegend();
-
-      for (const started = Date.now(); unkeyed(entries).length > 0 && Date.now() - started < LEGEND_MS;) {
-        await page.waitForTimeout(1_000);
-        entries = await scanLegend();
-      }
+      const featureCounts: Record<string, number | null> = Object.fromEntries(
+        Object.entries(counted).map(([id, c]) => [id, c.count])
+      );
 
       test.info().annotations.push({
-        type: 'legend',
-        description: entries
-          .map((e) => `${e.title || `(untitled: ${e.labels.join(', ')})`} rows=${e.rows} symbols=${e.symbols}`)
+        type: 'layers',
+        description: layers
+          .map(
+            (l) =>
+              `${l.title || l.id} [${l.type}] on=${l.on} list=${l.listMode} count=${
+                counted[l.id]?.error != null ? `FAILED (${counted[l.id]?.error})` : (featureCounts[l.id] ?? 'n/a')
+              }` +
+              (l.checked === null ? '' : ` drawn=${l.drawn}/${l.checked}`) +
+              (l.error ? ` error=${l.error}` : '') +
+              (l.queryError ? ` queryError=${l.queryError}` : '') +
+              (l.filtered
+                ? ` filter="${l.filtered.filter}" selects ${l.filtered.selected ?? '?'}/${l.filtered.all ?? '?'}`
+                : '')
+          )
           .join('\n')
       });
 
-      expect.soft(unkeyed(entries), `${mapPath}: layers on in the Layers list with no symbol in the legend`).toEqual([]);
+      const knownHere = ALLOWED_MAP_LAYER_FAILURES[mapPath] ?? {};
+      const knownOnThisMap = (l: MapLayer) => knownHere[l.title] ?? knownHere[l.id];
+      const tolerated = (l: MapLayer) =>
+        ALLOWED_LAYER_FAILURES.includes(l.title) || ALLOWED_LAYER_FAILURES.includes(l.id) || knownOnThisMap(l) !== undefined;
+
+      // A failure known on this map is suppressed, not hidden: recorded, and flagged once it stops failing.
+      for (const l of layers.filter((layer) => knownOnThisMap(layer) !== undefined)) {
+        const failing =
+          l.error !== null ||
+          l.queryError !== null ||
+          counted[l.id]?.error != null ||
+          ((l.checked ?? 0) > 0 && l.drawn === 0);
+
+        test.info().annotations.push({
+          type: failing ? 'known failure' : 'known failure passes',
+          description: failing
+            ? `${l.title || l.id}: ${knownOnThisMap(l)}`
+            : `${l.title || l.id} passes again on ${mapPath}; remove it from allowedMapLayerFailures (${knownOnThisMap(l)})`
+        });
+      }
+
+      expect(layers.length, `${mapPath} has no layers at all: it is not a map this suite can check`).toBeGreaterThan(0);
+
+      // 1. Listed: every layer the definition lists is in the Layers list; on a map with no definition (the
+      // main map), every top-level layer its view holds that is not hidden from the list.
+      const definition = declared[mapPath.split(/[/?#]/)[2] ?? ''];
+      const layerList = definition?.layerList ?? true;
+
+      if (layerList) {
+        const listed = (await page.locator('tamu-gisc-layer-list-item .layer-item > p').allTextContents()).map((text) =>
+          text.trim()
+        );
+        const development = DEVELOPMENT_GIS ? definition?.developmentLayers : undefined;
+        // Not at a builder destination, where nothing says what the list should hold: the declared lists hold
+        // every choice's layers (Gameday's) or none of the ones a choice switches (Baseball's are `[]`), and the
+        // view also holds the main map's layers, which an event map leaves out of its list by design.
+        const ids =
+          loadPath !== mapPath
+            ? []
+            : (development ??
+              definition?.layers ??
+              layers.filter((l) => l.topLevel && l.listMode !== 'hide').map((l) => l.id));
+        const missing = ids
+          .filter((id) => !ALLOWED_LAYER_FAILURES.includes(id))
+          .map((id) => ({ id, layer: layers.find((l) => l.id === id) }))
+          .filter(
+            ({ layer }) => layer === undefined || (!tolerated(layer) && !listed.some((item) => isListItemFor(item, layer)))
+          )
+          .map(({ id, layer }) =>
+            layer === undefined ? `${id}: never reached the map` : `${layer.title || id}: not listed`
+          );
+
+        expect
+          .soft(
+            missing,
+            `${mapPath}: layers ${definition ? 'its definition lists' : 'the map holds'} that the Layers list does not`
+          )
+          .toEqual([]);
+
+        // Each listed once among its siblings: two of one title is one service layer added twice, which draws
+        // it twice. The Accessible Baseball Map listed "Baseball Event Parking Lots" twice after its service was
+        // republished (#2453), with every other check here passing. Not across groups: Move-In lists "No
+        // Roadside Parking" under both its streets and its points of interest, two layers by design.
+        const repeated = await page.evaluate(() =>
+          Array.from(
+            new Set(Array.from(document.querySelectorAll('tamu-gisc-layer-list-item')).map((i) => i.parentElement))
+          ).flatMap((parent) => {
+            const titles = Array.from(parent?.children ?? [])
+              .filter((child) => child.matches('tamu-gisc-layer-list-item'))
+              .map((child) => child.querySelector(':scope > .layer-item > p')?.textContent?.trim() ?? '');
+
+            return titles.filter((title, index) => title !== '' && titles.indexOf(title) !== index);
+          })
+        );
+
+        expect.soft(repeated, `${mapPath}: layers the Layers list shows more than once`).toEqual([]);
+
+        // Not at a builder destination: the declared lists leave out every layer a choice switches, which on a
+        // builder map can be all of them (Baseball's are `[]`), so there they are a floor, not the whole list.
+        if (development && loadPath === mapPath) {
+          const kept = layers.filter((l) => development.includes(l.id));
+
+          expect
+            .soft(
+              listed.filter((item) => !kept.some((layer) => isListItemFor(item, layer))),
+              `${mapPath}: layers in the Layers list that its development version does not have`
+            )
+            .toEqual([]);
+        }
+      }
+
+      // 2. Drawn: every layer that holds features in this extent, on or off, draws at least one of them.
+      const undrawn = layers
+        .filter((l) => !tolerated(l) && (l.queryError !== null || ((l.checked ?? 0) > 0 && l.drawn === 0)))
+        .map((l) =>
+          l.queryError !== null
+            ? `${l.title || l.id}: its features could not be asked (${l.queryError})`
+            : `${l.title || l.id}: none of the ${l.checked} features it holds${l.on ? '' : ' (off; asked of its service)'} has a symbol`
+        );
+
+      expect.soft(undrawn, `${mapPath}: layers that hold features their renderer draws nothing for`).toEqual([]);
+
+      // 2a. Not filtered to nothing: a filter that selects none of what its service layer holds (#2530).
+      const allowedEmpty = ALLOWED_EMPTY_FILTERS[mapPath] ?? {};
+      const emptyAllowed = (l: MapLayer) => allowedEmpty[l.title] ?? allowedEmpty[l.id];
+
+      for (const l of layers.filter((layer) => emptyAllowed(layer) !== undefined)) {
+        test.info().annotations.push({
+          type: filteredToNothing(l) ? 'known failure' : 'known failure passes',
+          description: filteredToNothing(l)
+            ? `${l.title || l.id}: ${emptyAllowed(l)}`
+            : `${l.title || l.id}'s filter selects features again on ${mapPath}; remove it from allowedEmptyFilters (${emptyAllowed(l)})`
+        });
+      }
+
+      const filteredAway = layers
+        .filter((l) => !tolerated(l) && emptyAllowed(l) === undefined && filteredToNothing(l))
+        .map(
+          (l) =>
+            `${l.title || l.id}: its filter "${l.filtered?.filter}" selects none of the ${l.filtered?.all} features its ` +
+            `service layer holds`
+        );
+
+      expect.soft(filteredAway, `${mapPath}: layers whose filter selects nothing their service holds`).toEqual([]);
+
+      // 2b. Counted: a layer whose count query failed may be drawing short, and must not pass as "n/a".
+      //
+      // This is the check that was missing on 22 October 2026, when the accessible entrances service
+      // failed about half the queries the map made (#2080). The map drew a third of its markers short,
+      // every count came back null, the annotation said "n/a", and the suite passed. The maintainer
+      // found it by looking at the map, which is the thing this suite exists to do instead.
+      //
+      // Soft, like the checks around it, so one failing layer still reports the rest of the map.
+      const uncounted = layers
+        .filter((l) => !tolerated(l) && counted[l.id]?.error != null)
+        .map((l) => `${l.title || l.id}: its features could not be counted (${counted[l.id]?.error})`);
+
+      expect.soft(uncounted, `${mapPath}: layers whose feature count failed, so they may be drawing short`).toEqual([]);
+
+      // 3. Keyed: every layer on in the Layers list has a legend entry with a symbol in it.
+      if ((await page.locator('tamu-gisc-legend').count()) > 0) {
+        const onInList = (await page.locator('tamu-gisc-layer-list-item .layer-item.visible > p').allTextContents()).map(
+          (text) => text.trim()
+        );
+        const expected = onInList.filter((item) => {
+          const layer = layers.find((l) => isListItemFor(item, l));
+
+          // A list item with no map layer behind it is a group heading or similar; nothing to key.
+          return (
+            layer !== undefined &&
+            !(layer.title in UNTITLED_IN_LEGEND) &&
+            layer.legendEnabled &&
+            layer.error === null &&
+            featureCounts[layer.id] !== 0 &&
+            !tolerated(layer)
+          );
+        });
+
+        // Each layer's entry is a top-level collection: its title, its rows' labels where it has no title,
+        // and every row under it, its child layers' included.
+        const scanLegend = async (): Promise<LegendEntry[]> =>
+          await page.evaluate(() => {
+            const holdsSymbol = (row: Element): boolean =>
+              row.querySelector('img, canvas, svg') !== null ||
+              [row, ...Array.from(row.querySelectorAll('*'))].some((el) => {
+                const image = getComputedStyle(el).backgroundImage;
+
+                return image !== '' && image !== 'none';
+              });
+            const text = (el: Element | null) => el?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+
+            // Every collection, a group's nested ones included: a layer in a group (Move-In's) has its entry
+            // inside the group's, under its own title.
+            return Array.from(
+              document.querySelectorAll('tamu-gisc-legend .sidebar-component-content-container tamu-gisc-legend-collection')
+            ).map((collection) => {
+              const title = text(
+                collection.querySelector(
+                  ':scope > .legend-collection > .collection-group-title .collection-group-title-text'
+                )
+              );
+              const rows = Array.from(collection.querySelectorAll('.collection-group-content .legend-info'));
+              const labels = title
+                ? []
+                : Array.from(
+                    collection.querySelectorAll('.legend-info .label, .legend-info .group-title, .element-parent-name')
+                  ).map((label) => text(label).replace(/^(expand_more|chevron_right) /, ''));
+
+              return { title, labels, rows: rows.length, symbols: rows.filter(holdsSymbol).length };
+            });
+          });
+
+        const entryFor = (entries: LegendEntry[], title: string): LegendEntry | undefined =>
+          entries.find((entry) => entry.title === title) ??
+          entries.find((entry) => entry.title === '' && entry.labels.includes(title));
+
+        const unkeyed = (entries: LegendEntry[]): string[] =>
+          expected
+            .filter((title) => (entryFor(entries, title)?.symbols ?? 0) === 0)
+            .map((title) => {
+              const entry = entryFor(entries, title);
+
+              return entry ? `${title}: listed with ${entry.rows} rows and no symbol` : `${title}: not in the legend`;
+            });
+
+        let entries = await scanLegend();
+
+        for (const started = Date.now(); unkeyed(entries).length > 0 && Date.now() - started < LEGEND_MS;) {
+          await page.waitForTimeout(1_000);
+          entries = await scanLegend();
+        }
+
+        test.info().annotations.push({
+          type: 'legend',
+          description: entries
+            .map((e) => `${e.title || `(untitled: ${e.labels.join(', ')})`} rows=${e.rows} symbols=${e.symbols}`)
+            .join('\n')
+        });
+
+        expect.soft(unkeyed(entries), `${mapPath}: layers on in the Layers list with no symbol in the legend`).toEqual([]);
+      }
     }
-  });
+  );
 }

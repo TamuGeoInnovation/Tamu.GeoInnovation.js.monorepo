@@ -91,7 +91,7 @@ describe('map probe', () => {
                   type: 'feature',
                   visible: true,
                   loaded: true,
-                  queryFeatureCount: () => Promise.reject(new Error('Failed to execute query.'))
+                  queryObjectIds: () => Promise.reject(new Error('Failed to execute query.'))
                 },
                 {
                   id: 'buildings',
@@ -99,7 +99,7 @@ describe('map probe', () => {
                   type: 'feature',
                   visible: true,
                   loaded: true,
-                  queryFeatureCount: () => Promise.resolve(1003)
+                  queryObjectIds: () => Promise.resolve(Array.from({ length: 1003 }, (_, i) => i + 1))
                 },
                 // A tile layer has no features to count. This is the case that must stay `null` on
                 // both fields, or the suite would start failing every healthy basemap.
@@ -134,6 +134,101 @@ describe('map probe', () => {
 
       // Not applicable, and it must not look like a failure.
       expect(of('base-map')).toMatchObject({ featureCount: null, featureCountError: null });
+    });
+
+    /**
+     * Retiree Parking's lots on production, 8 December 2026: a count said 0 seven times in thirty while its 44 ids came
+     * back every time, so the smoke suite read a healthy layer as one with no data (#4147).
+     */
+    it("counts a layer's features by its ids, not by a count that can come back 0", async () => {
+      registerMapProbe(
+        {
+          map: {
+            allLayers: {
+              toArray: () => [
+                {
+                  id: 'retiree-parking',
+                  title: 'Retiree Parking',
+                  type: 'feature',
+                  visible: true,
+                  loaded: true,
+                  queryFeatureCount: () => Promise.resolve(0),
+                  queryObjectIds: () => Promise.resolve(Array.from({ length: 44 }, (_, i) => i + 1))
+                }
+              ]
+            }
+          },
+          view: { ready: true }
+        } as unknown as Parameters<typeof registerMapProbe>[0],
+        owner
+      );
+
+      const probe = (
+        window as unknown as Record<
+          string,
+          { snapshot: () => Promise<{ layers: { id: string; featureCount: number | null }[] }> }
+        >
+      )[MAP_PROBE_GLOBAL];
+
+      expect((await probe.snapshot()).layers.find((layer) => layer.id === 'retiree-parking')?.featureCount).toBe(44);
+    });
+
+    /**
+     * Family Friendly Restroom and Emergency Phone (`FCOR/MapInfo_20190529/MapServer/1` and `/4`) on 14 December 2026:
+     * neither publishes an `objectIdField`, so every ids query is refused, while a count answers 116 and 242. A layer
+     * that does publish one keeps its ids error, which is a fault to report (#2510, #4147).
+     */
+    it('counts a layer with no objectIdField by its count, and still reports one that has ids to give and will not', async () => {
+      const refused = () => Promise.reject(new Error('Unable to complete operation.'));
+
+      registerMapProbe(
+        {
+          map: {
+            allLayers: {
+              toArray: () => [
+                {
+                  id: 'restrooms',
+                  title: 'Family Friendly Restroom',
+                  type: 'feature',
+                  visible: true,
+                  loaded: true,
+                  objectIdField: null,
+                  queryFeatureCount: () => Promise.resolve(116),
+                  queryObjectIds: refused
+                },
+                {
+                  id: 'lots',
+                  title: 'Parking Lots',
+                  type: 'feature',
+                  visible: true,
+                  loaded: true,
+                  objectIdField: 'OBJECTID',
+                  queryFeatureCount: () => Promise.resolve(12),
+                  queryObjectIds: refused
+                }
+              ]
+            }
+          },
+          view: { ready: true }
+        } as unknown as Parameters<typeof registerMapProbe>[0],
+        owner
+      );
+
+      const probe = (
+        window as unknown as Record<
+          string,
+          {
+            snapshot: () => Promise<{
+              layers: { id: string; featureCount: number | null; featureCountError: string | null }[];
+            }>;
+          }
+        >
+      )[MAP_PROBE_GLOBAL];
+      const layers = (await probe.snapshot()).layers;
+      const of = (id: string) => layers.find((layer) => layer.id === id);
+
+      expect(of('restrooms')).toMatchObject({ featureCount: 116, featureCountError: null });
+      expect(of('lots')).toMatchObject({ featureCount: null, featureCountError: 'Unable to complete operation.' });
     });
 
     it("reports a graphics layer's graphics by type, and null for other layers (#1174)", async () => {
@@ -196,7 +291,7 @@ describe('map probe', () => {
         visible: true,
         loaded: true,
         sourceJSON: { name: 'University Building' },
-        queryFeatureCount: () => Promise.resolve(8)
+        queryObjectIds: () => Promise.resolve(Array.from({ length: 8 }, (_, i) => i + 1))
       };
 
       registerMapProbe(
@@ -211,7 +306,7 @@ describe('map probe', () => {
                   visible: true,
                   loaded: true,
                   sourceJSON: { name: 'Soccer Event Parking Lots' },
-                  queryFeatureCount: () => Promise.resolve(9)
+                  queryObjectIds: () => Promise.resolve(Array.from({ length: 9 }, (_, i) => i + 1))
                 },
                 {
                   id: 'muster-parking',

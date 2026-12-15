@@ -9,6 +9,7 @@ import { expect, test } from './fixtures';
 import { blockAnalytics } from './analytics';
 import { gisHostFor, smokeBaseUrl } from './gis-hosts';
 import { PROBE_GLOBAL } from './map-probe';
+import { countWhere } from './service-layers';
 
 /**
  * A parking-space map loads only the spaces it draws (#1897).
@@ -118,10 +119,8 @@ test.describe('parking-space maps', () => {
       const { featureCount, renderer } = found as unknown as { featureCount: number | null; renderer: RendererJson | null };
       const where = drawnWhere(renderer);
 
-      const response = await request.get(`${map.url}/query`, {
-        params: { where, returnCountOnly: 'true', f: 'json' }
-      });
-      const drawn = ((await response.json()) as { count?: number }).count;
+      // Counted by ids, not `returnCountOnly`, which these services answer with a wrong 0 about one time in seven (#4147).
+      const drawn = await countWhere(request, map.url, where);
 
       test.info().annotations.push({
         type: 'spaces',

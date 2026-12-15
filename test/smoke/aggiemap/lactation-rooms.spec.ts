@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 // connections.ts loads here without the Angular dependency graph, as in services.spec.ts, so the
 // service asked about is the one the app requests.
 import { Connections } from '../../../libs/aggiemap/ngx/common/src/lib/connections';
+import { countWhere } from './service-layers';
 
 /**
  * The Lactation Rooms layer reads a service with the fields its popup shows (#1960).
@@ -41,14 +42,8 @@ test.describe('Lactation Rooms', () => {
   test('the service holds the campus lactation rooms, each with a building name', async ({ request }) => {
     expect(url, 'connections.ts names no lactationRoomsUrl').toBeTruthy();
 
-    const count = async (where: string): Promise<number> => {
-      const response = await request.get(`${url}/query`, {
-        params: { where, returnCountOnly: 'true', f: 'json' },
-        timeout: 30_000
-      });
-
-      return (await response.json()).count;
-    };
+    // Counted by ids, as every count in this suite is (#4147).
+    const count = (where: string): Promise<number | null> => countWhere(request, url as string, where);
 
     expect(await count('1=1'), `${url} holds fewer rooms than expected`).toBeGreaterThanOrEqual(FEWEST_ROOMS);
     expect(await count("bldgname IS NULL OR bldgname = ''"), 'rooms with no building name').toBe(0);
