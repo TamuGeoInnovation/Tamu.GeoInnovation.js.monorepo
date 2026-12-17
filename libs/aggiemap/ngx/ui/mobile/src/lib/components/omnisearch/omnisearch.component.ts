@@ -113,20 +113,13 @@ export class OmnisearchComponent implements OnInit, OnDestroy {
    */
   public handleResult(selected: SearchSelection<esri.Graphic>) {
     if ('id' in this.route.snapshot.params) {
-      // Add stop to the trip planner service
+      // Add stop to the trip planner service, built as the desktop builds it (#4136). A copy made here from
+      // `selection.attributes` and `selection.geometry` left Current Location, which has neither, with no coordinates,
+      // so the trip planner dropped it without a word; `TripPoint.from` reads a location's latitude and longitude. The
+      // stop is the one in the address: the search bar's own index is always 0 here.
+      const tPoint = TripPoint.from(selected);
 
-      const tPoint = new TripPoint({
-        index: parseInt(this.route.snapshot.params.id, 10),
-        source: selected.type,
-        originAttributes: selected.selection.attributes,
-        originGeometry: {
-          raw: selected.selection.geometry
-        },
-        originParameters: {
-          type: 'search',
-          value: selected.result.breadcrumbs
-        }
-      });
+      tPoint.index = parseInt(this.route.snapshot.params.id, 10);
 
       this.plannerService.setStops([tPoint]);
 
