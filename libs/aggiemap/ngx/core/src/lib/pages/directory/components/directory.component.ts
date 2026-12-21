@@ -1,5 +1,16 @@
 import { HttpClient } from '@angular/common/http';
-import { combineLatest, debounceTime, distinctUntilChanged, from, map, Observable, of, shareReplay, startWith, switchMap, tap } from 'rxjs';
+import {
+  combineLatest,
+  debounceTime,
+  distinctUntilChanged,
+  from,
+  Observable,
+  of,
+  shareReplay,
+  startWith,
+  switchMap,
+  tap
+} from 'rxjs';
 import { Component, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 

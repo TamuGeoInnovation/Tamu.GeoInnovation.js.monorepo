@@ -28,9 +28,9 @@ describe('feature-page', () => {
     });
 
     it('takes a where clause and a page size', () => {
-      const params = featurePageParams('number', 0, 50, "isbldg = 1");
+      const params = featurePageParams('number', 0, 50, 'isbldg = 1');
 
-      expect(params.where).toBe("isbldg = 1");
+      expect(params.where).toBe('isbldg = 1');
       expect(params.resultRecordCount).toBe('50');
     });
   });
@@ -114,7 +114,9 @@ describe('feature-page', () => {
       let calls = 0;
       const ask = () => {
         calls++;
-        return Promise.resolve(calls === 1 ? page(2, 0, true) : { error: { code: 400, message: 'Failed to execute query.' } });
+        return Promise.resolve(
+          calls === 1 ? page(2, 0, true) : { error: { code: 400, message: 'Failed to execute query.' } }
+        );
       };
 
       await expect(fetchAllAttributes(ask, 'number', '1=1', 2)).rejects.toThrow(/Failed to execute query/);

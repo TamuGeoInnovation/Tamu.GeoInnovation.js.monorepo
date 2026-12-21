@@ -51,7 +51,10 @@ export function featurePageAttributes(body: unknown): FeatureAttributes[] {
     throw new Error('The layer did not answer with a feature set.');
   }
 
-  const answer = body as { error?: { message?: string; code?: number }; features?: Array<{ attributes?: FeatureAttributes }> };
+  const answer = body as {
+    error?: { message?: string; code?: number };
+    features?: Array<{ attributes?: FeatureAttributes }>;
+  };
 
   if (answer.error) {
     throw new Error(`The layer answered "${answer.error.code ?? 'error'} ${answer.error.message ?? ''}".`.trim());
