@@ -109,7 +109,19 @@ export const AggielandSaturdayConfiguration: EventConfiguration = {
   applicationName: 'Aggieland Saturday Transportation Map',
   shortApplicationName: 'Aggieland Saturday',
   introductionText: 'Transportation, parking, and bus route information for Aggieland Saturday.',
-  eventDates: ['2026-02-28'],
+  // Aggieland Saturday 2027 (#4223, #4213). The 2026 date had passed, so the map opened with "This event has passed"
+  // and could not show the notice below.
+  eventDates: ['2027-02-27'],
+  // Temporary, in #4213's words: the 2027 parking, shuttle routes and stops are being updated. #4213 stays open to ask
+  // for this to be removed once that data is final.
+  notice: {
+    title: 'Map updates in progress',
+    message:
+      "Aggieland Saturday 2027 is Saturday, February 27, 2027. We are updating the parking, shuttle routes and stops on this map for this year's event.",
+    details: ['Check back closer to the date for the latest information.'],
+    acknowledgeText: 'Got it',
+    sessionKey: 'aggieland-saturday-2027-updating'
+  },
   mapCenter: [-96.339, 30.611],
   zoom: 15
 };
