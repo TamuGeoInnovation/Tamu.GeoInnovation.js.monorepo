@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **12:06 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **12:33 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**L13 started 12:33 PM Central: quick smoke tier against development**, from a worktree at `5de12cb7f` (the deployed build: the nine meeting items, #4236 last), against base `dev-2026-12-14`. Not the release tier. No health issue, no baseline refresh, no fixes.
 
 **L12 follow-up finished 12:06 PM Central. Work report ready: `reports/2026-12-21-3.md`. Branch ready: `feat/4214-light-campus-basemap` `a5ea537d1`**, `pre-pr-check: Exit 0`. The zooms are lowered and the framing is identical to the pixel (NSG in frame). Not opened. **Nothing is running; idle and available.**
 
