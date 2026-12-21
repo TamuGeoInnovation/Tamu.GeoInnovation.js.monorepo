@@ -157,7 +157,11 @@ describe('campus basemap', () => {
     const gallery = exported['aggiemapGalleryBasemaps'] as (isTesting: boolean) => Array<Basemap>;
 
     for (const isTesting of [false, true]) {
-      expect(gallery(isTesting).flatMap(urlsOf).filter((url) => url.includes('VTBase3'))).toEqual([]);
+      expect(
+        gallery(isTesting)
+          .flatMap(urlsOf)
+          .filter((url) => url.includes('VTBase3'))
+      ).toEqual([]);
     }
 
     expect(TAMU_CAMPUS_VECTOR_BASEMAP_URL).toContain('Hosted/VTBase4/VectorTileServer');
@@ -288,9 +292,11 @@ describe('campus basemap', () => {
  * pattern in the sprite sheet instead blanked the map on about one load in four, and is gone.
  */
 describe('the vector basemap draws its buildings under construction itself (#2459)', () => {
-  const layers = (definitions.AggiemapVectorBasemap as unknown as {
-    baseLayers: Array<Record<string, unknown>>;
-  }).baseLayers;
+  const layers = (
+    definitions.AggiemapVectorBasemap as unknown as {
+      baseLayers: Array<Record<string, unknown>>;
+    }
+  ).baseLayers;
   const tiles = layers.find((layer) => layer['type'] === 'VectorTileLayer');
   const construction = layers.find((layer) => layer['type'] === 'FeatureLayer');
 

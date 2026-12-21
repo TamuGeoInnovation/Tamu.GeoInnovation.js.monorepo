@@ -29,7 +29,10 @@ export const mapRoutes: Routes = [
       BasemapGalleryService,
       // The main map keeps Aggieland as the basemap it opens on, and offers the light campus basemap as a choice
       // beside it (#4229). This is the address alone; what the gallery does with it is the basemap library's.
-      { provide: BASEMAP_GALLERY_OPTIONS, useValue: { collegeStation: true, campusLightBasemapUrl: Connections.campusLightBasemapUrl } },
+      {
+        provide: BASEMAP_GALLERY_OPTIONS,
+        useValue: { collegeStation: true, campusLightBasemapUrl: Connections.campusLightBasemapUrl }
+      },
       RouterHistoryService,
       TestingService
     ],

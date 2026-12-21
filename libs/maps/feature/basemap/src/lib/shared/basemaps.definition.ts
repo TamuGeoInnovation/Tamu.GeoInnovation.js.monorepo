@@ -254,7 +254,11 @@ export function aggiemapGalleryBasemaps(isTesting: boolean, campusLightBasemapUr
  *
  * Every campus id starts with the campus basemap's own, which is what marks one that is no longer offered.
  */
-export function basemapForSavedId(id: string, isTesting: boolean, campusLightBasemapUrl?: string): BaseMapProperties | string {
+export function basemapForSavedId(
+  id: string,
+  isTesting: boolean,
+  campusLightBasemapUrl?: string
+): BaseMapProperties | string {
   const offered = aggiemapGalleryBasemaps(isTesting, campusLightBasemapUrl).find((basemap) => basemap.id === id);
 
   if (offered) {

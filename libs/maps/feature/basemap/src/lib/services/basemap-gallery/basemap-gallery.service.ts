@@ -215,9 +215,8 @@ export class BasemapGalleryService {
               const collegeStation = this.options?.collegeStation ?? true;
               const campusBasemaps = (
                 collegeStation ? aggiemapGalleryBasemaps(this.ts.isTesting, this.options?.campusLightBasemapUrl) : []
-              ).map(
-                (campusBasemap) =>
-                  makeGalleryBasemap(campusBasemap, Basemap, { TileLayer, VectorTileLayer, WMSLayer, FeatureLayer })
+              ).map((campusBasemap) =>
+                makeGalleryBasemap(campusBasemap, Basemap, { TileLayer, VectorTileLayer, WMSLayer, FeatureLayer })
               );
 
               // Which of them a 3D scene cannot draw is known only once each has read its service.
