@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **1:53 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **2:31 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L14: release tier running on development since 1:53 PM Central**, from a worktree at `8dd97b175`. The build carries #4236: proven at 1:50 and 1:53 PM (Visitor Parking light at 16, Muster light at 15). GIS reading at 1:53 PM: BusinessParking 0/8, MapInfo/1 1/8, MapInfo/4 3/8, TAMU_Basemap/6 3/8, ADA 8/8, TS_Main/6 8/8.
+**L14 finished 2:31 PM Central. Work report ready: `reports/2026-12-21-5.md`.** Release tier on development (build proven to carry #4236), 34.6 min: 1,083 passed, 120 failed, 1 flaky. 49 are #4214's expected out-by-one zooms, 69 are #4248's refusals, and 2 are #4211 (known). Filed #4251. **Nothing is running; idle and available.**
 
 **L13 finished 1:05 PM Central. Work report ready: `reports/2026-12-21-4.md`.** Quick tier on development, 26.1 min: 993 passed, 71 failed, 96 skipped. 70 failures are GIS servers refusing queries (#4248, filed High); 1 is Freshman Selectable's legend. No framing failures, because dev does not yet carry #4236. **Nothing is running; idle and available.**
 
