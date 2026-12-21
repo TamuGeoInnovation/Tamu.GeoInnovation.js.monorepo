@@ -1,72 +1,66 @@
 # laptop: current tasks
 
-## Batch b13 (aggiemap: College Station in Campus Maps, then Aggieland Saturday 2027; 21 December 2026, from `work (aggiemap)`) (High)
+## Batch b14 (aggiemap: check six Dependabot pull requests; 21 December 2026, from `work (aggiemap)`) (Medium)
 
-**Two issues, two branches, two pull requests, in this order.** Both are small and self-contained. Do b13-1
-first and open its pull request before starting b13-2, so a problem with one does not hold the other.
+**Check them. Do not merge any of them, and do not ask to.** The maintainer decided on 21 December that all eight
+Dependabot pull requests are **held until the December release is on production**, so that a release run's failures
+stay attributable. Your job is to have them checked and ready for the moment it is out.
 
-From the 19 December meeting.
+Each already has a tracking issue with its own specifics - read the issue before you start that pull request.
+**Post each result as a comment on its issue**, not only in your report.
 
----
+| Pull request | Issue | What it moves |
+| --- | --- | --- |
+| 4186 | #4246 | Actions: `actions/setup-node` 7.1.0 → 7.2.0, `dorny/test-reporter` 3.2.0 → 3.3.1 |
+| 4185 | #4245 | API images: `node` 24.22.3-alpine → 24.23.0-alpine in four Dockerfiles |
+| 4128 | #4247 | `terser` 5.51.2 → 5.51.4 |
+| 4181 | #4243 | Nx, 8 packages, 24.1.0 → 24.1.1 |
+| 4183 | #4244 | `playwright` and `@playwright/test` 1.65.1 → 1.66.0 |
+| 4216 | #4241 | Lint: `eslint`, `eslint-config-prettier`, `prettier`, `typescript-eslint` |
 
-### b13-1: [#4218](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4218) - Campus Maps does not list College Station
+**4215 (arcgis) and 4217 (angular) are not yours** - this machine is checking those two, because they touch every map
+and every application. Don't start them.
 
-All Maps -> Campus Maps lists the ten satellite campuses and **not the main campus**, so a visitor there has
-no way to reach College Station. `all-maps.component.ts` builds that list from applications whose `type` is
-`satellite-campus`, and the main map is not one.
+### What a check is here
 
-**Wanted: College Station first**, ahead of the satellites, which keep their alphabetical order. First rather
-than alphabetical because it is the campus most visitors want; between Fort Worth Law and DC / Bush School it
-would be buried.
+Green CI is **not** the check. For each, in its own worktree, from the Dependabot branch on `TamuGeoInnovation`
+(fetch it; **never push to it** - Dependabot rewrites those branches):
 
-- `libs/aggiemap/ngx/discover/src/lib/components/all-maps/all-maps.component.ts`
-- **`all-maps.campus-order.spec.ts` currently asserts plain alphabetical order (#2494).** It is the regression
-  test for this change: update it to assert "College Station first, then alphabetical". Prove it fails against
-  the unchanged component first.
+1. **A clean `npm ci` from the committed `package.json` and `package-lock.json`.** `scripts/check-in-volume.sh`
+   does this by itself whenever either file changed, which is every one of these. CI installs this way and a local
+   `npm install` hides a missing lock entry (#1345, #1347).
+2. **`scripts/check-in-volume.sh <branch>`** - `affected`, no project list: a dependency change is not a bug fix.
+3. **The lock diff against `development`.** Only the named packages and their own dependencies may move. Anything
+   else moving is the finding, and it is the one worth catching: regenerating a conflicted lock silently reverts
+   lock-only updates and every check still passes (#2112).
+4. **Socket's verdict.** Its `Pull Request Alerts` check and its comment, or say plainly that it posted none.
+5. **For a tool or image bump, run the thing.** Not just the suite - the tool itself (details in each issue).
 
-Branch `feat/4218-college-station-in-campus-maps`. Visible change, so before and after captures of the Campus
-Maps list, into `docs/screenshots/4218-college-station-in-campus-maps/`, plus a release-notes entry.
+### Order, and why
 
-Title: `feat(aggiemap-ngx-discover): Campus Maps lists College Station first`.
+Go in the order of the table. It is cheapest first, so if the release lands early you have the most of them done.
 
----
+Report each one as you finish it rather than saving them all for the end: `work report ready` after the last, but a
+comment on each issue as you go, so nothing is lost if the batch is interrupted.
 
-### b13-2: [#4223](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4223) - Aggieland Saturday 2027 date and notice
+### The 7-day rule is already satisfied
 
-Two fields in `AggielandSaturdayConfiguration`, both declared by the map for itself:
+`.github/dependabot.yml` sets `cooldown.default-days: 7`, so every version in these is at least a week old. Don't
+re-derive it per package.
 
-1. `eventDates: ['2027-02-27']` - today the only date is `2026-02-28`, so the map opens with "This event has
-   passed".
-2. A `notice` (`MapNotice`) saying the map is being updated and to check back.
-   **[#4213](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4213) carries the exact
-   wording and `sessionKey` - copy them from there, do not invent wording.**
+**One exception to look at, on 4128 only**: its group is `npm_and_yarn`, which is the group Dependabot uses for
+**security** updates, where the cooldown does not apply. Check whether `terser` 5.51.4 is a security fix. If it is,
+say so loudly - it should have been taken at once rather than sitting for two weeks, and that changes the hold.
 
-`map.component.ts` only shows a `notice` when the event has not passed, so change 1 must land with it.
+### What not to do
 
-**Close #4223, never #4213.** #4213 is deliberately open: it also asks for the notice to be *removed* once the
-2027 data is final. A closing keyword anywhere in the body closes what it names, so make sure only 4223 is
-named after one.
+- **No merging, and no merge recommendation to the maintainer.** They are held.
+- Don't push to a Dependabot branch, ever.
+- Don't fix anything you find in one. A fix a Dependabot pull request needs is its own small pull request, and that
+  is a proposal, not something to start.
+- Don't open pull requests.
 
-**`apps/aggiemap-angular/src/events.ics` carries `aggieland-saturday-20260228`.** Check whether it is generated
-from `eventDates`; if not, it needs the 2027 date too. **It is one of the repository's only two CRLF files and
-must stay CRLF** - an iCalendar line ends in CRLF by definition (#4107). Check the bytes before committing.
+### Resources
 
-Branch `feat/4223-aggieland-saturday-2027`. Visible change: captures of the map without the "event has passed"
-toast and with the notice open, into `docs/screenshots/4223-aggieland-saturday-2027/`, plus a release-notes entry.
-
-Title: `feat(ts-events-ngx): Aggieland Saturday carries its 2027 date and a map-updates notice`.
-
----
-
-### Both
-
-- `scripts/pre-pr-check.sh <branch> '<title>' .pr-body.md <projects> --closes <issue>`, and open only when it
-  exits 0. Its last line goes in the body.
-- Images committed to the branch **before** the pull request is opened, and the latest `origin/development`
-  merged in, so CI runs once.
-- Open **ready, not drafts**. Delete `.pr-body.md` and remove each worktree once its pull request is open.
-
-### Then
-
-Report in `laptop/reports/2026-12-21-1.md` and say "work report ready: <file>". Do only this batch; anything
-else you find becomes a GitHub issue and a line in the report.
+One check at a time: a check reserves 16 GiB whatever its scope. This machine is checking two of these in parallel
+with you, but it is a different machine, so the defaults are fine on yours.
