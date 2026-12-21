@@ -7,17 +7,6 @@ X-WR-CALNAME:AggieMap events
 X-WR-CALDESC:Events with a map on AggieMap. Each entry links to its map. ht
  tps://aggiemap.tamu.edu/events.ics
 BEGIN:VEVENT
-UID:aggieland-saturday-20260228@aggiemap.tamu.edu
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20260228
-DTEND;VALUE=DATE:20260301
-SUMMARY:Aggieland Saturday
-DESCRIPTION:Aggieland Saturday Transportation Map: https://aggiemap.tamu.ed
- u/events/aggieland-saturday\nTransportation and parking information for Ag
- gieland Saturday.
-URL:https://aggiemap.tamu.edu/events/aggieland-saturday
-END:VEVENT
-BEGIN:VEVENT
 UID:big-event-20260321@aggiemap.tamu.edu
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20260321
@@ -1372,6 +1361,17 @@ DESCRIPTION:Baseball Parking: https://aggiemap.tamu.edu/parking/baseball-pa
  rking\nBaseball event parking with optional accessibility-focused view.\nS
  chedule: https://12thman.com/sports/baseball/schedule
 URL:https://aggiemap.tamu.edu/parking/baseball-parking
+END:VEVENT
+BEGIN:VEVENT
+UID:aggieland-saturday-20270227@aggiemap.tamu.edu
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Aggieland Saturday
+DESCRIPTION:Aggieland Saturday Transportation Map: https://aggiemap.tamu.ed
+ u/events/aggieland-saturday\nTransportation and parking information for Ag
+ gieland Saturday.
+URL:https://aggiemap.tamu.edu/events/aggieland-saturday
 END:VEVENT
 BEGIN:VEVENT
 UID:baseball-parking-20270227@aggiemap.tamu.edu
