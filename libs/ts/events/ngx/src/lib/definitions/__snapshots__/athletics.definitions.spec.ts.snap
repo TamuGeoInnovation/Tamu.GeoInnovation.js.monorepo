@@ -4,6 +4,7 @@ exports[`Baseball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Baseball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2027-02-19",
       "2027-02-20",
@@ -294,6 +295,7 @@ exports[`Cross Country resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Cross Country Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "cross-country-parking",
     "introductionText": "Parking and transportation information for Texas A&M cross country events.",
@@ -368,6 +370,7 @@ exports[`Indoor Track resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Indoor Track Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "indoor-track-parking",
     "introductionText": "Parking and transportation information for Texas A&M indoor track events.",
@@ -463,6 +466,7 @@ exports[`Men's Basketball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Men's Basketball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-11-03",
       "2026-11-06",
@@ -579,6 +583,7 @@ exports[`NCAA Volleyball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "NCAA Volleyball 1st & 2nd Round Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-12-04",
       "2026-12-05",
@@ -662,6 +667,7 @@ exports[`Outdoor Track resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Outdoor Track Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "outdoor-track-parking",
     "introductionText": "Parking and transportation information for Texas A&M outdoor track events.",
@@ -741,6 +747,7 @@ exports[`Soccer resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Soccer Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-05",
       "2026-08-22",
@@ -843,6 +850,7 @@ exports[`Softball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Softball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-10-22",
       "2026-10-30",
@@ -939,6 +947,7 @@ exports[`Swimming resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Swimming Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-09-25",
       "2026-10-10",
@@ -1024,6 +1033,7 @@ exports[`Tennis resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Tennis Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2027-01-17",
       "2027-01-18",
@@ -1102,6 +1112,7 @@ exports[`Volleyball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Volleyball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-11",
       "2026-08-28",
@@ -1196,6 +1207,7 @@ exports[`Women's Basketball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Women's Basketball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-11-02",
       "2026-11-05",

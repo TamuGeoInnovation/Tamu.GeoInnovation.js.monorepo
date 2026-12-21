@@ -116,6 +116,7 @@ export const TCampConfiguration: EventConfiguration = {
   // that combined extent at the zoom level that fits it.
   mapCenter: [-96.33368, 30.61101],
   zoom: 17,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };
 

@@ -47,6 +47,7 @@ export const AccessibleParkingConfiguration: EventConfiguration = {
   applicationName: 'Accessible Parking Map',
   shortApplicationName: 'Accessible Parking',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
   zoom: 16
 };

@@ -59,6 +59,7 @@ export const LiveAtTheStationConfiguration: EventConfiguration = {
   // y 30.60427 to 30.61259 -- roughly 1.3km across.
   mapCenter: [-96.34297, 30.60843],
   zoom: 15,
+  basemap: 'campus-light',
   toast: {
     id: 'live-at-the-station-notification',
     title: 'Live at the Station Transportation Map Available',

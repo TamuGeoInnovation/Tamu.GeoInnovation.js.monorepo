@@ -81,6 +81,7 @@ export const AggieFamilyParadeConfiguration: EventConfiguration = {
   shortApplicationName: 'Aggie Family Parade',
   eventDates: ['2027-04-10'],
   zoom: 15,
+  basemap: 'campus-light',
   mapCenter: [-96.33557, 30.61546]
 };
 

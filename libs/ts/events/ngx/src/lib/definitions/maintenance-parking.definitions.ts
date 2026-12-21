@@ -112,6 +112,7 @@ export const MaintenanceParkingConfiguration: EventConfiguration = {
   applicationName: 'Maintenance Parking Map',
   shortApplicationName: 'Maintenance Parking',
   mapCenter: [-96.34046, 30.60798],
+  basemap: 'campus-light',
   eventDates: [],
   zoom: 16
 };

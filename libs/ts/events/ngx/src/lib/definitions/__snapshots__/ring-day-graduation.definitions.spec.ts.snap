@@ -76,6 +76,7 @@ exports[`April Ring Day > exports AprilRingDayColdLayerSources as it always has 
 exports[`April Ring Day > exports AprilRingDayConfiguration as it always has 1`] = `
 {
   "applicationName": "April Ring Day Transportation Map",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -115,6 +116,7 @@ exports[`April Ring Day > exports AprilRingDayEvent as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "April Ring Day Transportation Map",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,
@@ -409,6 +411,7 @@ exports[`April Ring Day > opens the same popup on each layer 1`] = `
 exports[`Fall Commencement > exports GraduationConfiguration as it always has 1`] = `
 {
   "applicationName": "Fall Commencement Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-12-11",
     "2026-12-12",
@@ -431,6 +434,7 @@ exports[`Fall Commencement > exports GraduationFallEventTs as it always has 1`] 
 {
   "configuration": {
     "applicationName": "Fall Commencement Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-12-11",
       "2026-12-12",
@@ -759,6 +763,7 @@ exports[`November Ring Day > exports NovemberRingDayColdLayerSources as it alway
 exports[`November Ring Day > exports NovemberRingDayConfiguration as it always has 1`] = `
 {
   "applicationName": "November Ring Day Transportation Map",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -798,6 +803,7 @@ exports[`November Ring Day > exports NovemberRingDayEvent as it always has 1`] =
 {
   "configuration": {
     "applicationName": "November Ring Day Transportation Map",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,
@@ -1165,6 +1171,7 @@ exports[`October Ring Day > exports RingDayColdLayerSources as it always has 1`]
 exports[`October Ring Day > exports RingDayConfiguration as it always has 1`] = `
 {
   "applicationName": "October Ring Day Transportation Map",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -1205,6 +1212,7 @@ exports[`October Ring Day > exports RingDayEvent as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "October Ring Day Transportation Map",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,
@@ -1500,6 +1508,7 @@ exports[`October Ring Day > opens the same popup on each layer 1`] = `
 exports[`Spring Commencement > exports GraduationConfiguration as it always has 1`] = `
 {
   "applicationName": "Spring Commencement Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2027-05-12",
     "2027-05-13",
@@ -1586,6 +1595,7 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
 {
   "configuration": {
     "applicationName": "Spring Commencement Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2027-05-12",
       "2027-05-13",

@@ -112,6 +112,7 @@ export const MoveOutConfiguration: EventConfiguration = {
   // Before, it ran off a desktop's map. Move-Out's layers together are about 1228 by 1316 pixels at 16, larger than
   // either map, so the street parking is the one framed; the zoom is kept.
   mapCenter: [-96.33443, 30.61441],
+  basemap: 'campus-light',
   eventDates: [],
   zoom: 16
 };

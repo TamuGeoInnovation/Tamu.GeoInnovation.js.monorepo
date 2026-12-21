@@ -53,6 +53,7 @@ export const StaffSelectableConfiguration: EventConfiguration = {
   applicationName: 'Staff Selectable Parking Map',
   shortApplicationName: 'Staff Selectable Map',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
   zoom: 16
 };

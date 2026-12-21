@@ -85,6 +85,7 @@ export const MaroonWhiteGameConfiguration: EventConfiguration = {
   eventDates: ['2026-04-18'],
   scheduleUrl: 'https://12thman.com/sports/football/schedule',
   mapCenter: [-96.34046, 30.60798],
+  basemap: 'campus-light',
   zoom: 16
 };
 

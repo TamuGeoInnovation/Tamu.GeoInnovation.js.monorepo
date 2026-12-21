@@ -170,6 +170,7 @@ export const BaseballParkingConfiguration: EventConfiguration = {
   },
   scheduleUrl: 'https://12thman.com/sports/baseball/schedule',
   mapCenter: [-96.34509, 30.60416],
+  basemap: 'campus-light',
   zoom: 17
 };
 

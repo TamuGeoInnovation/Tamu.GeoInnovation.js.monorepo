@@ -58,6 +58,7 @@ export const SpiritOf150WeekConfiguration: EventConfiguration = {
   // The anniversary's events share its icon in their notices (EVENT_SERIES_ICONS), as Kickoff at Kyle's does.
   series: '150th',
   zoom: 15,
+  basemap: 'campus-light',
   mapCenter: [-96.34683, 30.61039],
   // Raised on the main map through the week before the event and on the day (#1437).
   toast: {

@@ -241,6 +241,7 @@ export const MoveInConfiguration: EventConfiguration = {
   eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://reslife.tamu.edu/movein/',
   zoom: 16,
+  basemap: 'campus-light',
   builderStartStep: 'accommodations',
   // Flash the selected residence hall once the map loads so users can spot its location (Issue 7).
   flashLayerId: MOVE_IN_LAYERS.RESIDENCE_HALL

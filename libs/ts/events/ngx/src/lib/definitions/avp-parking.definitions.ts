@@ -55,6 +55,7 @@ export const AVPParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking map for AVP permits.',
   eventDates: [],
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   zoom: 16
 };
 

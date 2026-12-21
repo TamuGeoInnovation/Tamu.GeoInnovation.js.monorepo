@@ -112,6 +112,7 @@ export const VolleyballParkingConfiguration: EventConfiguration = {
   ],
   scheduleUrl: 'https://12thman.com/sports/volleyball/schedule',
   zoom: 16,
+  basemap: 'campus-light',
   mapCenter: [-96.34454, 30.60338]
 };
 

@@ -234,6 +234,7 @@ export const FishCampConfiguration: EventConfiguration = {
   // `mapView` (see options below), which recenters the map on that session's location after load.
   mapCenter: [-96.34349, 30.60813],
   zoom: 16,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true,
   // The two phase groups behave as a radio: only one is on at a time.

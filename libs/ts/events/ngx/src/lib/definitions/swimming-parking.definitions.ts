@@ -97,6 +97,7 @@ export const SwimmingParkingConfiguration: EventConfiguration = {
   eventDates: ['2026-09-25', '2026-10-10', '2027-01-08', '2027-01-09', '2027-01-23'],
   scheduleUrl: 'https://12thman.com/sports/swimdive/schedule',
   zoom: 16,
+  basemap: 'campus-light',
   mapCenter: [-96.34454, 30.60338]
 };
 

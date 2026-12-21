@@ -111,6 +111,7 @@ export const AggielandSaturdayConfiguration: EventConfiguration = {
   introductionText: 'Transportation, parking, and bus route information for Aggieland Saturday.',
   eventDates: ['2026-02-28'],
   mapCenter: [-96.339, 30.611],
+  basemap: 'campus-light',
   zoom: 15
 };
 

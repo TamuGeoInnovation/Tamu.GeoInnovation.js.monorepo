@@ -115,6 +115,7 @@ export const FireSchoolConfiguration: EventConfiguration = {
   // phone's, where the closures are what a visitor opens it to see. `layer-in-view.spec.ts` checks both.
   mapCenter: [-96.34667, 30.60551],
   zoom: 17,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };
 

@@ -118,6 +118,7 @@ export const SoccerParkingConfiguration: EventConfiguration = {
   // south-west, which ran the lots off a phone's map. At 16 they are about 260 by 230 pixels, clear of a 375 pixel phone;
   // at 17 they would not be. `layer-in-view.spec.ts` checks this on a desktop and a phone.
   zoom: 16,
+  basemap: 'campus-light',
   mapCenter: [-96.34268, 30.60593]
 };
 

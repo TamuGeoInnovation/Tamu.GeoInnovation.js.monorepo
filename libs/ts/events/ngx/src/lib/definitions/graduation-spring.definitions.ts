@@ -140,6 +140,7 @@ export const GraduationConfiguration: EventConfiguration = {
   eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://graduation.tamu.edu/ceremony-information/index.html',
   mapCenter: [-96.34458, 30.60629],
+  basemap: 'campus-light',
   zoom: 16
 };
 

@@ -188,6 +188,7 @@ export const SavannahBananasParkingConfiguration: EventConfiguration = {
   scheduleUrl: 'https://app.12thman.com/bananaball',
   mapCenter: [-96.34046, 30.60798],
   zoom: 16,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true
 };

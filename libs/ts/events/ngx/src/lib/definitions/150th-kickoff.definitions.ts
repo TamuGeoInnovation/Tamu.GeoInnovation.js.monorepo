@@ -105,6 +105,7 @@ export const Kickoff150thConfiguration: EventConfiguration = {
   // ceremony moved indoors and the service was republished - roughly 1.2km north of the data, which
   // pushed the event marker to the bottom edge of the map.
   zoom: 17,
+  basemap: 'campus-light',
   // #3907: centred on the map's own layers, the parking among them, as production answered them on 28 November 2026,
   // then moved east by half the side panel's width. Centred on the data alone, as before, the parking ran under the
   // panel on a desktop. The zoom is kept: at 17 the layers are about 695 by 646 pixels, clear of a desktop's map but

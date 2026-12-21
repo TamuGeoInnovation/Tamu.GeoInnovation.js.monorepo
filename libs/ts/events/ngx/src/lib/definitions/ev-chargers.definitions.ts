@@ -53,6 +53,7 @@ export const EvChargersConfiguration: EventConfiguration = {
   shortApplicationName: 'EV Chargers',
   introductionText: 'Locate EV charge stations across Main Campus and the RELLIS Campus.',
   mapCenter: [-96.34643, 30.61313],
+  basemap: 'campus-light',
   eventDates: [],
   zoom: 15
 };

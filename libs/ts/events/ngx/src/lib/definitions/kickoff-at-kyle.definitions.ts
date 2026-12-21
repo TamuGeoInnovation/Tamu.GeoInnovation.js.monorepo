@@ -64,6 +64,7 @@ export const KickoffAtKyleConfiguration: EventConfiguration = {
   // pixels, larger than a phone's map. `layer-in-view.spec.ts` checks the desktop.
   mapCenter: [-96.3397, 30.60708],
   zoom: 16,
+  basemap: 'campus-light',
   toast: {
     id: 'kickoff-at-kyle-notification',
     title: 'Kickoff at Kyle Transportation Map Available',

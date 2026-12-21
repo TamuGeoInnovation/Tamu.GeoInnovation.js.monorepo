@@ -781,6 +781,7 @@ export const FootballParkingConfiguration: EventConfiguration = {
   scheduleUrl: 'https://12thman.com/sports/football/schedule',
   mapCenter: [-96.34344, 30.61011],
   zoom: 16,
+  basemap: 'campus-light',
   // Staff change a lot's class during game day, to Lot Closed for example, by editing the service, so the lots of every
   // vehicle mode and RV poll it (#1587). Nothing else on the map does.
   gameDayRefresh: {

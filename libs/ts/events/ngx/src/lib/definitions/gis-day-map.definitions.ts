@@ -83,6 +83,7 @@ export const GisDayConfiguration: EventConfiguration = {
   // the zoom is kept. `layer-in-view.spec.ts` checks all three on a desktop.
   mapCenter: [-96.3351, 30.61356],
   zoom: 16,
+  basemap: 'campus-light',
   // The main map's notice through GIS Day week and the seven days before it (#2678). The dates above were
   // this year's all along; without a toast, `EventNotificationsService` skipped the event before it looked
   // at them, so the notice had never been capable of appearing. No season in the id: the service appends the

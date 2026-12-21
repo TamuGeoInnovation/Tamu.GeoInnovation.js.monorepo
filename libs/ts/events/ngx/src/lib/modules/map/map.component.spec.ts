@@ -8,7 +8,13 @@ import { NotificationService } from '@tamu-gisc/common/ngx/ui/notification';
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
 import { ResponsiveService } from '@tamu-gisc/dev-tools/responsive';
 import { ModalService } from '@tamu-gisc/ui-kits/ngx/layout/modal';
-import { BasemapGalleryService, aggiemapBasemap, aggiemapRasterBasemap } from '@tamu-gisc/maps/feature/basemap';
+import {
+  BasemapGalleryService,
+  aggiemapBasemap,
+  aggiemapLightBasemap,
+  aggiemapRasterBasemap
+} from '@tamu-gisc/maps/feature/basemap';
+import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 import { MapConfig } from '@tamu-gisc/maps/esri';
 
 import { TailgatingConfiguration } from '../../definitions/tailgating.definitions';
@@ -184,6 +190,19 @@ describe('MapComponent (opening basemap)', () => {
 
   it('still opens a raster-campus map on a basemap named in its link', () => {
     expect(openingBasemap({ configuration: { basemap: 'campus-raster' }, urlBasemap: 'gray-vector' })).toBe('gray-vector');
+  });
+
+  it('opens a light-campus map on the light campus basemap, even after Aerial Imagery was last chosen (#4214)', () => {
+    const basemap = openingBasemap({ configuration: { basemap: 'campus-light' }, saved: 'nearmap_cs_basemap' });
+
+    expect(basemap).toEqual(aggiemapLightBasemap(Connections.campusLightBasemapUrl));
+    expect((basemap as { title: string }).title).toBe('Aggieland light');
+  });
+
+  it('still opens a light-campus map on a basemap named in its link (#4214)', () => {
+    expect(openingBasemap({ configuration: { basemap: 'campus-light' }, urlBasemap: 'aggie_basemap' })).toBe(
+      'aggie_basemap'
+    );
   });
 
   it('opens Football Tailgating on Aggieland raster, October 2026', () => {

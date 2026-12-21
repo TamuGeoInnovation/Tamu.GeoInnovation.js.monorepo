@@ -3311,6 +3311,7 @@ exports[`Football parking > exports FootballParkingColdLayerSources as it always
 exports[`Football parking > exports FootballParkingConfiguration as it always has 1`] = `
 {
   "applicationName": "Football Transportation",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -3364,6 +3365,7 @@ exports[`Football parking > exports FootballParkingEvent as it always has 1`] = 
 {
   "configuration": {
     "applicationName": "Football Transportation",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,

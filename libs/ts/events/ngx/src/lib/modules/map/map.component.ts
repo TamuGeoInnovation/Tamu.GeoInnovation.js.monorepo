@@ -21,11 +21,13 @@ import { LayerListService } from '@tamu-gisc/maps/feature/layer-list';
 import {
   aggiemapBasemap,
   aggiemapRasterBasemap,
+  aggiemapLightBasemap,
   basemapForSavedId,
   AGGIEMAP_BASEMAP_MAX_SCALE,
   BasemapGalleryService,
   NearmapDateSliderComponent
 } from '@tamu-gisc/maps/feature/basemap';
+import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 import { LocalStoreService } from '@tamu-gisc/common/ngx/local-store';
 import { eventHasPassed } from '@tamu-gisc/common/utils/date';
 
@@ -247,10 +249,12 @@ export class MapComponent implements OnInit, OnDestroy {
             ? aggiemapBasemap()
             : root?.configuration?.basemap === 'campus-raster'
               ? aggiemapRasterBasemap(this.ts.isTesting)
-              : settings && settings.basemap
-                ? // Not the saved id itself: a campus basemap's id means nothing to ArcGIS (#1726).
-                  basemapForSavedId(settings.basemap, this.ts.isTesting)
-                : 'topo-vector'
+              : root?.configuration?.basemap === 'campus-light'
+                ? aggiemapLightBasemap(Connections.campusLightBasemapUrl)
+                : settings && settings.basemap
+                  ? // Not the saved id itself: a campus basemap's id means nothing to ArcGIS (#1726).
+                    basemapForSavedId(settings.basemap, this.ts.isTesting)
+                  : 'topo-vector'
     };
 
     this.responsiveService.isMobile.pipe(takeUntil(this._destroy$)).subscribe((value) => {

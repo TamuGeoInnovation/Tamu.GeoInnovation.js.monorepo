@@ -172,6 +172,7 @@ export const ArgentinaVsHondurasConfiguration: EventConfiguration = {
   eventDates: ['2026-06-06'],
   mapCenter: [-96.34454, 30.60338],
   zoom: 16,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true
 };

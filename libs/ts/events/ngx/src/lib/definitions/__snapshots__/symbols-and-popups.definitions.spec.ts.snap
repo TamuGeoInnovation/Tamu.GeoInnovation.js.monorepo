@@ -122,6 +122,7 @@ exports[`Beef Cattle Vendor > exports BeefCattleColdLayerSources as it always ha
 exports[`Beef Cattle Vendor > exports BeefCattleConfiguration as it always has 1`] = `
 {
   "applicationName": "Beef Cattle Vendor Load In Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-08-02",
     "2026-08-05",
@@ -145,6 +146,7 @@ exports[`Beef Cattle Vendor > exports BeefCattleTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Beef Cattle Vendor Load In Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-02",
       "2026-08-05",
@@ -759,6 +761,7 @@ exports[`Fire School > exports FireSchoolColdLayerSources as it always has 1`] =
 exports[`Fire School > exports FireSchoolConfiguration as it always has 1`] = `
 {
   "applicationName": "Municipal Fire School Vendor Show Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-07-17",
     "2026-07-19",
@@ -782,6 +785,7 @@ exports[`Fire School > exports FireSchoolTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Municipal Fire School Vendor Show Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-07-17",
       "2026-07-19",
@@ -1233,6 +1237,7 @@ exports[`Fish Camp > exports FishCampColdLayerSources as it always has 1`] = `
 exports[`Fish Camp > exports FishCampConfiguration as it always has 1`] = `
 {
   "applicationName": "Fish Camp Parking & Transportation Map",
+  "basemap": "campus-light",
   "builderStartStep": "accommodations",
   "eventDates": [
     "2026-07-20",
@@ -1383,6 +1388,7 @@ exports[`Fish Camp > exports FishCampTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Fish Camp Parking & Transportation Map",
+    "basemap": "campus-light",
     "builderStartStep": "accommodations",
     "eventDates": [
       "2026-07-20",
@@ -4422,6 +4428,7 @@ exports[`Football Parking > exports FootballParkingColdLayerSources as it always
 exports[`Football Parking > exports FootballParkingConfiguration as it always has 1`] = `
 {
   "applicationName": "Football Transportation",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -4475,6 +4482,7 @@ exports[`Football Parking > exports FootballParkingEvent as it always has 1`] = 
 {
   "configuration": {
     "applicationName": "Football Transportation",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,
@@ -8783,6 +8791,7 @@ exports[`Games of Texas > exports GamesOfTexasColdLayerSources as it always has 
 exports[`Games of Texas > exports GamesOfTexasConfiguration as it always has 1`] = `
 {
   "applicationName": "Games of Texas Parking & Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-07-30",
     "2026-08-02",
@@ -8806,6 +8815,7 @@ exports[`Games of Texas > exports GamesOfTexasTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Games of Texas Parking & Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-07-30",
       "2026-08-02",
@@ -9226,6 +9236,7 @@ exports[`High School Graduation > exports HsGraduationColdLayerSources as it alw
 exports[`High School Graduation > exports HsGraduationConfiguration as it always has 1`] = `
 {
   "applicationName": "High School Graduation Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-05-22",
     "2026-05-23",
@@ -9250,6 +9261,7 @@ exports[`High School Graduation > exports HsGraduationTs as it always has 1`] = 
 {
   "configuration": {
     "applicationName": "High School Graduation Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-05-22",
       "2026-05-23",
@@ -9910,6 +9922,7 @@ exports[`Move-In > exports MoveInColdLayerSources as it always has 1`] = `
 exports[`Move-In > exports MoveInConfiguration as it always has 1`] = `
 {
   "applicationName": "Move-In Parking Maps",
+  "basemap": "campus-light",
   "builderStartStep": "accommodations",
   "eventDates": [
     "2026-08-18",
@@ -12184,6 +12197,7 @@ exports[`Move-In > exports MoveInTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Move-In Parking Maps",
+    "basemap": "campus-light",
     "builderStartStep": "accommodations",
     "eventDates": [
       "2026-08-18",
@@ -15216,6 +15230,7 @@ exports[`Physics and Engineering Festival > exports PhysEngFestivalColdLayerSour
 exports[`Physics and Engineering Festival > exports PhysicsAndEngineeringFestivalConfiguration as it always has 1`] = `
 {
   "applicationName": "Physics and Engineering Festival Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-03-28",
   ],
@@ -15251,6 +15266,7 @@ exports[`Physics and Engineering Festival > exports PhysicsAndEngineeringFestiva
 {
   "configuration": {
     "applicationName": "Physics and Engineering Festival Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-03-28",
     ],
@@ -15701,6 +15717,7 @@ exports[`T-Camp > exports TCampColdLayerSources as it always has 1`] = `
 exports[`T-Camp > exports TCampConfiguration as it always has 1`] = `
 {
   "applicationName": "T Camp Parking & Transportation Map",
+  "basemap": "campus-light",
   "eventDates": [
     "2026-08-11",
     "2026-08-12",
@@ -15727,6 +15744,7 @@ exports[`T-Camp > exports TCampTs as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "T Camp Parking & Transportation Map",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-11",
       "2026-08-12",
@@ -16871,6 +16889,7 @@ exports[`Vendor Parking > exports VendorParking_Ts as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Vendor Parking Map",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "vendor-parking",
     "introductionText": "Parking Map for Vendors",
@@ -17026,6 +17045,7 @@ exports[`Vendor Parking > exports VendorParkingColdLayerSources as it always has
 exports[`Vendor Parking > exports VendorParkingConfiguration as it always has 1`] = `
 {
   "applicationName": "Vendor Parking Map",
+  "basemap": "campus-light",
   "eventDates": [],
   "id": "vendor-parking",
   "introductionText": "Parking Map for Vendors",

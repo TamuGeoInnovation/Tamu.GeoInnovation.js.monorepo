@@ -139,6 +139,7 @@ export const BeefCattleConfiguration: EventConfiguration = {
   eventDates: ['2026-08-02', '2026-08-05'],
   mapCenter: [-96.34092, 30.61332],
   zoom: 17,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };
 

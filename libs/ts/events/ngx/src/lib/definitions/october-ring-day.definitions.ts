@@ -117,6 +117,7 @@ export const RingDayConfiguration: EventConfiguration = {
   scheduleUrl: 'https://www.aggienetwork.com/ring/ringday/',
   mapCenter: [-96.33616, 30.60958],
   zoom: 16,
+  basemap: 'campus-light',
   defaultLayerOverrides: {
     'construction_zone-layer': {
       visible: false

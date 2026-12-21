@@ -261,6 +261,7 @@ export const HsGraduationConfiguration: EventConfiguration = {
   // `layer-in-view.spec.ts` checks both on a desktop.
   mapCenter: [-96.34487, 30.60346],
   zoom: 16,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };
 

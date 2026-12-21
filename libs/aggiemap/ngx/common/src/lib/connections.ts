@@ -116,6 +116,14 @@ function servicesOn(gisHost: string): IComposedConnections {
     // The buildings: the Buildings layer and the building search sources (#2707). Named on gis.tamu.edu outright, as
     // `basemapUrl` is; `campus-basemap.ts` says what it is and why it replaced layer 1 of `basemapUrl`.
     buildingsUrl: TAMU_CAMPUS_STRUCTURES_URL,
+    // The light campus basemap the parking and event maps open on (#4214): VTBase4's project with only its symbology
+    // changed. Each environment reads its own, published under different names. Both answered on 21 December 2026 with
+    // VTBase4's extent, tiling scheme and cache depth (level 21), and the same construction style layer. Its features are
+    // not read from here: they stay on `buildingsUrl`.
+    // Written out rather than through `gisHost`, because these are the hosts the GIS team published them on.
+    campusLightBasemapUrl: development
+      ? 'https://gis.dev.tamu.edu/arcgis/rest/services/Hosted/BaseMap_Light_20261217a/VectorTileServer'
+      : 'https://gis.tamu.edu/arcgis/rest/services/Hosted/VTLight/VectorTileServer',
     // The surface parking lots: the Surface Lots layer and the lot search (#2722). As `buildingsUrl`.
     surfaceLotsUrl: TAMU_CAMPUS_SURFACE_LOTS_URL,
     inforUrl: `https://${gisHost}/arcgis/rest/services/FCOR/MapInfo_20190529/MapServer`,
@@ -361,6 +369,8 @@ export const Connections: IConnectionsFactory = Object.assign(
 
 export interface IComposedConnections {
   basemapUrl: string;
+  /** The light campus basemap, a vector tile service, for the parking and event maps (#4214). */
+  campusLightBasemapUrl: string;
   buildingsUrl: string;
   surfaceLotsUrl: string;
   inforUrl: string;
