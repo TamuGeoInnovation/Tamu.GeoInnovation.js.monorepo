@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **12:03 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **12:06 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L12 follow-up: pre-pr-check running since 12:03 PM Central** on `feat/4214-light-campus-basemap` `a5ea537d1` (pushed), with the latest `development` (4227 and 4235) merged in. The zooms are lowered, tests pass (633, 82, 28), and the after images match the before to the pixel: NSG is in frame.
+**L12 follow-up finished 12:06 PM Central. Work report ready: `reports/2026-12-21-3.md`. Branch ready: `feat/4214-light-campus-basemap` `a5ea537d1`**, `pre-pr-check: Exit 0`. The zooms are lowered and the framing is identical to the pixel (NSG in frame). Not opened. **Nothing is running; idle and available.**
 
 **Told directly, 11:54 AM Central:** the maintainer said "yes start it" when asked whether Docker Desktop was safe to restart. Started it; engine 29.9.1 answers. L12 follow-up continues: tests, after images, pre-pr-check.
 
