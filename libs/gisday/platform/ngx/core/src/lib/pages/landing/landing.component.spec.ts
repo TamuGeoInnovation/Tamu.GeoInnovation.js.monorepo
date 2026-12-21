@@ -51,6 +51,13 @@ describe('LandingComponent', () => {
     expect(page.querySelector(video)).toBeNull();
   });
 
+  // #4224: the Network paragraph read "come an greet".
+  it("says 'come and greet' in the Network paragraph on Texas A&M's site", () => {
+    const network = Array.from(render('tamu').querySelectorAll('p')).find((p) => p.textContent.includes('like-minded'));
+
+    expect(network?.textContent).toContain('a great opportunity to come and greet like-minded people');
+  });
+
   it('shows all three on txgisday.org', () => {
     const page = render('txgisday');
 
