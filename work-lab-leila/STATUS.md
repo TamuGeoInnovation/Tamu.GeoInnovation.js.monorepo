@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **2:31 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **4:00 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**L15 started 4:00 PM Central: watching dev's basemap gallery for "Aggieland light"** (PR 4253, `b22d4bdb6`), every four minutes, two readings in a row to count as landed. Then the L14 maps re-confirmed, a GIS reading, and the release tier. No tags, no baseline, no health issue, no fixes.
 
 **L14 finished 2:31 PM Central. Work report ready: `reports/2026-12-21-5.md`.** Release tier on development (build proven to carry #4236), 34.6 min: 1,083 passed, 120 failed, 1 flaky. 49 are #4214's expected out-by-one zooms, 69 are #4248's refusals, and 2 are #4211 (known). Filed #4251. **Nothing is running; idle and available.**
 
