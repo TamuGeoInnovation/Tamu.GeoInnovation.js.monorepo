@@ -123,7 +123,8 @@ export const AggielandSaturdayConfiguration: EventConfiguration = {
     sessionKey: 'aggieland-saturday-2027-updating'
   },
   mapCenter: [-96.339, 30.611],
-  zoom: 15
+  basemap: 'campus-light',
+  zoom: 14
 };
 
 export const AggielandSaturdayOptions: SpecialEventOptions = [];

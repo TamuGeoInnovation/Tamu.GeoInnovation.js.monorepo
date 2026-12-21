@@ -219,8 +219,13 @@ export interface EventConfiguration {
    *
    * `campus-raster` does the same with the raster campus basemap, Aggieland raster, October 2026, in
    * every environment.
+   *
+   * `campus-light` does the same with the light campus basemap, `Hosted/VTLight` on production and
+   * `Hosted/BaseMap_Light_20261217a` on development (`campusLightBasemapUrl`). It is what the parking and event maps
+   * open on (#4214), and each of them declares it in its own definition, since a field a map does not write down is
+   * one the map builder cannot offer.
    */
-  basemap?: 'campus' | 'campus-raster';
+  basemap?: 'campus' | 'campus-raster' | 'campus-light';
 
   /**
    * Layer ids that should always appear in the legend, even when they start hidden by default.

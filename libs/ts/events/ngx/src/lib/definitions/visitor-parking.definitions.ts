@@ -72,7 +72,8 @@ export const VisitorParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking Map for Visitors',
   eventDates: [],
   mapCenter: [-96.33771, 30.62143],
-  zoom: 17
+  basemap: 'campus-light',
+  zoom: 16
 };
 
 export const VisitorParkingOptions: SpecialEventOptions = [];

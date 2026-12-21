@@ -71,7 +71,8 @@ export const SoftballConfiguration: EventConfiguration = {
   eventDates: [],
   scheduleUrl: 'https://12thman.com/sports/softball/schedule',
   mapCenter: [-96.34454, 30.60338],
-  zoom: 17
+  basemap: 'campus-light',
+  zoom: 16
 };
 
 export const SoftballOptions: SpecialEventOptions = [];

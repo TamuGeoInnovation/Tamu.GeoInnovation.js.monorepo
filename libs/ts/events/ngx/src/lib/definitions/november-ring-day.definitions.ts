@@ -21,14 +21,14 @@ const NOVEMBER_RING_DAY_PERIODS = [
     label: 'Aggie Ring Pickup (November 5, 2026)',
     dates: ['2026-11-05'],
     // Pickup parking and the Williams Alumni Center. Tune center/zoom here to adjust framing.
-    mapView: { center: [-96.3354, 30.6095], zoom: 18 }
+    mapView: { center: [-96.3354, 30.6095], zoom: 17 }
   },
   {
     value: 'day2',
     label: 'Aggie Ring Day (November 6, 2026)',
     dates: ['2026-11-06'],
     // Aggie Park out to the West Campus Garage shuttle loop. Tune center/zoom here to adjust framing.
-    mapView: { center: [-96.3405, 30.6088], zoom: 17 }
+    mapView: { center: [-96.3405, 30.6088], zoom: 16 }
   }
 ] as const;
 
@@ -116,7 +116,8 @@ export const NovemberRingDayConfiguration: EventConfiguration = {
   eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://www.aggienetwork.com/ring/ringday/',
   mapCenter: [-96.33616, 30.60958],
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   defaultLayerOverrides: {
     'construction_zone-layer': {
       visible: false

@@ -156,6 +156,27 @@ export function aggiemapRasterBasemap(isTesting: boolean): BaseMapProperties {
     : { ...AggiemapRasterBasemap, id: 'aggie_basemap_raster', title: 'Aggieland raster' };
 }
 
+/**
+ * The light campus basemap, for a map whose definition declares `basemap: 'campus-light'`: the parking and event maps
+ * (#4214). It is VTBase4's project with only its symbology changed, to Esri's World Topographic look, so it is drawn
+ * exactly as Aggieland is: its construction style layer hidden and the buildings under construction drawn over it with
+ * the same hatch, read from the same campus structures service. VTLight's own feature service is private and not read.
+ *
+ * The address differs by environment (`campusLightBasemapUrl` in `Connections`), so it is passed in rather than named
+ * here. Not in the gallery: #4214 asks for it as these maps' basemap, not as a choice. So, as Aggieland raster
+ * on production, the panel marks nothing while it shows; choosing Aggieland or a world basemap leaves it.
+ */
+export function aggiemapLightBasemap(url: string): BaseMapProperties {
+  const [tiles, construction] = AggiemapVectorBasemap.baseLayers;
+
+  return {
+    baseLayers: [{ ...tiles, url }, construction],
+    id: 'aggie_basemap_light',
+    title: 'Aggieland light',
+    thumbnailUrl: CAMPUS_BASEMAP_THUMBNAIL
+  };
+}
+
 /** An earlier raster campus basemap, drawn exactly as the current one is. */
 const rasterLayer = (url: string) => ({ ...AggiemapRasterBasemap.baseLayers[0], url });
 
@@ -203,12 +224,7 @@ export function aggiemapGalleryBasemaps(isTesting: boolean): BaseMapProperties[]
     return [aggiemapBasemap()];
   }
 
-  return [
-    aggiemapBasemap(),
-    aggiemapRasterBasemap(isTesting),
-    AggiemapRasterBasemapJune2026,
-    AggiemapRasterBasemapMay2026
-  ];
+  return [aggiemapBasemap(), aggiemapRasterBasemap(isTesting), AggiemapRasterBasemapJune2026, AggiemapRasterBasemapMay2026];
 }
 
 /**

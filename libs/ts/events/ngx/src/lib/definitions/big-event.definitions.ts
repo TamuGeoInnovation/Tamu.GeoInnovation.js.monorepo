@@ -116,7 +116,8 @@ export const BigEventConfiguration: EventConfiguration = {
     }
   },
   mapCenter: [-96.3463, 30.6059],
-  zoom: 17,
+  zoom: 16,
+  basemap: 'campus-light',
   enableResolvedSettingNotes: true
 };
 

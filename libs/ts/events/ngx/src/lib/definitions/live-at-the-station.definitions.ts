@@ -58,7 +58,8 @@ export const LiveAtTheStationConfiguration: EventConfiguration = {
   // Centre and zoom derived from the service extent (WGS84): x -96.34978 to -96.33616,
   // y 30.60427 to 30.61259 -- roughly 1.3km across.
   mapCenter: [-96.34297, 30.60843],
-  zoom: 15,
+  zoom: 14,
+  basemap: 'campus-light',
   toast: {
     id: 'live-at-the-station-notification',
     title: 'Live at the Station Transportation Map Available',

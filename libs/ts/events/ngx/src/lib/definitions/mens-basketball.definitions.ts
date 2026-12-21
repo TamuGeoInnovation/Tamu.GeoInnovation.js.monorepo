@@ -108,7 +108,8 @@ export const MensBasketball_Configuration: EventConfiguration = {
     '2027-03-06'
   ],
   scheduleUrl: 'https://12thman.com/sports/mens-basketball/schedule',
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   mapCenter: [-96.34467, 30.60585],
   // Staff edit all three layers on game day - a lot set to Lot Closed, a closure drawn, an Alert icon placed - so
   // all three poll the service (#2558).

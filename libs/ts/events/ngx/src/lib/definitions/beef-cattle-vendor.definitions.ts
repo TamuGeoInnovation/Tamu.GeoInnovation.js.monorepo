@@ -138,7 +138,8 @@ export const BeefCattleConfiguration: EventConfiguration = {
   introductionText: 'Routes, loading/unloading zones, and parking restrictions for the Beef Cattle Vendor Load In.',
   eventDates: ['2026-08-02', '2026-08-05'],
   mapCenter: [-96.34092, 30.61332],
-  zoom: 17,
+  zoom: 16,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };
 

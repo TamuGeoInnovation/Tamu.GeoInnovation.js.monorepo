@@ -84,8 +84,9 @@ export const FreshmanSelectableConfiguration: EventConfiguration = {
   applicationName: 'Freshman Selectable Parking Map',
   shortApplicationName: 'Freshman Selectable Map',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
-  zoom: 16
+  zoom: 15
 };
 
 export const FreshmanSelectableOptions: SpecialEventOptions = [];

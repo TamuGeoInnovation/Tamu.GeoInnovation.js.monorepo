@@ -25,6 +25,20 @@ import {
  * development is `MensBasketballParking_view`.
  */
 describe('Connections', () => {
+  // The light campus basemap is published under a different name on each server (#4214), and development must not
+  // borrow production's: that would need a row in docs/gis-service-differences.md, and it is not what was asked for.
+  it('reads the light campus basemap from VTLight on production (#4214)', () => {
+    expect(Connections.campusLightBasemapUrl).toBe(
+      'https://gis.tamu.edu/arcgis/rest/services/Hosted/VTLight/VectorTileServer'
+    );
+  });
+
+  it("reads the light campus basemap from the development server's own copy on a development build (#4214)", () => {
+    expect(Connections('gis-dev.it.tamu.edu').campusLightBasemapUrl).toBe(
+      'https://gis.dev.tamu.edu/arcgis/rest/services/Hosted/BaseMap_Light_20261217a/VectorTileServer'
+    );
+  });
+
   it("reads Men's Basketball from the production GIS server's MBskt_view", () => {
     expect(Connections.mensBasketballUrl).toBe('https://gis.tamu.edu/arcgis/rest/services/Hosted/MBskt_view/FeatureServer');
   });
@@ -240,7 +254,7 @@ describe('pins as narrow as their reasons (#2756)', () => {
   const production = Connections('gis.it.tamu.edu');
   const development = Connections('gis-dev.it.tamu.edu');
 
-  it("reads TS_Main from the development server, and only its Parking Lots layer from production", () => {
+  it('reads TS_Main from the development server, and only its Parking Lots layer from production', () => {
     expect(development.tsMainUrl).toBe('https://gis.dev.tamu.edu/arcgis/rest/services/TS/TS_Main/MapServer');
     expect(development.tsParkingLotsUrl).toBe(production.tsParkingLotsUrl);
     expect(production.tsParkingLotsUrl).toBe('https://arc.ts.tamu.edu/arcgis/rest/services/TS_Events/TS_Main/MapServer/6');

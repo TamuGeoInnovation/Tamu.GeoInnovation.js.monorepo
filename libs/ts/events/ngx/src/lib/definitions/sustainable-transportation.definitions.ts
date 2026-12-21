@@ -172,10 +172,11 @@ export const SustainableTransportationConfiguration: EventConfiguration = {
   introductionText: 'Explore bike amenities and EV charge stations across Main Campus and the RELLIS Campus in one map.',
   // #3962: the centre of the bike fix stations, as production answered them on 29 November 2026. Before, they ran off
   // a desktop's map; here they are in view there, and the bike dismount zones stay in view at both widths. The map's
-  // layers together take in the RELLIS Campus (4928 by 3019 pixels at 15), so the zoom is kept.
+  // layers together take in the RELLIS Campus (4928 by 3019 pixels at 14, 1:18,056), so the zoom is kept.
   mapCenter: [-96.34607, 30.61746],
+  basemap: 'campus-light',
   eventDates: [],
-  zoom: 15
+  zoom: 14
 };
 
 export const SustainableTransportationOptions: SpecialEventOptions = [];

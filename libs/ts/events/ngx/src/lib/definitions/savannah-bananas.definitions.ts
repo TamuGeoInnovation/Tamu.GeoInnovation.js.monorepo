@@ -187,7 +187,8 @@ export const SavannahBananasParkingConfiguration: EventConfiguration = {
   eventDates: ['2026-05-02'],
   scheduleUrl: 'https://app.12thman.com/bananaball',
   mapCenter: [-96.34046, 30.60798],
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true
 };

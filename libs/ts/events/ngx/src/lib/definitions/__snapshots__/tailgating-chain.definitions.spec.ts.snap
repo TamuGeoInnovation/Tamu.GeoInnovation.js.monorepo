@@ -3311,6 +3311,7 @@ exports[`Football parking > exports FootballParkingColdLayerSources as it always
 exports[`Football parking > exports FootballParkingConfiguration as it always has 1`] = `
 {
   "applicationName": "Football Transportation",
+  "basemap": "campus-light",
   "defaultLayerOverrides": {
     "construction_zone-layer": {
       "visible": false,
@@ -3356,7 +3357,7 @@ exports[`Football parking > exports FootballParkingConfiguration as it always ha
     "message": "Attending the game? Click me to open the Football Transportation Map to get the best parking and transportation options for game day!",
     "title": "Football Transportation Map Available",
   },
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -3364,6 +3365,7 @@ exports[`Football parking > exports FootballParkingEvent as it always has 1`] = 
 {
   "configuration": {
     "applicationName": "Football Transportation",
+    "basemap": "campus-light",
     "defaultLayerOverrides": {
       "construction_zone-layer": {
         "visible": false,
@@ -3409,7 +3411,7 @@ exports[`Football parking > exports FootballParkingEvent as it always has 1`] = 
       "message": "Attending the game? Click me to open the Football Transportation Map to get the best parking and transportation options for game day!",
       "title": "Football Transportation Map Available",
     },
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Transportation and parking information for football game days.",
@@ -3458,7 +3460,7 @@ exports[`Football parking > exports FootballParkingEvent as it always has 1`] = 
               -96.34166,
               30.61489,
             ],
-            "zoom": 16,
+            "zoom": 15,
           },
           "value": "micromobility",
         },
@@ -6724,7 +6726,7 @@ exports[`Football parking > exports FootballParkingOptions as it always has 1`] 
             -96.34166,
             30.61489,
           ],
-          "zoom": 16,
+          "zoom": 15,
         },
         "value": "micromobility",
       },

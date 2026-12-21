@@ -93,7 +93,8 @@ export const MusterConfiguration: EventConfiguration = {
   shortApplicationName: 'Muster Map',
   eventDates: ['2026-04-21'],
   mapCenter: [-96.34724, 30.6055],
-  zoom: 16
+  basemap: 'campus-light',
+  zoom: 15
 };
 
 export const MusterOptions: SpecialEventOptions = [];

@@ -52,8 +52,9 @@ export const StudentSelectableConfiguration: EventConfiguration = {
   applicationName: 'Student Selectable Parking Map',
   shortApplicationName: 'Student Selectable Map',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
-  zoom: 16
+  zoom: 15
 };
 
 export const StudentSelectableOptions: SpecialEventOptions = [];

@@ -171,7 +171,8 @@ export const ArgentinaVsHondurasConfiguration: EventConfiguration = {
     'Get the best transportation and parking information for the Road to 26: Argentina vs. Honduras soccer match.',
   eventDates: ['2026-06-06'],
   mapCenter: [-96.34454, 30.60338],
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true
 };

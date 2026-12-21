@@ -57,9 +57,9 @@ const AREA_GROUP_LABEL: Record<CampusArea, string> = {
 // Zoom 17 frames a whole area (~900 m) with margin - the tightest level that still fits an area, so
 // the selected (flashed) hall is always on-screen.
 const AREA_VIEW: Record<CampusArea, { center: [number, number]; zoom: number }> = {
-  Northside: { center: [-96.34318, 30.61689], zoom: 17 },
-  Southside: { center: [-96.33614, 30.61445], zoom: 17 },
-  'White Creek': { center: [-96.35424, 30.60824], zoom: 17 }
+  Northside: { center: [-96.34318, 30.61689], zoom: 16 },
+  Southside: { center: [-96.33614, 30.61445], zoom: 16 },
+  'White Creek': { center: [-96.35424, 30.60824], zoom: 16 }
 };
 
 const poiPopup = {
@@ -240,7 +240,8 @@ export const MoveInConfiguration: EventConfiguration = {
   eventDates: MOVE_IN_DATES.map(({ value }) => value),
   eventDatesAre: 'one-occasion',
   scheduleUrl: 'https://reslife.tamu.edu/movein/',
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   builderStartStep: 'accommodations',
   // Flash the selected residence hall once the map loads so users can spot its location (Issue 7).
   flashLayerId: MOVE_IN_LAYERS.RESIDENCE_HALL

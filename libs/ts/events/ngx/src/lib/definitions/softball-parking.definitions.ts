@@ -113,7 +113,8 @@ export const SoftballParkingConfiguration: EventConfiguration = {
     '2027-05-08'
   ],
   scheduleUrl: 'https://12thman.com/sports/softball/schedule',
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   mapCenter: [-96.34454, 30.60338]
 };
 

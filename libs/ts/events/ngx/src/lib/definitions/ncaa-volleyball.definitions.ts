@@ -70,7 +70,8 @@ export const NcaaVolleyballConfiguration: EventConfiguration = {
   scheduleUrl: 'https://12thman.com/sports/volleyball/schedule',
   // The centre of the lots' extent (WGS84), about 600 m across.
   mapCenter: [-96.3465, 30.60562],
-  zoom: 16
+  basemap: 'campus-light',
+  zoom: 15
 };
 
 export const NcaaVolleyballOptions: SpecialEventOptions = [];

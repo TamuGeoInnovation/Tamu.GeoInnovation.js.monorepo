@@ -233,7 +233,8 @@ export const FishCampConfiguration: EventConfiguration = {
   // Default framing before/without a session selection. Each session choice carries its own
   // `mapView` (see options below), which recenters the map on that session's location after load.
   mapCenter: [-96.34349, 30.60813],
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true,
   // The two phase groups behave as a radio: only one is on at a time.
@@ -255,13 +256,13 @@ export const FishCampOptions: SpecialEventOptions = [
         value: FishCampSessionChoices.REED,
         label: 'Sessions B, C, E, & F',
         // Reed area (lots 100b / 100c). Tune center/zoom here to adjust framing.
-        mapView: { center: [-96.34624, 30.60582], zoom: 17 }
+        mapView: { center: [-96.34624, 30.60582], zoom: 16 }
       },
       {
         value: FishCampSessionChoices.LOT_40,
         label: 'Sessions A, D, & G',
         // Lot 40b. Tune center/zoom here to adjust framing.
-        mapView: { center: [-96.3338, 30.61118], zoom: 17 }
+        mapView: { center: [-96.3338, 30.61118], zoom: 16 }
       }
     ],
     effects: {

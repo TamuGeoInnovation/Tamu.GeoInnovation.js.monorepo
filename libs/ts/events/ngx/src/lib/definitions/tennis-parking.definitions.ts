@@ -85,7 +85,8 @@ export const TennisParkingConfiguration: EventConfiguration = {
   ],
   // The map is for both teams' home matches, published on two pages (#2050).
   scheduleUrl: ['https://12thman.com/sports/mens-tennis/schedule', 'https://12thman.com/sports/womens-tennis/schedule'],
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   mapCenter: [-96.34454, 30.60338]
 };
 

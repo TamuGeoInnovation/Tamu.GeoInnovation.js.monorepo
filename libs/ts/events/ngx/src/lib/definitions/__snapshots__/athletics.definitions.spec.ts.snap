@@ -4,6 +4,7 @@ exports[`Baseball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Baseball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2027-02-19",
       "2027-02-20",
@@ -61,7 +62,7 @@ exports[`Baseball resolves as it always has 1`] = `
       "message": "Heading to Olsen Field? Click me to open the Baseball Parking Map for parking, shuttle, and road closure information.",
       "title": "Baseball Parking Map Available",
     },
-    "zoom": 17,
+    "zoom": 16,
   },
   "discover": {
     "description": "Baseball event parking with optional accessibility-focused view.",
@@ -92,7 +93,7 @@ exports[`Baseball resolves as it always has 1`] = `
               -96.34274,
               30.60466,
             ],
-            "zoom": 17,
+            "zoom": 16,
           },
           "value": "accessible",
         },
@@ -294,6 +295,7 @@ exports[`Cross Country resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Cross Country Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "cross-country-parking",
     "introductionText": "Parking and transportation information for Texas A&M cross country events.",
@@ -304,7 +306,7 @@ exports[`Cross Country resolves as it always has 1`] = `
     "name": "Cross Country",
     "scheduleUrl": "https://12thman.com/sports/cross-country/schedule",
     "shortApplicationName": "Cross Country Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M cross country events.",
@@ -368,6 +370,7 @@ exports[`Indoor Track resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Indoor Track Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "indoor-track-parking",
     "introductionText": "Parking and transportation information for Texas A&M indoor track events.",
@@ -378,7 +381,7 @@ exports[`Indoor Track resolves as it always has 1`] = `
     "name": "Indoor Track",
     "scheduleUrl": "https://12thman.com/sports/track-and-field/schedule",
     "shortApplicationName": "Indoor Track Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M indoor track events.",
@@ -463,6 +466,7 @@ exports[`Men's Basketball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Men's Basketball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-11-03",
       "2026-11-06",
@@ -500,7 +504,7 @@ exports[`Men's Basketball resolves as it always has 1`] = `
     "name": "Men's Basketball",
     "scheduleUrl": "https://12thman.com/sports/mens-basketball/schedule",
     "shortApplicationName": "Men's Basketball Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Transportation and parking information for Men's Basketball events.",
@@ -579,6 +583,7 @@ exports[`NCAA Volleyball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "NCAA Volleyball 1st & 2nd Round Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-12-04",
       "2026-12-05",
@@ -593,7 +598,7 @@ exports[`NCAA Volleyball resolves as it always has 1`] = `
     "name": "NCAA Volleyball 1st & 2nd Round",
     "scheduleUrl": "https://12thman.com/sports/volleyball/schedule",
     "shortApplicationName": "NCAA Volleyball Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "developmentOnly": "#2713: published on the development GIS server only; it goes to production if Texas A&M hosts (announced 29 November)",
   "discover": {
@@ -662,6 +667,7 @@ exports[`Outdoor Track resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Outdoor Track Parking",
+    "basemap": "campus-light",
     "eventDates": [],
     "id": "outdoor-track-parking",
     "introductionText": "Parking and transportation information for Texas A&M outdoor track events.",
@@ -672,7 +678,7 @@ exports[`Outdoor Track resolves as it always has 1`] = `
     "name": "Outdoor Track",
     "scheduleUrl": "https://12thman.com/sports/track-and-field/schedule",
     "shortApplicationName": "Outdoor Track Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M outdoor track events.",
@@ -741,6 +747,7 @@ exports[`Soccer resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Soccer Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-05",
       "2026-08-22",
@@ -774,7 +781,7 @@ exports[`Soccer resolves as it always has 1`] = `
       "message": "Heading to a soccer match? Click me to open the Soccer Parking Map for event and accessible parking.",
       "title": "Soccer Parking Map Available",
     },
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M soccer events.",
@@ -843,6 +850,7 @@ exports[`Softball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Softball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-10-22",
       "2026-10-30",
@@ -870,7 +878,7 @@ exports[`Softball resolves as it always has 1`] = `
     "name": "Softball",
     "scheduleUrl": "https://12thman.com/sports/softball/schedule",
     "shortApplicationName": "Softball Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M softball events.",
@@ -939,6 +947,7 @@ exports[`Swimming resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Swimming Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-09-25",
       "2026-10-10",
@@ -955,7 +964,7 @@ exports[`Swimming resolves as it always has 1`] = `
     "name": "Swimming",
     "scheduleUrl": "https://12thman.com/sports/swimdive/schedule",
     "shortApplicationName": "Swimming Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M swimming events.",
@@ -1024,6 +1033,7 @@ exports[`Tennis resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Tennis Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2027-01-17",
       "2027-01-18",
@@ -1057,7 +1067,7 @@ exports[`Tennis resolves as it always has 1`] = `
       "https://12thman.com/sports/womens-tennis/schedule",
     ],
     "shortApplicationName": "Tennis Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M tennis events.",
@@ -1102,6 +1112,7 @@ exports[`Volleyball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Volleyball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-08-11",
       "2026-08-28",
@@ -1127,7 +1138,7 @@ exports[`Volleyball resolves as it always has 1`] = `
     "name": "Volleyball",
     "scheduleUrl": "https://12thman.com/sports/volleyball/schedule",
     "shortApplicationName": "Volleyball Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Parking and transportation information for Texas A&M volleyball events.",
@@ -1196,6 +1207,7 @@ exports[`Women's Basketball resolves as it always has 1`] = `
 {
   "configuration": {
     "applicationName": "Women's Basketball Parking",
+    "basemap": "campus-light",
     "eventDates": [
       "2026-11-02",
       "2026-11-05",
@@ -1231,7 +1243,7 @@ exports[`Women's Basketball resolves as it always has 1`] = `
     "name": "Women's Basketball",
     "scheduleUrl": "https://12thman.com/sports/womens-basketball/schedule",
     "shortApplicationName": "Women's Basketball Parking",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "description": "Transportation and parking information for Women's Basketball events.",

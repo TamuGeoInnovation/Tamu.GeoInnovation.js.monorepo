@@ -62,7 +62,8 @@ export const MediaParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking lot information for media permits.',
   eventDates: [],
   mapCenter: [-96.34731, 30.60543],
-  zoom: 16
+  basemap: 'campus-light',
+  zoom: 15
 };
 
 export const MediaParkingOptions: SpecialEventOptions = [];

@@ -75,8 +75,9 @@ export const NscParkingConfiguration: EventConfiguration = {
   shortApplicationName: 'NSC Parking Map',
   introductionText: 'Parking map for New Student Conference (NSC) permits.',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
-  zoom: 16
+  zoom: 15
 };
 
 export const NscParkingOptions: SpecialEventOptions = [];

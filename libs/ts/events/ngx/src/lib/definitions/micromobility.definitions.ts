@@ -59,7 +59,8 @@ export const MicromobilityConfiguration: EventConfiguration = {
   eventDates: [],
   // The centre of the three layers' combined extent (WGS84), about 3 km across.
   mapCenter: [-96.34377, 30.61419],
-  zoom: 15
+  basemap: 'campus-light',
+  zoom: 14
 };
 
 export const MicromobilityOptions: SpecialEventOptions = [];

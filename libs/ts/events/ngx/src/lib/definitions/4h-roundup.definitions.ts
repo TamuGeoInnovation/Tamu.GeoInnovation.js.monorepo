@@ -79,7 +79,8 @@ export const FourHRoundupConfiguration: EventConfiguration = {
   eventDates: ['2026-06-01', '2026-06-02', '2026-06-03', '2026-06-04'],
   eventDatesAre: 'one-occasion',
   mapCenter: [-96.34458, 30.60629],
-  zoom: 16
+  basemap: 'campus-light',
+  zoom: 15
 };
 
 export const FourHRoundupOptions: SpecialEventOptions = [];

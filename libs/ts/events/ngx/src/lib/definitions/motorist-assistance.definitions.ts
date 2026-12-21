@@ -41,8 +41,9 @@ export const MotoristAssistanceConfiguration: EventConfiguration = {
   applicationName: 'Motorist Assistance Map',
   shortApplicationName: 'Motorist Assistance',
   mapCenter: [-96.34731, 30.60543],
+  basemap: 'campus-light',
   eventDates: [],
-  zoom: 16
+  zoom: 15
 };
 
 export const MotoristAssistanceOptions: SpecialEventOptions = [];

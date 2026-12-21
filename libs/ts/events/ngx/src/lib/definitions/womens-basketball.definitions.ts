@@ -89,7 +89,8 @@ export const WomensBasketball_Configuration: EventConfiguration = {
     '2027-02-25'
   ],
   scheduleUrl: 'https://12thman.com/sports/womens-basketball/schedule',
-  zoom: 16,
+  zoom: 15,
+  basemap: 'campus-light',
   // #3907: the centre of the map's own layers, the parking lots among them, as production answered them on
   // 28 November 2026. The men's basketball centre it shared ran the lots off the left of a phone's map. At 16 the layers
   // are about 269 by 272 pixels, so they fit a phone's map and a desktop's. `layer-in-view.spec.ts` checks both.

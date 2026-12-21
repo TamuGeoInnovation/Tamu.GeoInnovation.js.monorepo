@@ -98,7 +98,8 @@ export const VendorParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking Map for Vendors',
   eventDates: [],
   mapCenter: [-96.33771, 30.62143],
-  zoom: 17
+  basemap: 'campus-light',
+  zoom: 16
 };
 
 export const VendorParkingOptions: SpecialEventOptions = [];
