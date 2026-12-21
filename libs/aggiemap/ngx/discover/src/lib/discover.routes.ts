@@ -71,7 +71,7 @@ export const discoverRoutes: Routes = [
     data: {
       mapType: 'satellite-campus',
       title: 'Campus Maps',
-      intro: 'Browse single-basemap maps for TAMU campuses outside of College Station.',
+      intro: 'Browse the maps of every Texas A&M campus, College Station first.',
       // The quick links and the Main Campus Parking Map button are College Station's, and have
       // nothing to do with the other campuses (#1291).
       quickLinks: false,

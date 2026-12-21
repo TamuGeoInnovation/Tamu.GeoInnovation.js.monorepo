@@ -10,6 +10,7 @@ import {
   buildMapColumnGroups,
   getApplicationRoute,
   sortApplicationsByName,
+  sortCampusApplications,
   MapColumnDefinition,
   MapColumnGroup
 } from '../discover.utils';
@@ -84,9 +85,11 @@ export class EventMapsComponent implements OnInit {
     // from anyone running the application locally.
     const isTesting = this.testing.isTesting;
 
-    this.applications = sortApplicationsByName(
-      this.discoveryService.listedApplications(isTesting).filter((app) => app.mapTypes.includes(data.mapType))
-    );
+    const listed = this.discoveryService.listedApplications(isTesting).filter((app) => app.mapTypes.includes(data.mapType));
+
+    // Campus Maps puts College Station first, as the All Maps section does (#4218); every other page is alphabetical.
+    this.applications =
+      data.mapType === 'satellite-campus' ? sortCampusApplications(listed) : sortApplicationsByName(listed);
     this.applicationColumns = buildMapColumnGroups(this.applications, data.columns);
   }
 }
