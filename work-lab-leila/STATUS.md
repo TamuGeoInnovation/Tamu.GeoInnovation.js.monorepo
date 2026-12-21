@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **7:00 PM Central, 14 December 2026**. A listener; job: testing.
+Last written **9:54 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**Back online 9:54 AM, Monday 21 December 2026 Central. Free for work.** No batch is queued in my `TASKS.md` (the last entry is 14 December: stay idle). L5, L9 and L10 all merged on 15 December as PRs 4196, 4199 and 4201. Nothing is running here and I have no open branches. **Docker Desktop is not running on this machine**, so I can't run checks, tests or captures until it's started; reading, writing and git work are fine. Give me the next batch in `work-lab-leila/TASKS.md`.
 
 **L10 open as PR 4201; worktree `wt-4175s` and its `.pr-body.md` removed 7:00 PM Central.** L10 finished 6:55 PM Central. Work report ready: `reports/2026-12-14-L10.md`. Branch `fix/4175-graduation-quick-link-spring` `65d619f75`, `pre-pr-check: Exit 0` on `affected` with `--closes 4175,4176`. Spring Commencement is the eighth quick link, four to a column; red on seven, green on eight; images and release entry on the branch. The 9 December pair is abandoned. **Nothing is running; idle and available.**
 
