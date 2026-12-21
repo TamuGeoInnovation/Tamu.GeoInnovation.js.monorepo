@@ -1,0 +1,153 @@
+{
+  "configuration": {
+    "applicationName": "Aggie Map - Soltis Center, Costa Rica",
+    "buildingPopup": {
+      "abbreviation": "bldgabbr",
+      "address": {
+        "city": "city",
+        "state": "Costa Rica",
+        "street": "address",
+        "zip": "zip"
+      },
+      "layerId": "soltis-center-buildings-layer",
+      "number": "number",
+      "title": [
+        "bldgname",
+        "bldgabbr"
+      ]
+    },
+    "eventDates": [],
+    "hideLayerToggle": true,
+    "id": "soltis-center",
+    "introductionText": "Map of the Texas A&M University Soltis Center for Research and Education in San Ramón, Costa Rica.",
+    "mapCenter": [
+      -84.61778,
+      10.383321
+    ],
+    "name": "Soltis Center, Costa Rica",
+    "searchSources": [
+      {
+        "displayTemplate": "{attributes.bldgname} ({attributes.number})",
+        "featuresLocation": "features",
+        "name": "Building",
+        "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+        "queryParams": {
+          "f": "json",
+          "outFields": "*",
+          "outSR": 4326,
+          "resultRecordCount": 5,
+          "returnGeometry": true,
+          "scoringWhere": {
+            "keys": [
+              "bldgname",
+              "bldgabbr"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "startsWith",
+              "startsWith"
+            ]
+          },
+          "spatialRel": "esriSpatialRelIntersects",
+          "where": {
+            "keys": [
+              "bldgname",
+              "bldgabbr",
+              "number"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "includes",
+              "includes",
+              "includes"
+            ]
+          }
+        },
+        "scoringKeys": [
+          "attributes.bldgabbr",
+          "attributes.number",
+          "attributes.bldgname"
+        ],
+        "searchActive": true,
+        "source": "soltis-center-building",
+        "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/FeatureServer/0",
+        "urlQueryParam": "bldg",
+        "urlQueryParamAliases": [
+          "abbrv"
+        ]
+      }
+    ],
+    "shortApplicationName": "Soltis Center",
+    "sidebarTabs": [
+      "features",
+      "settings"
+    ],
+    "zoom": 18
+  },
+  "discover": {
+    "description": "Map of the Texas A&M University Soltis Center for Research and Education in Costa Rica.",
+    "id": "soltis-center",
+    "mapType": "satellite-campus",
+    "name": "Soltis Center, Costa Rica",
+    "source": "internal",
+    "thumbnail": "./assets/images/campus/soltis-center.jpg",
+    "type": "satellite-campus"
+  },
+  "options": [],
+  "references": {
+    "BASEMAP": "soltis-center-basemap-layer",
+    "BUILDINGS": "soltis-center-buildings-layer"
+  },
+  "sources": [
+    {
+      "essential": true,
+      "id": "soltis-center-basemap-layer",
+      "listMode": "hide",
+      "title": "Soltis Center Basemap",
+      "type": "vector-tile",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/VectorTileServer",
+      "visible": true
+    },
+    {
+      "essential": true,
+      "id": "soltis-center-buildings-layer",
+      "listMode": "hide",
+      "native": {
+        "elevationInfo": {
+          "mode": "relative-to-ground",
+          "offset": 1
+        },
+        "labelsVisible": false,
+        "legendEnabled": false,
+        "maxScale": 0,
+        "minScale": 100000,
+        "outFields": [
+          "*"
+        ],
+        "popupEnabled": false
+      },
+      "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+      "title": "Buildings",
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/FeatureServer/0",
+      "visible": true
+    }
+  ],
+  "type": "general-map"
+}

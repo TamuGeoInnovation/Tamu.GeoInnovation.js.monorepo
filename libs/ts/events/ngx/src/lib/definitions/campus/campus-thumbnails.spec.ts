@@ -11,6 +11,9 @@ import { HscCorpusChristiTs } from './hsc-corpus-christi.definitions';
 import { HscCollegeOfDentistryTs } from './hsc-college-of-dentistry.definitions';
 import { GalvestonTs } from './galveston.definitions';
 import { McAllenTs } from './mcallen.definitions';
+import { HscHoustonTs } from './hsc-houston.definitions';
+import { SoltisCenterTs } from './soltis-center.definitions';
+import { MexicoCityTs } from './mexico-city.definitions';
 
 /**
  * Every satellite campus map offers a picture of itself on the campus maps page (#1245).
@@ -53,13 +56,16 @@ const campuses = [
   { label: 'HSC Round Rock', root: HscRoundRockTs },
   { label: 'HSC Kingsville', root: HscKingsvilleTs },
   { label: 'HSC Corpus Christi', root: HscCorpusChristiTs },
-  { label: 'HSC College of Dentistry', root: HscCollegeOfDentistryTs }
+  { label: 'HSC College of Dentistry', root: HscCollegeOfDentistryTs },
+  { label: 'HSC Houston', root: HscHoustonTs },
+  { label: 'Soltis Center, Costa Rica', root: SoltisCenterTs },
+  { label: 'Global Engagement, Mexico City', root: MexicoCityTs }
 ];
 
 describe('satellite campus thumbnails', () => {
   it('covers every campus the definitions declare', () => {
     // A campus added without being added here would otherwise be silently unchecked.
-    expect(campuses.length).toBe(10);
+    expect(campuses.length).toBe(13);
   });
 
   it.each(campuses)('$label is listed as a satellite campus', ({ root }) => {

@@ -665,6 +665,19 @@
         }
       ]
     },
+    "hsc-houston": {
+      "name": "HSC Houston",
+      "layers": [
+        {
+          "id": "hsc-houston-basemap-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/VectorTileServer"
+        },
+        {
+          "id": "hsc-houston-property-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/FeatureServer/2"
+        }
+      ]
+    },
     "hsc-kingsville": {
       "name": "HSC Kingsville",
       "layers": [
@@ -783,6 +796,19 @@
         {
           "id": "mens-basketball-parking-lots",
           "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MBskt_view/FeatureServer/2"
+        }
+      ]
+    },
+    "mexico-city": {
+      "name": "Global Engagement, Mexico City",
+      "layers": [
+        {
+          "id": "mexico-city-basemap-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/VectorTileServer"
+        },
+        {
+          "id": "mexico-city-buildings-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/FeatureServer/0"
         }
       ]
     },
@@ -1104,6 +1130,19 @@
         {
           "id": "softball-parking-lots",
           "url": "https://arc.ts.tamu.edu/arcgis/rest/services/Hosted/SoftballParking_view/FeatureServer/1"
+        }
+      ]
+    },
+    "soltis-center": {
+      "name": "Soltis Center, Costa Rica",
+      "layers": [
+        {
+          "id": "soltis-center-basemap-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/VectorTileServer"
+        },
+        {
+          "id": "soltis-center-buildings-layer",
+          "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/FeatureServer/0"
         }
       ]
     },
