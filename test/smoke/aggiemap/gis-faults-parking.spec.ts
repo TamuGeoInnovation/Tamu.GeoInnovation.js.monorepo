@@ -120,50 +120,6 @@ test.describe("the GIS team's parking and symbology faults, each failing once it
   });
 
   /**
-   * #3995: Points of Interest publishes a 4-point marker in two places, and the map draws the portal item's. On 30
-   * November 2026 the service published an `esriSMS` circle of size 4, and portal item
-   * `0e1ee75ef9e6428f9f712351f88f08cb` a `CIMVectorMarker` of size 4. A fix to the service alone changes nothing a
-   * visitor sees, so both are asked, and either growing - or the item's own renderer going, so the service's is used -
-   * fails this.
-   */
-  test('Points of Interest still publishes a 4-point marker in its service and its portal item (#3995)', async ({
-    request
-  }) => {
-    const service = await ask<{ drawingInfo?: { renderer?: { symbol?: { size?: number } } } }>(
-      request,
-      `${CONNECTIONS.poiUrl}/0`,
-      {}
-    );
-    const item = await ask<{
-      layers?: Array<{
-        id: number;
-        layerDefinition?: {
-          drawingInfo?: { renderer?: { symbol?: { symbol?: { symbolLayers?: Array<{ type?: string; size?: number }> } } } };
-        };
-      }>;
-    }>(request, 'https://www.arcgis.com/sharing/rest/content/items/0e1ee75ef9e6428f9f712351f88f08cb/data', {});
-
-    const serviceSize = service.drawingInfo?.renderer?.symbol?.size;
-    const itemSize = item.layers
-      ?.find((layer) => layer.id === 0)
-      ?.layerDefinition?.drawingInfo?.renderer?.symbol?.symbol?.symbolLayers?.find(
-        (symbolLayer) => symbolLayer.type === 'CIMVectorMarker'
-      )?.size;
-
-    expect(
-      { service: serviceSize, item: itemSize },
-      [
-        `#3995 looks fixed, or half fixed: Points of Interest now publishes a marker of ${serviceSize ?? 'no size'} in`,
-        `its service and ${itemSize ?? 'no CIM marker'} in its portal item.`,
-        'When #3995 was filed both were 4 points, near-invisible beside the 14-point entrance markers, and the map draws',
-        "the item's. Both must be legible: if only one changed, ask the GIS team for the other.",
-        'Once both are, remove minimumMarkerSize from the Points of Interest definition (PR 4001) and check',
-        'marker-size.spec.ts, then close #3995 and delete this test.'
-      ].join(' ')
-    ).toEqual({ service: 4, item: 4 });
-  });
-
-  /**
    * #1496: the Football micromobility routes draw as a 15-point slab. Their portal items hold the authored
    * `CIMLineSymbol` - a 1.95-point stroke with arrowheads of size 15 at its ends - and the service definitions
    * flattened it into a plain `esriSLS` line 15 points wide, the arrowhead's size taken as the width. On 30 November

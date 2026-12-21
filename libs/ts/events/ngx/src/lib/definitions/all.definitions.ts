@@ -82,6 +82,9 @@ import { HscRoundRockTs } from './campus/hsc-round-rock.definitions';
 import { HscKingsvilleTs } from './campus/hsc-kingsville.definitions';
 import { HscCorpusChristiTs } from './campus/hsc-corpus-christi.definitions';
 import { HscCollegeOfDentistryTs } from './campus/hsc-college-of-dentistry.definitions';
+import { HscHoustonTs } from './campus/hsc-houston.definitions';
+import { SoltisCenterTs } from './campus/soltis-center.definitions';
+import { MexicoCityTs } from './campus/mexico-city.definitions';
 
 export const EventDefinitions: Array<AggiemapCustomMapConfiguration> = [
   FourHRoundupTs,
@@ -166,6 +169,9 @@ export const EventDefinitions: Array<AggiemapCustomMapConfiguration> = [
   HscKingsvilleTs,
   HscCorpusChristiTs,
   HscCollegeOfDentistryTs,
+  HscHoustonTs,
+  SoltisCenterTs,
+  MexicoCityTs,
   DiningKioskTs,
   TailgatingKioskTs,
   KickoffAtKyleTs,
