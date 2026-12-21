@@ -780,7 +780,7 @@ export const FootballParkingConfiguration: EventConfiguration = {
   eventDates: ['2026-09-05', '2026-09-12', '2026-09-19', '2026-10-03', '2026-10-17', '2026-11-14', '2026-11-27'],
   scheduleUrl: 'https://12thman.com/sports/football/schedule',
   mapCenter: [-96.34344, 30.61011],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   // Staff change a lot's class during game day, to Lot Closed for example, by editing the service, so the lots of every
   // vehicle mode and RV poll it (#1587). Nothing else on the map does.
@@ -871,7 +871,7 @@ export const FootballParkingOptions: SpecialEventOptions = [
         // them on 29 November 2026. At the map's own centre the parking ran off both widths' maps; here both layers
         // are in view on a desktop and a phone, for entry and exit alike, at the same zoom. The other modes keep the
         // map's centre; `layer-in-view.spec.ts` checks the pedestrian one.
-        mapView: { center: [-96.34166, 30.61489], zoom: 16 }
+        mapView: { center: [-96.34166, 30.61489], zoom: 15 }
       },
       {
         value: TransportType.PEDESTRIAN,

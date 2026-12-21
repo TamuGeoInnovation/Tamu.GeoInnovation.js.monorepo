@@ -108,7 +108,7 @@ export const FamilyWeekendConfiguration: EventConfiguration = {
   scheduleUrl: 'https://familyweekend.tamu.edu/',
   mapCenter: [-96.3405, 30.61114],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const FamilyWeekendOptions: SpecialEventOptions = [

@@ -51,7 +51,7 @@ export const TroubadourConfiguration: EventConfiguration = {
   eventDates: ['2025-05-17'],
   mapCenter: [-96.33636, 30.6101],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const TroubadourOptions: SpecialEventOptions = [];

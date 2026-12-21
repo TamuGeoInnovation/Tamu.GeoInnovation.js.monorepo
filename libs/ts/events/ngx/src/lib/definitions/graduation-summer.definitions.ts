@@ -103,7 +103,7 @@ export const SummerCommencementConfiguration: EventConfiguration = {
   scheduleUrl: 'https://graduation.tamu.edu/ceremony-information/index.html',
   mapCenter: [-96.34458, 30.60629],
   basemap: 'campus-light',
-  zoom: 17
+  zoom: 16
 };
 
 export const SummerCommencementOptions: SpecialEventOptions = [

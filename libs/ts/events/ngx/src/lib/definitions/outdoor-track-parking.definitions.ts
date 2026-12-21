@@ -95,7 +95,7 @@ export const OutdoorTrackParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking and transportation information for Texas A&M outdoor track events.',
   eventDates: [],
   scheduleUrl: 'https://12thman.com/sports/track-and-field/schedule',
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   mapCenter: [-96.34454, 30.60338]
 };

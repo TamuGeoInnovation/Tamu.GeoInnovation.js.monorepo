@@ -134,7 +134,7 @@ export const GamesOfTexasConfiguration: EventConfiguration = {
   introductionText: 'Parking, routes, and points of interest for the Games of Texas.',
   eventDates: ['2026-07-30', '2026-08-02'],
   mapCenter: [-96.34464, 30.60475],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };

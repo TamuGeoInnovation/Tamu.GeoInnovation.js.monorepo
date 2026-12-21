@@ -115,7 +115,7 @@ export const TCampConfiguration: EventConfiguration = {
   // full extent of all four layers (~460m x ~575m) rather than framing the lots alone. Centered on
   // that combined extent at the zoom level that fits it.
   mapCenter: [-96.33368, 30.61101],
-  zoom: 17,
+  zoom: 16,
   basemap: 'campus-light',
   legendAllowVisibilityToggle: true
 };

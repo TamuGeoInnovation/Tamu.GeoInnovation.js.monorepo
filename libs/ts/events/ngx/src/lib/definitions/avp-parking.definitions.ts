@@ -56,7 +56,7 @@ export const AVPParkingConfiguration: EventConfiguration = {
   eventDates: [],
   mapCenter: [-96.34731, 30.60543],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const AVPParkingOptions: SpecialEventOptions = [];

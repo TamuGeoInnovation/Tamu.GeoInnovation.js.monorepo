@@ -55,7 +55,7 @@ export const EvChargersConfiguration: EventConfiguration = {
   mapCenter: [-96.34643, 30.61313],
   basemap: 'campus-light',
   eventDates: [],
-  zoom: 15
+  zoom: 14
 };
 
 export const EvChargersOptions: SpecialEventOptions = [];

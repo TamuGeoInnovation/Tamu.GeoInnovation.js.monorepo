@@ -114,7 +114,7 @@ export const MaintenanceParkingConfiguration: EventConfiguration = {
   mapCenter: [-96.34046, 30.60798],
   basemap: 'campus-light',
   eventDates: [],
-  zoom: 16
+  zoom: 15
 };
 
 export const MaintenanceParkingOptions: SpecialEventOptions = [];

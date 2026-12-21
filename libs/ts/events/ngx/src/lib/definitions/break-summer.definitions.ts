@@ -86,7 +86,7 @@ export const BreakSummerConfiguration: EventConfiguration = {
   shortApplicationName: 'Break / Summer Map',
   mapCenter: [-96.34731, 30.60543],
   eventDates: [],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   defaultLayerOverrides: {
     'surface-lots-layer': {

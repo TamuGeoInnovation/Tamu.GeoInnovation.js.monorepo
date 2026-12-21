@@ -76,7 +76,7 @@ export const NightWeekendConfiguration: EventConfiguration = {
   shortApplicationName: 'Night / Weekend Map',
   mapCenter: [-96.34731, 30.60543],
   eventDates: [],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   sidebarInfo: {
     sections: [

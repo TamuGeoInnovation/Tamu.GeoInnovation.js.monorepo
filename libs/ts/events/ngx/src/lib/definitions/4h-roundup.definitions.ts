@@ -80,7 +80,7 @@ export const FourHRoundupConfiguration: EventConfiguration = {
   eventDatesAre: 'one-occasion',
   mapCenter: [-96.34458, 30.60629],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const FourHRoundupOptions: SpecialEventOptions = [];

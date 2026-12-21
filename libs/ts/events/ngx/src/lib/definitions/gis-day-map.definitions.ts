@@ -82,7 +82,7 @@ export const GisDayConfiguration: EventConfiguration = {
   // At 16 the three together are about 603 by 679 pixels, wider than a phone's map, which no centre at this zoom fits;
   // the zoom is kept. `layer-in-view.spec.ts` checks all three on a desktop.
   mapCenter: [-96.3351, 30.61356],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   // The main map's notice through GIS Day week and the seven days before it (#2678). The dates above were
   // this year's all along; without a toast, `EventNotificationsService` skipped the event before it looked

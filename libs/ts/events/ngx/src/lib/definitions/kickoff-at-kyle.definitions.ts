@@ -63,7 +63,7 @@ export const KickoffAtKyleConfiguration: EventConfiguration = {
   // the panel leaves clear; centred on the extent alone they ran under the panel. At 16 they are about 588 by 647
   // pixels, larger than a phone's map. `layer-in-view.spec.ts` checks the desktop.
   mapCenter: [-96.3397, 30.60708],
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   toast: {
     id: 'kickoff-at-kyle-notification',

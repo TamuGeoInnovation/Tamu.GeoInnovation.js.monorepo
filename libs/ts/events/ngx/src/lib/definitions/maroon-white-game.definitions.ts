@@ -86,7 +86,7 @@ export const MaroonWhiteGameConfiguration: EventConfiguration = {
   scheduleUrl: 'https://12thman.com/sports/football/schedule',
   mapCenter: [-96.34046, 30.60798],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const MaroonWhiteGameOptions: SpecialEventOptions = [];

@@ -320,7 +320,7 @@ export const PhysicsAndEngineeringFestivalConfiguration: EventConfiguration = {
     }
   },
   mapCenter: [-96.33771, 30.62143],
-  zoom: 17,
+  zoom: 16,
   basemap: 'campus-light',
   legendAllowVisibilityToggle: true,
   legendCombineChildrenUnderPrimary: true

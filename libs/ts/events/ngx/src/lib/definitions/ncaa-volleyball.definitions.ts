@@ -71,7 +71,7 @@ export const NcaaVolleyballConfiguration: EventConfiguration = {
   // The centre of the lots' extent (WGS84), about 600 m across.
   mapCenter: [-96.3465, 30.60562],
   basemap: 'campus-light',
-  zoom: 16
+  zoom: 15
 };
 
 export const NcaaVolleyballOptions: SpecialEventOptions = [];

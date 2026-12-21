@@ -118,7 +118,7 @@ export const IndoorTrackParkingConfiguration: EventConfiguration = {
   introductionText: 'Parking and transportation information for Texas A&M indoor track events.',
   eventDates: [],
   scheduleUrl: 'https://12thman.com/sports/track-and-field/schedule',
-  zoom: 16,
+  zoom: 15,
   basemap: 'campus-light',
   // #3907: the centre of the map's own layers (the lots, the building and accessible parking), as production answered
   // them on 28 November 2026. The softball centre it shared ran the lots off the right of a phone's map. At 16 the layers

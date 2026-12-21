@@ -325,7 +325,7 @@ export const SecGroundsConfiguration: EventConfiguration = {
   eventDates: CONFERENCE_DAYS.map(({ date }) => date),
   eventDatesAre: 'one-occasion',
   mapCenter: [-96.3438, 30.6186],
-  zoom: 14,
+  zoom: 13,
   basemap: 'campus-light',
   defaultLayerOverrides: {
     'construction_zone-layer': {

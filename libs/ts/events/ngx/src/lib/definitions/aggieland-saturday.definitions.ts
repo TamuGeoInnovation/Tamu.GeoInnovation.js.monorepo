@@ -112,7 +112,7 @@ export const AggielandSaturdayConfiguration: EventConfiguration = {
   eventDates: ['2026-02-28'],
   mapCenter: [-96.339, 30.611],
   basemap: 'campus-light',
-  zoom: 15
+  zoom: 14
 };
 
 export const AggielandSaturdayOptions: SpecialEventOptions = [];

@@ -55,7 +55,7 @@ export const TimedParkingConfiguration: EventConfiguration = {
   eventDates: [],
   mapCenter: [-96.34409, 30.6073],
   basemap: 'campus-light',
-  zoom: 18
+  zoom: 17
 };
 
 export const TimedParkingOptions: SpecialEventOptions = [];

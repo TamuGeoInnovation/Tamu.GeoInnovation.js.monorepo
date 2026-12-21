@@ -171,7 +171,7 @@ export const BaseballParkingConfiguration: EventConfiguration = {
   scheduleUrl: 'https://12thman.com/sports/baseball/schedule',
   mapCenter: [-96.34509, 30.60416],
   basemap: 'campus-light',
-  zoom: 17
+  zoom: 16
 };
 
 export const BaseballParkingOptions: SpecialEventOptions = [
@@ -190,7 +190,7 @@ export const BaseballParkingOptions: SpecialEventOptions = [
         // then moved east by half the side panel's width, so it sits in the middle of the part of a desktop's map the panel leaves clear. At the map's own centre the accessible shuttles
         // and symbols ran under the side panel on a desktop; here they and the gate road closure are in view, at the same zoom. The
         // layers together are about 893 by 753 pixels, larger than a phone's map. The event map keeps the map's centre.
-        mapView: { center: [-96.34274, 30.60466], zoom: 17 }
+        mapView: { center: [-96.34274, 30.60466], zoom: 16 }
       }
     ],
     effects: {
