@@ -1,5 +1,17 @@
 [
   {
+    "map": "hsc-houston",
+    "layer": "hsc-houston-basemap-layer",
+    "title": "HSC Houston Basemap",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
+  },
+  {
+    "map": "hsc-houston",
+    "layer": "hsc-houston-property-layer",
+    "title": "Property",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
+  },
+  {
     "map": "main",
     "layer": "accessible-entrances-layer",
     "title": "Accessible Building Entrances",
@@ -774,6 +786,18 @@
     "reason": "unreviewed (#1523)"
   },
   {
+    "map": "mexico-city",
+    "layer": "mexico-city-basemap-layer",
+    "title": "Mexico City Basemap",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
+  },
+  {
+    "map": "mexico-city",
+    "layer": "mexico-city-buildings-layer",
+    "title": "Buildings",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
+  },
+  {
     "map": "move-in",
     "layer": "Residence Hall",
     "title": "Residence Hall",
@@ -976,6 +1000,18 @@
     "layer": "softball-routes",
     "title": "Softball Routes",
     "reason": "unreviewed (#1523)"
+  },
+  {
+    "map": "soltis-center",
+    "layer": "soltis-center-basemap-layer",
+    "title": "Soltis Center Basemap",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
+  },
+  {
+    "map": "soltis-center",
+    "layer": "soltis-center-buildings-layer",
+    "title": "Buildings",
+    "reason": "Hidden from the Layers list and the legend, so no visitor reads it. Named as every other campus's layers are, so the smoke suite and its reports tell the campuses apart (#4220)."
   },
   {
     "map": "sustainable-transportation",

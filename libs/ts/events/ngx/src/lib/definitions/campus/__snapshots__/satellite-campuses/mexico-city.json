@@ -1,0 +1,153 @@
+{
+  "configuration": {
+    "applicationName": "Aggie Map - Global Engagement, Mexico City",
+    "buildingPopup": {
+      "abbreviation": "bldgabbr",
+      "address": {
+        "city": "city",
+        "state": "Mexico",
+        "street": "address",
+        "zip": "zip"
+      },
+      "layerId": "mexico-city-buildings-layer",
+      "number": "number",
+      "title": [
+        "bldgname",
+        "bldgabbr"
+      ]
+    },
+    "eventDates": [],
+    "hideLayerToggle": true,
+    "id": "mexico-city",
+    "introductionText": "Map of the Texas A&M University Global Engagement center in Mexico City.",
+    "mapCenter": [
+      -99.148602,
+      19.341132
+    ],
+    "name": "Global Engagement, Mexico City",
+    "searchSources": [
+      {
+        "displayTemplate": "{attributes.bldgname} ({attributes.number})",
+        "featuresLocation": "features",
+        "name": "Building",
+        "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+        "queryParams": {
+          "f": "json",
+          "outFields": "*",
+          "outSR": 4326,
+          "resultRecordCount": 5,
+          "returnGeometry": true,
+          "scoringWhere": {
+            "keys": [
+              "bldgname",
+              "bldgabbr"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "startsWith",
+              "startsWith"
+            ]
+          },
+          "spatialRel": "esriSpatialRelIntersects",
+          "where": {
+            "keys": [
+              "bldgname",
+              "bldgabbr",
+              "number"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "includes",
+              "includes",
+              "includes"
+            ]
+          }
+        },
+        "scoringKeys": [
+          "attributes.bldgabbr",
+          "attributes.number",
+          "attributes.bldgname"
+        ],
+        "searchActive": true,
+        "source": "mexico-city-building",
+        "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/FeatureServer/0",
+        "urlQueryParam": "bldg",
+        "urlQueryParamAliases": [
+          "abbrv"
+        ]
+      }
+    ],
+    "shortApplicationName": "Mexico City",
+    "sidebarTabs": [
+      "features",
+      "settings"
+    ],
+    "zoom": 19
+  },
+  "discover": {
+    "description": "Map of the Texas A&M University Global Engagement center in Mexico City.",
+    "id": "mexico-city",
+    "mapType": "satellite-campus",
+    "name": "Global Engagement, Mexico City",
+    "source": "internal",
+    "thumbnail": "./assets/images/campus/mexico-city.jpg",
+    "type": "satellite-campus"
+  },
+  "options": [],
+  "references": {
+    "BASEMAP": "mexico-city-basemap-layer",
+    "BUILDINGS": "mexico-city-buildings-layer"
+  },
+  "sources": [
+    {
+      "essential": true,
+      "id": "mexico-city-basemap-layer",
+      "listMode": "hide",
+      "title": "Mexico City Basemap",
+      "type": "vector-tile",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/VectorTileServer",
+      "visible": true
+    },
+    {
+      "essential": true,
+      "id": "mexico-city-buildings-layer",
+      "listMode": "hide",
+      "native": {
+        "elevationInfo": {
+          "mode": "relative-to-ground",
+          "offset": 1
+        },
+        "labelsVisible": false,
+        "legendEnabled": false,
+        "maxScale": 0,
+        "minScale": 100000,
+        "outFields": [
+          "*"
+        ],
+        "popupEnabled": false
+      },
+      "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+      "title": "Buildings",
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/FeatureServer/0",
+      "visible": true
+    }
+  ],
+  "type": "general-map"
+}
