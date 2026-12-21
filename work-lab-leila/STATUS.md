@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **10:58 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **11:00 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**11:00 AM Central, on the director's word:** filed #4229 (the gallery has no way back to the light basemap; Bug, Low) and #4230 (dev's map probe never reports ready on Muster and Visitor Parking; Bug, Medium, not investigated). Both are on Texas A&M Aggiemap as Todo, as issues only, not started. Holding #4214: zooms unchanged until the maintainer answers Q-L12-1. **Idle.**
 
 **L12 finished 10:58 AM Central. Work report ready: `reports/2026-12-21-2.md`. Branch ready: `feat/4214-light-campus-basemap` `117bf4749`**, `pre-pr-check: Exit 0`. Not opened. **Q-L12-1 first:** each map opens one level closer than on Topographic. **Nothing is running; idle and available.**
 
