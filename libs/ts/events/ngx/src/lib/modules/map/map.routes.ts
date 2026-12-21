@@ -16,6 +16,8 @@ import { LayerListService } from '@tamu-gisc/maps/feature/layer-list';
 
 import { BASEMAP_GALLERY_OPTIONS, BasemapGalleryOptions, BasemapGalleryService } from '@tamu-gisc/maps/feature/basemap';
 
+import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
+
 import { LegendService } from '@tamu-gisc/maps/feature/legend';
 import { RouterHistoryService } from '@tamu-gisc/common/ngx/router';
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
@@ -46,7 +48,10 @@ function eventBasemapGalleryOptions(): BasemapGalleryOptions {
   return {
     get collegeStation() {
       return settings.eventConfiguration()?.discover?.type !== 'satellite-campus';
-    }
+    },
+    // The light campus basemap is a choice on every one of these maps, whichever basemap the map opens on (#4229).
+    // A satellite campus offers no College Station basemap at all, so `collegeStation` above already excludes it there.
+    campusLightBasemapUrl: Connections.campusLightBasemapUrl
   };
 }
 

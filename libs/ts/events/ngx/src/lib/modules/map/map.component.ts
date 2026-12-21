@@ -253,7 +253,7 @@ export class MapComponent implements OnInit, OnDestroy {
                 ? aggiemapLightBasemap(Connections.campusLightBasemapUrl)
                 : settings && settings.basemap
                   ? // Not the saved id itself: a campus basemap's id means nothing to ArcGIS (#1726).
-                    basemapForSavedId(settings.basemap, this.ts.isTesting)
+                    basemapForSavedId(settings.basemap, this.ts.isTesting, Connections.campusLightBasemapUrl)
                   : 'topo-vector'
     };
 
