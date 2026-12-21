@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:00 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **11:42 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**11:42 AM Central, L12 follow-up (Q-L12-1 decided: lower the zooms). Blocked on Docker.** On `feat/4214-light-campus-basemap`: latest `development` merged (`0a02b805d`), the 82 zooms lowered by one (`bf9126ebf`), and six framing comments corrected (`9859da8b6`). Committed locally, not pushed. **Docker Desktop is stopped on this machine and I did not stop it.** The WSL distro is stopped and `docker_data.vhdx` (743 GB) was last written at 11:12 AM, with no compaction running. I have not restarted it in case it was stopped to compact. Tests, the after images and pre-pr-check wait on Docker.
 
 **11:00 AM Central, on the director's word:** filed #4229 (the gallery has no way back to the light basemap; Bug, Low) and #4230 (dev's map probe never reports ready on Muster and Visitor Parking; Bug, Medium, not investigated). Both are on Texas A&M Aggiemap as Todo, as issues only, not started. Holding #4214: zooms unchanged until the maintainer answers Q-L12-1. **Idle.**
 
