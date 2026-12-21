@@ -10,7 +10,9 @@ import { ModalComponent, ReportBadRouteComponent } from '@tamu-gisc/aggiemap/ngx
 import { AggiemapSidebarComponent, SidebarReferenceComponent, sidebarRoutes } from '@tamu-gisc/aggiemap/ngx/ui/desktop';
 import { AggiemapNgxUiMobileComponent, mobileRoutes } from '@tamu-gisc/aggiemap/ngx/ui/mobile';
 
-import { BasemapGalleryService } from '@tamu-gisc/maps/feature/basemap';
+import { BASEMAP_GALLERY_OPTIONS, BasemapGalleryService } from '@tamu-gisc/maps/feature/basemap';
+
+import { Connections } from '@tamu-gisc/aggiemap/ngx/common';
 
 import { RouterHistoryService } from '@tamu-gisc/common/ngx/router';
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
@@ -21,7 +23,19 @@ export const mapRoutes: Routes = [
     path: '',
     component: MapComponent,
     // The services the map's NgModule used to scope to this lazy route (#1602). Whether each belongs at the root instead is #1603.
-    providers: [LayerListService, LegendService, BasemapGalleryService, RouterHistoryService, TestingService],
+    providers: [
+      LayerListService,
+      LegendService,
+      BasemapGalleryService,
+      // The main map keeps Aggieland as the basemap it opens on, and offers the light campus basemap as a choice
+      // beside it (#4229). This is the address alone; what the gallery does with it is the basemap library's.
+      {
+        provide: BASEMAP_GALLERY_OPTIONS,
+        useValue: { collegeStation: true, campusLightBasemapUrl: Connections.campusLightBasemapUrl }
+      },
+      RouterHistoryService,
+      TestingService
+    ],
     children: [
       {
         path: '',

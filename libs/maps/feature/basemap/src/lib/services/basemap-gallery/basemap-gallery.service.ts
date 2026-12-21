@@ -87,6 +87,14 @@ export interface BasemapGalleryOptions {
    * They draw nothing anywhere else, so a satellite campus map offers only the world basemaps. Default true.
    */
   readonly collegeStation: boolean;
+
+  /**
+   * The address of the light campus basemap in this environment (`campusLightBasemapUrl` in `Connections`). Given, the
+   * gallery offers it as a choice; left out, it does not, so a map not wired for it cannot show an entry that would
+   * draw nothing. This library does not name the address itself, because it differs by environment and this library
+   * knows nothing of AggieMap's connections (#4229).
+   */
+  readonly campusLightBasemapUrl?: string;
 }
 
 export const BASEMAP_GALLERY_OPTIONS = new InjectionToken<BasemapGalleryOptions>('BASEMAP_GALLERY_OPTIONS');
@@ -205,9 +213,10 @@ export class BasemapGalleryService {
               // Dev also offers every published raster version, to compare them (#1582).
               // Only where they draw: a satellite campus offers the world basemaps alone (#1250).
               const collegeStation = this.options?.collegeStation ?? true;
-              const campusBasemaps = (collegeStation ? aggiemapGalleryBasemaps(this.ts.isTesting) : []).map(
-                (campusBasemap) =>
-                  makeGalleryBasemap(campusBasemap, Basemap, { TileLayer, VectorTileLayer, WMSLayer, FeatureLayer })
+              const campusBasemaps = (
+                collegeStation ? aggiemapGalleryBasemaps(this.ts.isTesting, this.options?.campusLightBasemapUrl) : []
+              ).map((campusBasemap) =>
+                makeGalleryBasemap(campusBasemap, Basemap, { TileLayer, VectorTileLayer, WMSLayer, FeatureLayer })
               );
 
               // Which of them a 3D scene cannot draw is known only once each has read its service.

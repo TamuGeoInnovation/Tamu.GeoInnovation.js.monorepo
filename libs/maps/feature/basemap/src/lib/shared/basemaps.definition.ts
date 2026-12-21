@@ -163,8 +163,11 @@ export function aggiemapRasterBasemap(isTesting: boolean): BaseMapProperties {
  * the same hatch, read from the same campus structures service. VTLight's own feature service is private and not read.
  *
  * The address differs by environment (`campusLightBasemapUrl` in `Connections`), so it is passed in rather than named
- * here. Not in the gallery: #4214 asks for it as these maps' basemap, not as a choice. So, as Aggieland raster
- * on production, the panel marks nothing while it shows; choosing Aggieland or a world basemap leaves it.
+ * here, and the gallery offers it only where it has been given that address (`BasemapGalleryOptions`).
+ *
+ * It is a choice in the gallery on every environment, which is the other half of what #4214 asked for and was missed
+ * when the first half shipped: 69 definitions opened on it and nothing offered it, so a visitor who switched away
+ * could not switch back, and the maps that keep Aggieland could not reach it at all (#4229).
  */
 export function aggiemapLightBasemap(url: string): BaseMapProperties {
   const [tiles, construction] = AggiemapVectorBasemap.baseLayers;
@@ -219,12 +222,22 @@ export const AggiemapRasterBasemapMay2026: BaseMapProperties = {
  * comparison was settled by #2515, its service was then secured, and the settings page asked every visitor on
  * development to sign in to the portal (#3279). A saved choice of a version taken out falls back to the campus basemap.
  */
-export function aggiemapGalleryBasemaps(isTesting: boolean): BaseMapProperties[] {
+export function aggiemapGalleryBasemaps(isTesting: boolean, campusLightBasemapUrl?: string): BaseMapProperties[] {
+  // Offered wherever its address is known. A map given no address offers what it always did, so a map that has not
+  // been wired for it cannot show an entry that would draw nothing.
+  const light = campusLightBasemapUrl ? [aggiemapLightBasemap(campusLightBasemapUrl)] : [];
+
   if (!isTesting) {
-    return [aggiemapBasemap()];
+    return [aggiemapBasemap(), ...light];
   }
 
-  return [aggiemapBasemap(), aggiemapRasterBasemap(isTesting), AggiemapRasterBasemapJune2026, AggiemapRasterBasemapMay2026];
+  return [
+    aggiemapBasemap(),
+    ...light,
+    aggiemapRasterBasemap(isTesting),
+    AggiemapRasterBasemapJune2026,
+    AggiemapRasterBasemapMay2026
+  ];
 }
 
 /**
@@ -241,8 +254,12 @@ export function aggiemapGalleryBasemaps(isTesting: boolean): BaseMapProperties[]
  *
  * Every campus id starts with the campus basemap's own, which is what marks one that is no longer offered.
  */
-export function basemapForSavedId(id: string, isTesting: boolean): BaseMapProperties | string {
-  const offered = aggiemapGalleryBasemaps(isTesting).find((basemap) => basemap.id === id);
+export function basemapForSavedId(
+  id: string,
+  isTesting: boolean,
+  campusLightBasemapUrl?: string
+): BaseMapProperties | string {
+  const offered = aggiemapGalleryBasemaps(isTesting, campusLightBasemapUrl).find((basemap) => basemap.id === id);
 
   if (offered) {
     return offered;

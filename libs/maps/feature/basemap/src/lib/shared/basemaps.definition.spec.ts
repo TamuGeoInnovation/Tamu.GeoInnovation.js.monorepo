@@ -157,7 +157,11 @@ describe('campus basemap', () => {
     const gallery = exported['aggiemapGalleryBasemaps'] as (isTesting: boolean) => Array<Basemap>;
 
     for (const isTesting of [false, true]) {
-      expect(gallery(isTesting).flatMap(urlsOf).filter((url) => url.includes('VTBase3'))).toEqual([]);
+      expect(
+        gallery(isTesting)
+          .flatMap(urlsOf)
+          .filter((url) => url.includes('VTBase3'))
+      ).toEqual([]);
     }
 
     expect(TAMU_CAMPUS_VECTOR_BASEMAP_URL).toContain('Hosted/VTBase4/VectorTileServer');
@@ -288,9 +292,11 @@ describe('campus basemap', () => {
  * pattern in the sprite sheet instead blanked the map on about one load in four, and is gone.
  */
 describe('the vector basemap draws its buildings under construction itself (#2459)', () => {
-  const layers = (definitions.AggiemapVectorBasemap as unknown as {
-    baseLayers: Array<Record<string, unknown>>;
-  }).baseLayers;
+  const layers = (
+    definitions.AggiemapVectorBasemap as unknown as {
+      baseLayers: Array<Record<string, unknown>>;
+    }
+  ).baseLayers;
   const tiles = layers.find((layer) => layer['type'] === 'VectorTileLayer');
   const construction = layers.find((layer) => layer['type'] === 'FeatureLayer');
 
@@ -343,5 +349,57 @@ describe('the smoke suite allows production the vector basemap (#2515)', () => {
 
   it('no longer lists the September vector cache, which nothing requests (#3279)', () => {
     expect(developmentOnly).not.toContain("'Hosted/VTBase/VectorTileServer'");
+  });
+});
+
+describe('the light campus basemap as a gallery choice (#4229)', () => {
+  const exported = definitions as unknown as Record<string, unknown>;
+  const gallery = exported['aggiemapGalleryBasemaps'] as (
+    isTesting: boolean,
+    campusLightBasemapUrl?: string
+  ) => Array<Basemap & { id: string; title: string }>;
+  const light = exported['aggiemapLightBasemap'] as (url: string) => Basemap & { id: string };
+  const campus = exported['aggiemapBasemap'] as () => Basemap;
+
+  // Not either environment's real address: this file names no address, and the gallery is given one.
+  const URL = 'https://example.invalid/arcgis/rest/services/Hosted/VTLight/VectorTileServer';
+
+  /**
+   * #4214 asked for two things - that the parking and event maps open on this basemap, and that it join the list of
+   * basemaps a visitor can choose. Only the first was built. 69 definitions opened on it and nothing offered it, so
+   * a visitor who switched away could not switch back, and the maps that keep Aggieland could not reach it at all.
+   */
+  it('is offered on both environments when the gallery is given its address', () => {
+    for (const isTesting of [false, true]) {
+      expect(gallery(isTesting, URL)).toContainEqual(light(URL));
+    }
+  });
+
+  it('is not offered to a map that was never given an address, so nothing draws an empty entry', () => {
+    for (const isTesting of [false, true]) {
+      expect(gallery(isTesting).map((basemap) => basemap.id)).not.toContain(light(URL).id);
+    }
+  });
+
+  it('leaves Aggieland first, which is the basemap a map opens on', () => {
+    for (const isTesting of [false, true]) {
+      expect(gallery(isTesting, URL)[0]).toEqual(campus());
+    }
+  });
+
+  it('comes back as itself when a visitor who chose it returns (#1726)', () => {
+    const forSavedId = exported['basemapForSavedId'] as (
+      id: string,
+      isTesting: boolean,
+      campusLightBasemapUrl?: string
+    ) => Basemap | string;
+
+    for (const isTesting of [false, true]) {
+      expect(forSavedId(light(URL).id, isTesting, URL)).toEqual(light(URL));
+    }
+
+    // A map that does not offer it falls back to the campus basemap rather than handing ArcGIS a name it
+    // does not know, which would leave the map with no basemap at all.
+    expect(forSavedId(light(URL).id, true)).toEqual(campus());
   });
 });
