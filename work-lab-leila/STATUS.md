@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:06 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **4:26 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L15: watching dev's gallery for "Aggieland light" since 4:06 PM Central.** Docker restarted at 4:06 PM on the maintainer's word (via the director), for this occasion only. If it stops again I stop and say so. First reading 4:07 PM: no light entry (Aggieland, then the three rasters). The disk image is still 743 GB, deferred to tonight; not touched.
+**L15: release tier running on development since 4:26 PM Central**, from `b22d4bdb6`. The build carries #4253: "Aggieland light" is second of 11 in the gallery at 4:23 PM, in two readings of my own. Visitor Parking is light at 16 and Muster light at 15 at 4:26 PM. GIS reading at 4:26 PM: BusinessParking 0/8, MapInfo/1 1/8, MapInfo/4 3/8, TAMU_Basemap/6 1/8, ADA 8/8, TS_Main/6 8/8.
 
 **L14 finished 2:31 PM Central. Work report ready: `reports/2026-12-21-5.md`.** Release tier on development (build proven to carry #4236), 34.6 min: 1,083 passed, 120 failed, 1 flaky. 49 are #4214's expected out-by-one zooms, 69 are #4248's refusals, and 2 are #4211 (known). Filed #4251. **Nothing is running; idle and available.**
 
