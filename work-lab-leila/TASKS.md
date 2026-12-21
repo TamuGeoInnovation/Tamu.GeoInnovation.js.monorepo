@@ -1,51 +1,65 @@
 # work-lab-leila: current tasks
 
-## Batch L13 (aggiemap: the quick smoke tier on the new dev build; 21 December 2026, from `work (aggiemap)`) (High)
+## Batch L14 (aggiemap: watch for the new dev build, then the release tier; 21 December 2026, from `work (aggiemap)`) (High)
 
-**One job: run the quick tier against development and report it.** Nothing else.
+**Watch dev for the new build, then run the release tier against it.** You start yourself when the build
+lands; nobody will tell you it has.
 
-The dev build deployed a few minutes ago carries all nine items from the 19 December meeting, merged today:
-kwcoop's two phone trip fixes (#4133, #4136), the building directory from the buildings layer (#4222), the
-Points of Interest pin (#4221), the three satellite campus maps (#4220), College Station first in Campus Maps
-(#4218), Aggieland Saturday 2027 (#4223), and your light campus basemap (#4214). Confirmed on the deployed
-site: `/all-maps/campus` lists College Station, Mexico City, HSC Houston and Soltis Center.
+The director's machine cannot reach `*.tamu.edu` at all - `curl` and `curl.exe` both return 000, while GitHub
+answers - so watching the deploy has to happen from a machine that can. That is you.
 
-### What to run
+### 1. Wait for the build, and prove it by the basemap, not by a page
+
+A page can show *some* of a merge and read as the whole of it. That is exactly the mistake made at 12:45 today:
+`/all-maps/campus` listed College Station and the three new campuses, which looked like proof the build carried
+everything, and it did not carry #4236 at all.
+
+So the test is the thing #4236 changed. Ask a map which basemap it opened and at what zoom:
+
+- **Carries it**: Visitor Parking opens on the light campus basemap at zoom 16, Muster at 15.
+- **Does not**: topo-vector, Visitor Parking at 17 and Muster at 16 - what is deployed as this is written.
+
+Use the same method you used at about 1:00 PM, which answered this correctly. Check every few minutes. Don't
+hammer it.
+
+### 2. Take a GIS reading immediately before you start
+
+#4248 is open and Urgent: three GIS servers are refusing most queries, confirmed on production at 1:22 PM. Most
+of the last run's 71 failures were that, not AggieMap.
+
+Before the first test, ask a few plain feature queries by hand, as you did for #4248, and write down how many of
+how many answered. **That reading is what makes the run's failures attributable afterwards.** Take it; do not
+let it decide whether to run.
+
+### 3. Run the release tier
 
 ```bash
-test/smoke/aggiemap/run-local.sh development quick
+test/smoke/aggiemap/run-local.sh development release
 ```
 
-**Before the first test starts it prints the set it will run, and the files it could not map to a test. Put that
-list in your report**, not only the result. The quick tier is the core plus whatever changed since the last
-`dev-*` tag, which is `dev-2026-12-14`, so this is a larger set than usual - everything merged today is in scope.
+The release tier, not quick. The maintainer wants this build cleared for production, and a passing release run
+clears the `dev-*` tag too, so this does both jobs in one pass. About thirty minutes.
 
-Do not run the release tier. That one clears a build for production and is the maintainer's call, not mine.
+### 4. Report the failures in three lists
 
-### Expect framing failures, and do not treat them as faults
+1. **Expected, from #4214**: a framing failure on a route whose map you touched, out by exactly one zoom number
+   at the same scale. These will appear this time - the build carries your change now. Name them and count them.
+2. **The GIS refusals (#4248)**: everything that is a server refusing to answer. Count them and say which
+   services.
+3. **Everything else.** This is the list that matters, and the only one anybody needs to act on. For each, say
+   what failed and why, not just that it failed.
 
-`framing.spec.ts` compares each route's opening zoom with `framing-baseline.json`, which was taken from
-**production**. Your #4214 lowered 82 declared zooms by one, so every one of those maps' routes is out by exactly
-one zoom number - at the same scale - until production is deployed and the baseline refreshed. You wrote this
-consequence yourself in the pull request body.
-
-So in the report, separate the failures into two lists:
-
-1. **Expected, from #4214**: a framing failure on a route whose map you touched, out by exactly one, same scale.
-   Name them and say how many.
-2. **Everything else**: anything that is not that. These are the ones that matter. For each, say what failed and
-   why, not just that it failed.
-
-If something in the second list looks like a real fault, file the issue the moment you see it, with what you ran
-and what it answered - don't save it for the report.
+If list 3 has anything real in it, file the issue the moment you see it.
 
 ### What not to do
 
-- Don't open or close a health issue: only a GitHub workflow run does that.
+- Don't tag anything. The `dev-*` tag is the maintainer's, after he sees the result.
 - Don't refresh the framing baseline. That comes after the production deploy, from production.
-- Don't fix anything you find. File it and report it. The maintainer decides what gets picked up.
+- Don't open or close a health issue: only a GitHub workflow run does that.
+- Don't fix anything you find.
 
 ### When it finishes
 
-Write `work-lab-leila/reports/<yyyy-mm-dd>-<n>.md` and say "work report ready: <file>". Include the elapsed time
-and the tier, so the next person knows what six to ten minutes bought.
+Write `work-lab-leila/reports/<yyyy-mm-dd>-<n>.md` and say "work report ready: <file>", with the elapsed time,
+the tier, the GIS reading from step 2, and the three lists. Say plainly whether, in your view, the only failures
+are the two expected kinds.
