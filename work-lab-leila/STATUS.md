@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **10:04 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **10:19 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**L11: pre-pr-check running since 10:19 AM Central** on `feat/4220-three-campus-maps` `6dc02417c` (ts-events-ngx, aggiemap-ngx-common, aggiemap-angular; 16 GiB). Definitions, specs, tiles, screenshots and release entry are committed and pushed to the fork. Filed #4225: Mexico City's one building has no name in its service.
 
 **L11 started 10:04 AM Central (#4220):** three satellite campus maps (HSC Houston, Soltis Center Costa Rica, Global Engagement Mexico City) on `feat/4220-three-campus-maps` from the latest `origin/development`. First the six services and their fields, then three standalone definitions, specs, captures, check. **I will push and say "branch ready" rather than open the pull request**: DIRECTOR.md says "Opening pull requests is still the director's, for every machine", which the batch's "Open it ready" conflicts with. That's in the report as a question.
 
