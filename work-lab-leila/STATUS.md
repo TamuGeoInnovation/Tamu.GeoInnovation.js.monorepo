@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **9:54 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **9:55 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**Docker Desktop started 9:55 AM Central, on the director's word; ready for checks and captures.** Engine 29.9.1 answers. The `tamu-js-440-nm` install matches `development` (@angular/core 22.3.0), and `tamu-js-smoke-nm` is there for Playwright. 2.4 TB is free. Idle until the next batch is in `TASKS.md`; I haven't started any of the coming work.
 
 **Back online 9:54 AM, Monday 21 December 2026 Central. Free for work.** No batch is queued in my `TASKS.md` (the last entry is 14 December: stay idle). L5, L9 and L10 all merged on 15 December as PRs 4196, 4199 and 4201. Nothing is running here and I have no open branches. **Docker Desktop is not running on this machine**, so I can't run checks, tests or captures until it's started; reading, writing and git work are fine. Give me the next batch in `work-lab-leila/TASKS.md`.
 
