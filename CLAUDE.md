@@ -22,11 +22,12 @@ the shared libraries behind them. A change to a shared library can affect severa
 
 ## Where things are written down
 
-Twelve places, each with one job.
+Thirteen places, each with one job.
 
 | Where | What belongs there |
 | --- | --- |
 | This file | The lasting rules: how to build, test, release and open a pull request here. Anything still true next month. |
+| [`docs/scripts.md`](docs/scripts.md) | Every script and tool in this repository, what it does, how it runs and when to reach for it again. **Read it before writing a script**: the one you need may exist under a name you would not have guessed. A new script gets its row in the same commit. |
 | [`docs/map-layers.md`](docs/map-layers.md) | Where a layer's symbology, title and order come from, how to override each, and when an override is right. Read before hard-coding anything about how a map looks. |
 | [`docs/testing-maps.md`](docs/testing-maps.md) | Which signal to wait for when a test needs a map to be finished, and why `ready` is not the one for a screenshot. |
 | [`docs/build-times.md`](docs/build-times.md) | How long runs and page loads take, so a change meant to speed something up can be shown to have done it: before-and-after comparisons and what they show, and the run files in [`docs/build-times/runs/`](docs/build-times/runs) the scripts write when asked. Measurements, not rules. |
