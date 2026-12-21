@@ -279,7 +279,15 @@ function servicesOn(gisHost: string): IComposedConnections {
     hscCorpusChristiBasemapUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCC/VectorTileServer',
     hscCorpusChristiFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCC/FeatureServer',
     hscDallasBasemapUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCD/VectorTileServer',
-    hscDallasFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCD/FeatureServer'
+    hscDallasFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCD/FeatureServer',
+    // These three portal items live on `divops.tamu.edu`, but their services are on `gis.tamu.edu` like every other
+    // campus (#4220). Campus basemaps are not environment-switched, so none has a development counterpart.
+    hscHoustonBasemapUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/VectorTileServer',
+    hscHoustonFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/FeatureServer',
+    soltisCenterBasemapUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/VectorTileServer',
+    soltisCenterFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/CORI/FeatureServer',
+    mexicoCityBasemapUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/VectorTileServer',
+    mexicoCityFeatureServerUrl: 'https://gis.tamu.edu/arcgis/rest/services/Hosted/MXC/FeatureServer'
   };
 }
 
@@ -472,4 +480,10 @@ export interface IComposedConnections {
   hscCorpusChristiFeatureServerUrl: string;
   hscDallasBasemapUrl: string;
   hscDallasFeatureServerUrl: string;
+  hscHoustonBasemapUrl: string;
+  hscHoustonFeatureServerUrl: string;
+  soltisCenterBasemapUrl: string;
+  soltisCenterFeatureServerUrl: string;
+  mexicoCityBasemapUrl: string;
+  mexicoCityFeatureServerUrl: string;
 }

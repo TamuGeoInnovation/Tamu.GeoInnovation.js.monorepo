@@ -252,6 +252,10 @@
     "layerList": false,
     "layers": []
   },
+  "hsc-houston": {
+    "layerList": false,
+    "layers": []
+  },
   "hsc-kingsville": {
     "layerList": false,
     "layers": []
@@ -315,6 +319,10 @@
       "mens-basketball-symbols",
       "mens-basketball-parking-lots"
     ]
+  },
+  "mexico-city": {
+    "layerList": false,
+    "layers": []
   },
   "micromobility": {
     "layerList": true,
@@ -484,6 +492,10 @@
       "softball-routes",
       "softball-locations"
     ]
+  },
+  "soltis-center": {
+    "layerList": false,
+    "layers": []
   },
   "spirit-of-150-week": {
     "layerList": true,

@@ -1,6 +1,6 @@
 # The campus tiles
 
-The ten pictures in this folder are the thumbnails on [`/all-maps/campus`](https://aggiemap.tamu.edu/all-maps/campus)
+The thirteen pictures in this folder are the thumbnails on [`/all-maps/campus`](https://aggiemap.tamu.edu/all-maps/campus)
 and in the Campus Maps section of `/all-maps`. They are committed captures of each satellite campus's own
 map, not generated at build time, so **a map that changes how it draws leaves its tile out of date until
 somebody retakes it.**
@@ -10,12 +10,12 @@ the construction symbology changed, and two tiles went on advertising the old pi
 
 This file exists because nothing recorded how they were made, so retaking two of them meant deducing the
 recipe from the pictures themselves - the window size from their dimensions, and the fact that the sidebar
-was closed *after* the map opened from where the map sits in frame
+was closed _after_ the map opened from where the map sits in frame
 ([#2610](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2610)).
 
 ## Retaking one
 
-**All ten are 800 x 400.** Match the set; a better-framed tile that does not match its neighbours is worse
+**All thirteen are 800 x 400.** Match the set; a better-framed tile that does not match its neighbours is worse
 than a faithful one.
 
 1. **Open the campus's own map** from `/all-maps/campus` - `/campus/<slug>` - on a **deployed environment
@@ -24,7 +24,7 @@ than a faithful one.
 3. **Wait for the map to finish drawing**: `probe.ready`, then `probe.drawing === false`. `ready` is not the
    signal for a screenshot; [`docs/testing-maps.md`](../../../../../../docs/testing-maps.md) explains why,
    and notes that **no probe signal can tell you the map is not blank** - only looking at pixels can.
-4. **Close the sidebar, then wait for `drawing === false` again.** The map ends up centred where the *open*
+4. **Close the sidebar, then wait for `drawing === false` again.** The map ends up centred where the _open_
    sidebar's padding left it, which is what puts every feature where the existing tiles have it. Closing it
    first gives a different framing.
 5. **Hide dev's "Viewing as production" notice** before capturing. It is dev's own banner, which production
@@ -40,7 +40,7 @@ ship the tile**, and probably an argument about the map's symbology rather than 
 ## `?as=production`, and why it matters more than it looks
 
 A tile is a **committed production asset**, and **nothing in the repository checks a picture.**
-`test/smoke/aggiemap/development-only.spec.ts` enforces that production never *requests* a
+`test/smoke/aggiemap/development-only.spec.ts` enforces that production never _requests_ a
 development-only service ([#1229](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/1229)),
 but it reads network requests, not images. A tile captured on dev without `?as=production` can show a
 development-only layer or basemap, and it would then ship to production inside a JPEG with nothing able to
@@ -60,4 +60,17 @@ the bottom of its two southern parcels, and the top and bottom of Houston's site
 
 The committed tiles keep the opening view, because matching the other eight was judged more valuable than
 showing the whole of two campuses' construction. If that trade is ever revisited, it should be revisited
-for all ten at once.
+for all of them at once.
+
+**HSC Houston's tile cuts off the north of its campus the same way.** Its five buildings span about 0.9 by
+1 km, about 428 px of height at its opening zoom (16), so the Methodist Hospital West Pavilion sits at the top
+edge. The opening view keeps all five in a full window, which is what the tile matches.
+
+## The three added in December 2026
+
+HSC Houston, Soltis Center and Mexico City were taken from a **local build** of the branch that added them
+([#4220](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4220)), because a new map is
+on no deployed environment until it merges. Everything else is the recipe above: 800 x 400, `?as=production`,
+sidebar closed after the map drew, quality 80. A local build reads production's GIS server, and these three
+campuses' services are on `gis.tamu.edu` only, so the tiles show what production will. Retake them from a deployed
+environment if they ever need it.

@@ -155,13 +155,22 @@ the setting do not outlive the reason for it.
 `minimumMarkerSize` on a layer source draws every point marker the layer's renderer has at least that many points
 across, and changes nothing else: the colour, the outline, the shape and the classes stay the portal item's or the
 service's, read when the layer loads. It is an override, so it carries the comment [below](#if-you-do-override-something),
-and it is right only when the published marker cannot be seen. Points of Interest's service publishes a circle 4 points
-across beside 14-point accessible-entrance markers, so the main map draws it at 8, chosen from five sizes captured side
-by side, while the GIS team is asked to publish one that can be seen
-([#2081](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2081),
-[#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995)). A marker already at the
-minimum or larger is left exactly as published, so a service that is fixed is drawn as published again before anyone
-removes the setting. `marker-size.spec.ts` checks each layer that sets it.
+and it is right only when the published marker cannot be seen. A marker already at the minimum or larger is left exactly as
+published, so a service that is fixed is drawn as published again before anyone removes the setting.
+
+**No layer sets it today, and the one that did is why it is kept.** Points of Interest's service publishes a circle 4
+points across beside 14-point accessible-entrance markers, and its portal item published a `CIMVectorMarker` of 4 to
+match, so the main map drew it at 8, chosen from five sizes captured side by side
+([#2081](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/2081)). The GIS team were asked for
+a marker that can be seen ([#3995](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/3995)),
+and some time before 21 December 2026 they published one: the item now holds the university's maroon pin, 554 by 700,
+drawn at 15 by 18.94 points. The setting came out
+([#4221](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4221)), where it had been doing
+nothing in any case - a minimum size is only applied to a simple marker or a CIM symbol, never to a picture marker.
+
+**The service's own circle is unchanged**, and the map draws the item's symbol, so nothing here depends on the service
+being fixed. `poi-icon.spec.ts` fails if the item stops publishing a picture marker, which is the way back to a layer
+nobody can see.
 
 ---
 
