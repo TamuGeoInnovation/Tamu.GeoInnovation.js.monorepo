@@ -11,6 +11,15 @@ import { AsyncPipe } from '@angular/common';
 
 import esri = __esri;
 
+/**
+ * A trip stop's search, from the phone's trip planner (#4133), as `TRIP_FROM_STOP_SEARCH` is the way back. The trip
+ * planner is /map/m/trip, this component its empty-path child, and the search /map/m/search/:id. Each '..' drops one
+ * segment of the address, and the empty-path child has none, so one drops `trip` and the search is beside it; the way
+ * back needs two because `search/:id` is two segments. '../../../search', written in 2019, dropped `trip`, `m` and
+ * `map` and went to /search/:id, no page, and the router fell back to the map with the trip gone.
+ */
+export const STOP_SEARCH_FROM_TRIP = '../search';
+
 @Component({
   selector: 'tamu-gisc-trip-planner-top',
   templateUrl: './trip-planner-top.component.html',
@@ -103,7 +112,7 @@ export class TripPlannerTopComponent implements OnInit, OnDestroy {
    * @param {*} index
    */
   public summonOmnisearch(index) {
-    this.router.navigate(['../../../search', index], { relativeTo: this.route });
+    this.router.navigate([STOP_SEARCH_FROM_TRIP, index], { relativeTo: this.route });
   }
 
   /**
