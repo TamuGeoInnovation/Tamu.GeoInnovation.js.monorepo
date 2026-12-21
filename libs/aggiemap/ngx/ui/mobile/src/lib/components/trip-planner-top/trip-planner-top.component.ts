@@ -95,15 +95,22 @@ export class TripPlannerTopComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Navigates to the search route which renders the omnisearch component.
+   * Navigates to the search route, which renders the omnisearch component for one trip stop.
    *
-   * Passes a route param that is used as the index for the trip stop, giving the onmisearch component
-   * context on what trip point it's handling
+   * The stop's index goes in the address, so omnisearch knows which trip point a picked result fills.
    *
-   * @param {*} index
+   * **Relative, and one level up, not three** (#4212). This component is the `''` child of `trip`, so its route's
+   * address is `<map>/m/trip` and `..` is `<map>/m`, where the `search/:id` route is. `../../../search` popped past
+   * the root to `/search/<index>`, which no route matches, so the `**` route redirected to the map - a visitor
+   * tapping either endpoint's search box was thrown onto the plain map and its ordinary search, with the trip lost.
+   * It had been that way since the 2022 restructuring (#176) and was only reachable once the trip planner went to
+   * production (#2819).
+   *
+   * It stays relative so that each map's own search route is used: the phone layout's routes belong to every map,
+   * not only the main one (#2997).
    */
   public summonOmnisearch(index) {
-    this.router.navigate(['../../../search', index], { relativeTo: this.route });
+    this.router.navigate(['../search', index], { relativeTo: this.route });
   }
 
   /**
