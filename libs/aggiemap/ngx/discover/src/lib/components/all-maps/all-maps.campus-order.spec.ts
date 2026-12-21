@@ -8,13 +8,15 @@ import { of } from 'rxjs';
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
 import { LastMapService } from '@tamu-gisc/aggiemap/ngx/common';
 
+import { MainMapDiscoverApplications } from '../../definitions/main-map-discover-applications';
 import { DiscoveryService } from '../../services/discovery/discovery.service';
 import { discoveryServiceStub } from '../../services/discovery/discovery.service.stub';
 import { AllMapsComponent } from './all-maps.component';
 
 /**
- * The Campus Maps list is alphabetical (#2494). It showed campuses in registration order, which was
- * tolerable with three and not with ten. Rendered, because the order the visitor sees is the point.
+ * The Campus Maps list is College Station first, then the other campuses alphabetically (#4218, #2494). It showed
+ * campuses in registration order, which was tolerable with three and not with ten, and then left out the main campus
+ * altogether. Rendered, because the order the visitor sees is the point.
  */
 describe('AllMapsComponent campus map order', () => {
   // Deliberately not alphabetical: the order campuses were registered in.
@@ -28,7 +30,7 @@ describe('AllMapsComponent campus map order', () => {
     'Fort Worth Law School'
   ];
 
-  const campuses = REGISTRATION_ORDER.map((name) => ({
+  const satellites = REGISTRATION_ORDER.map((name) => ({
     name,
     id: name.toLowerCase().replace(/[^a-z]+/g, '-'),
     source: 'internal',
@@ -38,6 +40,11 @@ describe('AllMapsComponent campus map order', () => {
     configuration: { id: name, eventDates: [] }
   }));
 
+  // The real entry, not a copy, so the test fails if the main campus stops being offered at all. Last in the list the
+  // service gives, as it is, so only the component can put it first.
+  const collegeStation = MainMapDiscoverApplications.filter((app) => app.id === 'college-station');
+  const campuses = [...satellites, ...collegeStation];
+
   const discoveryStub = discoveryServiceStub({
     getInternalDiscoverApplications: () => campuses,
     getVisibleInternalDiscoverApplications: () => [],
@@ -46,7 +53,7 @@ describe('AllMapsComponent campus map order', () => {
 
   afterEach(() => TestBed.resetTestingModule());
 
-  it('lists the campuses alphabetically by name', async () => {
+  it('lists College Station first, then the other campuses alphabetically by name', async () => {
     await TestBed.configureTestingModule({
       imports: [ReactiveFormsModule, RouterTestingModule, AllMapsComponent],
       providers: [
@@ -67,7 +74,8 @@ describe('AllMapsComponent campus map order', () => {
     );
     const alphabetical = [...REGISTRATION_ORDER].sort((a, b) => a.localeCompare(b));
 
-    expect(listed).toEqual(alphabetical);
-    expect(listed).not.toEqual(REGISTRATION_ORDER);
+    expect(collegeStation.map((app) => app.name)).toEqual(['College Station']);
+    expect(listed).toEqual(['College Station', ...alphabetical]);
+    expect(listed.slice(1)).not.toEqual(REGISTRATION_ORDER);
   });
 });

@@ -14,7 +14,7 @@ import {
 } from '../../interfaces/discover-application.interface';
 import { DiscoveryService, FEATURED_PARKING_ID, isListed } from '../../services/discovery/discovery.service';
 import { LastMapService } from '@tamu-gisc/aggiemap/ngx/common';
-import { getApplicationRoute, getNextEventDate, sortApplicationsByName } from '../discover.utils';
+import { getApplicationRoute, getNextEventDate, isCampusApplication, sortCampusApplications } from '../discover.utils';
 import { QuickLinkItem, QuickLinksComponent } from '../quick-links/quick-links.component';
 import { VisitMapsNavComponent } from '../visit-maps-nav/visit-maps-nav.component';
 import { AutocompleteComponent } from '@tamu-gisc/ui-kits/ngx/forms';
@@ -70,8 +70,8 @@ export class AllMapsComponent implements OnInit {
   public kioskApplications: Array<InternalDiscoverApplication & { url: string }> = [];
 
   /**
-   * The satellite-campus maps (Galveston, McAllen, DC Bush School), listed on every environment
-   * since #1482.
+   * The campus maps: College Station first (#4218), then the satellites (Galveston, McAllen, DC Bush School and the
+   * rest), listed on every environment since #1482.
    *
    * They remain filtered out of the map search in both environments, on purpose: that search is
    * College Station's, and a Galveston building answering a search made there would be a worse
@@ -138,9 +138,13 @@ export class AllMapsComponent implements OnInit {
     // #2438). The unfiltered list is used because this page is the campuses' only listing, so the
     // gate is applied here against `isTesting` rather than by taking the visible-filtered list, which
     // would hide them on development too.
-    this.campusApplications = sortApplicationsByName(
-      this.internalApplications.filter((app) => app.type === 'satellite-campus')
-    ).map((app) => ({ ...app, url: `${window.location.origin}${getApplicationRoute(app).join('/')}` }));
+    //
+    // College Station is listed too, first (#4218): it is the main map's own entry, so it is a main-map, not a
+    // satellite-campus, and was filtered out until then.
+    this.campusApplications = sortCampusApplications(this.internalApplications.filter(isCampusApplication)).map((app) => ({
+      ...app,
+      url: `${window.location.origin}${getApplicationRoute(app).join('/')}`
+    }));
     this.visibleCampusApplications = this.isDev.pipe(
       map((isDev) => this.campusApplications.filter((app) => isListed(app, isDev))),
       shareReplay(1)

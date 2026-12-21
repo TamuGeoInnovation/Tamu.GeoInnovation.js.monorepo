@@ -26,7 +26,10 @@ export function getApplicationRoute(app: InternalDiscoverApplication): string[] 
 /**
  * Splits a list of applications into evenly sized columns for the link layouts.
  */
-export function buildApplicationColumns(apps: InternalDiscoverApplication[], columnCount = 2): InternalDiscoverApplication[][] {
+export function buildApplicationColumns(
+  apps: InternalDiscoverApplication[],
+  columnCount = 2
+): InternalDiscoverApplication[][] {
   if (apps.length === 0) {
     return [];
   }
@@ -80,9 +83,7 @@ export function buildNamedApplicationColumns(
     applications: [] as InternalDiscoverApplication[]
   }));
 
-  const groupLookup = new Map<string, MapColumnGroup>(
-    groups.map((group) => [group.id.trim().toLowerCase(), group])
-  );
+  const groupLookup = new Map<string, MapColumnGroup>(groups.map((group) => [group.id.trim().toLowerCase(), group]));
   const fallbackGroup = groups[0];
 
   for (const app of apps) {
@@ -127,6 +128,25 @@ export function buildMapColumnGroups(
 
 export function sortApplicationsByName<T extends DiscoverApplication>(apps: T[]): T[] {
   return [...apps].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Whether a map belongs in the Campus Maps lists: a satellite campus, or the main map listed there as College Station
+ * (#4218).
+ */
+export function isCampusApplication(app: InternalDiscoverApplication): boolean {
+  return app.type === 'satellite-campus' || app.mapTypes.includes('satellite-campus');
+}
+
+/**
+ * The Campus Maps order: the main campus first, because it is the one most visitors want, then the satellites
+ * alphabetically (#4218, #2494). First by its kind rather than by its name, so it stays first whatever it is called.
+ * Shared by the All Maps section and the Campus Maps page, so the two lists cannot disagree.
+ */
+export function sortCampusApplications<T extends InternalDiscoverApplication>(apps: T[]): T[] {
+  const isMainCampus = (app: T): number => (app.type === 'main-map' ? 0 : 1);
+
+  return [...apps].sort((a, b) => isMainCampus(a) - isMainCampus(b) || a.name.localeCompare(b.name));
 }
 
 /**
