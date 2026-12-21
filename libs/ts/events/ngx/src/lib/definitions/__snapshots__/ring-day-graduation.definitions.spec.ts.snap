@@ -108,7 +108,7 @@ exports[`April Ring Day > exports AprilRingDayConfiguration as it always has 1`]
     "message": "Attending April Ring Day? Click me to open the April Ring Day Transportation Map to get the best logistics and transportation information!",
     "title": "April Ring Day Transportation Map Available",
   },
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -148,7 +148,7 @@ exports[`April Ring Day > exports AprilRingDayEvent as it always has 1`] = `
       "message": "Attending April Ring Day? Click me to open the April Ring Day Transportation Map to get the best logistics and transportation information!",
       "title": "April Ring Day Transportation Map Available",
     },
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "columnKey": "spring",
@@ -177,7 +177,7 @@ exports[`April Ring Day > exports AprilRingDayEvent as it always has 1`] = `
               -96.3354,
               30.6095,
             ],
-            "zoom": 18,
+            "zoom": 17,
           },
           "value": "day1",
         },
@@ -188,7 +188,7 @@ exports[`April Ring Day > exports AprilRingDayEvent as it always has 1`] = `
               -96.3405,
               30.6088,
             ],
-            "zoom": 17,
+            "zoom": 16,
           },
           "value": "day2",
         },
@@ -324,7 +324,7 @@ exports[`April Ring Day > exports AprilRingDaySpecialEventOptions as it always h
             -96.3354,
             30.6095,
           ],
-          "zoom": 18,
+          "zoom": 17,
         },
         "value": "day1",
       },
@@ -335,7 +335,7 @@ exports[`April Ring Day > exports AprilRingDaySpecialEventOptions as it always h
             -96.3405,
             30.6088,
           ],
-          "zoom": 17,
+          "zoom": 16,
         },
         "value": "day2",
       },
@@ -426,7 +426,7 @@ exports[`Fall Commencement > exports GraduationConfiguration as it always has 1`
   "name": "Fall Commencement Ceremony",
   "scheduleUrl": "https://graduation.tamu.edu/ceremony-information/index.html",
   "shortApplicationName": "Fall Commencement Map",
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -449,7 +449,7 @@ exports[`Fall Commencement > exports GraduationFallEventTs as it always has 1`] 
     "name": "Fall Commencement Ceremony",
     "scheduleUrl": "https://graduation.tamu.edu/ceremony-information/index.html",
     "shortApplicationName": "Fall Commencement Map",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "columnKey": "fall",
@@ -795,7 +795,7 @@ exports[`November Ring Day > exports NovemberRingDayConfiguration as it always h
     "message": "Attending November Ring Day? Click me to open the November Ring Day Transportation Map to get the best logistics and transportation information!",
     "title": "November Ring Day Transportation Map Available",
   },
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -835,7 +835,7 @@ exports[`November Ring Day > exports NovemberRingDayEvent as it always has 1`] =
       "message": "Attending November Ring Day? Click me to open the November Ring Day Transportation Map to get the best logistics and transportation information!",
       "title": "November Ring Day Transportation Map Available",
     },
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "columnKey": "fall",
@@ -864,7 +864,7 @@ exports[`November Ring Day > exports NovemberRingDayEvent as it always has 1`] =
               -96.3354,
               30.6095,
             ],
-            "zoom": 18,
+            "zoom": 17,
           },
           "value": "day1",
         },
@@ -875,7 +875,7 @@ exports[`November Ring Day > exports NovemberRingDayEvent as it always has 1`] =
               -96.3405,
               30.6088,
             ],
-            "zoom": 17,
+            "zoom": 16,
           },
           "value": "day2",
         },
@@ -1011,7 +1011,7 @@ exports[`November Ring Day > exports NovemberRingDaySpecialEventOptions as it al
             -96.3354,
             30.6095,
           ],
-          "zoom": 18,
+          "zoom": 17,
         },
         "value": "day1",
       },
@@ -1022,7 +1022,7 @@ exports[`November Ring Day > exports NovemberRingDaySpecialEventOptions as it al
             -96.3405,
             30.6088,
           ],
-          "zoom": 17,
+          "zoom": 16,
         },
         "value": "day2",
       },
@@ -1204,7 +1204,7 @@ exports[`October Ring Day > exports RingDayConfiguration as it always has 1`] = 
     "message": "Attending Ring Day? Click me to open the Ring Day Transportation Map to get the best logistics and transportation information!",
     "title": "Ring Day Transportation Map Available",
   },
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -1245,7 +1245,7 @@ exports[`October Ring Day > exports RingDayEvent as it always has 1`] = `
       "message": "Attending Ring Day? Click me to open the Ring Day Transportation Map to get the best logistics and transportation information!",
       "title": "Ring Day Transportation Map Available",
     },
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "columnKey": "fall",
@@ -1274,7 +1274,7 @@ exports[`October Ring Day > exports RingDayEvent as it always has 1`] = `
               -96.3354,
               30.6095,
             ],
-            "zoom": 18,
+            "zoom": 17,
           },
           "value": "day1",
         },
@@ -1285,7 +1285,7 @@ exports[`October Ring Day > exports RingDayEvent as it always has 1`] = `
               -96.3405,
               30.6088,
             ],
-            "zoom": 17,
+            "zoom": 16,
           },
           "value": "day2",
         },
@@ -1421,7 +1421,7 @@ exports[`October Ring Day > exports RingDaySpecialEventOptions as it always has 
             -96.3354,
             30.6095,
           ],
-          "zoom": 18,
+          "zoom": 17,
         },
         "value": "day1",
       },
@@ -1432,7 +1432,7 @@ exports[`October Ring Day > exports RingDaySpecialEventOptions as it always has 
             -96.3405,
             30.6088,
           ],
-          "zoom": 17,
+          "zoom": 16,
         },
         "value": "day2",
       },
@@ -1525,7 +1525,7 @@ exports[`Spring Commencement > exports GraduationConfiguration as it always has 
   "name": "Spring Commencement Ceremony",
   "scheduleUrl": "https://graduation.tamu.edu/ceremony-information/index.html",
   "shortApplicationName": "Spring Commencement Map",
-  "zoom": 16,
+  "zoom": 15,
 }
 `;
 
@@ -1612,7 +1612,7 @@ exports[`Spring Commencement > exports GraduationSpringEventTs as it always has 
     "name": "Spring Commencement Ceremony",
     "scheduleUrl": "https://graduation.tamu.edu/ceremony-information/index.html",
     "shortApplicationName": "Spring Commencement Map",
-    "zoom": 16,
+    "zoom": 15,
   },
   "discover": {
     "columnKey": "spring",
