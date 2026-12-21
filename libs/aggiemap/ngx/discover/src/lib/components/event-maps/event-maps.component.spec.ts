@@ -8,6 +8,7 @@ import { discoveryServiceStub } from '../../services/discovery/discovery.service
 import { of } from 'rxjs';
 
 import { TestingService } from '@tamu-gisc/dev-tools/application-testing';
+import { MainMapDiscoverApplications } from '../../definitions/main-map-discover-applications';
 import { discoverRoutes } from '../../discover.routes';
 import { EventMapsComponent } from './event-maps.component';
 
@@ -154,5 +155,52 @@ describe('All Maps routes', () => {
     const withoutButton = discoverRoutes.filter((route) => route.data?.['mainParking'] === false).map((route) => route.path);
 
     expect(withoutButton).toEqual(['campus']);
+  });
+});
+
+/**
+ * The Campus Maps page lists College Station first, then the satellites alphabetically, as the All Maps section does
+ * (#4218). The two share one sort, and this checks the page uses it rather than the plain alphabetical one.
+ */
+describe('EventMapsComponent campus order', () => {
+  // Deliberately not alphabetical, with the main campus last. 'Austin Center' is made up: it sorts before 'College Station',
+  // which every real satellite happens not to, so plain alphabetical order would pass this without it.
+  const satellites = ['McAllen', 'Galveston', 'Austin Center', 'Fort Worth Law School'].map((name) => ({
+    name,
+    id: name.toLowerCase().replace(/[^a-z]+/g, '-'),
+    source: 'internal' as const,
+    type: 'satellite-campus' as const,
+    mapTypes: ['satellite-campus' as const],
+    configuration: { id: name, eventDates: [] }
+  }));
+  const collegeStation = MainMapDiscoverApplications.filter((app) => app.id === 'college-station');
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('lists College Station first, then the other campuses alphabetically', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RouterTestingModule, EventMapsComponent],
+      providers: [
+        {
+          provide: DiscoveryService,
+          useValue: discoveryServiceStub({ getInternalDiscoverApplications: () => [...satellites, ...collegeStation] })
+        },
+        { provide: ActivatedRoute, useValue: { snapshot: { data: { mapType: 'satellite-campus', title: 'Campus Maps' } } } },
+        { provide: TestingService, useValue: { isTesting: false, get: () => of(false) } }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(EventMapsComponent);
+
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.applications.map((app) => app.name)).toEqual([
+      'College Station',
+      'Austin Center',
+      'Fort Worth Law School',
+      'Galveston',
+      'McAllen'
+    ]);
   });
 });

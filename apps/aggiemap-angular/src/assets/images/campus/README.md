@@ -1,7 +1,7 @@
 # The campus tiles
 
-The thirteen pictures in this folder are the thumbnails on [`/all-maps/campus`](https://aggiemap.tamu.edu/all-maps/campus)
-and in the Campus Maps section of `/all-maps`. They are committed captures of each satellite campus's own
+The fourteen pictures in this folder are the thumbnails on [`/all-maps/campus`](https://aggiemap.tamu.edu/all-maps/campus)
+and in the Campus Maps section of `/all-maps`. They are committed captures of each campus's own
 map, not generated at build time, so **a map that changes how it draws leaves its tile out of date until
 somebody retakes it.**
 
@@ -15,7 +15,7 @@ was closed _after_ the map opened from where the map sits in frame
 
 ## Retaking one
 
-**All thirteen are 800 x 400.** Match the set; a better-framed tile that does not match its neighbours is worse
+**All fourteen are 800 x 400.** Match the set; a better-framed tile that does not match its neighbours is worse
 than a faithful one.
 
 1. **Open the campus's own map** from `/all-maps/campus` - `/campus/<slug>` - on a **deployed environment
@@ -74,3 +74,15 @@ on no deployed environment until it merges. Everything else is the recipe above:
 sidebar closed after the map drew, quality 80. A local build reads production's GIS server, and these three
 campuses' services are on `gis.tamu.edu` only, so the tiles show what production will. Retake them from a deployed
 environment if they ever need it.
+
+## College Station
+
+`college-station.jpg` is the main map, `/map`, added when College Station joined the Campus Maps lists
+([#4218](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4218)). It was taken on
+21 December 2026 on dev with `?as=production`, by the recipe above, with one difference worth knowing: **an 800 x 400
+window at 1x showed the map at twice the scale of the other ten**, with controls twice their size. The other ten read
+as a 1600 x 800 layout rendered at half size, so this one was taken that way (Playwright `viewport` 1600 x 800,
+`deviceScaleFactor: 0.5`), which gives an 800 x 400 picture that matches them. The map opened at zoom 16.
+
+It is quality 80 and about 115 KB, larger than the others because the central campus is dense with buildings and
+labels. It was checked at 287 x 145.

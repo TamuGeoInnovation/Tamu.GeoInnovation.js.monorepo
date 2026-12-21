@@ -9,6 +9,19 @@ import { InternalDiscoverApplication } from '../interfaces/discover-application.
  */
 export const MainMapDiscoverApplications: InternalDiscoverApplication[] = [
   {
+    // The main campus in the Campus Maps lists, first, ahead of the satellites (#4218). Those lists had only the ten
+    // satellites, so a visitor there had no way to reach College Station. The main map itself, not a definition.
+    id: 'college-station',
+    name: 'College Station',
+    description: 'Map of the Texas A&M University campus in College Station.',
+    source: 'internal',
+    type: 'main-map',
+    route: ['/map'],
+    mapTypes: ['satellite-campus'],
+    thumbnail: './assets/images/campus/college-station.jpg',
+    keywords: ['college station', 'main campus', 'campus']
+  },
+  {
     id: 'bus-routes',
     name: 'Bus Routes',
     description: 'Every AggieSpirit route and its stops, on the campus map.',
