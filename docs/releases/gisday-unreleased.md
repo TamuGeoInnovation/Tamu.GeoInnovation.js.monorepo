@@ -26,6 +26,7 @@ the first place a built image runs, and the AggieMap smoke suite does not touch 
 stack first ([`docs/gisday-local.md`](../gisday-local.md)). That makes the checks below the only ones there are.
 
 The 30 November 2026 release took what had merged by then: [GIS Day, 30 November 2026](gisday-2026-11-30.md).
+The 21 December 2026 release took the one change merged after it: [GIS Day, 21 December 2026](gisday-2026-12-21.md).
 
 ---
 
