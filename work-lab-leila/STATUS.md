@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:42 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **11:54 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**Told directly, 11:54 AM Central:** the maintainer said "yes start it" when asked whether Docker Desktop was safe to restart. Started it; engine 29.9.1 answers. L12 follow-up continues: tests, after images, pre-pr-check.
 
 **11:42 AM Central, L12 follow-up (Q-L12-1 decided: lower the zooms). Blocked on Docker.** On `feat/4214-light-campus-basemap`: latest `development` merged (`0a02b805d`), the 82 zooms lowered by one (`bf9126ebf`), and six framing comments corrected (`9859da8b6`). Committed locally, not pushed. **Docker Desktop is stopped on this machine and I did not stop it.** The WSL distro is stopped and `docker_data.vhdx` (743 GB) was last written at 11:12 AM, with no compaction running. I have not restarted it in case it was stopped to compact. Tests, the after images and pre-pr-check wait on Docker.
 
