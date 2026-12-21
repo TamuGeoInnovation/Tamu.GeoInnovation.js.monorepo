@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **1:05 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **1:46 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**L14 started 1:46 PM Central: watching dev for the build that carries #4236** (Visitor Parking on the light basemap at 16, Muster at 15), checking every few minutes. Then a GIS reading and the release tier on development. No tags, no baseline, no health issue, no fixes.
 
 **L13 finished 1:05 PM Central. Work report ready: `reports/2026-12-21-4.md`.** Quick tier on development, 26.1 min: 993 passed, 71 failed, 96 skipped. 70 failures are GIS servers refusing queries (#4248, filed High); 1 is Freshman Selectable's legend. No framing failures, because dev does not yet carry #4236. **Nothing is running; idle and available.**
 
