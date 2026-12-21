@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **10:29 AM Central, 21 December 2026**. A listener; job: testing.
+Last written **10:55 AM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,6 +172,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
+
+**L12: pre-pr-check running since 10:55 AM Central** on `feat/4214-light-campus-basemap` `117bf4749` (ts-events-ngx, aggiemap-ngx-common, maps-feature-basemap, aggiemap-angular; 16 GiB). Both services answered. 69 definitions declare `basemap: 'campus-light'`; the spec failed for 72 maps without them, and the suites now pass. Found: each map opens one level closer than on Topographic (Q-L12-1 in the report).
 
 **L12 started 10:29 AM Central (#4214):** the new light campus basemap on the parking and event maps, declared in each map's own definition. Branch `feat/4214-light-campus-basemap` from the latest `origin/development`. First both services (VTLight, BaseMap_Light_20261217a); if development's doesn't answer, I stop and report.
 
