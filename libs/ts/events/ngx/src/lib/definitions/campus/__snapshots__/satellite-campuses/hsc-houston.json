@@ -1,0 +1,153 @@
+{
+  "configuration": {
+    "applicationName": "Aggie Map - HSC Houston",
+    "buildingPopup": {
+      "abbreviation": "bldgabbr",
+      "address": {
+        "city": "city",
+        "state": "TX",
+        "street": "address",
+        "zip": "zip"
+      },
+      "layerId": "hsc-houston-property-layer",
+      "number": "number",
+      "title": [
+        "bldgname",
+        "bldgabbr"
+      ]
+    },
+    "eventDates": [],
+    "hideLayerToggle": true,
+    "id": "hsc-houston",
+    "introductionText": "Map of the Texas A&M University Health Science Center Houston campus in the Texas Medical Center.",
+    "mapCenter": [
+      -95.403669,
+      29.708428
+    ],
+    "name": "HSC Houston",
+    "searchSources": [
+      {
+        "displayTemplate": "{attributes.bldgname} ({attributes.number})",
+        "featuresLocation": "features",
+        "name": "Property",
+        "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+        "queryParams": {
+          "f": "json",
+          "outFields": "*",
+          "outSR": 4326,
+          "resultRecordCount": 5,
+          "returnGeometry": true,
+          "scoringWhere": {
+            "keys": [
+              "bldgname",
+              "bldgabbr"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "startsWith",
+              "startsWith"
+            ]
+          },
+          "spatialRel": "esriSpatialRelIntersects",
+          "where": {
+            "keys": [
+              "bldgname",
+              "bldgabbr",
+              "number"
+            ],
+            "operators": [
+              "LIKE",
+              "LIKE",
+              "LIKE"
+            ],
+            "transformations": [
+              "UPPER",
+              "UPPER",
+              "UPPER"
+            ],
+            "wildcards": [
+              "includes",
+              "includes",
+              "includes"
+            ]
+          }
+        },
+        "scoringKeys": [
+          "attributes.bldgabbr",
+          "attributes.number",
+          "attributes.bldgname"
+        ],
+        "searchActive": true,
+        "source": "hsc-houston-property",
+        "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/FeatureServer/2",
+        "urlQueryParam": "bldg",
+        "urlQueryParamAliases": [
+          "abbrv"
+        ]
+      }
+    ],
+    "shortApplicationName": "HSC Houston",
+    "sidebarTabs": [
+      "features",
+      "settings"
+    ],
+    "zoom": 16
+  },
+  "discover": {
+    "description": "Map of the Texas A&M University Health Science Center Houston campus.",
+    "id": "hsc-houston",
+    "mapType": "satellite-campus",
+    "name": "HSC Houston",
+    "source": "internal",
+    "thumbnail": "./assets/images/campus/hsc-houston.jpg",
+    "type": "satellite-campus"
+  },
+  "options": [],
+  "references": {
+    "BASEMAP": "hsc-houston-basemap-layer",
+    "PROPERTY": "hsc-houston-property-layer"
+  },
+  "sources": [
+    {
+      "essential": true,
+      "id": "hsc-houston-basemap-layer",
+      "listMode": "hide",
+      "title": "HSC Houston Basemap",
+      "type": "vector-tile",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/VectorTileServer",
+      "visible": true
+    },
+    {
+      "essential": true,
+      "id": "hsc-houston-property-layer",
+      "listMode": "hide",
+      "native": {
+        "elevationInfo": {
+          "mode": "relative-to-ground",
+          "offset": 1
+        },
+        "labelsVisible": false,
+        "legendEnabled": false,
+        "maxScale": 0,
+        "minScale": 100000,
+        "outFields": [
+          "*"
+        ],
+        "popupEnabled": false
+      },
+      "popupComponent": "[EventPopups.CampusBuildingPopupComponent]",
+      "title": "Property",
+      "type": "feature",
+      "url": "https://gis.tamu.edu/arcgis/rest/services/Hosted/HSCH/FeatureServer/2",
+      "visible": true
+    }
+  ],
+  "type": "general-map"
+}

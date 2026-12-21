@@ -5,3 +5,7 @@ node_modules/
 .nx/self-healing
 # Written by Vitest and compared byte for byte (toMatchFileSnapshot): Prettier would rewrite what the spec checks (#2600).
 **/__snapshots__/
+# The same for two snapshots kept outside __snapshots__, because a script and the smoke suite read them where they are.
+# Each is written by its own spec in ts-events-ngx with `nx test ts-events-ngx -u` (#4220).
+test/smoke/aggiemap/declared-layers.generated.json
+scripts/event-map-layers.generated.json

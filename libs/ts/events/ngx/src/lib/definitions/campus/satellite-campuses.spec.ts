@@ -10,6 +10,9 @@ import { HscKingsvilleTs } from './hsc-kingsville.definitions';
 import { HscRoundRockTs } from './hsc-round-rock.definitions';
 import { MaysCityCenterTs } from './mays-city-center.definitions';
 import { McAllenTs } from './mcallen.definitions';
+import { HscHoustonTs } from './hsc-houston.definitions';
+import { MexicoCityTs } from './mexico-city.definitions';
+import { SoltisCenterTs } from './soltis-center.definitions';
 
 /**
  * What each satellite campus map resolves to, kept in a file (#2600). Each is written out in its own file, and lint and
@@ -30,7 +33,10 @@ const CAMPUSES: Record<string, AggiemapCustomMapConfiguration> = {
   'hsc-kingsville': HscKingsvilleTs,
   'hsc-round-rock': HscRoundRockTs,
   'mays-city-center': MaysCityCenterTs,
-  mcallen: McAllenTs
+  mcallen: McAllenTs,
+  'hsc-houston': HscHoustonTs,
+  'mexico-city': MexicoCityTs,
+  'soltis-center': SoltisCenterTs
 };
 
 function resolved(value: unknown): string {

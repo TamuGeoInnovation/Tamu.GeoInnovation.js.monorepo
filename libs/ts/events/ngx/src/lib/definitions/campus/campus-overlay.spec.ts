@@ -8,6 +8,9 @@ import { HscCorpusChristiLayerSources } from './hsc-corpus-christi.definitions';
 import { HscCollegeOfDentistryLayerSources } from './hsc-college-of-dentistry.definitions';
 import { GalvestonLayerSources } from './galveston.definitions';
 import { McAllenLayerSources } from './mcallen.definitions';
+import { HscHoustonLayerSources } from './hsc-houston.definitions';
+import { SoltisCenterLayerSources } from './soltis-center.definitions';
+import { MexicoCityLayerSources } from './mexico-city.definitions';
 
 /**
  * A satellite campus map's click overlay draws no labels (#1283).
@@ -29,7 +32,10 @@ const CAMPUSES = {
   'HSC Corpus Christi': HscCorpusChristiLayerSources,
   'HSC College of Dentistry': HscCollegeOfDentistryLayerSources,
   Galveston: GalvestonLayerSources,
-  McAllen: McAllenLayerSources
+  McAllen: McAllenLayerSources,
+  'HSC Houston': HscHoustonLayerSources,
+  'Soltis Center, Costa Rica': SoltisCenterLayerSources,
+  'Global Engagement, Mexico City': MexicoCityLayerSources
 };
 
 describe('campus click overlays', () => {
