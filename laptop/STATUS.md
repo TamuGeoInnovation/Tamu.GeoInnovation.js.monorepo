@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- b14 (six Dependabot checks): started 4:01 PM CST. Now: PR 4186 (Actions, #4246).
+- b14 (six Dependabot checks): started 4:01 PM CST. Done: PR 4186 (#4246), PR 4185 (#4245). Now: PR 4128 (terser, #4247), started 4:20 PM.
 
 ## Finished
 - **Batch b13 (#4218 College Station in Campus Maps, #4223 Aggieland Saturday 2027)** (report `laptop/reports/2026-12-21-1.md`), 10:10 to 11:50 AM 21 December: **PR 4227 and PR 4235 open, ready**, each after pre-pr-check Exit 0. events.ics rewritten by its snapshot test and still CRLF; #4213 left open. No questions.
