@@ -108,8 +108,8 @@ export const Kickoff150thConfiguration: EventConfiguration = {
   basemap: 'campus-light',
   // #3907: centred on the map's own layers, the parking among them, as production answered them on 28 November 2026,
   // then moved east by half the side panel's width. Centred on the data alone, as before, the parking ran under the
-  // panel on a desktop. The zoom is kept: at 16 (1:4,514) the layers are about 695 by 646 pixels, clear of a desktop's map but
-  // larger than a phone's. `layer-in-view.spec.ts` checks the desktop.
+  // panel on a desktop. The zoom is kept: at 16 (1:4,514) the layers are about 695 by 646 pixels, clear of a desktop's
+  // map but larger than a phone's. `layer-in-view.spec.ts` checks the desktop.
   mapCenter: [-96.33978, 30.61044],
 
   // Announced 30 September: the ceremony moved indoors because of the forecast. The toast carries the
