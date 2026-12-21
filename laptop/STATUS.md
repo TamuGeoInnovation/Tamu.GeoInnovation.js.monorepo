@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- Nothing. Listening.
+- Batch b13 (#4218 College Station in Campus Maps, then #4223 Aggieland Saturday 2027), since 10:10 AM 21 December. Now: b13-1, proving the campus-order spec red.
 
 ## Finished
 - **Batch b12 (the release tier on dev, `51197b688`)** (report `laptop/reports/2026-12-14-2.md`), 4:05 to about 6:10 PM: **failed, 1090 passed, 34 failed, 42 flaky, 2.1 h.** 20 failures are the two production-served `inforUrl` layers (#4178); 14 are maps that never finished drawing, not shown to be #4178; one non-`inforUrl` layer (business-parking `eventUrl/0`) failed to count once. **The trip map's drawing failure did not reproduce.** Nothing tagged. Two questions.
