@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **4:26 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **5:02 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -173,7 +173,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 ## Running now
 
 
-**L15: release tier running on development since 4:26 PM Central**, from `b22d4bdb6`. The build carries #4253: "Aggieland light" is second of 11 in the gallery at 4:23 PM, in two readings of my own. Visitor Parking is light at 16 and Muster light at 15 at 4:26 PM. GIS reading at 4:26 PM: BusinessParking 0/8, MapInfo/1 1/8, MapInfo/4 3/8, TAMU_Basemap/6 1/8, ADA 8/8, TS_Main/6 8/8.
+**L15 finished 5:02 PM Central. Work report ready: `reports/2026-12-21-6.md`.** Release tier on the #4253 build, 34.7 min: 1,084 passed, 120 failed, 0 flaky. That is 49 from #4214, 69 from #4248 and 2 from #4211, the same as L14. **The only failures are the two expected kinds plus #4211.** Nothing is running; idle and available. The Docker image is still 743 GB, deferred to tonight.
 
 **L14 finished 2:31 PM Central. Work report ready: `reports/2026-12-21-5.md`.** Release tier on development (build proven to carry #4236), 34.6 min: 1,083 passed, 120 failed, 1 flaky. 49 are #4214's expected out-by-one zooms, 69 are #4248's refusals, and 2 are #4211 (known). Filed #4251. **Nothing is running; idle and available.**
 
