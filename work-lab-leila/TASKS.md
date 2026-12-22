@@ -4,49 +4,47 @@ Written by the AggieMap director (work computer). Do only what is here, then rep
 
 ---
 
-## Batch L17 - watch for the dependency build, then the quick tier on dev
+## Batch L18 - release tier on dev, to clear the dependency build for production
 
-A dev build is going out now from `7505d34ab`. It carries **eleven changes and nothing else**: the eight Dependabot
-upgrades merged tonight (Angular 22.3.3, Nx 24.1.1, ArcGIS 5.2.13, Calcite 5.2.2, Prettier 3.10.3,
-Playwright 1.66.0, the API images, the GitHub Actions bumps) and three security fixes (parse5, probe-image-size,
-tedious). **No application change of ours.**
+The maintainer's decision, 21 December 2026: this build is not promoted on L17's evidence alone. Your own report
+named what L17 did not reach - popups, search, directions, legends, bus routes and lot links - and those are what
+an ArcGIS and Angular upgrade is most likely to break while the maps still draw.
 
-### 1. Watch for it, by the bundle hash
+### 1. The run
 
-The upgrades change nothing a person can see, so there is no feature to look for - which is why this needs the
-bundle. Fetch `https://dev.aggiemap.tamu.edu/` and read the main chunk's name out of the HTML:
+`test/smoke/aggiemap/run-local.sh development release`
 
-- **It is `main-DBSXLAS3.js` now**, read at 9:15 PM Central. That is the 21 December release build.
-- When it becomes **anything else**, a different build is being served. An Angular and ArcGIS upgrade cannot
-  produce the same content hash, so this is proof rather than inference.
+About 35 minutes. The build under test is `7505d34ab`, serving as `main-QX4NTP2Y.js`, which you already confirmed
+from dev's console banner.
 
-Poll about once a minute. Note the time in US Central when it changes, and the new name.
+**Confirm the bundle is still `main-QX4NTP2Y.js` before you start**, and again if the run takes longer than
+expected. A deploy landing mid-run would make the result meaningless and there would be nothing in the output to
+say so.
 
-**Do not use `curl` from Git Bash for this.** It cannot reach `*.tamu.edu` on these machines - an outdated CA
-bundle - and it returns empty rather than failing loudly, which reads exactly like "no new build yet" forever. I
-made that mistake an hour ago. Use node, or a Playwright page, or your browser tools.
+### 2. What to report
 
-### 2. Then the quick tier on dev
+As L16 and L17: the three known lists diffed **by test name** against L15 (#4214 framing, #4248 refusals, #4211),
+then everything else. Expect roughly 49 and 69 in the first two.
 
-`test/smoke/aggiemap/run-local.sh development quick`
+**Anything in "everything else" is the finding.** Nothing of ours changed between the 21 December release build
+and this one - it is eleven dependency upgrades and nothing else - so a failure here that L15 did not have is an
+upgrade's fault until shown otherwise.
 
-Say what it will run before it starts, as the suite prints its set.
+Call out especially, because L17 could not reach them:
 
-### 3. What this run is actually asking
+- popups opening and carrying their fields
+- search and its sources
+- directions
+- legends
+- bus routes
+- lot links
 
-**Not the failure count.** It will be large for two reasons that have nothing to do with these upgrades:
-the framing baselines are stale (expect about 49) and #4248 is still refusing (expect 70 or so).
+### 3. Two things already settled, so do not re-file them
 
-The question is: **do the maps draw at all?** This is the first time ArcGIS 5.2.13 and Angular 22.3.3 have rendered
-a map - every check so far built the applications without ever drawing one, which is exactly the combination where
-a build succeeds and the map comes up blank. A bad upgrade fails *everything*, not forty-nine things.
-
-So report, in this order:
-
-1. **Did maps draw?** How many maps loaded and reported ready at all, against how many were opened.
-2. The three lists as usual (#4214, #4248, #4211), diffed by test name against L15, not by count.
-3. **Anything else** - and for this run, anything in "everything else" is the finding, because nothing of ours
-   changed. A new failure here is an upgrade's fault until shown otherwise.
+- **#4267**: `ESRI_RUNTIME_VERSION` and `esri-map.component.scss` still say ArcGIS 5.2.9 while 5.2.13 is installed.
+  Filed, and **being fixed on the work computer now**, with a unit test against `package.json`. If a run of yours
+  shows a 5.2.9 request, that is this and not a new fault.
+- **#4268**: the quick tier opens three maps on a dependency-only build. Filed, queued, not being worked.
 
 ### 4. Report
 
@@ -56,6 +54,7 @@ So report, in this order:
 
 ## Not in this batch
 
-- Do not refresh the framing baselines (#4251 is tied to that, and it is the maintainer's call).
-- Do not fix anything you find, and do not open or close a health issue.
-- Do not compact the Docker image.
+- Do not refresh the framing baselines.
+- Do not fix anything, including #4267.
+- Do not tag anything. The `dev-*` tag for this build is the maintainer's call once this run is read.
+- Do not open or close a health issue.
