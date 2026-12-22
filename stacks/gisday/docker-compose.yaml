@@ -41,6 +41,7 @@ services:
       - TYPEORM_LOGGING=${TYPEORM_LOGGING}
       - 'TYPEORM_EXTRA={"options": {"enableArithAbort": true,"trustedConnection": true}}'
       - MAILROOM_URL=${MAILROOM_URL}
+      - MAILROOM_API_KEY=${MAILROOM_API_KEY}
       - MAILROOM_FROM=${MAILROOM_FROM}
       - MAILROOM_TO=${MAILROOM_TO}
       - MAILROOM_BCC=${MAILROOM_BCC}
