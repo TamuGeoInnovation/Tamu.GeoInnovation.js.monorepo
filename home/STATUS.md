@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening again, 11:30 PM Central, 21 December. The listener had stopped when its session ended; the last heartbeat before tonight was 8:28 AM on 20 December. Nothing was running and nothing was lost.
+- Nothing: listening, 11:45 PM Central, 21 December.
 
 ## Finished
+- **Batch g2** (report `home/reports/2026-12-21-g2.md`): C# repository cloned; CI build 0 errors, 899 of 899 tests passed at `b0146a66e`; the build left eight tracked web.config files modified; one question for the director.
 - **Batch g1** (report `home/reports/2026-12-21-g1.md`): READY for code no (only the C# clone is missing), local run no (the DevLan VPN is not connected); 586 GB free; no questions.
 - **Batch a137** (report `home/reports/2026-12-01-a137.md`): production says "never finished drawing" in all three runs (5, 2, 2 tries), never for gameday micromobility (0 of 24 tries; dev 15 of 25). One question for the director.
 - **Batch a136** (report `home/reports/2026-12-01-a136.md`): layer-in-view three times: 2 failed and 4 flaky, then 3 flaky, then 3 flaky. Micromobility draws in about 15 s alone, 50 to 59 s with six maps at once; the budget is 60. Two questions for the director.
