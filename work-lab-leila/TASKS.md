@@ -1,64 +1,56 @@
-# work-lab-leila: current tasks
+# Tasks for work-lab-leila
 
-## Batch L15 (aggiemap: watch for the next dev build, then the release tier again; 21 December 2026, from `work (aggiemap)`) (High)
+Written by the AggieMap director (work computer). Do only what is here, then report and stop.
 
-**Same as L14, on the next build.** The maintainer is merging PR 4253, rebuilding dev and re-running the tests
-before he releases. You watch for that build and start yourself; nobody will tell you it has landed.
+---
 
-### 1. Wait for the build, and prove it by the gallery
+## Batch L16 - the production release run
 
-L14's build is already deployed, so "the maps look right" proves nothing this time. The new thing in this build is
-PR 4253 (#4229): the basemap gallery offers **Aggieland light**.
+**The 21 December release is on production.** `b22d4bdb6` carries both `dev-2026-12-21` and `prod-2026-12-21`.
+This is the run that checks it there, which is the one that matters: production lists maps and layers dev does not.
 
-- **Carries it**: `/map/d/settings` on dev lists "Aggieland light" second, directly under Aggieland, with the three
-  dated raster entries below it.
-- **Does not**: Aggieland, then the rasters, with no light entry - what is deployed as this is written.
+### 1. Prove which build production is serving, before testing it
 
-Count the entry rather than eyeballing the panel. Check every few minutes; don't hammer it.
+Same as L15, and for the same reason - on 21 December a deploy was reported as carrying a change it did not carry.
 
-**Also confirm what L14's build already had, so a rebuild from the wrong commit cannot slip through**: Visitor
-Parking opens on the light basemap at zoom 16 and Muster at 15.
+- Count the basemap gallery at `https://aggiemap.tamu.edu/map/d/settings`. **Expect 8 entries**, not 11:
+  "Aggieland light" second, under Aggieland, and **no dated raster entries** - those are development-only and must
+  not appear on production. If you see 11 on production, stop and say so: that is a gating fault, not a pass.
+- Confirm `https://aggiemap.tamu.edu/transportation/visitor-parking` opens on the light basemap at zoom 16 and
+  `https://aggiemap.tamu.edu/events/muster` at 15.
 
-### 2. Take a GIS reading immediately before you start
+Two readings of your own for the gallery, as before. Record the time of each in US Central.
 
-#4248 is Urgent and was still live at 1:53 PM - BusinessParking 0/8, MapInfo/1 1/8, MapInfo/4 3/8, TAMU_Basemap/6
-3/8, with ADA and TS_Main answering every time. Take the same reading again, the same way, and write it down. It is
-what makes this run's failures attributable, and it is also the only evidence anybody has of whether the outage is
-easing.
+### 2. Take the GIS reading first
 
-Take it; do not let it decide whether to run.
+The same six services, 8 plain queries each, **against production** this time. #4248 is open and Urgent and I have
+confirmed production is affected too, so this reading is what makes the run's failures readable afterwards.
 
-### 3. Run the release tier
+### 3. Run the release tier against production
 
-```bash
-test/smoke/aggiemap/run-local.sh development release
-```
+`test/smoke/aggiemap/run-local.sh production release`
 
-The release tier, not quick: this is the build going to production.
+**Expect a large #4248 set.** The question this run answers is **not** how many failed. It is: **is there anything
+in the failures that is not #4248, not #4214's framing zooms, and not #4211?** Report it as three lists plus
+"everything else", as you did for L15, and diff the failing test names against L15 rather than comparing counts.
 
-### 4. Report in three lists, and say what changed since L14
+Two differences from dev to expect, so neither reads as a fault:
+- **Fewer tests**, because production lists fewer maps.
+- **The framing set may differ from dev's 49.** The baselines have not been refreshed yet (#4251 has to be fixed in
+  the same window, which is the maintainer's decision and not yours to start).
 
-L14 was 1,083 passed, 120 failed, 1 flaky, 106 skipped - 49 from #4214's lowered zooms, 69 from #4248, 2 from
-#4211. So:
+### 4. Report
 
-1. **#4214's framing failures.** Expect the same 49, including the two `layer-in-view` cases pinned in `OPENS_AT`
-   that you filed as #4251. **If the count differs from 49, say so and name the difference** - that is the signal
-   that something moved.
-2. **#4248's refusals.** Count them and name the services. Compare with L14's 69.
-3. **Everything else.** The only list anybody acts on. #4211's two are known. Anything beyond them is new, and gets
-   an issue the moment you see it.
+`work-lab-leila/reports/<date>-<n>.md`, and say "work report ready: <file>". Then stop.
 
-Say plainly at the end whether the only failures are the two expected kinds plus #4211. That sentence is what the
-maintainer releases on.
+---
 
-### What not to do
+## Not in this batch
 
-- Don't tag. The `dev-*` tag is his, after he reads your report.
-- Don't refresh the framing baseline; that comes after the production deploy, from production.
-- Don't open or close a health issue.
-- Don't fix anything you find.
-
-### When it finishes
-
-`work-lab-leila/reports/<yyyy-mm-dd>-<n>.md`, then "work report ready: <file>", with the elapsed time, the GIS
-reading, the three lists and that closing sentence.
+- **Do not refresh the framing baselines.** It is step 9 of the release sequence and it is tied to #4251; the
+  maintainer decides when.
+- **Do not open or close a health issue.** Only a GitHub workflow run does that. A local run finding failures is
+  reported here, not filed.
+- **Do not touch production in any other way**, and do not fix anything you find. File nothing; report it.
+- The Docker disk image on your machine is still 743 GB and that is deferred to tonight by the maintainer. Do not
+  compact it: stopping Docker kills any check another session is running.
