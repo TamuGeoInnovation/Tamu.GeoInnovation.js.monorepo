@@ -1,5 +1,20 @@
 # Home machine: current tasks
 
+## Batch g4 (geoservices: census intersection answer bugs, code only; 22 December 2026, 1:15 AM Central, from `work (geoservices)`) (Medium) - **next**
+
+g3 is done and its PR is the director's. Code only, as in g3: no VPN, no dev databases, nothing against any server. **New rule (the maintainer, 22 Dec, 3A; PROJECTS.md):** push code only as a branch named `listener/g4-<issue>` to `origin` (the C# repository), never to `6.x` and never a pull request. The director proves each one on a local site and opens the PR.
+
+In your clone, `git fetch origin`, and for each issue below a branch `listener/g4-<issue>` from `origin/6.x`:
+
+1. [#1090](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/1090) census intersection 4.01 HTTP `format=json` answers invalid JSON.
+2. [#1102](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/1102) census intersection with no API key answers "Unknown" (-1) instead of APIKeyMissing.
+3. [#1007](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/1007) census intersection 2.96/3.01 SOAP: CensusYear Unknown and Version 4.01; wap.api's copies ignore the request.
+4. [#1010](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/1010) legacy census output: CensusTribalAIANNHNS copies the AIANNHCE code; 4.0x SOAP's flat census fields are always empty.
+
+For each: read the issue and the code it names on `origin/6.x`, make the smallest fix, keep each file's BOM and CRLF, CI's restore and Release build (0 errors) and the characterization tests (899 of 899, plus any test you add). Where a unit test can pin the fix (a JSON body, a status mapping), add it to the characterization test project. Commit (trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`), push the `listener/` branch. If a fix needs a decision (it changes a response's shape clients read), don't make it: write the options in the report.
+
+Report to `home/reports/2026-12-22-g4.md`: per issue, the cause (file and line), the fix, the build and test counts, the branch and commit, and anything you could not settle.
+
 ## Batch g3 (geoservices: fix #1153, System.Text.Json advisories; 22 December 2026, 12:10 AM Central, from `work (geoservices)`) (High) - **next**
 
 Code only: no VPN, no dev databases, nothing against any server. Work in the clone you made in g2 (`/c/TAMU/Tamu.GeoInnovation.CSharp.MonoRepo`).
