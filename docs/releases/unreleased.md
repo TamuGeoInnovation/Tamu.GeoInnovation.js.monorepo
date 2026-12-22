@@ -1,44 +1,57 @@
 # Unreleased
 
-Nothing collated yet. The thirteen AggieMap entries of this cycle moved into
-[21 December 2026](2026-12-21.md); geoservices' collect in [geoservices, unreleased](geoservices-unreleased.md),
+Nothing collated yet. The eleven pull requests of this cycle moved into
+[22 December 2026](2026-12-22.md); geoservices' collect in [geoservices, unreleased](geoservices-unreleased.md),
 and GIS Day's in [GIS Day, unreleased](gisday-unreleased.md).
 
-**The latest release notes are [21 December 2026](2026-12-21.md)**, built from `b22d4bdb6` and carrying twenty-one
-pull requests - thirteen visible changes, nine of them the items the team brought to the meeting on 18 December.
-Before that: [15 December 2026](2026-12-15.md) from `51197b688`, nine pull requests;
+**The latest release notes are [22 December 2026](2026-12-22.md)**, built from `31609eef9` and carrying eleven pull
+requests - the previous release's notes, nine Dependabot groups and one internal fix, **none of them visible to a
+visitor**. Before that: [21 December 2026](2026-12-21.md) from `b22d4bdb6`, twenty-one pull requests, thirteen
+visible changes, nine of them the items the team brought to the meeting on 18 December;
+[15 December 2026](2026-12-15.md) from `51197b688`, nine pull requests;
 [8 December 2026](2026-12-08.md) from `768913bd1`, the three faults Transportation Services raised on 7 December;
 and [7 December 2026](2026-12-07.md) from `af397cf6d`, 333 pull requests over two cycles.
 
 **Open after this release, and worth knowing before the next one:**
 
+- **The GIS servers are refusing queries** ([#4248](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4248), Urgent). **Not ours, and it is a production fault, not a dev
+  one**: the three servers are production's and the dev host reads production for all three. It has eased a great deal
+  since 21 December - a reading on 22 December at 10:45 AM Central had Business Spaces answering 7 of 8, Restrooms 6
+  of 8, Emergency Phones 7 of 8 and the campus basemap 8 of 8, against most of them refusing nearly everything the day
+  before - but it has not gone, and **Accessible Building Entrances is now the worst of them at 4 of 8**, having been
+  unaffected on 21 December. That one has a named cause: its metadata answers 10 of 10, its count query 5 of 10
+  **strictly alternating**, and its paginated query fails with `Pagination is not supported.`, which reads as
+  round-robin across two instances where only one supports pagination. A visitor on production looking for an
+  accessible entrance has roughly an even chance of the layer drawing nothing. **The GIS team were told on 22 December
+  2026**, in one message covering this and [#4270](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4270), with every service URL, the
+  readings above and the pagination finding. Nothing further is ours until they answer.
 - **The framing baselines have to be refreshed**, because the parking and event maps now open one zoom step lower
-  ([#4214](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4214)). 47 framing routes
-  fail until that is done. **[#4251](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4251)
-  must be fixed in the same window**: two `layer-in-view` cases have their zooms pinned in the suite rather than
-  read from the baseline, so a refresh alone leaves them failing and they then read as a regression.
-- **The GIS servers are refusing most queries**
-  ([#4248](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4248), Urgent). Not ours, not
-  easing, and it accounts for about 69 failures in every smoke run. **The GIS team have not been told yet.**
-- **Mexico City's buildings have no name to show**
-  ([#4225](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4225)), with the GIS team. The
-  map shipped that way deliberately.
-- **Eight Dependabot pull requests are checked, clean and held** until this release is on production
-  ([#4240](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4240) to
-  [#4247](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4247)), so that a release run's
-  failures stay attributable to this release's own changes. **[#4247](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4247)
-  merges first**: it is a security update, not a version update. Five security alerts are open and only that one has
-  a pull request ([#4255](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4255)).
-- **The building directory's rows are not covered by any check**
-  ([#4222](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4222) shipped with unit tests
-  only). `/directory` is opened by one spec, to check a page view was recorded, and nothing asserts what it lists.
-- **The #1828 notice-panel check is flaky**
-  ([#4256](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4256)) on both Playwright
-  versions, so it is ours rather than the upgrade's. It does not currently fail a release run.
-- **Popups on Aggieland Saturday are slow on the first click**
-  ([#4252](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4252)), seven seconds then
-  nearly instant, intermittent. Measured on a warm page with no network requests at all on the click, so it is not a
-  server round trip; the two remaining candidates are in the issue.
+  ([#4214](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4214)). 47 framing routes fail until that is done. **[#4251](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4251) must be fixed in the same window**: two
+  `layer-in-view` cases have their zooms pinned in the suite rather than read from the baseline, so a refresh alone
+  leaves them failing and they then read as a regression.
+- **The build-banner allowance for production is stale and now fails** ([#4264](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4264)). Production prints a real commit
+  where the allowance still expects a placeholder, so the check that was meant to tolerate the old behaviour now
+  fails on the new one. It will fail the nightly run until it is removed.
+- **The development routing server refused about half its requests** on the evening of 21 December, in every travel
+  mode, while production's answered every one of the same trip ([#4270](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4270)). It recovered on its own by the morning
+  of 22 December, so nothing is being asked of the GIS team about it beyond a note in the same message.
+- **Mexico City's buildings have no name to show** ([#4225](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4225)), with the GIS team. The map shipped that way
+  deliberately.
+- **A dependency-only build makes the quick tier open three maps, not every map** ([#4268](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4268)). `package.json` and
+  `package-lock.json` map to no map, so a lock-only change is covered by quick's core and three routes. Filed, not
+  started; it is why this release took the release tier.
+- **The building directory's rows are not covered by any check** ([#4222](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4222) shipped with unit tests only).
+  `/directory` is opened by one spec, to check a page view was recorded, and nothing asserts what it lists.
+- **The #1828 notice-panel check is flaky** ([#4256](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4256)) on both Playwright versions, so it is ours rather than the
+  upgrade's. It does not currently fail a release run.
+- **Popups on Aggieland Saturday are slow on the first click** ([#4252](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4252)), seven seconds then nearly instant,
+  intermittent. Measured on a warm page with no network requests at all on the click, so it is not a server round
+  trip; the two remaining candidates are in the issue.
+- **The basemap picker shows Aggieland light with Aggieland's thumbnail** ([#4262](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4262)).
+- **Four Dependabot security alerts have no pull request** ([#4255](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4255)). That issue needs correcting: security
+  updates are **not** switched off, as it supposed - the security group arrived on its own and merged in this
+  release. Of the alerts open on 22 December it covered three; `minimatch` twice and `css-what` still have none,
+  which reads as no applicable fix rather than a disabled setting.
 
 **This file is AggieMap's.** GIS Day is released on its own path and its changes collect in
 [GIS Day, unreleased](gisday-unreleased.md), not here. See [Releasing GIS Day](README.md#releasing-gis-day).
@@ -63,7 +76,8 @@ Nothing yet.
 pull request with a visible result adds its own row; at release, the rows move into the dated notes as what was
 tested, and this table empties.
 
-**Nothing waiting:** the rows moved into the [21 December notes](2026-12-21.md).
+**Nothing waiting:** the 22 December release carried no visible change, so no rows moved into
+[its notes](2026-12-22.md) and none are outstanding.
 
 ---
 
