@@ -14,10 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 12:09 AM Central, 22 December. g3's branch is committed in home's clone and waits for the maintainer's go-ahead to push.
+- Nothing: listening, 12:09 AM Central, 22 December.
 
 ## Finished
-- **Batch g3** (report `home/reports/2026-12-22-g3.md`): `fix-system-text-json-1153` at `b962ecbd8`, 0 errors, 899 of 899 passed, NU1903 gone; NOT pushed yet.
+- **Batch g3** (report `home/reports/2026-12-22-g3.md`): `fix-system-text-json-1153` at `b962ecbd8`, 0 errors, 899 of 899 passed, NU1903 gone; pushed on the maintainer's go-ahead.
 - **Batch g2** (report `home/reports/2026-12-21-g2.md`): C# repository cloned; CI build 0 errors, 899 of 899 tests passed at `b0146a66e`; the build left eight tracked web.config files modified; one question for the director.
 - **Batch g1** (report `home/reports/2026-12-21-g1.md`): READY for code no (only the C# clone is missing), local run no (the DevLan VPN is not connected); 586 GB free; no questions.
 - **Batch a137** (report `home/reports/2026-12-01-a137.md`): production says "never finished drawing" in all three runs (5, 2, 2 tries), never for gameday micromobility (0 of 24 tries; dev 15 of 25). One question for the director.
