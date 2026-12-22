@@ -33,7 +33,7 @@ from any director. It was set up by batch 1; see `laptop/reports/2026-11-23-1.md
 - **It is a laptop, and it sleeps.** It slept from about 3:26 PM to 4:30 PM Central on 23 November, with everything frozen. That includes the watcher, so the heartbeat lapsed for 78 minutes. The app's keep-awake setting prevents idle sleep only; a closed lid still sleeps. **A heartbeat that is late here usually means asleep, not stuck.** Do not give it a long measurement whose loss would cost something.
 
 ## Running now
-- Nothing. Listening.
+11:24 PM 21 December: g1 (geoservices) - running the read-only C# readiness check
 
 ## Finished
 - **Batch b14 (six Dependabot pull requests)** (report `laptop/reports/2026-12-21-2.md`), 4:01 to 6:50 PM 21 December: **all six checked, each result on its issue**; none merged. 4128 is a security update (decided: merges first). 4186's test-reporter can only be proven after merge. A notice-panel smoke test is flaky on both Playwright versions. One question.
