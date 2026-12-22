@@ -1,5 +1,17 @@
 # Home machine: current tasks
 
+## Batch g3 (geoservices: fix #1153, System.Text.Json advisories; 22 December 2026, 12:10 AM Central, from `work (geoservices)`) (High) - **next**
+
+Code only: no VPN, no dev databases, nothing against any server. Work in the clone you made in g2 (`/c/TAMU/Tamu.GeoInnovation.CSharp.MonoRepo`).
+
+1. `git restore` the eight web.config files from g2 (answered: A), `git fetch origin`, and branch `fix-system-text-json-1153` from `origin/6.x`.
+2. Find the first System.Text.Json release above 10.0.12 that fixes both advisories (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89) and is at least 7 days old. If none is, stop and report.
+3. Update it with the repository's own script: `python _RepoConfig/Packages/update_package.py --help` first, then for the four `packages.config` files that pin it (Common.Data.Databases.Panels, and the three wap.api sites). Update its own dependencies only where NuGet requires it; list every package that moved. Binding redirects in each site's web.config to the new assembly version. Keep each file's BOM and CRLF.
+4. CI's restore and Release build (0 errors, and NU1903 gone from restore's output), then the characterization tests (899 of 899). Check each of the three API sites' `bin` holds the new `System.Text.Json.dll` (#727 was it missing there).
+5. Commit (trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`) and push the branch to `origin` (TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo). Do not open a PR; the director opens it.
+
+Report to `home/reports/2026-12-22-g3.md`: the version chosen and its date, every package that moved, restore warnings before and after, build and test counts, the bin check, the branch and commit.
+
 ## Batch g2 (geoservices: clone the C# repository and prove home builds it; 21 December 2026, 11:35 PM Central, from `work (geoservices)`) (Medium)
 
 g1 said home has everything but the clone. This makes it ready for code. **No administrator steps, no installs, nothing
