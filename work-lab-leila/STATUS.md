@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **9:22 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **9:30 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L17 running since 9:22 PM Central.** The dependency build is on dev: `main-QX4NTP2Y.js`, first read 9:20 PM, and the banner names `7505d34ab`. Running `run-local.sh development quick` from `C:/TAMU/wt-l13-smoke` at that commit.
+**L17 finished 9:30 PM Central. Work report ready: `reports/2026-12-21-8.md`.** The dependency build (`7505d34ab`) on dev: **82 of 82 maps opened, ready and painted.** Quick tier: 171 passed, 5 failed, none new against L15. One incomplete upgrade: the ArcGIS stylesheet and version constant still say 5.2.9; harmless today. Nothing is running; idle and available.
 
 **L16 finished 8:25 PM Central. Work report ready: `reports/2026-12-21-7.md`.** Release tier on production, 35.9 min: 1,064 passed, 141 failed, 1 flaky. 49 from #4214, 80 from #4248, 2 from #4211, 10 other (9 maps recentred on purpose, 1 stale build-banner allowance). No fault in the release. **#4248 is worse on production: Motorcycle Parking draws nothing.** Nothing is running; idle and available.
 
