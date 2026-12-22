@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **11:57 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **1:25 AM Central, 22 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L19 is waiting for a deployment, not for a build (11:57 PM Central, 21 December 2026).** `31609eef9` built successfully by 10:37 PM Central (build 20261221.36), but dev still serves `main-QX4NTP2Y.js` and its banner names `7505d34ab`. The build before it reached dev within about 5 minutes of finishing, so the deploy step has probably not been started or approved, or it failed; I can't see which from here. The watch is still running, and the release tier starts when the build lands. **g1 done meanwhile: READY for code no, local run no**, `reports/2026-12-21-g1.md`.
+**L19 is waiting for a deployment, not for a build (last read 1:25 AM Central, 22 December: still not deployed; watching for up to 10 more hours).** `31609eef9` built successfully by 10:37 PM Central (build 20261221.36), but dev still serves `main-QX4NTP2Y.js` and its banner names `7505d34ab`. The build before it reached dev within about 5 minutes of finishing, so the deploy step has probably not been started or approved, or it failed; I can't see which from here. The watch is still running, and the release tier starts when the build lands. **g1 done meanwhile: READY for code no, local run no**, `reports/2026-12-21-g1.md`.
 
 **L18 finished; it was complete before the stop arrived. Report: `reports/2026-12-21-9.md`.** 1,080 passed, 122 failed, 2 flaky. Nothing traced to the upgrades; new fault: dev's routing server refuses about half its requests. **L19 running: watching dev for `31609eef9`**, then the release tier.
 
