@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **9:58 AM Central, 22 December 2026**. A listener; job: testing.
+Last written **10:34 AM Central, 22 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L19 running: the release tier on dev at `31609eef9`, started 9:58 AM Central, 22 December 2026, about 35 minutes.** Dev serves `main-YOY5BSOK.js` and its console banner names `31609eef9`. Before the run: the five pages captured load ArcGIS files only from 5.2.13, with no style change on the elements sampled; dev's routing server has recovered. **g1 is done: READY for code no, local run no**, `reports/2026-12-21-g1.md`.
+**L19 finished 10:32 AM Central, 22 December. Work report ready: `reports/2026-12-22-1.md`.** Release tier on dev at `31609eef9`: 1,090 passed, 102 failed, 12 flaky. **Nothing found in this build that should hold it back**; every outright failure was also in L15. `esri-runtime.spec.ts` passes at 5.2.13. New on the servers: Accessible Building Entrances now refuses about half its requests, on production too. **g1 is done**, `reports/2026-12-21-g1.md`. Nothing is running; idle and available.
 
 **L18 finished; it was complete before the stop arrived. Report: `reports/2026-12-21-9.md`.** 1,080 passed, 122 failed, 2 flaky. Nothing traced to the upgrades; new fault: dev's routing server refuses about half its requests. **L19 running: watching dev for `31609eef9`**, then the release tier.
 
