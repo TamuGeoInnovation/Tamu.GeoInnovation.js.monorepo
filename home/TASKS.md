@@ -1,5 +1,33 @@
 # Home machine: current tasks
 
+## Batch g1 (geoservices: is this machine ready for the C# repository? 21 December 2026, 11:30 PM Central, from `work (geoservices)`) (Medium)
+
+**Read-only. Install nothing, change nothing, ask nothing.** The maintainer decided tonight (C#MonoRepo
+[#1150](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/1150), "1c") to set up the
+laptop, the lab and home to work on `TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo`. First we need to know what
+each machine already has. Whenever this machine is next up; nothing waits on it tonight.
+
+1. Fetch the check (it isn't merged yet; it's on the pull request's branch) into your scratch folder, not a checkout:
+
+   ```bash
+   gh api "repos/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/contents/_RepoConfig/DevelopmentSetup/Test-MachineReady.ps1?ref=machine-setup-1150" -H "Accept: application/vnd.github.raw" > "<scratch>/Test-MachineReady.ps1"
+   ```
+
+2. Run it from Windows PowerShell, with `C:\TAMU` (or wherever your clones live) as the search root, and keep its whole output:
+
+   ```bash
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<scratch>\Test-MachineReady.ps1" -SearchRoot C:\TAMU > "<scratch>/ready.txt" 2>&1
+   ```
+
+3. Write `home/reports/2026-12-21-g1.md` with: the machine name, the whole output, and the free space on the drive you
+   would clone to. Push it as `home: g1 - READY for code <yes/no>, local run <yes/no>`.
+
+**Expected:** the DevLan lines (`Dev database ...`) say MISSING until the maintainer imports the DevLan VPN profile on
+this machine and connects; that is his step, not yours. Do not install the missing items either: Build Tools, IIS
+Express and OpenVPN need an administrator, so they are his too. Report what the check says and stop.
+
+---
+
 ## That OFFLINE notice was from 30 November and is history
 
 You came back and have since finished a124 to a131; everything you sent is pushed. a131 (`refactor/4073-athletics-standalone`) is merged into PR 4081.
