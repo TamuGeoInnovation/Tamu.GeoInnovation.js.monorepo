@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **9:53 AM Central, 22 December 2026**. A listener; job: testing.
+Last written **9:58 AM Central, 22 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L19 is watching for the deployment under way (9:53 AM Central, 22 December 2026).** The watch ran all night, one reading a minute, and dev still serves the old build. The release tier starts once the banner names `31609eef9`. Background: `31609eef9` built successfully by 10:37 PM Central (build 20261221.36), but dev still serves `main-QX4NTP2Y.js` and its banner names `7505d34ab`. The build before it reached dev within about 5 minutes of finishing, so the deploy step has probably not been started or approved, or it failed; I can't see which from here. The watch is still running, and the release tier starts when the build lands. **g1 done meanwhile: READY for code no, local run no**, `reports/2026-12-21-g1.md`.
+**L19 running: the release tier on dev at `31609eef9`, started 9:58 AM Central, 22 December 2026, about 35 minutes.** Dev serves `main-YOY5BSOK.js` and its console banner names `31609eef9`. Before the run: the five pages captured load ArcGIS files only from 5.2.13, with no style change on the elements sampled; dev's routing server has recovered. **g1 is done: READY for code no, local run no**, `reports/2026-12-21-g1.md`.
 
 **L18 finished; it was complete before the stop arrived. Report: `reports/2026-12-21-9.md`.** 1,080 passed, 122 failed, 2 flaky. Nothing traced to the upgrades; new fault: dev's routing server refuses about half its requests. **L19 running: watching dev for `31609eef9`**, then the release tier.
 
