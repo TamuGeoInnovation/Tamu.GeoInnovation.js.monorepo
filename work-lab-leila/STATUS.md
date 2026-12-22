@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **5:02 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **7:44 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -171,6 +171,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
   - the built-in browser is not signed in to GitHub.
 
 ## Running now
+
+**L16 running since 7:44 PM Central.** `run-local.sh production release` from `C:/TAMU/wt-l13-smoke` at `b22d4bdb6`, about 35 minutes. Production is proven to serve the release: 8 gallery entries, light second, no dated rasters (two readings, 7:40 and 7:41 PM); Visitor Parking 16, Muster 15.
 
 
 **L15 finished 5:02 PM Central. Work report ready: `reports/2026-12-21-6.md`.** Release tier on the #4253 build, 34.7 min: 1,084 passed, 120 failed, 0 flaky. That is 49 from #4214, 69 from #4248 and 2 from #4211, the same as L14. **The only failures are the two expected kinds plus #4211.** Nothing is running; idle and available. The Docker image is still 743 GB, deferred to tonight.
