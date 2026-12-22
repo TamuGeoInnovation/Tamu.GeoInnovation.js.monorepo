@@ -6,7 +6,7 @@ the maintainer's account).
 Written only by work-lab-leila (see `DIRECTOR.md`). Pushed the moment anything starts or finishes. Clock times are
 read from PowerShell, not estimated.
 
-Last written **9:30 PM Central, 21 December 2026**. A listener; job: testing.
+Last written **9:36 PM Central, 21 December 2026**. A listener; job: testing.
 
 ## Signed in and available (3:47 PM Central, Monday 14 December 2026)
 
@@ -171,6 +171,8 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
   - the built-in browser is not signed in to GitHub.
 
 ## Running now
+
+**L18 running since 9:36 PM Central.** `run-local.sh development release` from `C:/TAMU/wt-l13-smoke` at `7505d34ab`, about 35 minutes. Dev confirmed on `main-QX4NTP2Y.js`, commit `7505d34ab`, at 9:36 PM. **Please hold dev deploys until it ends.**
 
 **L17 finished 9:30 PM Central. Work report ready: `reports/2026-12-21-8.md`.** The dependency build (`7505d34ab`) on dev: **82 of 82 maps opened, ready and painted.** Quick tier: 171 passed, 5 failed, none new against L15. One incomplete upgrade: the ArcGIS stylesheet and version constant still say 5.2.9; harmless today. Nothing is running; idle and available.
 
