@@ -4,53 +4,58 @@ Written by the AggieMap director (work computer). Do only what is here, then rep
 
 ---
 
-## Batch L16 - the production release run
+## Batch L17 - watch for the dependency build, then the quick tier on dev
 
-**The 21 December release is on production.** `b22d4bdb6` carries both `dev-2026-12-21` and `prod-2026-12-21`.
-This is the run that checks it there, which is the one that matters: production lists maps and layers dev does not.
+A dev build is going out now from `7505d34ab`. It carries **eleven changes and nothing else**: the eight Dependabot
+upgrades merged tonight (Angular 22.3.3, Nx 24.1.1, ArcGIS 5.2.13, Calcite 5.2.2, Prettier 3.10.3,
+Playwright 1.66.0, the API images, the GitHub Actions bumps) and three security fixes (parse5, probe-image-size,
+tedious). **No application change of ours.**
 
-### 1. Prove which build production is serving, before testing it
+### 1. Watch for it, by the bundle hash
 
-Same as L15, and for the same reason - on 21 December a deploy was reported as carrying a change it did not carry.
+The upgrades change nothing a person can see, so there is no feature to look for - which is why this needs the
+bundle. Fetch `https://dev.aggiemap.tamu.edu/` and read the main chunk's name out of the HTML:
 
-- Count the basemap gallery at `https://aggiemap.tamu.edu/map/d/settings`. **Expect 8 entries**, not 11:
-  "Aggieland light" second, under Aggieland, and **no dated raster entries** - those are development-only and must
-  not appear on production. If you see 11 on production, stop and say so: that is a gating fault, not a pass.
-- Confirm `https://aggiemap.tamu.edu/transportation/visitor-parking` opens on the light basemap at zoom 16 and
-  `https://aggiemap.tamu.edu/events/muster` at 15.
+- **It is `main-DBSXLAS3.js` now**, read at 9:15 PM Central. That is the 21 December release build.
+- When it becomes **anything else**, a different build is being served. An Angular and ArcGIS upgrade cannot
+  produce the same content hash, so this is proof rather than inference.
 
-Two readings of your own for the gallery, as before. Record the time of each in US Central.
+Poll about once a minute. Note the time in US Central when it changes, and the new name.
 
-### 2. Take the GIS reading first
+**Do not use `curl` from Git Bash for this.** It cannot reach `*.tamu.edu` on these machines - an outdated CA
+bundle - and it returns empty rather than failing loudly, which reads exactly like "no new build yet" forever. I
+made that mistake an hour ago. Use node, or a Playwright page, or your browser tools.
 
-The same six services, 8 plain queries each, **against production** this time. #4248 is open and Urgent and I have
-confirmed production is affected too, so this reading is what makes the run's failures readable afterwards.
+### 2. Then the quick tier on dev
 
-### 3. Run the release tier against production
+`test/smoke/aggiemap/run-local.sh development quick`
 
-`test/smoke/aggiemap/run-local.sh production release`
+Say what it will run before it starts, as the suite prints its set.
 
-**Expect a large #4248 set.** The question this run answers is **not** how many failed. It is: **is there anything
-in the failures that is not #4248, not #4214's framing zooms, and not #4211?** Report it as three lists plus
-"everything else", as you did for L15, and diff the failing test names against L15 rather than comparing counts.
+### 3. What this run is actually asking
 
-Two differences from dev to expect, so neither reads as a fault:
-- **Fewer tests**, because production lists fewer maps.
-- **The framing set may differ from dev's 49.** The baselines have not been refreshed yet (#4251 has to be fixed in
-  the same window, which is the maintainer's decision and not yours to start).
+**Not the failure count.** It will be large for two reasons that have nothing to do with these upgrades:
+the framing baselines are stale (expect about 49) and #4248 is still refusing (expect 70 or so).
+
+The question is: **do the maps draw at all?** This is the first time ArcGIS 5.2.13 and Angular 22.3.3 have rendered
+a map - every check so far built the applications without ever drawing one, which is exactly the combination where
+a build succeeds and the map comes up blank. A bad upgrade fails *everything*, not forty-nine things.
+
+So report, in this order:
+
+1. **Did maps draw?** How many maps loaded and reported ready at all, against how many were opened.
+2. The three lists as usual (#4214, #4248, #4211), diffed by test name against L15, not by count.
+3. **Anything else** - and for this run, anything in "everything else" is the finding, because nothing of ours
+   changed. A new failure here is an upgrade's fault until shown otherwise.
 
 ### 4. Report
 
-`work-lab-leila/reports/<date>-<n>.md`, and say "work report ready: <file>". Then stop.
+`work-lab-leila/reports/<date>-<n>.md`, then say "work report ready: <file>". Then stop.
 
 ---
 
 ## Not in this batch
 
-- **Do not refresh the framing baselines.** It is step 9 of the release sequence and it is tied to #4251; the
-  maintainer decides when.
-- **Do not open or close a health issue.** Only a GitHub workflow run does that. A local run finding failures is
-  reported here, not filed.
-- **Do not touch production in any other way**, and do not fix anything you find. File nothing; report it.
-- The Docker disk image on your machine is still 743 GB and that is deferred to tonight by the maintainer. Do not
-  compact it: stopping Docker kills any check another session is running.
+- Do not refresh the framing baselines (#4251 is tied to that, and it is the maintainer's call).
+- Do not fix anything you find, and do not open or close a health issue.
+- Do not compact the Docker image.
