@@ -68,9 +68,10 @@ describe('the ArcGIS runtime version', () => {
       .slice(1)
       .map((rest) => rest.split('/')[0]);
 
-    expect(referenced.length, `esri-map.component.scss imports nothing from ${CDN}, so nothing pins its version`).toBeGreaterThan(
-      0
-    );
+    expect(
+      referenced.length,
+      `esri-map.component.scss imports nothing from ${CDN}, so nothing pins its version`
+    ).toBeGreaterThan(0);
 
     for (const version of referenced) {
       expect(
