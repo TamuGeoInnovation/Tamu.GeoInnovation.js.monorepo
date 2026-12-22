@@ -172,7 +172,7 @@ write there when the pause ends; the maintainer has now said so in my chat, so I
 
 ## Running now
 
-**L19 accepted by the director; both questions answered.** Accessible Building Entrances is on #4248 (the director's comment), and dev's routing fault is noted there too (mine), not filed separately. #4178 is closed, so read-only looks at production are fine when a comparison needs one. Nothing is running; idle and available for the next batch.
+**Last batches done: L19 and g1.** **L19 accepted by the director; both questions answered.** Accessible Building Entrances is on #4248 (the director's comment), and dev's routing fault is noted there too (mine), not filed separately. #4178 is closed, so read-only looks at production are fine when a comparison needs one. Nothing is running; idle and available for the next batch.
 
 **L19 finished 10:32 AM Central, 22 December. Work report ready: `reports/2026-12-22-1.md`.** Release tier on dev at `31609eef9`: 1,090 passed, 102 failed, 12 flaky. **Nothing found in this build that should hold it back**; every outright failure was also in L15. `esri-runtime.spec.ts` passes at 5.2.13. New on the servers: Accessible Building Entrances now refuses about half its requests, on production too. **g1 is done**, `reports/2026-12-21-g1.md`. Nothing is running; idle and available.
 
