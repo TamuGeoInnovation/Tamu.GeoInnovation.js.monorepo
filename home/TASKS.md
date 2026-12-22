@@ -1,5 +1,37 @@
 # Home machine: current tasks
 
+## Batch g2 (geoservices: clone the C# repository and prove home builds it; 21 December 2026, 11:35 PM Central, from `work (geoservices)`) (Medium)
+
+g1 said home has everything but the clone. This makes it ready for code. **No administrator steps, no installs, nothing
+pushed to the C# repository.**
+
+1. Clone with `origin` = TamuGeoInnovation (about 11 GB; say how long it took):
+
+   ```bash
+   git clone git@github.com:TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo.git /c/TAMU/Tamu.GeoInnovation.CSharp.MonoRepo
+   cd /c/TAMU/Tamu.GeoInnovation.CSharp.MonoRepo && git switch 6.x
+   ```
+
+2. Build what CI builds, as its `CLAUDE.md` says under "Build what CI builds before pushing", with MSBuild from the
+   Visual Studio 2022 install g1 found (`MSBuild\Current\Bin\MSBuild.exe`), from Windows PowerShell, output to a file:
+
+   ```
+   MSBuild.exe _RepoConfig\SolutionFiles\Dev\Tamu.GeoInnovation.websites.waps.dev.sln -t:Restore -p:RestorePackagesConfig=true
+   MSBuild.exe _RepoConfig\SolutionFiles\Dev\Tamu.GeoInnovation.websites.waps.dev.sln -p:Configuration=Release "-p:Platform=Any CPU" -m -p:DeployOnBuild=true -p:WebPublishMethod=Package -p:PackageAsSingleFile=true -p:SkipInvalidConfigurations=true -p:PackageLocation=<scratch>\pkg
+   ```
+
+   It must end with **0 Error(s)**. Report the error and warning counts and the elapsed time.
+
+3. Run the characterization tests: build `Geocoding.Characterization/src/Test` in Debug (pass
+   `-p:SolutionDir=<clone>\_RepoConfig\SolutionFiles\Dev\`), then `vstest.console.exe` on
+   `Geocoding.Characterization\src\Test\bin\Debug\net48\Geocoding.Characterization.Test.dll`. On the work computer
+   at 6.x `1c6265e53` this gives **899 of 899 passed**; report your count and the commit you ran.
+
+4. Report in `home/reports/2026-12-21-g2.md` and push `home: g2 - <build 0 errors / N errors>, <tests passed/total>`.
+   If a step fails, report the first error in full and stop: do not change anything to make it pass.
+
+---
+
 ## Batch g1 (geoservices: is this machine ready for the C# repository? 21 December 2026, 11:30 PM Central, from `work (geoservices)`) (Medium)
 
 **Read-only. Install nothing, change nothing, ask nothing.** The maintainer decided tonight (C#MonoRepo
