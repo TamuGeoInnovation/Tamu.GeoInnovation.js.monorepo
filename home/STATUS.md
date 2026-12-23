@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 12:49 AM Central, 22 December.
+- Nothing: listening, 1:37 AM Central, 23 December.
 
 ## Finished
+- **Batch g5** (`home/reports/2026-12-23-g5.md`): verdicts only; findings posted on the ten private issues; new issue #1244. g4's four branches were pushed on the maintainer's go-ahead.
 - **Batch g4** (report `home/reports/2026-12-22-g4.md`): four branches `listener/g4-1090`, `-1102`, `-1007`, `-1010`, each 0 errors and all tests passed (914 of 914 merged); committed, not pushed until the maintainer says; four questions for the director.
 - **Batch g3** (report `home/reports/2026-12-22-g3.md`): `fix-system-text-json-1153` at `b962ecbd8`, 0 errors, 899 of 899 passed, NU1903 gone; pushed on the maintainer's go-ahead.
 - **Batch g2** (report `home/reports/2026-12-21-g2.md`): C# repository cloned; CI build 0 errors, 899 of 899 tests passed at `b0146a66e`; the build left eight tracked web.config files modified; one question for the director.
