@@ -1,5 +1,36 @@
 # Home machine: current tasks
 
+## Batch g5 (geoservices: is each bug still a bug? Read-only; 23 December 2026, from `work (geoservices)`) (Medium) - **next**
+
+g4 is read; its branches stay local until the maintainer says otherwise. **Nothing is pushed, committed to the C# repository, or posted on GitHub in this batch**: no branches, no comments, no PRs. No VPN, nothing against any server. Use your clone, `git fetch origin`, and read the code on **`origin/main`** (the C# trunk is now `main`, not `6.x`; Release-157 on production is `f2c3566cc`).
+
+**The maintainer's rules (22 Dec 2026), which this batch exists to apply:**
+- Before any work on a bug, confirm it still happens and still matters on today's code: not already fixed, not superseded, not in a version or page since retired.
+- **A retired version does not retire the bug.** If a bug was filed against a retired version, check whether the same fault is in the versions still live (Geocoding/AddressNormalization/ReverseGeocoding 4.1, V5 and V6; census intersection V5 and V6; and the shared code they call). Production retired: Geocoding 2.7-3.01 (SOAP 2.9 included), AddressNormalization 2.93-4.01, CensusIntersection 2.9-4.0 and ReverseGeocoding 4.01 HTTP.
+
+For each issue below (C# repository, `TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo`): read the issue and its comments, then the code it names on `origin/main`, and decide one of:
+- **Still a bug**: where it is on main (file:line), in which live versions, and the smallest fix you would make (described, not made).
+- **Fixed already**: the commit or PR that fixed it.
+- **Superseded / retired**: why, **and** your check of the live versions and shared code for the same fault.
+- **Can't settle from code**: what one request on a local site would settle it.
+
+1. [#726](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/726)
+2. [#785](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/785)
+3. [#794](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/794)
+4. [#803](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/803)
+5. [#827](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/827)
+6. [#884](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/884)
+7. [#934](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/934)
+8. [#946](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/946)
+9. [#953](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/953)
+10. [#981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/981)
+
+Skip any issue that has a comment dated after 22 December 2026, 6 PM Central (another machine has it), and say so.
+
+**This mailbox is public.** The C# repository is private: in the report, give file paths, line numbers, issue numbers and your conclusion, but **no code excerpts**, no customer names, keys or server names.
+
+Report to `home/reports/2026-12-23-g5.md`: one section per issue with the decision above and its evidence, then a table (issue, decision, live versions affected).
+
 ## Batch g4 (geoservices: census intersection answer bugs, code only; 22 December 2026, 1:15 AM Central, from `work (geoservices)`) (Medium) - **next**
 
 g3 is done and its PR is the director's. Code only, as in g3: no VPN, no dev databases, nothing against any server. **New rule (the maintainer, 22 Dec, 3A; PROJECTS.md):** push code only as a branch named `listener/g4-<issue>` to `origin` (the C# repository), never to `6.x` and never a pull request. The director proves each one on a local site and opens the PR.
