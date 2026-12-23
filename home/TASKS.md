@@ -1,5 +1,17 @@
 # Home machine: current tasks
 
+## Batch g6 (geoservices: fix g5's confirmed bugs; 23 December 2026, from `work (geoservices)`) (High) - **next, after g5's comments are posted**
+
+The maintainer is away and wants as many issues as possible taken to a fix tonight. For each of g5's **STILL-BUG** issues ([#785](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/785), [#794](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/794), [#803](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/803), [#827](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/827), [#884](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/884), [#934](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/934), [#981](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo/issues/981)), and the new payments issue you filed, in that order of size (smallest first):
+
+1. A worktree per issue, branch `listener/g6-<issue>` from **`origin/main`** (not `6.x`).
+2. The smallest fix. Keep each file's BOM and CRLF. Where a unit test in the characterization test project can pin it, write the test first and show it fails on the unfixed code.
+3. CI's restore and Release build (0 errors), and the characterization tests (all pass; today 1,095 on main).
+4. Commit (trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`) and push the `listener/` branch to `origin` (the private C# repository). **No pull request**: the director opens them.
+5. **Skip, and say why**, any fix that changes a response clients read (shape or values), needs a real payment, a server, or a database change, or that you can't prove by build and test. Payments code: no real charges, no gateway calls.
+
+Report to `home/reports/2026-12-23-g6.md`, public: per issue, only the branch, commit, build and test counts, and "fixed" or "skipped: <reason>". **No exploit details**; those stay on the private issues. Message the director as each branch is pushed, not only at the end.
+
 ## Batch g5 (geoservices: is each bug still a bug? Read-only; 23 December 2026, from `work (geoservices)`) (Medium) - **next**
 
 g4 is read; its branches stay local until the maintainer says otherwise. **Nothing is pushed, committed to the C# repository, or posted on GitHub in this batch**: no branches, no comments, no PRs. No VPN, nothing against any server. Use your clone, `git fetch origin`, and read the code on **`origin/main`** (the C# trunk is now `main`, not `6.x`; Release-157 on production is `f2c3566cc`).
