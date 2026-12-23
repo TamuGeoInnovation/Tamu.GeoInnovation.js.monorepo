@@ -583,6 +583,18 @@ director can reach it:
   maintainer in its own chat, even about something it won't do on a relayed instruction; it tells the director that,
   and the director takes it to him and acts on his answer. On 15 November `home` asked him directly about a CLAUDE.md
   change, and he restated the rule: workers send questions to the director, and he answers them there.
+  **Restated on 23 December 2026, and approved for this file in the director's chat.** `home` had held g5's GitHub
+  comments and g6's pushes for his yes in its own chat, although the director had relayed his "1a". His words:
+  *"Stop asking me questions in this worker. Any have the director ask questions. Tell the director that workers
+  should never ask questions or pause for answers. All questions should go to the director and be answered there."*
+  And in the director's chat: *"Make sure that all of the workers know to never ask questions in their chats, nor
+  to ever do a prompt that requires me to click a button. All questions need to come to the director so that none
+  of the worker machines is ever hung waiting for me to click a button in the chat."* So:
+  - **A decision the director relays, quoting the maintainer's answer, is his answer.** The worker acts on it as
+    if he had said it in its own chat, and never asks him to confirm it there.
+  - **Never ask in the chat, and never start anything that puts up a button for him**: no `AskUserQuestion`, no
+    "should I...?", no command, push or post that will stop for a permission prompt. If something can only be done
+    behind a prompt, don't run it: tell the director at once, with the exact command, and move on to the next part.
 - Files issues **without a priority**; its report suggests one, and the director sets it from its own best estimate (below).
 - Records ideas, possible work and things noticed under **Findings** in its `STATUS.md`. A finding is never a
   request and is never acted on until a batch asks for it; the director reads them and brings any worth doing
