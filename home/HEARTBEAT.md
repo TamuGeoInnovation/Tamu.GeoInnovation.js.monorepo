@@ -3,5 +3,5 @@ agent: Claude Code (Listener chat), the only listener on this machi
 machine: home
 state: running batch g6
 accepting: no
-seen_utc: 2026-12-23T08:54:57Z
-next_utc: 2026-12-23T09:39:57Z
+seen_utc: 2026-12-23T09:25:43Z
+next_utc: 2026-12-23T10:10:43Z
