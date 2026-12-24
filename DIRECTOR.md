@@ -554,6 +554,17 @@ director can reach it:
   words, 24 December 2026, after home's branches had sat for two days waiting on exactly that: *"Home and all of the
   other machines should push. I cannot be required to have to interact with the worker machines."* That repository
   is private: its code, issue text and reports never go on this branch, only in messages to the director.
+- **One branch per pull request, in the C# monorepo too: the listener's own branch is the one the PR opens from**
+  (the maintainer's 2A, 24 December 2026, after 49 branches had piled up on origin). So:
+  - **The listener merges the latest `origin/main` into its branch itself** before reporting it ready, and reruns the
+    suite. The director never pushes a merged copy (`fix-794-home` beside `listener/g6-794`), because the copy's
+    PR deletes the copy on merge and leaves the original behind.
+  - **No `.pr-body.md` commit on a C# branch, the cloud's included.** The PR body goes in the report or the message.
+  - **A branch the listener replaces** (a tests-only branch superseded by its fix, a redo of an older batch's
+    branch) is named in its report as superseded, so it gets swept.
+  - **Merged branches delete themselves**: "Automatically delete head branches" is on for the C# repo (1A, same
+    day). Superseded and closed-unmerged branches are listed weekly by the tester's `Get-GsvcsStaleBranches.ps1`,
+    which hands the maintainer one delete command (3A). Nobody else deletes branches.
 - **Anything it cannot push itself** (its permission check refused a kubernetes-config push, for one): it says so in its
   report and stops. It never sends the commits on for another session to push: that would get around the refusal. The
   director asks the maintainer, who decides where the work is redone (#3239's migration script, 23 November).
