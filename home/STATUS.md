@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- Nothing: listening, 1:53 AM Central, 23 December.
+- Nothing: listening, 7:07 AM Central, 24 December.
 
 ## Finished
+- **Batch g7** (`home/reports/2026-12-24-g7.md`): six C# batch bugs plus two new ones; seven branches fixed and pushed, #571 commented and left open; the g6 branches pushed too.
 - **Batch g6** (`home/reports/2026-12-23-g6.md`): three fixed on local branches (pushes blocked, commands with the director), five skipped by the batch rules.
 - **Batch g5** (`home/reports/2026-12-23-g5.md`): verdicts only; findings posted on the ten private issues; new issue #1244. g4's four branches were pushed on the maintainer's go-ahead.
 - **Batch g4** (report `home/reports/2026-12-22-g4.md`): four branches `listener/g4-1090`, `-1102`, `-1007`, `-1010`, each 0 errors and all tests passed (914 of 914 merged); committed, not pushed until the maintainer says; four questions for the director.
