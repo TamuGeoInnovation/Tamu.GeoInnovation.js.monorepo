@@ -36,8 +36,17 @@ push_is_alive_min=${PUSH_IS_ALIVE_MIN:-60}
 # night and a weekend's gap, short enough that 24 days of silence can never read as healthy again.
 stale_work_hours=${STALE_WORK_HOURS:-24}
 # Where each participant runs comes from the maintainer's private repository, when gh here can read it; never from this branch.
-private=${PRIVATE_ROSTER_REPO:-danielgoldbergtamu/danielgoldbergtamu-tamu-geography-machine-ip-report}
-addr() { command -v gh >/dev/null 2>&1 && gh api "repos/$private/contents/listeners/$1.md" -H 'Accept: application/vnd.github.raw' 2>/dev/null |
+# Its name is never written here. It comes from, in order: PRIVATE_ROSTER_REPO (owner/name); PRIVATE_ROSTER or the first
+# line of ~/.tamu-private-roster (the address tools/heartbeat.sh uses); or the origin of the clone heartbeat.sh made. With
+# none, the "Where" column is left empty and this says so.
+private=${PRIVATE_ROSTER_REPO:-}
+[ -n "$private" ] || private=${PRIVATE_ROSTER:-}
+[ -n "$private" ] || private=$(head -1 "${HOME:-/tmp}/.tamu-private-roster" 2>/dev/null | tr -d '\r')
+[ -n "$private" ] || private=$(git -C "${HOME:-/tmp}/.tamu-machine-ip-report" remote get-url origin 2>/dev/null)
+# An address (git@github.com:owner/name.git or https://github.com/owner/name) becomes owner/name for gh api.
+private=$(printf '%s' "$private" | sed -E 's#^(git@[^:]+:|https?://[^/]+/)##; s#\.git$##')
+[ -n "$private" ] || echo "PRIVATE_ROSTER_REPO is not set (nor PRIVATE_ROSTER or ~/.tamu-private-roster): no addresses" >&2
+addr() { [ -n "$private" ] && command -v gh >/dev/null 2>&1 && gh api "repos/$private/contents/listeners/$1.md" -H 'Accept: application/vnd.github.raw' 2>/dev/null |
   tr -d '\r' | sed -n 's/^- [^|]*| //p' | head -1; }
 # A heartbeat says the session's background task is alive, not that the session is doing anything: on 25 October the lab's
 # heartbeat ran every 30 minutes for three hours while the session sat in a wait that could never end. So the roster also shows
