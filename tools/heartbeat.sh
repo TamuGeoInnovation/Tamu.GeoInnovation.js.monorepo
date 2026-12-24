@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Write and push this participant's heartbeat: one small file saying it is alive and whether it can take work.
 # Usage: tools/heartbeat.sh <name> <state> [next-minutes]
-#   <name>   the folder name: work-lab-leila, copilot-home, codex-home, home, work, ...
+#   <name>   the folder name: work-lab, copilot-home, codex-home, home, work, ...
 #   <state>  idle | running batch <n> | blocked: <why> | stopped
 # Run from a checkout of work-mailbox. It writes <name>/HEARTBEAT.md and pushes it as "<name>: heartbeat".
 # Times are UTC here (Git Bash has no tz database); tools/roster.sh shows them in US Central.
@@ -19,10 +19,15 @@ printf 'name: %s\nagent: %s\nmachine: %s\nstate: %s\naccepting: %s\nseen_utc: %s
 # branch: work-mailbox is public, and CLAUDE.md keeps internal addresses out of it. One file per participant,
 # listeners/<name>.md, beside the repository's own ip-report.md (which its own script writes; this never touches it). It is
 # committed only when the host or addresses change, so the private history is a record of moves, not of every check-in.
-# Skipped quietly where the private repository cannot be reached. PRIVATE_ROSTER overrides it.
-private=${PRIVATE_ROSTER:-git@github.com:danielgoldbergtamu/danielgoldbergtamu-tamu-geography-machine-ip-report.git}
+# The private repository's address is never written on this public branch. It comes from, in order: the PRIVATE_ROSTER
+# environment variable; the first line of ~/.tamu-private-roster (outside every checkout, so it cannot be committed); or the
+# origin of a clone made here before. With none of them, the address report is skipped and this says so; the heartbeat goes on.
 pdir="${HOME:-/tmp}/.tamu-machine-ip-report"
-if { [ -d "$pdir/.git" ] || git clone -q "$private" "$pdir" 2>/dev/null; } && git -C "$pdir" pull -q --rebase 2>/dev/null; then
+private=${PRIVATE_ROSTER:-}
+[ -n "$private" ] || private=$(head -1 "${HOME:-/tmp}/.tamu-private-roster" 2>/dev/null | tr -d '\r')
+[ -n "$private" ] || private=$(git -C "$pdir" remote get-url origin 2>/dev/null)
+[ -n "$private" ] || echo "PRIVATE_ROSTER is not set (nor ~/.tamu-private-roster): skipping the private address report" >&2
+if [ -n "$private" ] && { [ -d "$pdir/.git" ] || git clone -q "$private" "$pdir" 2>/dev/null; } && git -C "$pdir" pull -q --rebase 2>/dev/null; then
   if command -v ipconfig >/dev/null 2>&1; then
     ips=$(ipconfig | tr -d '\r' | sed -n 's/.*IPv4[^:]*: *//p' | grep -v '^127\.' | paste -sd ',' -)
   else
