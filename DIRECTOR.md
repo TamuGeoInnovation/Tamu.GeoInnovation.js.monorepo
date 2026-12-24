@@ -549,6 +549,11 @@ him to push or merge, and no director gives him a command to run there. A listen
 director can reach it:
 
 - **Monorepo branches:** to the fork, as before.
+- **C# monorepo branches:** to `origin` (TamuGeoInnovation/Tamu.GeoInnovation.CSharp.MonoRepo), never with force,
+  as soon as the full suite passes. **A listener never waits for the maintainer to say "push" in its own chat.** His
+  words, 24 December 2026, after home's branches had sat for two days waiting on exactly that: *"Home and all of the
+  other machines should push. I cannot be required to have to interact with the worker machines."* That repository
+  is private: its code, issue text and reports never go on this branch, only in messages to the director.
 - **Anything it cannot push itself** (its permission check refused a kubernetes-config push, for one): it says so in its
   report and stops. It never sends the commits on for another session to push: that would get around the refusal. The
   director asks the maintainer, who decides where the work is redone (#3239's migration script, 23 November).
