@@ -37,7 +37,7 @@ Thirteen places, each with one job.
 | [`docs/parked-code.md`](docs/parked-code.md) | Code deleted because the service it called went away, and that we expect to want again: which `parked/*` tag holds it, why it went, and what has to be true to bring it back. Read before re-writing something that feels like it must have existed once. |
 | [`docs/releases/unreleased.md`](docs/releases/unreleased.md) | Day-to-day state **anyone** picking this up needs: what has merged since the last production release, where it is deployed, what still needs a decision, and work in flight. [`CLAUDE_SETUP.md`](CLAUDE_SETUP.md) sends a new session here first. |
 | The `cloud-mailbox` branch | The cloud session's current batch (`cloud/TASKS.md`) and its reports (`cloud/reports/`). Written by the desktop and cloud sessions; never merged. See [The cloud session](#the-cloud-session). |
-| The `work-mailbox` branch | The work machine's current batch of test runs (`work/TASKS.md`) and its reports (`work/reports/`). Written by the home and work sessions; never merged. See [The work machine](#the-work-machine). |
+| The private `work-mailbox` repository | Every machine's current batch (`<name>/TASKS.md`), status and reports (`<name>/reports/`), for every project, on the `work-mailbox` branch of the private `TamuGeoInnovation/work-mailbox`. Written by the directing and listening sessions; never merged. Private so reports can name private files, servers and machines. See [The work machine](#the-work-machine). |
 | The maintainer's handoff page | One person's own cross-machine notes, so he can stop on one machine and resume on another. Private, not linked from this repository, reached by pasting a pickup prompt. |
 
 **The handoff page is for one person, so it cannot be where anything else lives.** If a fact matters to
@@ -383,8 +383,8 @@ the repo should be the report so that we do not need to rediscover the full cont
 What it would have stopped that day: two `documentation` issues taken up while bugs were open; a fix for three
 maps widened to eight files plus two renames that had no fault in them; and a batch that sent a listener four
 hours to measure two bugs and argue a check's shape, which came back with no fix, no check and no pull request.
-**It binds a director hardest**, because a batch is how unasked work reaches a machine; `DIRECTOR.md` on the
-`work-mailbox` branch says the same for the machines (#4065).
+**It binds a director hardest**, because a batch is how unasked work reaches a machine; `DIRECTOR.md` in the
+private work mailbox says the same for the machines (#4065).
 
 [#4062](https://github.com/TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo/issues/4062) is the neighbouring
 correction, about the reuse rule being for building rather than for auditing; this one is about who decides that
@@ -979,11 +979,12 @@ maintainer included, pushes branches to their own fork and opens pull requests f
 repository, used only to pull `development`; `fork` is the user's fork, where branches are
 pushed. If a checkout has no `fork` remote, ask which fork to use before pushing anything.
 
-The exceptions are the mailboxes. The cloud session's `cloud-mailbox` and `cloud/<issue>-<topic>` branches
+The exception is the cloud mailbox. The cloud session's `cloud-mailbox` and `cloud/<issue>-<topic>` branches
 live on `TamuGeoInnovation`, because that is where the cloud session pushes; their pull requests still go
-through a fork, opened by the desktop session (see [The cloud session](#the-cloud-session)). The
-`work-mailbox` branch lives there too, so both of the maintainer's machines can read and write it (see
-[The work machine](#the-work-machine)).
+through a fork, opened by the desktop session (see [The cloud session](#the-cloud-session)). The work
+mailbox is not an exception any more: since 24 December 2026 it is the private repository
+`TamuGeoInnovation/work-mailbox`, pushed through the `mailbox` remote, and nothing pushes to this repository's
+old `work-mailbox` branch (see [The work machine](#the-work-machine), #4273).
 
 ```
 git remote add fork git@github.com:<user>/Tamu.GeoInnovation.js.monorepo.git
@@ -1063,23 +1064,37 @@ is about to change.
 The maintainer works on two machines. **The home machine does development; the work machine runs the tests**,
 so each has the resources its job needs: a release tier and a full check competing for one machine's CPU is
 what makes the paint check time out (#1716). Their two Claude Code sessions never talk directly. They exchange
-files on the `work-mailbox` branch of `TamuGeoInnovation`, which is never merged into anything or from anything
-(#1862).
+files on the `work-mailbox` branch of the **private** repository `TamuGeoInnovation/work-mailbox`, which is never
+merged into anything or from anything (#1862).
+
+**The mailbox moved out of this repository on 24 December 2026** (#4273). It used to be the `work-mailbox` branch
+of this public repository; it moved, with its full history, so reports can name private-repository files, servers
+and machines, and it now serves every project (AggieMap, GIS Day, security, geoservices). The public branch here
+holds only a pointer `DIRECTOR.md` and is no longer written: never read a batch from `origin/work-mailbox` or push
+to it. Every mailbox tool fetches and pushes a remote named **`mailbox`**, added to this checkout:
+
+```bash
+git remote add mailbox git@github.com:TamuGeoInnovation/work-mailbox.git
+```
+
+The `cloud-mailbox` branch did not move: the cloud session can only reach this repository.
 
 - **The home session writes the batch** into `work/TASKS.md`. Its header holds the rules, and each task names
   the issue to report on, the exact commit or how to find it, the commands, and what follows: tag or not.
 - **The maintainer starts a session on any machine with one line**, adding its name and job for a new one:
 
   ```
-  Pull TamuGeoInnovation/Tamu.GeoInnovation.js.monorepo, check out the work-mailbox branch, and do what DIRECTOR.md says.
+  In your Tamu.GeoInnovation.js.monorepo checkout, add the private mailbox as remote mailbox (git@github.com:TamuGeoInnovation/work-mailbox.git) if it is missing, check out its work-mailbox branch, and do what DIRECTOR.md says.
   ```
 
-- **`DIRECTOR.md` is on the `work-mailbox` branch, not on `development`.** The rules for every machine - who
-  directs, the machines and their folders, how to join, how batches and reports work - live there and nowhere
-  else, because that branch is never merged. A fresh clone starts on `development`, where the file does not
-  exist, so a new session that looks before switching branches concludes the instructions are missing (#3262).
-  Fetch the branch first (`git fetch origin work-mailbox`, then `git switch work-mailbox`, or read it in place
-  with `git show origin/work-mailbox:DIRECTOR.md`) and do what it says.
+- **`DIRECTOR.md` is on the `work-mailbox` branch of the private mailbox, not on `development`.** The rules for
+  every machine - who directs, the machines and their folders, how to join, how batches and reports work - live
+  there and nowhere else, because that branch is never merged. A fresh clone starts on `development`, where the
+  file does not exist, so a new session that looks before switching branches concludes the instructions are
+  missing (#3262). Add the `mailbox` remote if it is missing, fetch the branch first (`git fetch mailbox
+  work-mailbox`, then `git switch -c work-mailbox --track mailbox/work-mailbox`, or read it in place with
+  `git show mailbox/work-mailbox:DIRECTOR.md`) and do what it says. `origin/work-mailbox` is only the old
+  pointer (#4273).
 - **A machine that is new to the branch announces itself before anything else.** `DIRECTOR.md` opens with
   how: work out your name, create `<name>/TASKS.md`, `<name>/STATUS.md` and `<name>/reports/`, push them as
   `<name>: joined`, and only then listen. **Push first, even if you were given work in the same breath** -
@@ -1091,7 +1106,7 @@ files on the `work-mailbox` branch of `TamuGeoInnovation`, which is never merged
 - **The work session** does only that batch, runs each test from a worktree at the named commit, and posts
   status and results on the task's issue. It writes `work/reports/<yyyy-mm-dd>-<n>.md` and says "work report
   ready: <file>".
-- **The home session** pulls `work-mailbox`, reads the report, and takes its questions to the maintainer.
+- **The home session** pulls `work-mailbox` from the `mailbox` remote, reads the report, and takes its questions to the maintainer.
 
 **One asker, and each file has one writer** (#1886). On 18 October both sessions asked the maintainer the same
 questions, and the work machine ran something he had told it directly that the home session then asked about
