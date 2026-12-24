@@ -14,9 +14,10 @@ Written only by the home session, while it listens (see `DIRECTOR.md`).
 The lab has started branching `chore/2564-remove-unused-dependencies` too (10:47 AM), the same name as home's pushed branch: **a push from it would collide with home's on the fork.**
 
 ## Running now
-- **Batch g16**: #1376 step 4 (websites, four branches), since 10:38 AM Central, 24 December. Done so far: 1366 and #1376 step 5, both pushed.
+- Nothing: listening, 11:44 AM Central, 24 December.
 
 ## Finished
+- **Batch g16** (`home/reports/2026-12-24-g16.md`): 1366, #1376 step 5, step 4 on four sites, and the dead pages; all pushed.
 - **Batch g15** (`home/reports/2026-12-24-g15.md`): 1365 fixed and pushed; PR 1337 and PR 1368 conflicts with main resolved.
 - **Batch g14** (`home/reports/2026-12-24-g14.md`): 3 fixed and pushed (1322, 1357, part of 749), plus a fix on PR 1337; new issues 1364, 1365.
 - **Batch g13** (`home/reports/2026-12-24-g13.md`): 3 fixed and pushed (1349, 1326, 1338); new issue 1356.
